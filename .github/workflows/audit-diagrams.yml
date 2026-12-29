@@ -1,23 +1,40 @@
-name: Audit Blank Diagrams (Dry Run)
+name: Sort & Audit Diagrams
 
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'dry-run | delete-unknownmodel | delete-blanks'
+        required: true
+        default: 'dry-run'
+      confirm:
+        description: 'Type DELETE to actually remove files'
+        required: false
+        default: ''
+      max_delete:
+        description: 'Max files to delete this run (safety cap)'
+        required: false
+        default: '200'
 
 jobs:
-  audit:
+  sort-diagrams:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Scan diagrams bucket for blank JPEGs
+      - name: Classify and optionally clean diagrams bucket
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          MODE: ${{ inputs.mode }}
+          CONFIRM: ${{ inputs.confirm }}
+          MAX_DELETE: ${{ inputs.max_delete }}
         run: |
           node - <<'EOF'
           const bucket = 'diagrams';
+          const baseUrl = process.env.SUPABASE_URL.replace(/\/+$/, '');
           const headers = {
             Authorization: `Bearer ${process.env.SUPABASE_SERVICE_ROLE_KEY}`,
             'Content-Type': 'application/json',
@@ -28,7 +45,7 @@ jobs:
             let offset = 0;
             const limit = 100;
             while (true) {
-              const res = await fetch(`${process.env.SUPABASE_URL}/storage/v1/object/list/${bucket}`, {
+              const res = await fetch(`${baseUrl}/storage/v1/object/list/${bucket}`, {
                 method: 'POST',
                 headers,
                 body: JSON.stringify({ prefix, limit, offset, sortBy: { column: 'name', order: 'asc' } }),
@@ -36,8 +53,16 @@ jobs:
               const data = await res.json();
               if (!Array.isArray(data) || data.length === 0) break;
               for (const item of data) {
-                if (item.id) files.push(prefix ? `${prefix}/${item.name}` : item.name);
-                else files.push(...await listAll(prefix ? `${prefix}/${item.name}` : item.name));
+                const fullPath = prefix ? `${prefix}/${item.name}` : item.name;
+                if (item.id) {
+                  files.push({
+                    name: fullPath,
+                    size: item.metadata?.size ?? null,
+                    mime: item.metadata?.mimetype ?? '',
+                  });
+                } else {
+                  files.push(...await listAll(fullPath));
+                }
               }
               if (data.length < limit) break;
               offset += limit;
@@ -45,11 +70,71 @@ jobs:
             return files;
           }
 
+          async function isNearBlankJpeg(filePath) {
+            const encoded = filePath.split('/').map(encodeURIComponent).join('/');
+            const res = await fetch(`${baseUrl}/storage/v1/object/public/${bucket}/${encoded}`);
+            if (!res.ok) return false;
+            const buf = Buffer.from(await res.arrayBuffer());
+            if (buf.length < 3500) return true; // truncated / tiny blank
+
+            // Fast JPEG scan heuristic: solid white/blank exports have very small scan streams
+            // and lack SOS/quantization complexity compared to real diagrams.
+            const sosIndex = buf.lastIndexOf(Buffer.from([0xff, 0xda]));
+            if (sosIndex === -1) return true;
+            const scanBytes = buf.length - sosIndex;
+            return scanBytes < 4500;
+          }
+
           (async () => {
             const files = await listAll('');
-            console.log(`Total files scanned: ${files.length}`);
-            const namedBlankCandidates = files.filter((f) => /unknownmodel|noengine/i.test(f));
-            console.log(`Filename matches (${namedBlankCandidates.length}):`);
-            console.log(namedBlankCandidates.slice(0, 50).join('\n'));
+            const unknownModel = [];
+            const noEngineOnly = [];
+            const suspectedBlank = [];
+
+            for (const f of files) {
+              const hasUnknown = /unknownmodel/i.test(f.name);
+              const hasNoEngine = /noengine/i.test(f.name);
+
+              if (hasUnknown) unknownModel.push(f.name);
+              else if (hasNoEngine) noEngineOnly.push(f.name);
+
+              const tinyByMeta = typeof f.size === 'number' && f.size > 0 && f.size < 4000;
+              if (tinyByMeta || (hasUnknown && suspectedBlank.length < 400)) {
+                try {
+                  if (await isNearBlankJpeg(f.name)) suspectedBlank.push(f.name);
+                } catch {}
+              }
+            }
+
+            console.log(`Total files: ${files.length}`);
+            console.log(`unknownmodel count: ${unknownModel.length}`);
+            console.log(`noengine-only count: ${noEngineOnly.length}`);
+            console.log(`suspected blank/corrupt sampled: ${suspectedBlank.length}`);
+
+            let targets = [];
+            if (process.env.MODE === 'delete-unknownmodel') targets = unknownModel;
+            if (process.env.MODE === 'delete-blanks') targets = suspectedBlank;
+
+            if (targets.length === 0) {
+              console.log('Dry run only — no files deleted.');
+              return;
+            }
+
+            if (process.env.CONFIRM !== 'DELETE') {
+              throw new Error('Refusing to delete: set confirm=DELETE to execute cleanup.');
+            }
+
+            const cap = Math.max(1, parseInt(process.env.MAX_DELETE || '200', 10));
+            const batch = targets.slice(0, cap);
+
+            for (let i = 0; i < batch.length; i += 100) {
+              const chunk = batch.slice(i, i + 100);
+              const delRes = await fetch(`${baseUrl}/storage/v1/object/${bucket}`, {
+                method: 'DELETE',
+                headers,
+                body: JSON.stringify({ prefixes: chunk }),
+              });
+              console.log(`Deleted chunk ${i / 100 + 1} (${chunk.length} files): HTTP ${delRes.status}`);
+            }
           })();
           EOF
