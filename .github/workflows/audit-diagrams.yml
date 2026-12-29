@@ -1,0 +1,55 @@
+name: Audit Blank Diagrams (Dry Run)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Scan diagrams bucket for blank JPEGs
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          node - <<'EOF'
+          const bucket = 'diagrams';
+          const headers = {
+            Authorization: `Bearer ${process.env.SUPABASE_SERVICE_ROLE_KEY}`,
+            'Content-Type': 'application/json',
+          };
+
+          async function listAll(prefix = '') {
+            const files = [];
+            let offset = 0;
+            const limit = 100;
+            while (true) {
+              const res = await fetch(`${process.env.SUPABASE_URL}/storage/v1/object/list/${bucket}`, {
+                method: 'POST',
+                headers,
+                body: JSON.stringify({ prefix, limit, offset, sortBy: { column: 'name', order: 'asc' } }),
+              });
+              const data = await res.json();
+              if (!Array.isArray(data) || data.length === 0) break;
+              for (const item of data) {
+                if (item.id) files.push(prefix ? `${prefix}/${item.name}` : item.name);
+                else files.push(...await listAll(prefix ? `${prefix}/${item.name}` : item.name));
+              }
+              if (data.length < limit) break;
+              offset += limit;
+            }
+            return files;
+          }
+
+          (async () => {
+            const files = await listAll('');
+            console.log(`Total files scanned: ${files.length}`);
+            const namedBlankCandidates = files.filter((f) => /unknownmodel|noengine/i.test(f));
+            console.log(`Filename matches (${namedBlankCandidates.length}):`);
+            console.log(namedBlankCandidates.slice(0, 50).join('\n'));
+          })();
+          EOF
