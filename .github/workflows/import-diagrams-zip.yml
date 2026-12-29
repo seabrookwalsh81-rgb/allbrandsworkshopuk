@@ -3,155 +3,122 @@ name: Import Diagrams Zip to Supabase
 on:
   workflow_dispatch:
     inputs:
-      zip_path:
-        description: 'Repo-relative path to the zip file'
-        required: true
-        default: 'staging/audi-s4-2011.zip'
       prefix:
-        description: 'Bucket key prefix (keeps imports isolated)'
+        description: Bucket key prefix
         required: true
-        default: 'audi-s4-2011-'
+        default: audi-s4-2011-
       bucket:
-        description: 'Supabase Storage bucket name'
+        description: Supabase Storage bucket name
         required: true
-        default: 'diagrams'
+        default: diagrams
       dry_run:
-        description: 'Preview counts without uploading (true/false)'
+        description: Preview counts without uploading (true/false)
         required: true
-        default: 'true'
+        default: "true"
       max_uploads:
-        description: 'Cap per run (e.g. 50 for test, 2000 for batch)'
+        description: Cap per run
         required: true
-        default: '50'
+        default: "50"
       min_bytes:
-        description: 'Skip tiny icons/blanks smaller than N bytes'
+        description: Skip files smaller than N bytes
         required: true
-        default: '2048'
+        default: "2048"
 
 jobs:
   import:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repo
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
-      - name: Extract and filter zip
-        shell: bash
+      - name: Download zip from MEGA
+        env:
+          MEGA_ZIP_URL: ${{ secrets.MEGA_ZIP_URL }}
         run: |
           set -euo pipefail
-          ZIP="${{ inputs.zip_path }}"
-          test -f "$ZIP" || { echo "Zip not found: $ZIP"; exit 1; }
+          rm -rf /tmp/mega-stage && mkdir -p /tmp/mega-stage
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq megatools unzip
+          megadl --path /tmp/mega-stage "$MEGA_ZIP_URL"
+          ls -lh /tmp/mega-stage
 
-          rm -rf /tmp/raw_zip /tmp/clean_imgs
-          mkdir -p /tmp/raw_zip /tmp/clean_imgs
-          unzip -q -o "$ZIP" -d /tmp/raw_zip
+      - name: Extract and filter zip
+        id: filter
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/extracted && mkdir -p /tmp/extracted
+          ARCHIVE="$(find /tmp/mega-stage -type f | head -n 1)"
+          test -n "$ARCHIVE"
+          case "$ARCHIVE" in
+            *.zip) unzip -q "$ARCHIVE" -d /tmp/extracted ;;
+            *)
+              file "$ARCHIVE" || true
+              unzip -q "$ARCHIVE" -d /tmp/extracted
+              ;;
+          esac
 
-          # Remove obvious website wrappers & junk
-          find /tmp/raw_zip -type f \( \
-            -iname 'readme*' -o \
-            -iname 'index*' -o \
-            -iname 'about*' -o \
-            -iname '404*' -o \
-            -iname 'script.js' -o \
-            -iname 'style*' -o \
-            -iname '*.html' -o \
-            -iname '*.htm' -o \
-            -iname '*.css' -o \
-            -iname '*.js' -o \
-            -iname '*.json' -o \
-            -iname '*.md' -o \
-            -iname '*.txt' \
-          \) -delete
+          find /tmp/extracted -type f \
+            ! -path '*/__MACOSX/*' \
+            ! -name '.DS_Store' \
+            -size "+${{ inputs.min_bytes }}c" \
+            | sort > /tmp/filtered_files.txt
 
-          # Copy only images above min_bytes, flattening collisions with short hash
-          COUNT=0
-          while IFS= read -r -d '' file; do
-            size=$(stat -c%s "$file")
-            if [ "$size" -lt "${{ inputs.min_bytes }}" ]; then
-              continue
-            fi
-            ext="${file##*.}"
-            ext_lc=$(echo "$ext" | tr '[:upper:]' '[:lower:]')
-            base=$(basename "$file" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9._-]/-/g')
-            hash=$(sha1sum "$file" | cut -c1-8)
-            out_name="${{ inputs.prefix }}${hash}-${base}"
-            cp "$file" "/tmp/clean_imgs/$out_name"
-            COUNT=$((COUNT + 1))
-          done < <(find /tmp/raw_zip -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) -print0)
+          TOTAL=$(wc -l < /tmp/filtered_files.txt)
+          echo "Filtered files (>${{ inputs.min_bytes }} bytes): $TOTAL"
+          head -n 15 /tmp/filtered_files.txt || true
 
-          echo "Filtered image candidates: $COUNT"
-          ls -1 /tmp/clean_imgs | head -n 20
-
-      - name: Upload filtered images to Supabase
+      - name: Upload to Supabase Storage
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-          BUCKET: ${{ inputs.bucket }}
-          DRY_RUN: ${{ inputs.dry_run }}
-          MAX_UPLOADS: ${{ inputs.max_uploads }}
-        shell: node
         run: |
-          import fs from 'node:fs';
-          import path from 'node:path';
+          set -euo pipefail
+          DRY_RUN="${{ inputs.dry_run }}"
+          MAX_UPLOADS="${{ inputs.max_uploads }}"
+          BUCKET="${{ inputs.bucket }}"
+          PREFIX="${{ inputs.prefix }}"
 
-          const dir = '/tmp/clean_imgs';
-          const files = fs.readdirSync(dir).sort();
-          const max = Number(process.env.MAX_UPLOADS || 50);
-          const dryRun = String(process.env.DRY_RUN).toLowerCase() === 'true';
-          const bucket = process.env.BUCKET;
-          const baseUrl = process.env.SUPABASE_URL?.replace(/\/+$/, '');
-          const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+          if [ "$DRY_RUN" = "true" ]; then
+            echo "Dry run enabled: skipping uploads (cap=$MAX_UPLOADS, bucket=$BUCKET, prefix=$PREFIX)"
+            exit 0
+          fi
 
-          const batch = files.slice(0, max);
-          console.log(`Total filtered: ${files.length} | Batch this run: ${batch.length} | Dry run: ${dryRun}`);
+          test -n "$SUPABASE_URL"
+          test -n "$SUPABASE_SERVICE_ROLE_KEY"
 
-          if (dryRun) {
-            console.log('Sample keys:', batch.slice(0, 10));
-            process.exit(0);
-          }
+          COUNT=0
+          while IFS= read -r FILE_PATH; do
+            if [ "$COUNT" -ge "$MAX_UPLOADS" ]; then
+              break
+            fi
 
-          if (!baseUrl || !key) {
-            throw new Error('Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY secrets');
-          }
+            REL_PATH="${FILE_PATH#/tmp/extracted/}"
+            CLEAN_REL="$(echo "$REL_PATH" | sed 's|^/*||; s|[^A-Za-z0-9._/-]|_|g')"
+            OBJECT_KEY="${PREFIX}${CLEAN_REL}"
 
-          const mimeFor = (name) => {
-            if (name.endsWith('.png')) return 'image/png';
-            if (name.endsWith('.webp')) return 'image/webp';
-            return 'image/jpeg';
-          };
+            case "${CLEAN_REL,,}" in
+              *.png) CONTENT_TYPE="image/png" ;;
+              *.jpg|*.jpeg) CONTENT_TYPE="image/jpeg" ;;
+              *.webp) CONTENT_TYPE="image/webp" ;;
+              *.gif) CONTENT_TYPE="image/gif" ;;
+              *.pdf) CONTENT_TYPE="application/pdf" ;;
+              *) CONTENT_TYPE="application/octet-stream" ;;
+            esac
 
-          let ok = 0;
-          let fail = 0;
-          const concurrency = 8;
+            ENCODED_KEY="$(python3 -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1], safe="/"))' "$OBJECT_KEY")"
+            STATUS=$(curl -sS -o /tmp/sb_resp.txt -w "%{http_code}" \
+              -X POST "${SUPABASE_URL%/}/storage/v1/object/${BUCKET}/${ENCODED_KEY}" \
+              -H "Authorization: Bearer ${SUPABASE_SERVICE_ROLE_KEY}" \
+              -H "apikey: ${SUPABASE_SERVICE_ROLE_KEY}" \
+              -H "Content-Type: ${CONTENT_TYPE}" \
+              -H "x-upsert: true" \
+              --data-binary @"$FILE_PATH")
 
-          for (let i = 0; i < batch.length; i += concurrency) {
-            const slice = batch.slice(i, i + concurrency);
-            await Promise.all(slice.map(async (name) => {
-              const body = fs.readFileSync(path.join(dir, name));
-              const url = `${baseUrl}/storage/v1/object/${encodeURIComponent(bucket)}/${encodeURIComponent(name)}`;
-              const res = await fetch(url, {
-                method: 'POST',
-                headers: {
-                  'Authorization': `Bearer ${key}`,
-                  'apikey': key,
-                  'Content-Type': mimeFor(name),
-                  'x-upsert': 'false',
-                },
-                body,
-              });
-              if (res.ok || res.status === 409) {
-                ok++;
-              } else {
-                fail++;
-                console.error(`Failed ${name}: HTTP ${res.status} ${await res.text()}`);
-              }
-            }));
-          }
+            if [ "$STATUS" -lt 200 ] || [ "$STATUS" -ge 300 ]; then
+              echo "Upload failed ($STATUS) for $OBJECT_KEY: $(cat /tmp/sb_resp.txt)"
+              exit 1
+            fi
 
-          console.log(`Uploaded/skipped-existing: ${ok} | Failed: ${fail}`);
-          if (fail > 0) process.exit(1);
+            COUNT=$((COUNT + 1))
+            echo "Uploaded [$COUNT/$MAX_UPLOADS]: $OBJECT_KEY"
+          done < /tmp/filtered_files.txt
