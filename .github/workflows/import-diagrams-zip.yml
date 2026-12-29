@@ -1,0 +1,157 @@
+name: Import Diagrams Zip to Supabase
+
+on:
+  workflow_dispatch:
+    inputs:
+      zip_path:
+        description: 'Repo-relative path to the zip file'
+        required: true
+        default: 'staging/audi-s4-2011.zip'
+      prefix:
+        description: 'Bucket key prefix (keeps imports isolated)'
+        required: true
+        default: 'audi-s4-2011-'
+      bucket:
+        description: 'Supabase Storage bucket name'
+        required: true
+        default: 'diagrams'
+      dry_run:
+        description: 'Preview counts without uploading (true/false)'
+        required: true
+        default: 'true'
+      max_uploads:
+        description: 'Cap per run (e.g. 50 for test, 2000 for batch)'
+        required: true
+        default: '50'
+      min_bytes:
+        description: 'Skip tiny icons/blanks smaller than N bytes'
+        required: true
+        default: '2048'
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Extract and filter zip
+        shell: bash
+        run: |
+          set -euo pipefail
+          ZIP="${{ inputs.zip_path }}"
+          test -f "$ZIP" || { echo "Zip not found: $ZIP"; exit 1; }
+
+          rm -rf /tmp/raw_zip /tmp/clean_imgs
+          mkdir -p /tmp/raw_zip /tmp/clean_imgs
+          unzip -q -o "$ZIP" -d /tmp/raw_zip
+
+          # Remove obvious website wrappers & junk
+          find /tmp/raw_zip -type f \( \
+            -iname 'readme*' -o \
+            -iname 'index*' -o \
+            -iname 'about*' -o \
+            -iname '404*' -o \
+            -iname 'script.js' -o \
+            -iname 'style*' -o \
+            -iname '*.html' -o \
+            -iname '*.htm' -o \
+            -iname '*.css' -o \
+            -iname '*.js' -o \
+            -iname '*.json' -o \
+            -iname '*.md' -o \
+            -iname '*.txt' \
+          \) -delete
+
+          # Copy only images above min_bytes, flattening collisions with short hash
+          COUNT=0
+          while IFS= read -r -d '' file; do
+            size=$(stat -c%s "$file")
+            if [ "$size" -lt "${{ inputs.min_bytes }}" ]; then
+              continue
+            fi
+            ext="${file##*.}"
+            ext_lc=$(echo "$ext" | tr '[:upper:]' '[:lower:]')
+            base=$(basename "$file" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9._-]/-/g')
+            hash=$(sha1sum "$file" | cut -c1-8)
+            out_name="${{ inputs.prefix }}${hash}-${base}"
+            cp "$file" "/tmp/clean_imgs/$out_name"
+            COUNT=$((COUNT + 1))
+          done < <(find /tmp/raw_zip -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) -print0)
+
+          echo "Filtered image candidates: $COUNT"
+          ls -1 /tmp/clean_imgs | head -n 20
+
+      - name: Upload filtered images to Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          BUCKET: ${{ inputs.bucket }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          MAX_UPLOADS: ${{ inputs.max_uploads }}
+        shell: node
+        run: |
+          import fs from 'node:fs';
+          import path from 'node:path';
+
+          const dir = '/tmp/clean_imgs';
+          const files = fs.readdirSync(dir).sort();
+          const max = Number(process.env.MAX_UPLOADS || 50);
+          const dryRun = String(process.env.DRY_RUN).toLowerCase() === 'true';
+          const bucket = process.env.BUCKET;
+          const baseUrl = process.env.SUPABASE_URL?.replace(/\/+$/, '');
+          const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+          const batch = files.slice(0, max);
+          console.log(`Total filtered: ${files.length} | Batch this run: ${batch.length} | Dry run: ${dryRun}`);
+
+          if (dryRun) {
+            console.log('Sample keys:', batch.slice(0, 10));
+            process.exit(0);
+          }
+
+          if (!baseUrl || !key) {
+            throw new Error('Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY secrets');
+          }
+
+          const mimeFor = (name) => {
+            if (name.endsWith('.png')) return 'image/png';
+            if (name.endsWith('.webp')) return 'image/webp';
+            return 'image/jpeg';
+          };
+
+          let ok = 0;
+          let fail = 0;
+          const concurrency = 8;
+
+          for (let i = 0; i < batch.length; i += concurrency) {
+            const slice = batch.slice(i, i + concurrency);
+            await Promise.all(slice.map(async (name) => {
+              const body = fs.readFileSync(path.join(dir, name));
+              const url = `${baseUrl}/storage/v1/object/${encodeURIComponent(bucket)}/${encodeURIComponent(name)}`;
+              const res = await fetch(url, {
+                method: 'POST',
+                headers: {
+                  'Authorization': `Bearer ${key}`,
+                  'apikey': key,
+                  'Content-Type': mimeFor(name),
+                  'x-upsert': 'false',
+                },
+                body,
+              });
+              if (res.ok || res.status === 409) {
+                ok++;
+              } else {
+                fail++;
+                console.error(`Failed ${name}: HTTP ${res.status} ${await res.text()}`);
+              }
+            }));
+          }
+
+          console.log(`Uploaded/skipped-existing: ${ok} | Failed: ${fail}`);
+          if (fail > 0) process.exit(1);
