@@ -1,16 +1,13 @@
-name: Seed Makes From brand-logos Bucket
+name: Export Makes SQL From brand-logos Bucket
 
 on:
   workflow_dispatch:
 
 jobs:
-  seed-makes:
+  export-makes-sql:
     runs-on: ubuntu-latest
     steps:
-      - name: Install tools
-        run: sudo apt-get update && sudo apt-get install -y jq curl python3
-
-      - name: List bucket objects and upsert public.makes
+      - name: List bucket objects and print SQL
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
@@ -22,7 +19,6 @@ jobs:
           key = os.environ["SUPABASE_KEY"]
           bucket = "brand-logos"
 
-          # 1. Paginate through all objects in brand-logos
           objects = []
           offset = 0
           limit = 1000
@@ -46,37 +42,19 @@ jobs:
                   batch = json.loads(resp.read().decode("utf-8"))
               if not batch:
                   break
-              # Ignore folder placeholders if any
-              files = [b for b in batch if b.get("id") is not None]
-              objects.extend(files)
+              objects.extend([b for b in batch if b.get("id") is not None])
               if len(batch) < limit:
                   break
               offset += limit
 
-          # 2. Normalize slugs & display names
           special_names = {
-              "bmw": "BMW",
-              "gmc": "GMC",
-              "mg": "MG",
-              "ds": "DS",
-              "tvr": "TVR",
-              "byd": "BYD",
-              "ram": "RAM",
-              "faw": "FAW",
-              "gaz": "GAZ",
-              "uaz": "UAZ",
-              "zaz": "ZAZ",
-              "nio": "NIO",
-              "scg": "SCG",
-              "bac": "BAC",
-              "emc": "EMC",
-              "dfsk": "DFSK",
-              "icar": "iCar",
-              "kgm": "KGM",
-              "vw": "Volkswagen",
+              "bmw": "BMW", "gmc": "GMC", "mg": "MG", "ds": "DS", "tvr": "TVR",
+              "byd": "BYD", "ram": "RAM", "faw": "FAW", "gaz": "GAZ", "uaz": "UAZ",
+              "zaz": "ZAZ", "nio": "NIO", "scg": "SCG", "bac": "BAC", "emc": "EMC",
+              "dfsk": "DFSK", "icar": "iCar", "kgm": "KGM", "vw": "Volkswagen",
           }
 
-          makes_by_slug = {}
+          makes = {}
           for obj in objects:
               name = obj["name"]
               if "/" in name:
@@ -85,29 +63,15 @@ jobs:
               slug = re.sub(r"-logo$", "", stem).strip()
               if not slug:
                   continue
-              if slug in special_names:
-                  display = special_names[slug]
-              else:
-                  display = " ".join(w.capitalize() for w in slug.split("-"))
-              makes_by_slug[slug] = {"slug": slug, "name": display}
+              display = special_names.get(slug) or " ".join(w.capitalize() for w in slug.split("-"))
+              makes[slug] = display
 
-          rows = list(makes_by_slug.values())
-          print(f"Found {len(rows)} unique brand slugs")
-
-          # 3. Upsert into public.makes in chunks
-          for i in range(0, len(rows), 200):
-              chunk = rows[i:i+200]
-              req = urllib.request.Request(
-                  f"{url}/rest/v1/makes?on_conflict=slug",
-                  data=json.dumps(chunk).encode("utf-8"),
-                  headers={
-                      "Authorization": f"Bearer {key}",
-                      "apikey": key,
-                      "Content-Type": "application/json",
-                      "Prefer": "resolution=merge-duplicates,return=minimal",
-                  },
-                  method="POST",
-              )
-              with urllib.request.urlopen(req) as resp:
-                  print(f"Upserted batch {i//200 + 1}: HTTP {resp.status}")
+          values = ",\n  ".join(
+              f"('{s.replace(chr(39), chr(39)*2)}', '{n.replace(chr(39), chr(39)*2)}')"
+              for s, n in sorted(makes.items())
+          )
+          print("insert into public.makes (slug, name) values")
+          print(f"  {values}")
+          print("on conflict (slug) do nothing;")
+          print("select count(*) from public.makes;")
           PY
