@@ -6,13 +6,13 @@ on:
       prefix:
         description: Bucket key prefix
         required: true
-        default: audi-s4-2011-
+        default: "diagrams/pack-01/"
       bucket:
         description: Supabase Storage bucket name
         required: true
-        default: diagrams
+        default: "diagrams"
       dry_run:
-        description: Preview counts without uploading (true/false)
+        description: Preview counts without uploading
         required: true
         default: "true"
       max_uploads:
@@ -20,7 +20,7 @@ on:
         required: true
         default: "50"
       min_bytes:
-        description: Skip files smaller than N bytes
+        description: Minimum file size in bytes
         required: true
         default: "2048"
 
@@ -28,9 +28,6 @@ jobs:
   import:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
       - name: Download zip from MEGA
         env:
           MEGA_ZIP_URL: ${{ secrets.MEGA_ZIP_URL }}
@@ -43,7 +40,8 @@ jobs:
           ls -lh /tmp/mega-stage
 
       - name: Extract and filter zip
-        id: filter
+        env:
+          MIN_BYTES: ${{ inputs.min_bytes }}
         run: |
           set -euo pipefail
           rm -rf /tmp/extracted && mkdir -p /tmp/extracted
@@ -57,29 +55,38 @@ jobs:
               ;;
           esac
 
+          MIN_CLEAN="$(printf '%s' "$MIN_BYTES" | tr -cd '0-9')"
+          test -n "$MIN_CLEAN"
+
           find /tmp/extracted -type f \
             ! -path '*/__MACOSX/*' \
             ! -name '.DS_Store' \
-            -size "+${{ inputs.min_bytes }}c" \
+            -size "+${MIN_CLEAN}c" \
             | sort > /tmp/filtered_files.txt
 
           TOTAL=$(wc -l < /tmp/filtered_files.txt)
-          echo "Filtered files (>${{ inputs.min_bytes }} bytes): $TOTAL"
+          echo "Filtered files (>${MIN_CLEAN} bytes): $TOTAL"
           head -n 15 /tmp/filtered_files.txt || true
 
-      - name: Upload to Supabase Storage
+      - name: Upload to Supabase
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          MAX_UPLOADS: ${{ inputs.max_uploads }}
+          BUCKET: ${{ inputs.bucket }}
+          PREFIX: ${{ inputs.prefix }}
         run: |
           set -euo pipefail
-          DRY_RUN="${{ inputs.dry_run }}"
-          MAX_UPLOADS="${{ inputs.max_uploads }}"
-          BUCKET="${{ inputs.bucket }}"
-          PREFIX="${{ inputs.prefix }}"
 
-          if [ "$DRY_RUN" = "true" ]; then
-            echo "Dry run enabled: skipping uploads (cap=$MAX_UPLOADS, bucket=$BUCKET, prefix=$PREFIX)"
+          DRY_NORM="$(printf '%s' "$DRY_RUN" | tr -d '"' | sed 's/^[“”]//; s/[“”"]$//' | tr '[:upper:]' '[:lower:]')"
+          PREFIX_NORM="$(printf '%s' "$PREFIX" | tr -d '"' | sed 's/^[“”]//; s/[“”"]$//')"
+          BUCKET_NORM="$(printf '%s' "$BUCKET" | tr -d '"' | sed 's/^[“”]//; s/[“”"]$//')"
+          MAX_NORM="$(printf '%s' "$MAX_UPLOADS" | tr -cd '0-9')"
+          test -n "$MAX_NORM"
+
+          if [ "$DRY_NORM" = "true" ]; then
+            echo "Dry run enabled: skipping uploads (cap=$MAX_NORM, bucket=$BUCKET_NORM, prefix=$PREFIX_NORM)"
             exit 0
           fi
 
@@ -88,13 +95,14 @@ jobs:
 
           COUNT=0
           while IFS= read -r FILE_PATH; do
-            if [ "$COUNT" -ge "$MAX_UPLOADS" ]; then
+            if [ "$COUNT" -ge "$MAX_NORM" ]; then
               break
             fi
 
             REL_PATH="${FILE_PATH#/tmp/extracted/}"
-            CLEAN_REL="$(echo "$REL_PATH" | sed 's|^/*||; s|[^A-Za-z0-9._/-]|_|g')"
-            OBJECT_KEY="${PREFIX}${CLEAN_REL}"
+            CLEAN_REL="$(printf '%s' "$REL_PATH" | sed 's|^/*||; s|[^A-Za-z0-9._/-]|_|g')"
+            STRIPPED_REL="${CLEAN_REL#euro43/}"
+            OBJECT_KEY="${PREFIX_NORM}${STRIPPED_REL}"
 
             case "${CLEAN_REL,,}" in
               *.png) CONTENT_TYPE="image/png" ;;
@@ -107,7 +115,7 @@ jobs:
 
             ENCODED_KEY="$(python3 -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1], safe="/"))' "$OBJECT_KEY")"
             STATUS=$(curl -sS -o /tmp/sb_resp.txt -w "%{http_code}" \
-              -X POST "${SUPABASE_URL%/}/storage/v1/object/${BUCKET}/${ENCODED_KEY}" \
+              -X POST "${SUPABASE_URL%/}/storage/v1/object/${BUCKET_NORM}/${ENCODED_KEY}" \
               -H "Authorization: Bearer ${SUPABASE_SERVICE_ROLE_KEY}" \
               -H "apikey: ${SUPABASE_SERVICE_ROLE_KEY}" \
               -H "Content-Type: ${CONTENT_TYPE}" \
@@ -120,5 +128,5 @@ jobs:
             fi
 
             COUNT=$((COUNT + 1))
-            echo "Uploaded [$COUNT/$MAX_UPLOADS]: $OBJECT_KEY"
+            echo "Uploaded [$COUNT/$MAX_NORM]: $OBJECT_KEY"
           done < /tmp/filtered_files.txt
