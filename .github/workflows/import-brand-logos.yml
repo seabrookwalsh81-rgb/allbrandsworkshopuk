@@ -1,3 +1,34 @@
+name: Import Brand Logos to Supabase
+
+on:
+  workflow_dispatch:
+    inputs:
+      strip_logo_suffix:
+        description: "Strip '-logo' from filenames (e.g. audi-logo.svg -> audi.svg)"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+      min_svg_bytes:
+        description: "Flag SVGs smaller than this many bytes as warnings"
+        required: false
+        default: "300"
+        type: string
+
+jobs:
+  import-logos:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y unzip jq curl megatools
+
       - name: Download brand logos from MEGA
         env:
           MEGA_URL: ${{ secrets.MEGA_BRAND_LOGOS_URL }}
@@ -52,4 +83,53 @@
           if [ -s /tmp/svg_warnings.txt ]; then
             echo "--- SVG Warnings (skipped invalid, kept small unless noted) ---"
             cat /tmp/svg_warnings.txt
+          fi
+
+      - name: Upload to Supabase brand-logos bucket
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          BUCKET: brand-logos
+        run: |
+          for file in /tmp/upload/*; do
+            [ -e "$file" ] || continue
+            key=$(basename "$file")
+            ext="${key##*.}"
+
+            case "$ext" in
+              svg)  ctype="image/svg+xml" ;;
+              png)  ctype="image/png" ;;
+              webp) ctype="image/webp" ;;
+              *)    ctype="image/jpeg" ;;
+            esac
+
+            encoded_key=$(jq -rn --arg s "$key" '$s|@uri')
+
+            ok=0
+            for attempt in 1 2 3 4 5; do
+              code=$(curl -s -o /tmp/curl_resp.txt -w "%{http_code}" \
+                -X POST "${SUPABASE_URL}/storage/v1/object/${BUCKET}/${encoded_key}" \
+                -H "Authorization: Bearer ${SUPABASE_KEY}" \
+                -H "apikey: ${SUPABASE_KEY}" \
+                -H "x-upsert: true" \
+                -H "Content-Type: ${ctype}" \
+                --data-binary @"$file")
+
+              if [ "$code" -eq 200 ] || [ "$code" -eq 201 ]; then
+                ok=1
+                break
+              fi
+              sleep $((attempt * 2))
+            done
+
+            if [ "$ok" -eq 0 ]; then
+              echo "$key (HTTP $code)" >> /tmp/failed_uploads.txt
+            fi
+          done
+
+          FAILED_COUNT=$(wc -l < /tmp/failed_uploads.txt 2>/dev/null || echo 0)
+          echo "Exhausted retries: ${FAILED_COUNT}"
+          if [ "$FAILED_COUNT" -gt 0 ]; then
+            cat /tmp/failed_uploads.txt
+            exit 1
           fi
