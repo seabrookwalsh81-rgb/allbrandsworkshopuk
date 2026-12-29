@@ -1,0 +1,113 @@
+name: Seed Makes From brand-logos Bucket
+
+on:
+  workflow_dispatch:
+
+jobs:
+  seed-makes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install tools
+        run: sudo apt-get update && sudo apt-get install -y jq curl python3
+
+      - name: List bucket objects and upsert public.makes
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os, re, json, urllib.request
+
+          url = os.environ["SUPABASE_URL"].rstrip("/")
+          key = os.environ["SUPABASE_KEY"]
+          bucket = "brand-logos"
+
+          # 1. Paginate through all objects in brand-logos
+          objects = []
+          offset = 0
+          limit = 1000
+          while True:
+              req = urllib.request.Request(
+                  f"{url}/storage/v1/object/list/{bucket}",
+                  data=json.dumps({
+                      "prefix": "",
+                      "limit": limit,
+                      "offset": offset,
+                      "sortBy": {"column": "name", "order": "asc"}
+                  }).encode("utf-8"),
+                  headers={
+                      "Authorization": f"Bearer {key}",
+                      "apikey": key,
+                      "Content-Type": "application/json",
+                  },
+                  method="POST",
+              )
+              with urllib.request.urlopen(req) as resp:
+                  batch = json.loads(resp.read().decode("utf-8"))
+              if not batch:
+                  break
+              # Ignore folder placeholders if any
+              files = [b for b in batch if b.get("id") is not None]
+              objects.extend(files)
+              if len(batch) < limit:
+                  break
+              offset += limit
+
+          # 2. Normalize slugs & display names
+          special_names = {
+              "bmw": "BMW",
+              "gmc": "GMC",
+              "mg": "MG",
+              "ds": "DS",
+              "tvr": "TVR",
+              "byd": "BYD",
+              "ram": "RAM",
+              "faw": "FAW",
+              "gaz": "GAZ",
+              "uaz": "UAZ",
+              "zaz": "ZAZ",
+              "nio": "NIO",
+              "scg": "SCG",
+              "bac": "BAC",
+              "emc": "EMC",
+              "dfsk": "DFSK",
+              "icar": "iCar",
+              "kgm": "KGM",
+              "vw": "Volkswagen",
+          }
+
+          makes_by_slug = {}
+          for obj in objects:
+              name = obj["name"]
+              if "/" in name:
+                  continue
+              stem = re.sub(r"\.(svg|png|jpe?g|webp)$", "", name.lower())
+              slug = re.sub(r"-logo$", "", stem).strip()
+              if not slug:
+                  continue
+              if slug in special_names:
+                  display = special_names[slug]
+              else:
+                  display = " ".join(w.capitalize() for w in slug.split("-"))
+              makes_by_slug[slug] = {"slug": slug, "name": display}
+
+          rows = list(makes_by_slug.values())
+          print(f"Found {len(rows)} unique brand slugs")
+
+          # 3. Upsert into public.makes in chunks
+          for i in range(0, len(rows), 200):
+              chunk = rows[i:i+200]
+              req = urllib.request.Request(
+                  f"{url}/rest/v1/makes?on_conflict=slug",
+                  data=json.dumps(chunk).encode("utf-8"),
+                  headers={
+                      "Authorization": f"Bearer {key}",
+                      "apikey": key,
+                      "Content-Type": "application/json",
+                      "Prefer": "resolution=merge-duplicates,return=minimal",
+                  },
+                  method="POST",
+              )
+              with urllib.request.urlopen(req) as resp:
+                  print(f"Upserted batch {i//200 + 1}: HTTP {resp.status}")
+          PY
