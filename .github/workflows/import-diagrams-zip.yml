@@ -18,7 +18,11 @@ on:
       max_uploads:
         description: Cap per run
         required: true
-        default: "50"
+        default: "2000"
+      skip_count:
+        description: Number of already-uploaded files to skip
+        required: true
+        default: "0"
       min_bytes:
         description: Minimum file size in bytes
         required: true
@@ -74,6 +78,7 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           DRY_RUN: ${{ inputs.dry_run }}
           MAX_UPLOADS: ${{ inputs.max_uploads }}
+          SKIP_COUNT: ${{ inputs.skip_count }}
           BUCKET: ${{ inputs.bucket }}
           PREFIX: ${{ inputs.prefix }}
         run: |
@@ -83,17 +88,23 @@ jobs:
           PREFIX_NORM="$(printf '%s' "$PREFIX" | tr -d '"' | sed 's/^[“”]//; s/[“”"]$//')"
           BUCKET_NORM="$(printf '%s' "$BUCKET" | tr -d '"' | sed 's/^[“”]//; s/[“”"]$//')"
           MAX_NORM="$(printf '%s' "$MAX_UPLOADS" | tr -cd '0-9')"
+          SKIP_NORM="$(printf '%s' "$SKIP_COUNT" | tr -cd '0-9')"
           test -n "$MAX_NORM"
+          test -n "$SKIP_NORM"
 
           if [ "$DRY_NORM" = "true" ]; then
-            echo "Dry run enabled: skipping uploads (cap=$MAX_NORM, bucket=$BUCKET_NORM, prefix=$PREFIX_NORM)"
+            echo "Dry run enabled: skipping uploads (skip=$SKIP_NORM, cap=$MAX_NORM, bucket=$BUCKET_NORM, prefix=$PREFIX_NORM)"
             exit 0
           fi
 
           test -n "$SUPABASE_URL"
           test -n "$SUPABASE_SERVICE_ROLE_KEY"
 
+          tail -n "+$((SKIP_NORM + 1))" /tmp/filtered_files.txt > /tmp/batch_files.txt
+          : > /tmp/failed_uploads.txt
+
           COUNT=0
+          MAX_TRIES=5
           while IFS= read -r FILE_PATH; do
             if [ "$COUNT" -ge "$MAX_NORM" ]; then
               break
@@ -114,19 +125,46 @@ jobs:
             esac
 
             ENCODED_KEY="$(python3 -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1], safe="/"))' "$OBJECT_KEY")"
-            STATUS=$(curl -sS -o /tmp/sb_resp.txt -w "%{http_code}" \
-              -X POST "${SUPABASE_URL%/}/storage/v1/object/${BUCKET_NORM}/${ENCODED_KEY}" \
-              -H "Authorization: Bearer ${SUPABASE_SERVICE_ROLE_KEY}" \
-              -H "apikey: ${SUPABASE_SERVICE_ROLE_KEY}" \
-              -H "Content-Type: ${CONTENT_TYPE}" \
-              -H "x-upsert: true" \
-              --data-binary @"$FILE_PATH")
+
+            ATTEMPT=1
+            STATUS="000"
+            while [ "$ATTEMPT" -le "$MAX_TRIES" ]; do
+              STATUS=$(curl -sS --max-time 60 -o /tmp/sb_resp.txt -w "%{http_code}" \
+                -X POST "${SUPABASE_URL%/}/storage/v1/object/${BUCKET_NORM}/${ENCODED_KEY}" \
+                -H "Authorization: Bearer ${SUPABASE_SERVICE_ROLE_KEY}" \
+                -H "apikey: ${SUPABASE_SERVICE_ROLE_KEY}" \
+                -H "Content-Type: ${CONTENT_TYPE}" \
+                -H "x-upsert: true" \
+                --data-binary @"$FILE_PATH") || STATUS="000"
+
+              if [ "$STATUS" -ge 200 ] && [ "$STATUS" -lt 300 ]; then
+                break
+              fi
+
+              if [ "$STATUS" -eq 429 ] || [ "$STATUS" -ge 500 ] || [ "$STATUS" -eq 000 ]; then
+                SLEEP_SEC=$((ATTEMPT * 2))
+                echo "Retry $ATTEMPT/$MAX_TRIES after HTTP $STATUS for $OBJECT_KEY (sleep ${SLEEP_SEC}s)"
+                sleep "$SLEEP_SEC"
+                ATTEMPT=$((ATTEMPT + 1))
+              else
+                echo "Upload failed ($STATUS) for $OBJECT_KEY: $(cat /tmp/sb_resp.txt)"
+                exit 1
+              fi
+            done
 
             if [ "$STATUS" -lt 200 ] || [ "$STATUS" -ge 300 ]; then
-              echo "Upload failed ($STATUS) for $OBJECT_KEY: $(cat /tmp/sb_resp.txt)"
-              exit 1
+              echo "Skipping after retries ($STATUS): $OBJECT_KEY"
+              echo "$OBJECT_KEY" >> /tmp/failed_uploads.txt
+              continue
             fi
 
             COUNT=$((COUNT + 1))
-            echo "Uploaded [$COUNT/$MAX_NORM]: $OBJECT_KEY"
-          done < /tmp/filtered_files.txt
+            echo "Uploaded [$COUNT/$MAX_NORM] (offset $SKIP_NORM): $OBJECT_KEY"
+            sleep 0.1
+          done < /tmp/batch_files.txt
+
+          FAILED_COUNT=$(wc -l < /tmp/failed_uploads.txt)
+          echo "Done. Uploaded $COUNT files; skipped/failed after retries: $FAILED_COUNT"
+          if [ "$FAILED_COUNT" -gt 0 ]; then
+            cat /tmp/failed_uploads.txt
+          fi
