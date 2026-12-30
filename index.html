@@ -491,7 +491,7 @@
     }
     function oilCard(rows) {
       const card = el("div", "card spec-card");
-      card.append(el("h3", "torque", "Oil Data (from source)"));
+      card.append(el("h3", "torque", "Oil Data"));
       const listEl = el("div", "oil-list");
       for (const r of rows) {
         const row = el("div", "oil-row");
@@ -507,14 +507,34 @@
         listEl.append(row);
       }
       card.append(listEl);
-      const sources = new Map(rows.map(r => [r.source, r.sourceUrl]));
-      for (const [name, url] of sources) {
-        const p = el("p", "oil-source muted", "Source: ");
-        const a = el("a", "", name);
-        a.href = url; a.target = "_blank"; a.rel = "noopener";
-        p.append(a, " \u00b7 checked " + (rows[0].checked || "") + ". Check engine code and year before use.");
-        card.append(p);
+      card.append(el("p", "oil-source muted", "Check engine code and model year before use."));
+      return card;
+    }
+    function torqueRowsFor(guide) {
+      const make = vehicleName(guide.brand), model = normModelName(guide.model);
+      if (!make || !model) return [];
+      return (SERVICE_DATA.torque || []).filter(r => {
+        if (vehicleName(r.make) !== make) return false;
+        return String(r.model || "").split("/").some(part => {
+          const rm = normModelName(part);
+          return rm && (rm === model || (rm.length >= 3 && model.length >= 3 && (rm.startsWith(model) || model.startsWith(rm))));
+        });
+      });
+    }
+    function torqueCard(rows) {
+      const card = el("div", "card spec-card");
+      card.append(el("h3", "torque", "Common Torque Values"));
+      const listEl = el("div", "oil-list");
+      for (const r of rows) {
+        const row = el("div", "oil-row");
+        row.append(el("div", "oil-main", [r.component || "Torque", r.model].filter(Boolean).join(" · ")));
+        const bits = [];
+        if (r.nm) bits.push(Number(r.nm) + " Nm" + (r.lbft ? " (" + Number(r.lbft) + " lb-ft)" : ""));
+        if (r.note) bits.push(r.note);
+        if (bits.length) row.append(el("div", "oil-spec", bits.join(" · ")));
+        listEl.append(row);
       }
+      card.append(listEl, el("p", "oil-source muted", "Check the vehicle manual before use."));
       return card;
     }
 
@@ -854,6 +874,8 @@
       }
       const oilRows = guide ? oilRowsFor(guide) : [];
       if (oilRows.length) grid.append(oilCard(oilRows));
+      const torqueRows = guide ? torqueRowsFor(guide) : [];
+      if (torqueRows.length) grid.append(torqueCard(torqueRows));
       return grid.childElementCount ? grid : null;
     }
     function stepCard(step, idx) {
