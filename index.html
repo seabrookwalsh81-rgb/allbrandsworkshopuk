@@ -56,7 +56,7 @@
     .card-btn.empty { opacity: .78; }
     .grid { display: grid; gap: .75rem; }
     .two-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .three-columns { grid-template-columns: 1.25fr 1fr 1fr; }
+    .three-columns { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
     .guide-link { display: block; color: inherit; text-decoration: none; }
     .guide-meta { align-items: flex-start; color: #fbbf24; font-size: .8rem; }
     .category { background: #1e293b; color: #cbd5e1; border-radius: .25rem; padding: .15rem .45rem; }
@@ -84,6 +84,11 @@
     .spec-groups { display: grid; gap: .15rem; margin: .65rem 0 0; }
     .spec-groups dt { color: #b1bed0; font-size: .8rem; font-weight: 650; }
     .spec-groups dd { margin: 0 0 .35rem; }
+    .oil-list { display: grid; gap: .45rem; margin-top: .55rem; max-height: 20rem; overflow: auto; }
+    .oil-row { border: 1px solid #334155; border-radius: .45rem; padding: .45rem .6rem; font-size: .875rem; }
+    .oil-main { color: #e2e8f0; }
+    .oil-spec { color: #6ee7b7; }
+    .oil-source { margin-top: .55rem; font-size: .8rem; }
     .step label { display: flex; align-items: flex-start; gap: .6rem; cursor: pointer; }
     .step input { accent-color: #fbbf24; margin-top: .2rem; }
     .diagram { display: block; padding: 0; border: 1px solid #475569; border-radius: .5rem; margin-top: .75rem; overflow: hidden; background: #020617; }
@@ -183,6 +188,7 @@
 
   <!-- Vehicle database lives in vehicles.js. Row indices: [0:gen, 1:ys, 2:ye, 3:label, 4:fuel, 5:cc, 6:hp, 7:nm, 8:trans, 9:drive, 10:z100, 11:ts, 12:fe, 13:wt] -->
   <script src="vehicles.js"></script>
+  <script src="service-data.js"></script>
   <script type="module">
     const VEHICLE_DATA = window.VEHICLE_DATA || {};
     const SUPPORTED_CATEGORIES = [
@@ -447,6 +453,69 @@
     function findEngineSpec(make, model, engineLabel) {
       const rows = VEHICLE_DATA[make]?.[model]?.eng || [];
       return rows.find(r => r[3] === engineLabel) || null;
+    }
+
+    // --- Oil data from public sources (service-data.js) ---
+    const SERVICE_DATA = window.SERVICE_DATA || {oil: [], torque: []};
+    function normModelName(value) {
+      return normalizeText(String(value ?? "").replace(/\(family\)/gi, "").replace(/\([^)]*\)/g, "")).replace(/[^a-z0-9]/g, "");
+    }
+    function oilRowsFor(guide) {
+      const make = vehicleName(guide.brand), model = normModelName(guide.model);
+      if (!make || !model) return [];
+      let rows = (SERVICE_DATA.oil || []).filter(r => {
+        if (vehicleName(r.make) !== make) return false;
+        const rm = normModelName(r.model);
+        if (!rm) return false;
+        return rm === model || (rm.length >= 4 && model.length >= 4 && (rm.startsWith(model) || model.startsWith(rm)));
+      });
+      if (rows.length <= 1) return rows;
+      const engText = normalizeText(guide.engine);
+      const disp = (engText.match(/\b(\d[.,]\d)\b/) || [])[1]?.replace(",", ".");
+      if (disp) {
+        const byDisp = rows.filter(r => String(r.engine || "").includes(disp));
+        if (byDisp.length) rows = byDisp;
+      }
+      if (rows.length > 1) {
+        const isDieselGuide = /\b(diesel|dci|tdi|cdti|crdi|jtd|hdi|tdci|bluehdi|multijet|crd|d4d)\b/.test(engText);
+        const isPetrolGuide = /\b(petrol|tsi|tfsi|tce|gdi|tgdi|mpi|vti|ecoboost|puretech)\b/.test(engText);
+        if (isDieselGuide || isPetrolGuide) {
+          const byFuel = rows.filter(r => {
+            const f = normalizeText([r.fuel, r.engine, r.note].join(" "));
+            return isDieselGuide ? /\b(diesel|dci|tdi|cdti|crdi|jtd|hdi|tdci|crd|d4d)\b/.test(f) : /\b(petrol|gasoline|tsi|tfsi|tce|gdi|ecoboost|hybrid)\b/.test(f);
+          });
+          if (byFuel.length) rows = byFuel;
+        }
+      }
+      return rows;
+    }
+    function oilCard(rows) {
+      const card = el("div", "card spec-card");
+      card.append(el("h3", "torque", "Oil Data (from source)"));
+      const listEl = el("div", "oil-list");
+      for (const r of rows) {
+        const row = el("div", "oil-row");
+        const years = [r.yearFrom, r.yearTo].filter(Boolean).join("\u2013");
+        row.append(el("div", "oil-main", [r.engine || "Engine", years].filter(Boolean).join(" \u00b7 ")));
+        const bits = [];
+        if (r.capacityL) bits.push(r.capacityL + " L" + (r.capacityNote ? " (" + r.capacityNote + ")" : ""));
+        if (r.viscosity) bits.push(r.viscosity);
+        if (r.grade) bits.push(r.grade);
+        if (r.interval) bits.push(r.interval);
+        if (r.note) bits.push(r.note);
+        if (bits.length) row.append(el("div", "oil-spec", bits.join(" \u00b7 ")));
+        listEl.append(row);
+      }
+      card.append(listEl);
+      const sources = new Map(rows.map(r => [r.source, r.sourceUrl]));
+      for (const [name, url] of sources) {
+        const p = el("p", "oil-source muted", "Source: ");
+        const a = el("a", "", name);
+        a.href = url; a.target = "_blank"; a.rel = "noopener";
+        p.append(a, " \u00b7 checked " + (rows[0].checked || "") + ". Check engine code and year before use.");
+        card.append(p);
+      }
+      return card;
     }
 
     // --- App setup ---
@@ -761,7 +830,7 @@
       list.children[firstNew]?.focus();
     });
 
-    function detailSpecs(specs) {
+    function detailSpecs(specs, guide) {
       const grid = el("div", "specs grid three-columns");
       if (specs.oils.length || specs.approvals.length || specs.capacities.length) {
         const fluids = el("div", "card spec-card");
@@ -783,6 +852,8 @@
         torqueCard.append(el("h3", "torque", "Torque Specs"), el("p", "torque", specs.torque.join(" · ")));
         grid.append(torqueCard);
       }
+      const oilRows = guide ? oilRowsFor(guide) : [];
+      if (oilRows.length) grid.append(oilCard(oilRows));
       return grid.childElementCount ? grid : null;
     }
     function stepCard(step, idx) {
@@ -860,7 +931,8 @@
       const status = el("p", "muted", ""); status.setAttribute("role", "status");
       const comp = el("div");
       refs.append(heading, status, comp);
-      detail.replaceChildren(back, el("p", "muted", vehicleLabel(guide)), title, ...(detailSpecs(guideSpecs(guide)) ? [detailSpecs(guideSpecs(guide))] : []), steps, refs);
+      const specsBlock = detailSpecs(guideSpecs(guide), guide);
+      detail.replaceChildren(back, el("p", "muted", vehicleLabel(guide)), title, ...(specsBlock ? [specsBlock] : []), steps, refs);
       msg.textContent = "";
       title.focus({preventScroll: true});
       window.scrollTo(0, 0);
