@@ -35,8 +35,7 @@ const ALIASES=[['1.6 hdi','1.6 tdci','dv6','9hz','9hx'],['2.0 tdi','ea189','ea28
 let GUIDES=[],S={v:'home',brand:null,model:null,engine:null,cat:'All components',id:null,q:''},zoom=1;
 const cleanModel=m=>{const s=String(m||'').trim();if(!s||s.length>26||/unknownmodel|dtc |technical data|manual/i.test(s))return 'General Models';return s;};
 const cleanCat=c=>{const s=String(c||'').toLowerCase();if(/tim|cam|belt|chain/.test(s))return 'Engine & Timing';if(/trans|gear|clutch|drive|axle/.test(s))return 'Transmission & Driveline';if(/oil|fluid|lub/.test(s))return 'Lubricants & Fluids';if(/torq|adjust|spec/.test(s))return 'Adjustment Data & Torques';if(/brak|abs|disc|pad/.test(s))return 'Brakes';if(/susp|steer|shock/.test(s))return 'Suspension & Steering';if(/body|trim|door|seat/.test(s))return 'Body & Interior';if(/elec|batt|alt|fuse|wiring/.test(s))return 'Electrical & Charging';if(/cool|rad|hvac|ac|heater/.test(s))return 'Cooling & HVAC';return CATS.includes(c)?c:'General Repair';};
-const cleanCap=t=>String(t||'').replace(/(Cars|Trucks|Settings|ENLARGE|Show _)[^
-]*/gi,' ').replace(/\s+/g,' ').trim().slice(0,220);
+const cleanCap=t=>String(t||'').replace(/(Cars|Trucks|Settings|ENLARGE|Show _)[^\n]*/gi,' ').replace(/\s+/g,' ').trim().slice(0,220);
 const imgUrl=d=>{if(!d)return '';if(/^https?:/i.test(d))return d;const p=String(d).replace(/^diagrams\//,'');return SB_URL+'/storage/v1/object/public/diagrams/'+encodeURI(p);};
 const arr=v=>Array.isArray(v)?v:(v?[v]:[]);
 const j=v=>JSON.stringify(v);
