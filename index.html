@@ -763,19 +763,27 @@
 
     function detailSpecs(specs) {
       const grid = el("div", "specs grid three-columns");
-      const fluids = el("div", "card spec-card");
-      fluids.append(el("h3", "", "Fluids, Oil & Spec Summary"));
-      const dl = el("dl", "spec-groups");
-      for (const [label, vals] of [["Oil Viscosity", specs.oils], ["Approvals", specs.approvals], ["Fluid Capacities", specs.capacities]]) {
-        dl.append(el("dt", "", label), el("dd", "", vals.join(" · ") || "Unavailable"));
+      if (specs.oils.length || specs.approvals.length || specs.capacities.length) {
+        const fluids = el("div", "card spec-card");
+        fluids.append(el("h3", "", "Fluids, Oil & Spec Summary"));
+        const dl = el("dl", "spec-groups");
+        for (const [label, vals] of [["Oil Viscosity", specs.oils], ["Approvals", specs.approvals], ["Fluid Capacities", specs.capacities]]) {
+          dl.append(el("dt", "", label), el("dd", "", vals.join(" · ") || "Unavailable"));
+        }
+        fluids.append(dl);
+        grid.append(fluids);
       }
-      fluids.append(dl);
-      const toolsCard = el("div", "card spec-card");
-      toolsCard.append(el("h3", "", "Tools Needed"), el("p", "muted", specs.tools.join(" · ") || "Unavailable"));
-      const torqueCard = el("div", "card spec-card");
-      torqueCard.append(el("h3", "torque", "Torque Specs"), el("p", "torque", specs.torque.join(" · ") || "Unavailable"));
-      grid.append(fluids, toolsCard, torqueCard);
-      return grid;
+      if (specs.tools.length) {
+        const toolsCard = el("div", "card spec-card");
+        toolsCard.append(el("h3", "", "Tools Needed"), el("p", "muted", specs.tools.join(" · ")));
+        grid.append(toolsCard);
+      }
+      if (specs.torque.length) {
+        const torqueCard = el("div", "card spec-card");
+        torqueCard.append(el("h3", "torque", "Torque Specs"), el("p", "torque", specs.torque.join(" · ")));
+        grid.append(torqueCard);
+      }
+      return grid.childElementCount ? grid : null;
     }
     function stepCard(step, idx) {
       const card = el("div", "card step");
@@ -791,6 +799,8 @@
         btn.setAttribute("aria-label", "Enlarge diagram for step " + num);
         const img = el("img"); img.alt = "Diagram for step " + num; img.loading = "lazy";
         img.src = /^https?:\/\//i.test(step.diagram) ? step.diagram : D + "/" + String(step.diagram).replace(/^diagrams\//i, "").split("/").map(encodeURIComponent).join("/");
+        // Hide the diagram button when the file is missing from storage.
+        img.addEventListener("error", () => btn.remove());
         btn.append(img);
         btn.addEventListener("click", () => { mImg.src = img.src; modal.showModal(); });
         card.append(btn);
@@ -850,7 +860,7 @@
       const status = el("p", "muted", ""); status.setAttribute("role", "status");
       const comp = el("div");
       refs.append(heading, status, comp);
-      detail.replaceChildren(back, el("p", "muted", vehicleLabel(guide)), title, detailSpecs(guideSpecs(guide)), steps, refs);
+      detail.replaceChildren(back, el("p", "muted", vehicleLabel(guide)), title, ...(detailSpecs(guideSpecs(guide)) ? [detailSpecs(guideSpecs(guide))] : []), steps, refs);
       msg.textContent = "";
       title.focus({preventScroll: true});
       window.scrollTo(0, 0);
