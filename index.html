@@ -914,5 +914,216 @@
       if (detail.hidden) renderList();
     });
   </script>
+
+  <script id="uk-spec-converter-js">
+/**
+ * Workshop UK — Vehicle Spec UK Unit Converter
+ * --------------------------------------------
+ * Converts metric / US vehicle specifications to UK formats:
+ *  - Fuel economy: L/100km or US MPG -> UK MPG (imperial)
+ *  - Top speed: km/h -> mph
+ *  - Acceleration: 0-100 km/h -> 0-62 mph (and optional 0-60 mph estimate)
+ *  - Fuel type: Gasoline / Gas -> Petrol
+ *  - Labels: Curb Weight -> Kerb Weight, 0-100 KM/H -> 0-62 MPH
+ *
+ * Works both in Cloudflare Workers (server-side) and in the browser (client-side).
+ */
+
+const UK_MPG_FROM_L_PER_100KM = 282.481453;
+const US_TO_UK_MPG_FACTOR = 1.20095;
+const KMH_TO_MPH_FACTOR = 0.621371;
+
+/**
+ * Convert fuel consumption string or number to UK MPG.
+ * Supports: "9.2 L/100km", "25 mpg (US)", "25 US mpg", or a plain L/100km number.
+ * @param {string|number} value
+ * @returns {string}
+ */
+function toUkMpg(value) {
+  if (value === null || value === undefined || value === '') return 'N/A';
+  const str = String(value).trim();
+
+  // Already UK MPG
+  if (/\buk\s*mpg\b|\bimperial\s*mpg\b/i.test(str)) {
+    const num = parseFloat(str);
+    return isNaN(num) ? str : `${num.toFixed(1)} mpg`;
+  }
+
+  // US MPG -> UK MPG
+  if (/\bus\s*mpg\b|\bmpg\s*\(?us\)?/i.test(str)) {
+    const num = parseFloat(str);
+    return isNaN(num) ? str : `${(num * US_TO_UK_MPG_FACTOR).toFixed(1)} mpg`;
+  }
+
+  // L/100km -> UK MPG (default if numeric)
+  if (/l\s*\/\s*100\s*km/i.test(str) || /^[0-9]+(\.[0-9]+)?$/.test(str)) {
+    const lPer100 = parseFloat(str);
+    if (!lPer100 || isNaN(lPer100) || lPer100 <= 0) return 'N/A';
+    return `${(UK_MPG_FROM_L_PER_100KM / lPer100).toFixed(1)} mpg`;
+  }
+
+  // Plain MPG value (assume US if no qualifier, or return as-is with lowercase 'mpg')
+  const mpgMatch = str.match(/([0-9]+(?:\.[0-9]+)?)\s*mpg/i);
+  if (mpgMatch) {
+    return `${parseFloat(mpgMatch[1]).toFixed(1)} mpg`;
+  }
+
+  return str;
+}
+
+/**
+ * Convert speed string or number to mph.
+ * If string already contains both km/h and mph (e.g. "328 km/h (204 mph)"),
+ * it extracts the mph value cleanly.
+ * @param {string|number} speedStr
+ * @returns {string}
+ */
+function toMph(speedStr) {
+  if (speedStr === null || speedStr === undefined || speedStr === '') return 'N/A';
+  const str = String(speedStr).trim();
+
+  // Prefer existing mph value if present in brackets or text
+  const mphMatch = str.match(/(\d+(?:\.\d+)?)\s*mph/i);
+  if (mphMatch) {
+    return `${Math.round(parseFloat(mphMatch[1]))} mph`;
+  }
+
+  // Convert km/h -> mph
+  const kmh = parseFloat(str);
+  if (isNaN(kmh)) return str;
+  return `${Math.round(kmh * KMH_TO_MPH_FACTOR)} mph`;
+}
+
+/**
+ * Convert fuel terminology to UK English.
+ * @param {string} fuel
+ * @returns {string}
+ */
+function toUkFuel(fuel) {
+  if (!fuel) return 'N/A';
+  return String(fuel)
+    .replace(/\bgasoline\b/gi, 'Petrol')
+    .replace(/\bgas\b/gi, 'Petrol')
+    .replace(/\bregular\s+unleaded\b/gi, 'Unleaded Petrol')
+    .replace(/\bpremium\s+unleaded\b/gi, 'Super Unleaded Petrol');
+}
+
+/**
+ * Normalise spec card label to UK wording.
+ * @param {string} label
+ * @returns {string}
+ */
+function toUkLabel(label) {
+  if (!label) return '';
+  const upper = String(label).trim().toUpperCase();
+  const labelMap = {
+    '0-100 KM/H': '0–62 MPH',
+    '0–100 KM/H': '0–62 MPH',
+    '0-100 KMH': '0–62 MPH',
+    'CURB WEIGHT': 'KERB WEIGHT',
+    'FUEL ECONOMY': 'COMBINED FUEL',
+    'COMBINED FUEL': 'COMBINED FUEL',
+  };
+  return labelMap[upper] || label;
+}
+
+/**
+ * Convert a single vehicle spec object to UK format.
+ * Example input:
+ * {
+ *   power: '570 hp',
+ *   torque: '601 Nm',
+ *   zeroToHundred: '3.2 s',
+ *   topSpeed: '328 km/h (204 mph)',
+ *   displacement: '3799 cc',
+ *   fuel: 'Gasoline',
+ *   transmission: '7-speed automatic (SSG)',
+ *   drivetrain: 'Rear Wheel Drive',
+ *   combinedFuel: '9.2 L/100km',
+ *   curbWeight: '1313 kg'
+ * }
+ */
+function convertSpecToUK(spec) {
+  if (!spec || typeof spec !== 'object') return spec;
+
+  const converted = { ...spec };
+
+  if (spec.topSpeed !== undefined) {
+    converted.topSpeed = toMph(spec.topSpeed);
+  }
+  if (spec.fuel !== undefined) {
+    converted.fuel = toUkFuel(spec.fuel);
+  }
+  if (spec.combinedFuel !== undefined) {
+    converted.combinedFuel = toUkMpg(spec.combinedFuel);
+  }
+  if (spec.fuelEconomy !== undefined) {
+    converted.fuelEconomy = toUkMpg(spec.fuelEconomy);
+  }
+  if (spec.curbWeight !== undefined) {
+    converted.kerbWeight = spec.curbWeight;
+    delete converted.curbWeight;
+  }
+  if (spec.zeroToHundred !== undefined) {
+    converted.zeroToSixtyTwo = spec.zeroToHundred;
+    delete converted.zeroToHundred;
+  }
+
+  return converted;
+}
+
+/**
+ * Optional browser auto-updater:
+ * Call applyUkSpecsToDOM() after rendering spec cards to update labels and values in place.
+ */
+function applyUkSpecsToDOM(root = document) {
+  if (typeof document === 'undefined') return;
+
+  const cards = root.querySelectorAll('.spec-card, [data-spec-card], .card');
+  cards.forEach((card) => {
+    const labelEl = card.querySelector('.spec-label, .label, dt, h4, small');
+    const valueEl = card.querySelector('.spec-value, .value, dd, p, strong');
+    if (!labelEl || !valueEl) return;
+
+    const rawLabel = labelEl.textContent.trim();
+    const upperLabel = rawLabel.toUpperCase();
+    const rawValue = valueEl.textContent.trim();
+
+    if (upperLabel.includes('0-100') || upperLabel.includes('0–100')) {
+      labelEl.textContent = '0–62 MPH';
+    } else if (upperLabel.includes('CURB WEIGHT')) {
+      labelEl.textContent = 'KERB WEIGHT';
+    } else if (upperLabel.includes('TOP SPEED')) {
+      valueEl.textContent = toMph(rawValue);
+    } else if (upperLabel === 'FUEL') {
+      valueEl.textContent = toUkFuel(rawValue);
+    } else if (upperLabel.includes('COMBINED FUEL') || upperLabel.includes('FUEL ECONOMY')) {
+      valueEl.textContent = toUkMpg(rawValue);
+    }
+  });
+}
+
+// Export for Cloudflare Workers / ES Modules / CommonJS / Browser
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    toUkMpg,
+    toMph,
+    toUkFuel,
+    toUkLabel,
+    convertSpecToUK,
+    applyUkSpecsToDOM,
+  };
+} else if (typeof window !== 'undefined') {
+  window.WorkshopUK = {
+    toUkMpg,
+    toMph,
+    toUkFuel,
+    toUkLabel,
+    convertSpecToUK,
+    applyUkSpecsToDOM,
+  };
+}
+
+  </script>
 </body>
 </html>
