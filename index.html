@@ -467,7 +467,11 @@
         if (vehicleName(r.make) !== make) return false;
         const rm = normModelName(r.model);
         if (!rm) return false;
-        return rm === model || (rm.length >= 4 && model.length >= 4 && (rm.startsWith(model) || model.startsWith(rm)));
+        if (rm === model) return true;
+        const short = rm.length <= model.length ? rm : model;
+        const long = rm.length <= model.length ? model : rm;
+        if (short.length >= 3 && long.startsWith(short)) return true;
+        return short.length >= 4 && long.includes(short);
       });
       if (rows.length <= 1) return rows;
       const engText = normalizeText(guide.engine);
