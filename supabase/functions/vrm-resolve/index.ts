@@ -1,0 +1,178 @@
+import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+};
+
+function normalizeVrm(input: string): string {
+  return (input || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+}
+
+function parseYear(dateStr?: string | null): number | null {
+  if (!dateStr) return null;
+  const match = dateStr.match(/^(\d{4})/);
+  return match ? Number(match[1]) : null;
+}
+
+serve(async (req) => {
+  if (req.method === "OPTIONS") {
+    return new Response("ok", { headers: corsHeaders });
+  }
+
+  try {
+    const supabaseUrl = Deno.env.get("SUPABASE_URL");
+    const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    const dvlaApiKey = Deno.env.get("DVLA_API_KEY");
+
+    if (!supabaseUrl || !serviceRoleKey) {
+      return new Response(JSON.stringify({ error: "Missing Supabase env vars" }), {
+        status: 500,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    const body = await req.json().catch(() => ({}));
+    const vrmNormalized = normalizeVrm(body?.vrm ?? "");
+    const forceRefresh = Boolean(body?.forceRefresh);
+    const mockMode =
+      Deno.env.get("DVLA_MOCK_MODE") === "true" || Boolean(body?.mockDvla);
+
+    if (!vrmNormalized) {
+      return new Response(JSON.stringify({ error: "Valid vrm is required" }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    const supabase = createClient(supabaseUrl, serviceRoleKey);
+
+    let dvlaPayload: Record<string, unknown> | null = null;
+    let cacheHit = false;
+
+    if (!forceRefresh) {
+      const { data: cached, error: cacheErr } = await supabase
+        .from("vrm_vehicles")
+        .select("vrm_normalized, dvla_payload, updated_at")
+        .eq("vrm_normalized", vrmNormalized)
+        .maybeSingle();
+
+      if (cacheErr) throw cacheErr;
+
+      if (cached?.dvla_payload) {
+        dvlaPayload = cached.dvla_payload as Record<string, unknown>;
+        cacheHit = true;
+      }
+    }
+
+    if (!dvlaPayload) {
+      if (mockMode) {
+        dvlaPayload = {
+          registrationNumber: vrmNormalized,
+          make: body?.mockMake ?? "MERCEDES-BENZ",
+          fuelType: body?.mockFuelType ?? "PETROL",
+          engineCapacity: body?.mockEngineCc ?? 2143,
+          yearOfManufacture: body?.mockYear ?? 2016,
+          monthOfFirstRegistration: body?.mockFirstReg ?? "2016-03",
+        };
+      } else {
+        if (!dvlaApiKey) {
+          return new Response(JSON.stringify({ error: "Missing DVLA_API_KEY secret" }), {
+            status: 500,
+            headers: { ...corsHeaders, "Content-Type": "application/json" },
+          });
+        }
+
+        const dvlaRes = await fetch(
+          "https://driver-vehicle-licensing.api.gov.uk/vehicle-enquiry/v1/vehicles",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "x-api-key": dvlaApiKey,
+            },
+            body: JSON.stringify({ registrationNumber: vrmNormalized }),
+          },
+        );
+
+        if (!dvlaRes.ok) {
+          const text = await dvlaRes.text();
+          return new Response(
+            JSON.stringify({
+              error: "DVLA lookup failed",
+              status: dvlaRes.status,
+              details: text,
+            }),
+            {
+              status: dvlaRes.status,
+              headers: { ...corsHeaders, "Content-Type": "application/json" },
+            },
+          );
+        }
+
+        dvlaPayload = (await dvlaRes.json()) as Record<string, unknown>;
+      }
+
+      const { error: upsertErr } = await supabase
+        .from("vrm_vehicles")
+        .upsert(
+          {
+            vrm_normalized: vrmNormalized,
+            dvla_payload: dvlaPayload,
+            updated_at: new Date().toISOString(),
+          },
+          { onConflict: "vrm_normalized" },
+        );
+
+      if (upsertErr) throw upsertErr;
+    }
+
+    const rawMake = String(dvlaPayload?.make ?? "");
+    const fuelType = (dvlaPayload?.fuelType as string | null) ?? null;
+    const engineCc =
+      typeof dvlaPayload?.engineCapacity === "number"
+        ? dvlaPayload.engineCapacity
+        : null;
+    const year =
+      parseYear(dvlaPayload?.monthOfFirstRegistration as string | null) ??
+      parseYear(dvlaPayload?.yearOfManufacture?.toString() ?? null);
+
+    const { data: catalogue, error: rpcErr } = await supabase.rpc(
+      "resolve_vrm_catalogue",
+      {
+        p_vrm: vrmNormalized,
+        p_raw_make: rawMake,
+        p_fuel_type: fuelType,
+        p_engine_cc: engineCc,
+        p_year: year,
+      },
+    );
+
+    if (rpcErr) throw rpcErr;
+
+    return new Response(
+      JSON.stringify({
+        vrm: vrmNormalized,
+        cacheHit,
+        mot: null,
+        dvla: dvlaPayload,
+        catalogue,
+      }),
+      {
+        status: 200,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      },
+    );
+  } catch (err) {
+    return new Response(
+      JSON.stringify({
+        error: err instanceof Error ? err.message : "Unexpected error",
+      }),
+      {
+        status: 500,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      },
+    );
+  }
+});
