@@ -1,69 +1,629 @@
-<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Manual Library</title><style>:root{--bg:#0B0C0E;--card:#14161B;--bdr:#242730;--acc:#60A5FA;--txt:#E5E7EB;--mut:#9CA3AF}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.5 system-ui,sans-serif}
-header{position:sticky;top:0;z-index:20;background:rgba(11,12,14,.94);border-bottom:1px solid var(--bdr);padding:12px 16px}
-.hdr{max-width:1180px;margin:0 auto;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-.title{color:var(--acc);font-weight:700;font-size:17px;cursor:pointer}
-.wrap{max-width:1180px;margin:0 auto;padding:16px}
-.crumbs{font-family:ui-monospace,monospace;font-size:12px;color:var(--mut);margin-bottom:14px;display:flex;gap:6px;flex-wrap:wrap}
-.crumbs span{color:var(--acc);cursor:pointer}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.card{background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:14px}
-.card.go{cursor:pointer}.card.go:hover{border-color:var(--acc)}.card.empty{opacity:.55}
-.card h3{margin:0 0 6px;color:var(--acc);font-size:15px}.mut{color:var(--mut);font-size:12px}
-.pills{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 16px}
-.pill,.btn{background:#1B1E26;color:var(--txt);border:1px solid var(--bdr);border-radius:8px;padding:7px 11px;font-size:12px;cursor:pointer;text-decoration:none}
-.pill.on,.btn.pri{background:#2563EB;border-color:#2563EB;color:#fff}
-.search{width:min(420px,100%);background:var(--card);color:var(--txt);border:1px solid var(--bdr);border-radius:8px;padding:8px 11px}
-.vrm-box{background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:12px 14px;margin-bottom:14px}
-.vrm-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.vrm-in{width:190px;background:#0B0C0E;color:var(--txt);border:1px solid var(--bdr);border-radius:8px;padding:8px 11px;font-family:ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}
-.vrm-chk{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--mut);cursor:pointer}
-.vrm-out{margin-top:10px;padding:10px 12px;border-radius:8px;background:#090A0C;border:1px solid var(--bdr);font-size:13px;display:none}
-.vrm-out.show{display:block}
-.vrm-err{color:#f87171;border-color:#7f1d1d}
-.diag{margin-top:10px;border:1px solid var(--bdr);border-radius:8px;overflow:hidden;background:#090A0C}
-.diag img{display:block;width:100%;height:auto;cursor:zoom-in}
-.cap{padding:8px 10px;font-size:12px;color:var(--mut);border-top:1px solid var(--bdr)}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.93);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:50;padding:12px}
-.modal.open{display:flex}.modal img{max-width:95vw;max-height:82vh;transition:transform .12s}</style></head><body><script>window.addEventListener('error',function(e){var el=document.getElementById('app')||document.body;el.innerHTML='<pre style="color:#f87171;background:#14161a;padding:16px;border-radius:8px;white-space:pre-wrap">JS Error: '+(e.message||e)+' (line '+(e.lineno||'?')+')</pre>';});window.addEventListener('unhandledrejection',function(e){var el=document.getElementById('app')||document.body;var msg=(e.reason&&(e.reason.message||e.reason))||'Promise rejected';el.innerHTML='<pre style="color:#fbbf24;background:#14161a;padding:16px;border-radius:8px;white-space:pre-wrap">Async Error: '+msg+'</pre>';});</script><header><div class='hdr'><span class='title' onclick='goHome()'>Manual Library</span><input id='q' class='search' placeholder='Search brand, model, engine alias (DV6, EA189, K9K)...'><a class='btn' href='./admin.html'>Admin</a></div></header><main class='wrap'><section class='vrm-box'><div class='vrm-row'><input id='vrmInput' class='vrm-in' placeholder='REG e.g. AB12CDE' maxlength='10'><button id='vrmBtn' class='btn pri' type='button'>Lookup VRM</button><label class='vrm-chk'><input id='vrmMock' type='checkbox'> Mock DVLA</label><button id='vrmClear' class='btn' type='button'>Clear</button></div><div id='vrmOut' class='vrm-out'></div></section><div id='crumbs' class='crumbs'></div><div id='app'>Loading...</div></main><div id='modal' class='modal' onclick='if(event.target===this)this.classList.remove("open")'><div class='pills'><button class='btn' onclick='setZoom(-.25)'>-</button><button class='btn' onclick='setZoom(.25)'>+</button><button class='btn pri' onclick='document.getElementById("modal").classList.remove("open")'>Close</button></div><img id='zimg' alt='Diagram'></div><script>const SB_URL="https://mgluitlhxwygauyseqeb.supabase.co";const SB_KEY="sb_publishable_I2Ty2iMHdGfuGpVzmrvV8A_mzLNtogI";
-const VRM_ENDPOINT=SB_URL+"/functions/v1/vrm-resolve";
-const LT=String.fromCharCode(60),GT=String.fromCharCode(62);
-const H={el:(t,a,c)=>{const k=Object.keys(a||{}).map(x=>x+'="'+String(a[x]).replace(/"/g,'&quot;')+'"').join(' ');return LT+t+(k?' '+k:'')+GT+(c||'')+LT+'/'+t+GT;}};
-const CATS=['All components','Engine & Timing','Transmission & Driveline','Lubricants & Fluids','Adjustment Data & Torques','Brakes','Suspension & Steering','Body & Interior','Electrical & Charging','Cooling & HVAC','General Repair'];
-const BRANDS=['Abarth','Alfa Romeo','Alpine','Aston Martin','Audi','Bentley','BMW','Bugatti','Cadillac','Chevrolet','Chrysler','Citroen','Cupra','Dacia','Daewoo','Daihatsu','Dodge','DS','Fiat','Ford','Genesis','GMC','Honda','Hyundai','Infiniti','Isuzu','Iveco','Jaguar','Jeep','Kia','Lada','Lamborghini','Lancia','Land Rover','Lexus','Lotus','Mahindra','Maserati','Maybach','Mazda','McLaren','Mercedes-Benz','MG','MINI','Mitsubishi','Nissan','Opel','Peugeot','Polestar','Porsche','Proton','Renault','Rolls-Royce','Rover','Saab','Seat','Skoda','Smart','SsangYong','Subaru','Suzuki','Tesla','Toyota','Vauxhall','Volkswagen','Volvo'];
-const ALIASES=[['1.6 hdi','1.6 tdci','dv6','9hz','9hx'],['2.0 tdi','ea189','ea288','cffb','ckfc'],['1.5 dci','k9k','om607'],['1.4 tsi','ea211','caxa'],['2.0 d','n47','b47','m47']];
-let GUIDES=[],S={v:'home',brand:null,model:null,engine:null,cat:'All components',id:null,q:''},zoom=1;
-const cleanModel=m=>{const s=String(m||'').trim();if(!s||s.length>26||/unknownmodel|dtc |technical data|manual/i.test(s))return 'General Models';return s;};
-const cleanCat=c=>{const s=String(c||'').toLowerCase();if(/tim|cam|belt|chain/.test(s))return 'Engine & Timing';if(/trans|gear|clutch|drive|axle/.test(s))return 'Transmission & Driveline';if(/oil|fluid|lub/.test(s))return 'Lubricants & Fluids';if(/torq|adjust|spec/.test(s))return 'Adjustment Data & Torques';if(/brak|abs|disc|pad/.test(s))return 'Brakes';if(/susp|steer|shock/.test(s))return 'Suspension & Steering';if(/body|trim|door|seat/.test(s))return 'Body & Interior';if(/elec|batt|alt|fuse|wiring/.test(s))return 'Electrical & Charging';if(/cool|rad|hvac|ac|heater/.test(s))return 'Cooling & HVAC';return CATS.includes(c)?c:'General Repair';};
-const cleanCap=t=>String(t||'').replace(/(Cars|Trucks|Settings|ENLARGE|Show _)[^\n]*/gi,' ').replace(/\s+/g,' ').trim().slice(0,220);
-const imgUrl=d=>{if(!d)return '';if(/^https?:/i.test(d))return d;const p=String(d).replace(/^diagrams\//,'');return SB_URL+'/storage/v1/object/public/diagrams/'+encodeURI(p);};
-const arr=v=>Array.isArray(v)?v:(v?[v]:[]);
-const j=v=>JSON.stringify(v);
-function matchQuery(g,q){if(!q)return true;const hay=[g.brand,g.model,g.engine,g.category,g.title].join(' ').toLowerCase();const terms=[q];for(const grp of ALIASES)if(grp.some(a=>q.includes(a)))terms.push(...grp);return terms.some(t=>hay.includes(t));}
-function goHome(){S={v:'home',brand:null,model:null,engine:null,cat:'All components',id:null,q:S.q};render();}
-function openBrand(b){S={v:'brand',brand:b,model:null,engine:null,cat:'All components',id:null,q:''};render();}
-function openModel(b,m){const list=GUIDES.filter(g=>(g.brand||'General Models')===b&&cleanModel(g.model)===m);const engs=[...new Set(list.map(g=>g.engine||'General'))];if(engs.length===1)return openEngine(b,m,engs[0]);S={v:'model',brand:b,model:m,engine:null,cat:'All components',id:null,q:''};render();}
-function openEngine(b,m,e){S={v:'engine',brand:b,model:m,engine:e,cat:'All components',id:null,q:''};render();}
-function openGuide(id){const g=GUIDES.find(x=>String(x.id)===String(id));if(!g)return;S={v:'reader',brand:g.brand||'General Models',model:cleanModel(g.model),engine:g.engine||'General',cat:cleanCat(g.category),id:g.id,q:''};render();scrollTo(0,0);}
-function renderCrumbs(){const c=[H.el('span',{onclick:'goHome()'},'Home')];if(S.brand)c.push('/ '+H.el('span',{onclick:'openBrand('+j(S.brand)+')'},S.brand));if(S.model)c.push('/ '+H.el('span',{onclick:'openModel('+j(S.brand)+','+j(S.model)+')'},S.model));if(S.engine)c.push('/ '+H.el('span',{onclick:'openEngine('+j(S.brand)+','+j(S.model)+','+j(S.engine)+')'},S.engine));if(S.v==='reader')c.push('/ Manual');document.getElementById('crumbs').innerHTML=c.join(' ');}
-function render(){renderCrumbs();const app=document.getElementById('app'),q=S.q.trim().toLowerCase();
-if(q){const hits=GUIDES.filter(g=>matchQuery(g,q));app.innerHTML=H.el('h2',{},'Search ('+hits.length+')')+H.el('div',{class:'grid'},hits.map(g=>H.el('div',{class:'card go',onclick:'openGuide('+j(String(g.id))+')'},H.el('h3',{},g.title||'Guide')+H.el('div',{class:'mut'},(g.brand||'')+' · '+cleanModel(g.model)+' · '+(g.engine||'')))).join(''));return;}
-if(S.v==='home'){const set=new Set([...BRANDS,...GUIDES.map(g=>g.brand).filter(Boolean)]);const cards=[...set].sort().map(b=>{const gs=GUIDES.filter(g=>g.brand===b);if(!gs.length)return H.el('div',{class:'card empty'},H.el('h3',{},b)+H.el('div',{class:'mut'},'Empty — nothing filed yet'));const ms=[...new Set(gs.map(g=>cleanModel(g.model)))];return H.el('div',{class:'card go',onclick:'openBrand('+j(b)+')'},H.el('h3',{},b)+H.el('div',{class:'mut'},ms.slice(0,3).join(', ')+' · '+gs.length+' sections'));});app.innerHTML=H.el('h1',{},'All Service Manuals')+H.el('div',{class:'grid'},cards.join(''));return;}
-if(S.v==='brand'){const gs=GUIDES.filter(g=>g.brand===S.brand);const map=new Map();for(const g of gs){const m=cleanModel(g.model);map.set(m,(map.get(m)||0)+1);}const real=[...map.entries()].filter(x=>x[0]!=='General Models').sort((a,b)=>a[0].localeCompare(b[0]));if(map.has('General Models'))real.push(['General Models',map.get('General Models')]);app.innerHTML=H.el('h1',{},S.brand+' — Models')+H.el('div',{class:'grid'},real.map(([m,n])=>H.el('div',{class:'card go',onclick:'openModel('+j(S.brand)+','+j(m)+')'},H.el('h3',{},m)+H.el('div',{class:'mut'},n+' manuals'))).join(''));return;}
-if(S.v==='model'){const gs=GUIDES.filter(g=>g.brand===S.brand&&cleanModel(g.model)===S.model);const map=new Map();for(const g of gs){const e=g.engine||'General';map.set(e,(map.get(e)||0)+1);}app.innerHTML=H.el('h1',{},S.brand+' '+S.model+' — Select Engine')+H.el('div',{class:'grid'},[...map.entries()].map(([e,n])=>H.el('div',{class:'card go',onclick:'openEngine('+j(S.brand)+','+j(S.model)+','+j(e)+')'},H.el('h3',{},e)+H.el('div',{class:'mut'},n+' manuals'))).join(''));return;}
-if(S.v==='engine'){const gs=GUIDES.filter(g=>g.brand===S.brand&&cleanModel(g.model)===S.model&&(g.engine||'General')===S.engine);const pills=CATS.map(c=>H.el('button',{class:'pill'+(S.cat===c?' on':''),onclick:'S.cat='+j(c)+';render()'},c)).join('');const shown=S.cat==='All components'?gs:gs.filter(g=>cleanCat(g.category)===S.cat);app.innerHTML=H.el('h1',{},S.brand+' '+S.model+' · '+S.engine)+H.el('div',{class:'pills'},pills)+H.el('div',{class:'grid'},shown.map(g=>H.el('div',{class:'card go',onclick:'openGuide('+j(String(g.id))+')'},H.el('div',{class:'mut'},cleanCat(g.category))+H.el('h3',{},g.title||'Guide'))).join(''));return;}
-if(S.v==='reader'){const g=GUIDES.find(x=>String(x.id)===String(S.id));if(!g)return goHome();const cat=cleanCat(g.category);const steps=Array.isArray(g.steps)?g.steps:[];const shared=GUIDES.filter(x=>String(x.id)!==String(g.id)&&x.engine&&g.engine&&x.engine.toLowerCase()===g.engine.toLowerCase()).slice(0,10);
-const nav=H.el('div',{class:'pills'},H.el('button',{class:'btn',onclick:'openEngine('+j(S.brand)+','+j(S.model)+','+j(S.engine)+')'},'More '+cat)+H.el('button',{class:'btn',onclick:'openBrand('+j(S.brand)+')'},'All '+S.brand));
-const specs=H.el('div',{class:'grid'},H.el('div',{class:'card'},H.el('h3',{},'Tools Needed')+H.el('div',{class:'mut'},arr(g.tools_needed).join(', ')||'Standard workshop tools'))+H.el('div',{class:'card'},H.el('h3',{},'Torque Specs')+H.el('div',{class:'mut'},arr(g.torque_specs).join(' | ')||'See manual tables')));
-const cards=steps.map((st,i)=>{const u=imgUrl(st.diagram);const cap=cleanCap(st.instruction)||('Diagram '+(i+1));if(!u)return '';return H.el('div',{class:'diag'},H.el('img',{src:u,loading:'lazy',onerror:'this.parentElement.remove()',onclick:'openZoom('+j(u)+')'})+H.el('div',{class:'cap'},'Page '+(st.step_number||i+1)+' of '+steps.length+' • '+cat+' — '+cap));}).join('');
-const xref=shared.length?H.el('div',{class:'card',style:'margin-top:18px'},H.el('h3',{},'Shared Engine Cross-Reference ('+g.engine+')')+H.el('div',{class:'pills'},shared.map(s=>H.el('button',{class:'pill',onclick:'openGuide('+j(String(s.id))+')'},(s.brand||'')+' '+(s.model||'')+' — '+(s.title||'Guide'))).join(''))):'';
-app.innerHTML=H.el('h1',{},g.title||'Repair Guide')+H.el('div',{class:'mut'},(g.brand||'')+' · '+cleanModel(g.model)+' · '+(g.engine||'')+' · '+cat)+nav+specs+cards+xref;}}
-function openZoom(u){zoom=1;const i=document.getElementById('zimg');i.src=u;i.style.transform='scale(1)';document.getElementById('modal').classList.add('open');}
-function setZoom(d){zoom=Math.max(.5,Math.min(4,+(zoom+d).toFixed(2)));document.getElementById('zimg').style.transform='scale('+zoom+')';}
-function applyLibrarySearch(term){const qEl=document.getElementById('q');const clean=String(term||'').trim();if(qEl)qEl.value=clean;S.q=clean;if(typeof render==='function')render();}
-async function runVrmLookup(){const input=document.getElementById('vrmInput'),btn=document.getElementById('vrmBtn'),out=document.getElementById('vrmOut'),mock=document.getElementById('vrmMock').checked;const vrm=input.value.replace(/\s+/g,'').toUpperCase();if(!vrm){out.className='vrm-out show vrm-err';out.textContent='Enter a UK registration number first.';return;}btn.disabled=true;btn.textContent='Checking...';out.className='vrm-out show';out.textContent='Looking up '+vrm+'...';try{const res=await fetch(VRM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY},body:JSON.stringify({vrm,mockDvla:mock})});const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error||data.message||('HTTP '+res.status));const dvla=data.dvla||data.vehicle||data;const make=dvla.make||data.make||'Unknown make';const fuel=dvla.fuelType||dvla.fuel_type||'';const cc=dvla.engineCapacity||dvla.engine_capacity||'';const year=dvla.yearOfManufacture||dvla.year_of_manufacture||'';const reg=dvla.registrationNumber||data.vrm||vrm;const cacheTag=data.cacheHit?'Cache hit':'Fresh lookup';const searchTerm=make!=='Unknown make'?make:reg;out.className='vrm-out show';out.innerHTML='<div><strong>'+reg+'</strong> · '+make+' '+(year?('('+year+')'):'')+' · <span class="mut">'+cacheTag+'</span></div><div class="mut" style="margin-top:4px">'+(fuel?'Fuel: '+fuel+' · ':'')+(cc?'Engine: '+cc+' cc':'')+'</div><div class="pills" style="margin:8px 0 0"><button id="vrmFilterBtn" class="btn" type="button">Filter Manuals: '+searchTerm+'</button></div>';const filterBtn=document.getElementById('vrmFilterBtn');if(filterBtn)filterBtn.addEventListener('click',()=>applyLibrarySearch(searchTerm));}catch(e){out.className='vrm-out show vrm-err';out.textContent='Lookup error: '+(e&&e.message?e.message:e);}finally{btn.disabled=false;btn.textContent='Lookup VRM';}}
-document.getElementById('vrmBtn').addEventListener('click',runVrmLookup);
-document.getElementById('vrmInput').addEventListener('keydown',e=>{if(e.key==='Enter')runVrmLookup();});
-document.getElementById('vrmClear').addEventListener('click',()=>{document.getElementById('vrmInput').value='';const out=document.getElementById('vrmOut');out.className='vrm-out';out.textContent='';});
-document.getElementById('q').addEventListener('input',e=>{S.q=e.target.value;render();});
-(async function(){const target=document.getElementById('app')||document.body;try{const r=await fetch(SB_URL+'/rest/v1/repair_guides?select=*&limit=2000',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}});if(!r.ok){target.innerHTML='<pre style="color:#f87171;padding:16px">Supabase HTTP '+r.status+': '+await r.text()+'</pre>';return;}const data=await r.json();if(typeof GUIDES!=='undefined'){GUIDES=Array.isArray(data)?data:[];}if(!data||!data.length){target.innerHTML='<div style="padding:16px;color:#9ca3af">Connected to Supabase, but 0 rows returned (check table data or RLS).</div>';return;}render();}catch(e){target.innerHTML='<pre style="color:#f87171;padding:16px">Fetch/Render Error: '+(e&&e.message?e.message:e)+'</pre>';}})();</script></body></html>
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Workshop UK — Manual Library & Engine Cross-Reference</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #121824;
+      --panel-2: #182132;
+      --border: #26334a;
+      --text: #e6edf7;
+      --muted: #93a4bd;
+      --accent: #3b82f6;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    a { color: #7cc4ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 18px 16px 64px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+      justify-content: space-between; margin-bottom: 16px;
+    }
+    .brand-title { font-size: 1.35rem; font-weight: 700; margin: 0; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
+    }
+    .card-btn {
+      width: 100%; text-align: left; background: var(--panel);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px; color: var(--text); cursor: pointer;
+    }
+    .card-btn:hover { border-color: var(--accent); background: var(--panel-2); }
+    .card-btn.empty { opacity: 0.72; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+    input[type="text"], select {
+      background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; font-size: 0.95rem;
+    }
+    input[type="text"] { flex: 1; min-width: 220px; }
+    button {
+      background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 13px; font-size: 0.92rem; cursor: pointer;
+    }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+    button.active { background: #1d4ed8; border-color: #60a5fa; color: #fff; }
+    button:hover { filter: brightness(1.08); }
+    .muted { color: var(--muted); font-size: 0.88rem; }
+    .pill {
+      display: inline-block; padding: 3px 9px; border-radius: 999px;
+      background: var(--panel-2); border: 1px solid var(--border); font-size: 0.8rem;
+      margin: 2px 4px 2px 0; cursor: pointer;
+    }
+    .pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .badge {
+      display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 0.75rem;
+      font-weight: 600; background: var(--panel-2); border: 1px solid var(--border);
+    }
+    .badge.mock { color: var(--warn); border-color: var(--warn); }
+    .badge.live { color: var(--accent-2); border-color: var(--accent-2); }
+    .err-box {
+      background: rgba(239,68,68,.12); border: 1px solid var(--err);
+      color: #fecaca; border-radius: 10px; padding: 10px 12px; margin-top: 8px;
+    }
+    .crumbs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0 14px; font-size: 0.92rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { border: 1px solid var(--border); padding: 8px; text-align: left; vertical-align: top; }
+    th { background: var(--panel-2); }
+    ol.steps { padding-left: 20px; margin: 8px 0 0; }
+    ol.steps li { margin-bottom: 8px; }
+    .spec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <h1 class="brand-title">Manual Library</h1>
+      <div class="row">
+        <a href="./admin.html"><button type="button">Admin</button></a>
+      </div>
+    </div>
+
+    <!-- Global Smart Search & Cross-Reference Toggle -->
+    <div class="card">
+      <div class="row">
+        <input id="searchInput" type="text" placeholder="Search brand, model, engine alias (DV6, EA189, K9K), torque, T25, 5W-30..." />
+        <button id="crossRefToggle" type="button">Cross-Ref All Brands: OFF</button>
+        <button id="clearSearchBtn" type="button">Clear</button>
+      </div>
+      <div id="searchStatus" class="muted" style="margin-top:6px;"></div>
+    </div>
+
+    <!-- VRM Lookup Panel -->
+    <div class="card">
+      <div class="row">
+        <input id="vrmInput" type="text" placeholder="Enter UK reg (e.g. WA04SEA)" style="max-width:240px; text-transform:uppercase;" />
+        <button id="lookupVrmBtn" class="primary" type="button">Lookup VRM</button>
+        <label class="row muted" style="cursor:pointer;">
+          <input id="mockDvlaCheckbox" type="checkbox" checked /> Mock DVLA
+        </label>
+        <button id="clearVrmBtn" type="button">Clear</button>
+      </div>
+      <div id="vrmResult" style="margin-top:10px;"></div>
+    </div>
+
+    <div id="crumbs" class="crumbs"></div>
+    <div id="app">Loading guides…</div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://mgluitlhxwygauyseqeb.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_I2Ty2iMHdGfuGpVzmrvV8A_mzLNtogI';
+
+    const BRANDS = [
+      'Abarth','Alfa Romeo','Alpine','Aston Martin','Audi','Bentley','BMW','Citroen','Cupra',
+      'Dacia','DS','Fiat','Ford','Honda','Hyundai','Jaguar','Jeep','Kia','Land Rover','Lexus',
+      'Mazda','Mercedes-Benz','MG','Mini','Mitsubishi','Nissan','Peugeot','Porsche','Renault',
+      'Seat','Skoda','Smart','Subaru','Suzuki','Tesla','Toyota','Vauxhall','Volkswagen','Volvo'
+    ];
+
+    // Starter model/year catalogue so empty models & years still render (0 manuals)
+    const CATALOG = {
+      'Audi': [
+        { model: 'A1', years: ['2010–2018', '2018–present'], engines: ['1.0 TFSI', '1.4 TFSI', '1.6 TDI'] },
+        { model: 'A3', years: ['1996–2003', '2003–2012', '2012–2020', '2020–present'], engines: ['1.4 TFSI', '1.5 TFSI', '1.6 TDI', '2.0 TDI', 'EA211', 'EA189'] },
+        { model: 'A4', years: ['1994–2001', '2001–2008', '2008–2015', '2016–present'], engines: ['2.0 TDI', '2.0 TFSI', '3.0 TDI', 'EA888'] },
+        { model: 'Q3', years: ['2011–2018', '2018–present'], engines: ['1.5 TFSI', '2.0 TDI', '2.0 TFSI'] }
+      ],
+      'Volkswagen': [
+        { model: 'Golf', years: ['1997–2003', '2003–2008', '2008–2012', '2012–2020', '2020–present'], engines: ['1.4 TSI', '1.5 TSI', '1.6 TDI', '2.0 TDI', 'EA211', 'EA888'] },
+        { model: 'Polo', years: ['2002–2009', '2009–2017', '2017–present'], engines: ['1.0 TSI', '1.2 TSI', '1.4 TDI', '1.6 TDI'] }
+      ],
+      'Ford': [
+        { model: 'Focus', years: ['1998–2004', '2004–2011', '2011–2018', '2018–present'], engines: ['1.0 EcoBoost', '1.6 TDCi', '2.0 TDCi', 'DV6', 'DW10'] },
+        { model: 'Fiesta', years: ['2002–2008', '2008–2017', '2017–2023'], engines: ['1.0 EcoBoost', '1.5 TDCi', '1.6 TDCi'] }
+      ],
+      'Mazda': [
+        { model: 'CX-3', years: ['2015–2021'], engines: ['1.5 Skyactiv-D', '2.0 Skyactiv-G'] },
+        { model: 'Mazda3', years: ['2003–2009', '2009–2013', '2013–2019', '2019–present'], engines: ['1.6 MZ-CD', '2.0 Skyactiv-G', 'DV6'] }
+      ],
+      'Peugeot': [
+        { model: '308', years: ['2007–2013', '2013–2021', '2021–present'], engines: ['1.2 PureTech', '1.5 BlueHDi', '1.6 HDi', '2.0 HDi', 'DV6', 'DV5'] }
+      ],
+      'Renault': [
+        { model: 'Clio', years: ['2005–2012', '2012–2019', '2019–present'], engines: ['0.9 TCe', '1.3 TCe', '1.5 dCi', 'K9K'] }
+      ],
+      'BMW': [
+        { model: '3 Series', years: ['2005–2012', '2012–2019', '2019–present'], engines: ['N47', 'B47', 'B48', 'N57', 'B57'] }
+      ]
+    };
+
+    const ENGINE_FAMILIES = [
+      ['1.6 hdi', '1.6 bluehdi', '1.6 tdci', '1.6 d2', '1.6 d', 'dv6'],
+      ['2.0 hdi', '2.0 bluehdi', '2.0 tdci', '2.0 d', 'dw10'],
+      ['1.0 tsi', '1.2 tsi', '1.4 tsi', '1.5 tsi', '1.8 tfsi', '2.0 tfsi', '1.6 tdi', '2.0 tdi', '3.0 tdi', 'ea888', 'ea211', 'ea189'],
+      ['1.5 dci', '1.5 blue dci', '180 d', 'k9k', 'om607', '1.3 tce', '1.3 dig-t', 'h5ht'],
+      ['n47', 'b47', 'n57', 'b57', 'b38', 'b48', 'b58'],
+      ['1.2 puretech', '1.2 turbo', 'eb2', '1.5 bluehdi', '1.5 turbo d', 'dv5'],
+      ['2.0 ingenium', 'aj200d', 'aj200p'],
+      ['1.3 multijet', '1.3 cdti', '1.6 multijet', '2.0 multijet', '2.0 cdti']
+    ];
+
+    const CATS = ['All', 'Engine & Timing', 'Brakes', 'Suspension', 'Electrical', 'Fluids & Service'];
+
+    const S = {
+      v: 'home',       // home | brand | model | year | engine | guide
+      brand: '',
+      model: '',
+      year: '',
+      engine: '',
+      guideId: null,
+      cat: 'All',
+      q: '',
+      crossRefAll: false,
+      vrmData: null
+    };
+
+    let GUIDES = [];
+    let crossRefMatches = [];
+
+    function normalizeBrand(b = '') {
+      const t = b.trim();
+      const low = t.toLowerCase();
+      if (low === 'vw' || low === 'volkswagen') return 'Volkswagen';
+      if (low === 'mercedes' || low === 'mercedes benz' || low === 'mercedes-benz') return 'Mercedes-Benz';
+      return t;
+    }
+
+    function cleanModel(m = '') {
+      const t = String(m || '').trim();
+      if (!t || /^vw\s+\d{3}\s+\d{3}/i.test(t)) return 'General Models';
+      return t;
+    }
+
+    function getEngineAliases(engineText = '') {
+      const lower = String(engineText || '').toLowerCase().trim();
+      const set = new Set(lower ? [lower] : []);
+      for (const group of ENGINE_FAMILIES) {
+        if (group.some(alias => lower.includes(alias))) {
+          group.forEach(alias => set.add(alias));
+        }
+      }
+      return [...set];
+    }
+
+    function expandQueryTerms(q = '') {
+      const lower = q.toLowerCase().trim();
+      if (!lower) return [];
+      const terms = new Set([lower]);
+      for (const alias of getEngineAliases(lower)) terms.add(alias);
+      return [...terms];
+    }
+
+    function guideTextBlob(g) {
+      const steps = Array.isArray(g.steps)
+        ? g.steps.map(s => (typeof s === 'string' ? s : (s && (s.text || s.instruction)) || '')).join(' ')
+        : String(g.steps || '');
+      return [
+        g.brand, g.model, g.year, g.engine, g.title, g.category,
+        g.tools, g.torque_specs, steps
+      ].filter(Boolean).join(' ').toLowerCase();
+    }
+
+    function extractGuideSpecs(g) {
+      const steps = Array.isArray(g.steps)
+        ? g.steps.map(s => (typeof s === 'string' ? s : (s && (s.text || s.instruction)) || '')).join(' ')
+        : String(g.steps || '');
+      const blob = [g.title, g.engine, g.tools, g.torque_specs, steps].filter(Boolean).join(' ');
+      const pick = (re) => [...new Set((blob.match(re) || []).map(x => x.trim()))];
+      return {
+        viscosities: pick(/\b(?:0W|5W|10W)-(?:20|30|40|50)\b/gi),
+        approvals: pick(/\b(?:VW\s*50[0-9](?:\/50[0-9])?|ACEA\s*[AC]\d|DEXOS\s*\d?|MB\s*\d{3}\.\d+|RN\s*\d{4}|WSS-[A-Z0-9-]+)\b/gi),
+        capacities: pick(/\b\d+(?:\.\d+)?\s*(?:L|litres?|liters?)\b/gi),
+        torques: pick(/\b\d+(?:\.\d+)?\s*(?:Nm|N·m|lb-?ft)\b/gi),
+        fasteners: pick(/\b(?:T[1-6]0|E(?:10|12|14|16|18|20)|\d+\s*mm)\b/g)
+      };
+    }
+
+    async function loadGuides() {
+      const url = `${SUPABASE_URL}/rest/v1/repair_guides?select=*&limit=2000`;
+      const res = await fetch(url, {
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${SUPABASE_ANON_KEY}`
+        }
+      });
+      if (!res.ok) throw new Error(`Supabase HTTP ${res.status}`);
+      const rows = await res.json();
+      GUIDES = (Array.isArray(rows) ? rows : []).map(r => ({
+        ...r,
+        brand: normalizeBrand(r.brand || ''),
+        model: cleanModel(r.model || ''),
+        year: r.year ? String(r.year) : '',
+        engine: String(r.engine || 'General Engine').trim()
+      }));
+      render();
+    }
+
+    async function fetchCrossRefGuides(guide) {
+      crossRefMatches = [];
+      const aliases = getEngineAliases(guide.engine || '');
+      const candidates = GUIDES.filter(other => {
+        if (other.id === guide.id) return false;
+        const oEng = String(other.engine || '').toLowerCase();
+        const oBlob = guideTextBlob(other);
+        return aliases.some(a => oEng.includes(a) || oBlob.includes(a));
+      });
+      crossRefMatches = candidates.slice(0, 20);
+      render();
+    }
+
+    function escapeHtml(s = '') {
+      return String(s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function renderCrumbs() {
+      const el = document.getElementById('crumbs');
+      const parts = [`<a href="#" data-nav="home">Home</a>`];
+      if (S.brand) parts.push(`/ <a href="#" data-nav="brand">${escapeHtml(S.brand)}</a>`);
+      if (S.model) parts.push(`/ <a href="#" data-nav="model">${escapeHtml(S.model)}</a>`);
+      if (S.year) parts.push(`/ <a href="#" data-nav="year">${escapeHtml(S.year)}</a>`);
+      if (S.engine) parts.push(`/ <a href="#" data-nav="engine">${escapeHtml(S.engine)}</a>`);
+      if (S.v === 'guide') parts.push(`/ <span>Guide</span>`);
+      el.innerHTML = parts.join(' ');
+      el.querySelectorAll('[data-nav]').forEach(a => {
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          const target = a.dataset.nav;
+          S.v = target;
+          if (target === 'home') { S.brand = S.model = S.year = S.engine = ''; S.guideId = null; }
+          if (target === 'brand') { S.model = S.year = S.engine = ''; S.guideId = null; }
+          if (target === 'model') { S.year = S.engine = ''; S.guideId = null; }
+          if (target === 'year') { S.engine = ''; S.guideId = null; }
+          if (target === 'engine') { S.guideId = null; }
+          render();
+        });
+      });
+    }
+
+    function renderSearchResults(app) {
+      const terms = expandQueryTerms(S.q);
+      const matches = GUIDES.filter(g => {
+        if (!S.crossRefAll && S.brand && g.brand !== S.brand) return false;
+        if (S.cat !== 'All' && (g.category || '') !== S.cat) return false;
+        const blob = guideTextBlob(g);
+        return terms.some(t => blob.includes(t));
+      });
+      document.getElementById('searchStatus').textContent =
+        `${matches.length} guide(s) matched (${S.crossRefAll ? 'Cross-Ref All Brands' : (S.brand || 'All Brands')}, aliases expanded: ${terms.slice(0, 6).join(', ')})`;
+
+      app.innerHTML = `
+        <h2>Search Results</h2>
+        <div class="grid">
+          ${matches.map(g => `
+            <button type="button" class="card-btn" data-open-guide="${g.id}">
+              <div><strong>${escapeHtml(g.brand)} ${escapeHtml(g.model)}</strong> ${g.year ? `<span class="muted">(${escapeHtml(g.year)})</span>` : ''}</div>
+              <div class="muted">${escapeHtml(g.engine || '')} · ${escapeHtml(g.category || 'General')}</div>
+              <div style="margin-top:6px;">${escapeHtml(g.title || 'Untitled Guide')}</div>
+            </button>
+          `).join('') || '<div class="card muted">No matching guides.</div>'}
+        </div>
+      `;
+      app.querySelectorAll('[data-open-guide]').forEach(btn => {
+        btn.addEventListener('click', () => openGuide(btn.dataset.openGuide));
+      });
+    }
+
+    function openGuide(id) {
+      S.guideId = id;
+      S.v = 'guide';
+      const g = GUIDES.find(x => String(x.id) === String(id));
+      render();
+      if (g) fetchCrossRefGuides(g);
+    }
+
+    function render() {
+      renderCrumbs();
+      const app = document.getElementById('app');
+      const toggleBtn = document.getElementById('crossRefToggle');
+      toggleBtn.textContent = `Cross-Ref All Brands: ${S.crossRefAll ? 'ON' : 'OFF'}`;
+      toggleBtn.classList.toggle('active', S.crossRefAll);
+
+      if (S.q.trim()) {
+        renderSearchResults(app);
+        return;
+      }
+      document.getElementById('searchStatus').textContent = `${GUIDES.length} total guides loaded`;
+
+      if (S.v === 'home') {
+        const allBrands = [...new Set([...BRANDS, ...GUIDES.map(g => g.brand).filter(Boolean)])].sort();
+        app.innerHTML = `
+          <h2>All Service Manuals — Brands</h2>
+          <div class="grid">
+            ${allBrands.map(b => {
+              const count = GUIDES.filter(g => g.brand === b).length;
+              return `
+                <button type="button" class="card-btn ${count ? '' : 'empty'}" data-brand="${escapeHtml(b)}">
+                  <div><strong>${escapeHtml(b)}</strong></div>
+                  <div class="muted">${count ? `${count} guide(s)` : 'Empty — catalogue ready'}</div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+        app.querySelectorAll('[data-brand]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            S.brand = btn.dataset.brand;
+            S.model = S.year = S.engine = '';
+            S.v = 'brand';
+            render();
+          });
+        });
+        return;
+      }
+
+      if (S.v === 'brand') {
+        const catModels = (CATALOG[S.brand] || []).map(x => x.model);
+        const guideModels = GUIDES.filter(g => g.brand === S.brand).map(g => g.model);
+        const models = [...new Set([...catModels, ...guideModels])];
+        app.innerHTML = `
+          <h2>${escapeHtml(S.brand)} — Models</h2>
+          <div class="grid">
+            ${models.map(m => {
+              const count = GUIDES.filter(g => g.brand === S.brand && g.model === m).length;
+              const catEntry = (CATALOG[S.brand] || []).find(x => x.model === m);
+              const yearsHint = catEntry ? catEntry.years.join(', ') : 'All years';
+              return `
+                <button type="button" class="card-btn ${count ? '' : 'empty'}" data-model="${escapeHtml(m)}">
+                  <div><strong>${escapeHtml(m)}</strong></div>
+                  <div class="muted">${escapeHtml(yearsHint)}</div>
+                  <div class="muted">${count} manual(s)</div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+        app.querySelectorAll('[data-model]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            S.model = btn.dataset.model;
+            S.year = S.engine = '';
+            S.v = 'model';
+            render();
+          });
+        });
+        return;
+      }
+
+      if (S.v === 'model') {
+        const catEntry = (CATALOG[S.brand] || []).find(x => x.model === S.model);
+        const guideYears = GUIDES.filter(g => g.brand === S.brand && g.model === S.model).map(g => g.year).filter(Boolean);
+        const years = [...new Set(['All Years', ...(catEntry ? catEntry.years : []), ...guideYears])];
+        app.innerHTML = `
+          <h2>${escapeHtml(S.brand)} ${escapeHtml(S.model)} — Year</h2>
+          <div class="grid">
+            ${years.map(y => `
+              <button type="button" class="card-btn" data-year="${escapeHtml(y)}">
+                <strong>${escapeHtml(y)}</strong>
+              </button>
+            `).join('')}
+          </div>
+        `;
+        app.querySelectorAll('[data-year]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            S.year = btn.dataset.year;
+            S.engine = '';
+            S.v = 'year';
+            render();
+          });
+        });
+        return;
+      }
+
+      if (S.v === 'year') {
+        const catEntry = (CATALOG[S.brand] || []).find(x => x.model === S.model);
+        const guideEngines = GUIDES
+          .filter(g => g.brand === S.brand && g.model === S.model && (S.year === 'All Years' || !g.year || g.year === S.year))
+          .map(g => g.engine);
+        const engines = [...new Set([...(catEntry ? catEntry.engines : []), ...guideEngines])];
+        app.innerHTML = `
+          <h2>${escapeHtml(S.brand)} ${escapeHtml(S.model)} (${escapeHtml(S.year)}) — Engine</h2>
+          <div class="grid">
+            ${engines.map(eng => {
+              const count = GUIDES.filter(g => g.brand === S.brand && g.model === S.model && g.engine === eng).length;
+              return `
+                <button type="button" class="card-btn ${count ? '' : 'empty'}" data-engine="${escapeHtml(eng)}">
+                  <strong>${escapeHtml(eng)}</strong>
+                  <div class="muted">${count} guide(s)</div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+        app.querySelectorAll('[data-engine]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            S.engine = btn.dataset.engine;
+            S.v = 'engine';
+            render();
+          });
+        });
+        return;
+      }
+
+      if (S.v === 'engine') {
+        const aliases = getEngineAliases(S.engine);
+        const guides = GUIDES.filter(g => {
+          const sameVehicle = g.brand === S.brand && g.model === S.model;
+          const sameEngine = aliases.some(a => String(g.engine || '').toLowerCase().includes(a));
+          const catOk = S.cat === 'All' || (g.category || '') === S.cat;
+          return catOk && (sameVehicle || sameEngine);
+        });
+        app.innerHTML = `
+          <h2>${escapeHtml(S.brand)} ${escapeHtml(S.model)} · ${escapeHtml(S.engine)}</h2>
+          <div style="margin-bottom:10px;">
+            ${CATS.map(c => `<span class="pill ${S.cat === c ? 'active' : ''}" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</span>`).join('')}
+          </div>
+          <div class="grid">
+            ${guides.map(g => `
+              <button type="button" class="card-btn" data-open-guide="${g.id}">
+                <div><strong>${escapeHtml(g.title || 'Repair Guide')}</strong></div>
+                <div class="muted">${escapeHtml(g.brand)} ${escapeHtml(g.model)} · ${escapeHtml(g.engine || '')}</div>
+              </button>
+            `).join('') || '<div class="card muted">No PDF guides filed for this engine yet — specs & cross-reference still work once imported.</div>'}
+          </div>
+        `;
+        app.querySelectorAll('[data-cat]').forEach(el => {
+          el.addEventListener('click', () => { S.cat = el.dataset.cat; render(); });
+        });
+        app.querySelectorAll('[data-open-guide]').forEach(btn => {
+          btn.addEventListener('click', () => openGuide(btn.dataset.openGuide));
+        });
+        return;
+      }
+
+      if (S.v === 'guide') {
+        const g = GUIDES.find(x => String(x.id) === String(S.guideId));
+        if (!g) { app.innerHTML = '<div class="card">Guide not found.</div>'; return; }
+        const specs = extractGuideSpecs(g);
+        const steps = Array.isArray(g.steps) ? g.steps : [];
+
+        app.innerHTML = `
+          <div class="card">
+            <h2>${escapeHtml(g.title || 'Repair Guide')}</h2>
+            <div class="muted">${escapeHtml(g.brand)} · ${escapeHtml(g.model)} · ${escapeHtml(g.year || 'All Years')} · ${escapeHtml(g.engine || '')}</div>
+            ${g.pdf_url ? `<div style="margin-top:8px;"><a href="${escapeHtml(g.pdf_url)}" target="_blank" rel="noopener">Open PDF Manual</a></div>` : ''}
+          </div>
+
+          <div class="card">
+            <h3>Fluids, Oil & Spec Summary</h3>
+            <div class="spec-grid">
+              <div><strong>Oil Viscosity:</strong><div class="muted">${specs.viscosities.join(', ') || 'Not detected'}</div></div>
+              <div><strong>Approvals:</strong><div class="muted">${specs.approvals.join(', ') || 'Not detected'}</div></div>
+              <div><strong>Capacities:</strong><div class="muted">${specs.capacities.join(', ') || 'Not detected'}</div></div>
+              <div><strong>Torque Specs:</strong><div class="muted">${specs.torques.join(', ') || g.torque_specs || 'Not detected'}</div></div>
+              <div><strong>Tools / Torx:</strong><div class="muted">${specs.fasteners.join(', ') || g.tools || 'Not detected'}</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Procedure Steps</h3>
+            <ol class="steps">
+              ${steps.map(s => `<li>${escapeHtml(typeof s === 'string' ? s : (s.text || s.instruction || JSON.stringify(s)))}</li>`).join('') || '<li class="muted">No text steps stored; use PDF manual if linked.</li>'}
+            </ol>
+          </div>
+
+          <div class="card">
+            <h3>Cross-Reference: Shared Engine & Specs Across Other Vehicles</h3>
+            ${crossRefMatches.length ? `
+              <table>
+                <thead>
+                  <tr><th>Vehicle</th><th>Engine</th><th>Guide</th><th>Torque Specs</th><th>Tools / Torx</th></tr>
+                </thead>
+                <tbody>
+                  ${crossRefMatches.map(m => {
+                    const ms = extractGuideSpecs(m);
+                    return `
+                      <tr>
+                        <td>${escapeHtml(m.brand)} ${escapeHtml(m.model)}</td>
+                        <td>${escapeHtml(m.engine || '')}</td>
+                        <td><a href="#" data-open-guide="${m.id}">${escapeHtml(m.title || 'Open')}</a></td>
+                        <td>${escapeHtml(ms.torques.join(', ') || m.torque_specs || '—')}</td>
+                        <td>${escapeHtml(ms.fasteners.join(', ') || m.tools || '—')}</td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            ` : '<div class="muted">No other guides in repair_guides matched this engine family yet.</div>'}
+          </div>
+        `;
+        app.querySelectorAll('[data-open-guide]').forEach(a => {
+          a.addEventListener('click', (e) => { e.preventDefault(); openGuide(a.dataset.openGuide); });
+        });
+      }
+    }
+
+    // Event listeners
+    document.getElementById('searchInput').addEventListener('input', (e) => { S.q = e.target.value; render(); });
+    document.getElementById('crossRefToggle').addEventListener('click', () => { S.crossRefAll = !S.crossRefAll; render(); });
+    document.getElementById('clearSearchBtn').addEventListener('click', () => {
+      S.q = '';
+      document.getElementById('searchInput').value = '';
+      render();
+    });
+
+    document.getElementById('lookupVrmBtn').addEventListener('click', async () => {
+      const vrm = document.getElementById('vrmInput').value.trim().toUpperCase();
+      const mockDvla = document.getElementById('mockDvlaCheckbox').checked;
+      const out = document.getElementById('vrmResult');
+      if (!vrm) return;
+      out.innerHTML = '<span class="muted">Looking up VRM…</span>';
+      try {
+        const res = await fetch(`${SUPABASE_URL}/functions/vrm-resolve`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            apikey: SUPABASE_ANON_KEY,
+            Authorization: `Bearer ${SUPABASE_ANON_KEY}`
+          },
+          body: JSON.stringify({ vrm, mockDvla })
+        });
+        const data = await res.json();
+        if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
+        const badge = mockDvla
+          ? '<span class="badge mock">MOCK</span>'
+          : '<span class="badge live">LIVE</span>';
+        const make = normalizeBrand(data.make || '');
+        out.innerHTML = `
+          <div>${badge} <strong>${escapeHtml(vrm)}</strong> · ${escapeHtml(make)} (${escapeHtml(String(data.yearOfManufacture || ''))}) · ${escapeHtml(data.fuelType || '')} · ${escapeHtml(String(data.engineCapacity || ''))} cc</div>
+          <div style="margin-top:8px;"><button type="button" id="filterVrmBtn">Filter Manuals: ${escapeHtml(make)}</button></div>
+        `;
+        document.getElementById('filterVrmBtn').addEventListener('click', () => {
+          S.brand = make;
+          S.model = S.year = S.engine = '';
+          S.q = '';
+          S.v = 'brand';
+          render();
+        });
+      } catch (err) {
+        out.innerHTML = `<div class="err-box">Lookup error: ${escapeHtml(err.message)}</div>`;
+      }
+    });
+
+    document.getElementById('clearVrmBtn').addEventListener('click', () => {
+      document.getElementById('vrmInput').value = '';
+      document.getElementById('vrmResult').innerHTML = '';
+    });
+
+    loadGuides().catch(err => {
+      document.getElementById('app').innerHTML = `<div class="err-box">Failed to load guides: ${escapeHtml(err.message)}</div>`;
+    });
+  </script>
+</body>
+</html>
