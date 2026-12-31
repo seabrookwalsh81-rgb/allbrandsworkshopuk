@@ -214,11 +214,9 @@
     .sel-foot { margin-top: .85rem; display: flex; flex-wrap: wrap; gap: .5rem; justify-content: space-between; align-items: center; }
     .sel-back { display: inline-block; padding: .45rem .8rem; background: #fff; border: 1px solid #d1d5db; border-radius: .55rem; color: #1f2937; font-weight: 600; font-size: .84rem; }
     .sel-back:hover { background: #f8fafc; text-decoration: none; }
-    .sel-credits { margin-top: .75rem; font-size: .78rem; color: #4b5563; }
-    .sel-credits summary { cursor: pointer; font-weight: 600; color: #374151; }
-    .sel-credits ul { margin: .4rem 0 0; padding-left: 1.1rem; display: grid; gap: .15rem; }
-    .sel-credits a { color: #1d4ed8; }
-    .sel-credit-note { margin-top: .35rem; color: #6b7280; }
+    .credits-link { margin-top: .5rem; font-size: .7rem; }
+    .credits-link a { color: #64748b; text-decoration: none; }
+    .credits-link a:hover { text-decoration: underline; }
     .vd-crumbs { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; font-size: .86rem; margin: 0 0 .65rem; color: #cbd5e1; }
     .vd-crumbs a { color: #7cc4ff; font-weight: 600; }
     .vd-crumbs .sep { color: #64748b; }
@@ -372,7 +370,7 @@
         </section>
         <section id="vinCard" aria-label="Free VIN decoder" style="margin-top:.8rem;">
           <div style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;">
-            <input id="vinInput" class="brand-search" type="search" maxlength="17" placeholder="Enter 17-digit VIN (free NHTSA decoder)…" aria-label="VIN" autocomplete="off" spellcheck="false" style="max-width:22rem;">
+            <input id="vinInput" class="brand-search" type="search" maxlength="17" placeholder="Enter 17-digit VIN…" aria-label="VIN" autocomplete="off" spellcheck="false" style="max-width:22rem;">
             <button id="vinDecodeBtn" class="action primary" type="button">Decode VIN</button>
             <button id="vinClearBtn" class="action" type="button">Clear</button>
           </div>
@@ -482,6 +480,7 @@
       <div class="site-footer" style="padding-top:0;">
         <p><strong>For guidance only.</strong> Always check the manufacturer workshop manual before you torque, fit or adjust any part. Specs and guides may contain errors.</p>
         <p class="cmp-footer" style="margin-top:.4rem;">All Brands Workshop UK · Workshop Manual Library</p>
+        <p class="credits-link"><a href="credits.html">Credits &amp; sources</a></p>
       </div>
     </div>
   </footer>
@@ -558,9 +557,15 @@
     }
     function normalizeBrand(value) {
       const t = String(value ?? "").trim();
+      if (!t) return "";
       if (MAKE_ALIASES[t.toLowerCase()]) return MAKE_ALIASES[t.toLowerCase()];
       const exact = Object.keys(VEHICLE_DATA).find(k => k.toLowerCase() === t.toLowerCase());
-      return exact || t;
+      if (exact) return exact;
+      // Accent and alias tolerant match (DVLA sends MAKES IN CAPITALS, e.g. CITROEN).
+      const wanted = vehicleName(t);
+      const keys = Object.keys(VEHICLE_DATA);
+      const alias = makeAliasesMap.get(wanted) || wanted;
+      return keys.find(k => (makeAliasesMap.get(vehicleName(k)) || vehicleName(k)) === alias) || t;
     }
     function canonicalEngine(value) {
       return normalizeText(value).replace(/(\d+\.\d+)\s*(?:litres?|liters?|l)\b/g, "$1").replace(/[^a-z0-9]/g, "");
@@ -780,6 +785,26 @@
     const SERVICE_DATA = window.SERVICE_DATA || {oil: [], torque: []};
     function normModelName(value) {
       return normalizeText(String(value ?? "").replace(/\(family\)/gi, "").replace(/\([^)]*\)/g, "")).replace(/[^a-z0-9]/g, "");
+    }
+    // Strict model keys: split labels such as "A3 / A4" or "Golf GTI / GTD", ignore the make prefix.
+    function modelNameKeys(value, make) {
+      const mk = vehicleName(make);
+      const keys = new Set();
+      const add = part => {
+        let n = normModelName(part);
+        if (!n) return;
+        if (mk && n.startsWith(mk) && n.length > mk.length + 1) n = n.slice(mk.length);
+        if (n) keys.add(n);
+      };
+      const raw = String(value ?? "").replace(/\([^)]*\)/g, " ");
+      raw.split(/[\/|,]/).forEach(add);
+      add(raw);
+      return keys;
+    }
+    function sameModelName(a, b, make) {
+      const aKeys = modelNameKeys(a, make), bKeys = modelNameKeys(b, make);
+      for (const k of aKeys) if (bKeys.has(k)) return true;
+      return false;
     }
     function oilRowsFor(guide) {
       const make = vehicleName(guide.brand), model = normModelName(guide.model);
@@ -1674,13 +1699,11 @@
       const box = el("div", "fluid-block");
       loadJsonOnce("api-engines.json").then(list => {
         if (signal?.aborted) return;
-        const make = vehicleName(findCatalogMake(ctx.make) || ctx.make);
-        const model = normModelName(ctx.vehicleModelName || ctx.model);
-        const hits = (Array.isArray(list) ? list : []).filter(e => {
-          if (vehicleName(e.make) !== make) return false;
-          const em = normModelName(e.model);
-          return Boolean(em && model && (em === model || (Math.min(em.length, model.length) >= 3 && (em.startsWith(model) || model.startsWith(em)))));
-        });
+        const makeName = findCatalogMake(ctx.make) || ctx.make;
+        const make = vehicleName(makeName);
+        const model = ctx.vehicleModelName || ctx.model;
+        const hits = (Array.isArray(list) ? list : []).filter(e =>
+          vehicleName(findCatalogMake(e.make) || e.make) === make && sameModelName(e.model, model, makeName));
         if (!hits.length) return;
         box.append(el("h4", "", "Engine Data & Timing"));
         const num = (v, div) => { const n = Number(v); return Number.isFinite(n) && n ? (div ? (n / div).toFixed(1) : String(Math.round(n))) : ""; };
@@ -1714,13 +1737,11 @@
       const box = el("div");
       loadJsonOnce("api-part-photos.json").then(list => {
         if (signal?.aborted) return;
-        const make = vehicleName(findCatalogMake(ctx.make) || ctx.make);
-        const model = normModelName(ctx.vehicleModelName || ctx.model);
-        const rows = (Array.isArray(list) ? list : []).filter(r => {
-          if (vehicleName(r.make) !== make) return false;
-          const rm = normModelName(r.model);
-          return Boolean(rm && model && (rm === model || (Math.min(rm.length, model.length) >= 2 && (rm.startsWith(model) || model.startsWith(rm)))));
-        });
+        const makeName = findCatalogMake(ctx.make) || ctx.make;
+        const make = vehicleName(makeName);
+        const model = ctx.vehicleModelName || ctx.model;
+        const rows = (Array.isArray(list) ? list : []).filter(r =>
+          vehicleName(findCatalogMake(r.make) || r.make) === make && sameModelName(r.model, model, makeName));
         if (!rows.length) return;
         box.append(el("h3", "vd-h", "Aftermarket Parts with Photos"));
         box.append(el("p", "fluid-meta", `${rows.length} aftermarket part listing(s) with a photo for this vehicle. Always check the part number and engine code with your supplier.`));
@@ -1769,7 +1790,7 @@
       if (!slug) return null;
       const box = el("div");
       box.append(el("h4", "", "Owner Manual"));
-      const p = el("p", "fluid-meta", "Find the free owner manual (PDF) for this make on MyCarUserManual.com. Pick the model and year on that page.");
+      const p = el("p", "fluid-meta", "Find the free owner manual (PDF) for this make. Pick the model and year on that page.");
       const a = el("a", "action", "Open " + (ctx.make || name) + " owner manuals");
       a.href = "https://www.mycarusermanual.com/" + slug;
       a.target = "_blank";
@@ -1783,13 +1804,11 @@
       const box = el("div");
       loadJsonOnce("manual-facts.json").then(list => {
         if (signal?.aborted) return;
-        const make = vehicleName(findCatalogMake(ctx.make) || ctx.make);
-        const model = normModelName(ctx.vehicleModelName || ctx.model);
-        const rows = (Array.isArray(list) ? list : []).filter(r => {
-          if (vehicleName(r.make) !== make) return false;
-          const rm = normModelName(r.model);
-          return Boolean(rm && model && (rm === model || rm.startsWith(model) || model.startsWith(rm)));
-        });
+        const makeName = findCatalogMake(ctx.make) || ctx.make;
+        const make = vehicleName(makeName);
+        const model = ctx.vehicleModelName || ctx.model;
+        const rows = (Array.isArray(list) ? list : []).filter(r =>
+          vehicleName(findCatalogMake(r.make) || r.make) === make && sameModelName(r.model, model, makeName));
         if (!rows.length) return;
         box.append(el("h4", "", "Owner Manual Facts"));
         for (const r of rows) {
@@ -1805,13 +1824,6 @@
           addSection("Fluid capacities", r.fluidCapacities);
           addSection("Service intervals", r.serviceIntervals);
           box.append(table);
-          const p = el("p", "fluid-meta", (r.credit || "Owner manual facts from mycarusermanual.com") + ". ");
-          if (r.sourceUrl) {
-            const a = el("a", "action", "Manual source");
-            a.href = r.sourceUrl; a.target = "_blank"; a.rel = "noopener noreferrer";
-            p.append(a);
-          }
-          box.append(p);
         }
         box.append(el("p", "charm-note", "Facts come from the owner manual. Check your car's handbook and labels before you rely on them."));
       }).catch(() => {});
@@ -1843,7 +1855,7 @@
           } catch {}
           if (signal?.aborted || (!recalls.length && !rating)) return;
           box.append(el("h4", "", "US Safety Recalls & Ratings"));
-          box.append(el("p", "fluid-meta", "US market data from NHTSA (public domain). UK cars may differ. Check your VIN on nhtsa.gov for open recalls."));
+          box.append(el("p", "fluid-meta", "US market data. UK cars may differ. Check your VIN on nhtsa.gov for open recalls."));
           const rate = v => (v && !/not rated/i.test(v) ? `${v} / 5 stars` : "");
           if (rating) {
             const rows = [["Overall rating", rate(rating.OverallRating)], ["Front crash (driver)", rate(rating.OverallFrontCrashRating)], ["Side crash (front seat)", rate(rating.OverallSideCrashRating)], ["Rollover", rate(rating.RolloverRating)]].filter(r => r[1]);
@@ -1867,7 +1879,7 @@
             });
             if (recalls.length > 12) box.append(el("p", "muted", `Showing 12 of ${recalls.length}. See nhtsa.gov for all campaigns.`));
           }
-          const link = el("a", "action", "Check recalls on NHTSA");
+          const link = el("a", "action", "Check recalls on nhtsa.gov");
           link.href = "https://www.nhtsa.gov/recalls"; link.target = "_blank"; link.rel = "noopener noreferrer";
           box.append(el("p", "fluid-meta", ""), link);
         } catch {}
@@ -1879,13 +1891,11 @@
       const box = el("div");
       loadJsonOnce("maintenance-schedules.json").then(raw => {
         if (signal?.aborted) return;
-        const make = vehicleName(findCatalogMake(ctx.make) || ctx.make);
-        const model = normModelName(ctx.vehicleModelName || ctx.model);
-        const rows = ((raw && Array.isArray(raw.models)) ? raw.models : []).filter(r => {
-          if (vehicleName(r.make) !== make) return false;
-          const rm = normModelName(r.model);
-          return Boolean(rm && model && (rm === model || rm.startsWith(model) || model.startsWith(rm)));
-        });
+        const makeName = findCatalogMake(ctx.make) || ctx.make;
+        const make = vehicleName(makeName);
+        const model = ctx.vehicleModelName || ctx.model;
+        const rows = ((raw && Array.isArray(raw.models)) ? raw.models : []).filter(r =>
+          vehicleName(findCatalogMake(r.make) || r.make) === make && sameModelName(r.model, model, makeName));
         if (!rows.length) return;
         const yearOk = r => {
           if (!ctx.year) return true;
@@ -1911,11 +1921,6 @@
           box.append(t);
           if (r.model_specific_note) box.append(el("p", "fluid-meta", r.model_specific_note));
         }
-        const credit = (raw && raw.credit) || "Maintenance schedules: Servlog (servlog.app), CC BY 4.0";
-        const p = el("p", "fluid-meta", credit + ". ");
-        const a = el("a", "action", "Source");
-        a.href = (raw && raw.sourceUrl) || "https://servlog.app"; a.target = "_blank"; a.rel = "noopener noreferrer";
-        p.append(a); box.append(p);
         box.append(el("p", "charm-note", "Service intervals are a guide. Check your car's service book or handbook."));
       }).catch(() => {});
       return box;
@@ -1923,16 +1928,13 @@
     // Extra repair data: torque specs and oil specs (AutoTools free public API, used with attribution).
     function repairExtrasBlock(ctx, signal) {
       const box = el("div");
-      const make = vehicleName(findCatalogMake(ctx.make) || ctx.make);
-      const model = normModelName(ctx.vehicleModelName || ctx.model);
-      const modelMatch = (str) => {
-        const parts = String(str || "").split("/").map(s => normModelName(s.trim())).filter(Boolean);
-        return parts.some(p => p === model || (Math.min(p.length, model.length) >= 2 && (p.startsWith(model) || model.startsWith(p))));
-      };
+      const makeName = findCatalogMake(ctx.make) || ctx.make;
+      const make = vehicleName(makeName);
+      const model = ctx.vehicleModelName || ctx.model;
       Promise.all([loadJsonOnce("torque-specs.json"), loadJsonOnce("oil-specs.json")]).then(([tq, oil]) => {
         if (signal?.aborted) return;
-        const tRows = ((tq && tq.specs) || []).filter(r => vehicleName(r.brand) === make && modelMatch(r.model));
-        const oRows = ((oil && oil.items) || []).filter(r => vehicleName(r.brand) === make && modelMatch(r.model));
+        const tRows = ((tq && tq.specs) || []).filter(r => vehicleName(findCatalogMake(r.brand) || r.brand) === make && sameModelName(r.model, model, makeName));
+        const oRows = ((oil && oil.items) || []).filter(r => vehicleName(findCatalogMake(r.brand) || r.brand) === make && sameModelName(r.model, model, makeName));
         if (!tRows.length && !oRows.length) return;
         if (tRows.length) {
           box.append(el("h4", "", "Torque Specs (Brand Guide)"));
@@ -1959,9 +1961,6 @@
           });
           box.append(t);
         }
-        const p = el("p", "fluid-meta", "Torque and oil guide data: AutoTools. ");
-        const a = el("a", "action", "Source"); a.href = "https://autotools.brightcoding.dev"; a.target = "_blank"; a.rel = "noopener noreferrer";
-        p.append(a); box.append(p);
         box.append(el("p", "charm-note", "Brand-level guide values. Check the torque and oil spec for your exact engine and year."));
       }).catch(() => {});
       return box;
@@ -2416,20 +2415,14 @@
       const box = el("div");
       loadJsonOnce("garage-repair.json").then(cars => {
         if (signal?.aborted) return;
-        const make = vehicleName(findCatalogMake(ctx.make) || ctx.make);
-        const model = normModelName(ctx.vehicleModelName || ctx.model);
-        const modelAlts = [model];
-        if (make && model.startsWith(make) && model.length > make.length + 1) modelAlts.push(model.slice(make.length));
-        const hits = (Array.isArray(cars) ? cars : []).filter(c => {
-          const cmake = vehicleName(c.make);
-          if (!(cmake === make || (cmake.length >= 3 && (make.startsWith(cmake) || cmake.startsWith(make))))) return false;
-          const cm = normModelName(c.model);
-          return Boolean(cm) && modelAlts.some(vm => vm && (cm === vm ||
-            (Math.min(cm.length, vm.length) >= 2 && (cm.startsWith(vm) || vm.startsWith(cm)))));
-        });
+        const makeName = findCatalogMake(ctx.make) || ctx.make;
+        const make = vehicleName(makeName);
+        const model = ctx.vehicleModelName || ctx.model;
+        const hits = (Array.isArray(cars) ? cars : []).filter(c =>
+          vehicleName(findCatalogMake(c.make) || c.make) === make && sameModelName(c.model, model, makeName));
         if (!hits.length) return;
         box.append(el("h3", "vd-h", "3D Repair Guides & Step-by-Step Jobs"));
-        box.append(el("p", "fluid-meta", "3D models and repair jobs from Garage by iprotsiuk and contributors (github.com/iprotsiuk/garage, CC BY-SA 4.0), changed for this site. Drag a model to turn it. Check torque values against the manual for your own car."));
+        box.append(el("p", "fluid-meta", "Drag a model to turn it. Check torque values against the manual for your own car."));
         for (const car of hits) {
           const card = el("div", "garage-card");
           card.append(el("h4", "", car.name || (car.make + " " + car.model)));
@@ -2745,8 +2738,6 @@
           const im = el("img"); im.alt = `${ctx.make} ${ctx.model} ${ctx.year}`; im.loading = "lazy"; im.decoding = "async";
           wireImage(im, img, manifest);
           hero.append(im);
-          const capText = img.credit ? `Photo: ${img.credit}` : (img.overrideUrl ? "Photo: custom image" : "");
-          if (capText) hero.append(el("figcaption", "", capText));
           hero.hidden = false;
         }).catch(() => {});
       }
@@ -3023,7 +3014,6 @@
       panel.append(head);
 
       const grid = el("div", "sel-grid");
-      const creditEntries = new Map();
       let hint = "";
 
       if (step === 1) {
@@ -3070,11 +3060,7 @@
           if (ov) image = { overrideUrl: ov.url };
           else if (gens.length) {
             const e = manifest?.generations?.[imgGenKey(y.manifestMake || make, y.modelName, y.genName)];
-            if (e?.image) {
-              image = { path: e.image };
-              const ce = creditEntries.get(e.image) || { credit: e.credit || "Wikimedia Commons", creditUrl: e.creditUrl || "", first: y.year, last: y.year };
-              ce.last = y.year; creditEntries.set(e.image, ce);
-            }
+            if (e?.image) image = { path: e.image };
           } else if (modelImage) image = { path: modelImage };
           const sub = gens.length ? (y.genName || "") : "";
           grid.append(selectorCard({
@@ -3096,25 +3082,6 @@
       if (step >= 2) {
         panel.querySelector(".sel-head")?.append(el("span", "sel-hint", hint));
       }
-      const credits = el("details", "sel-credits");
-      credits.append(el("summary", "", "Photo credits & sources"));
-      const ul = el("ul");
-      if (step === 1) {
-        const li = el("li", "", "Brand logos show the make badge. Missing logos show a generic badge.");
-        ul.append(li);
-      } else {
-        for (const [p, c] of creditEntries) {
-          const li = el("li");
-          const span = c.last > c.first ? `${c.first}–${c.last}` : `${c.first}`;
-          li.append(document.createTextNode(`${span}: ${c.credit}${c.creditUrl ? " — " : ""}`));
-          if (c.creditUrl) { const a = el("a", "", "source"); a.href = c.creditUrl; a.target = "_blank"; a.rel = "noopener"; li.append(a); }
-          ul.append(li);
-        }
-        if (!ul.childElementCount) ul.append(el("li", "", "No Commons photo is cached for this view yet. Generic left-facing silhouette shown."));
-      }
-      credits.append(ul, el("p", "sel-credit-note", "Car photos use one standard style: background removed, mirrored to face left and normalised to a 400×250 transparent PNG."));
-      panel.append(credits);
-
       selectorView.replaceChildren(panel);
       msg.textContent = "";
       titleBox.querySelector(".sel-title")?.focus({ preventScroll: true });
@@ -3386,7 +3353,7 @@
     }
     function vehicleModelInfo(make, modelName) {
       const canon = findCatalogMake(make) || make;
-      const info = {ys: 0, ye: 0, ccs: []};
+      const info = {ys: 0, ye: 0, ccs: [], fuels: [], engines: []};
       const wanted = vehicleModelCandidates(canon, modelName);
       if (!wanted.size) return info;
       const table = VEHICLE_DATA[canon] || {};
@@ -3399,6 +3366,8 @@
         info.ys = Number(hit.ys) || 0;
         info.ye = Number(hit.ye) || 0;
         info.ccs = [...new Set((hit.eng || []).map(r => Number(r[5])).filter(Boolean))];
+        info.fuels = [...new Set((hit.eng || []).map(r => String(r[4] || "")).filter(Boolean))];
+        info.engines = (hit.eng || []).map(r => ({ys: Number(r[1]) || 0, ye: Number(r[2]) || 0, cc: Number(r[5]) || 0, fuel: String(r[4] || "")}));
       }
       if ((!info.ys || !info.ye) && genDataCache?.brands) {
         const brand = genBrandForMake(genDataCache, canon);
@@ -3420,18 +3389,74 @@
       }
       return info;
     }
+    function vrmFuelKind(value) {
+      const t = normalizeText(value);
+      if (!t) return "";
+      if (/(electric|electricity|bev|fuel cell)/.test(t) && !/(hybrid|petrol|diesel|gas)/.test(t)) return "electric";
+      if (/\bdiesel\b/.test(t)) return "diesel";
+      if (/\bhybrid\b/.test(t)) return "hybrid";
+      if (/(petrol|gasoline|gas bi|gas natural)/.test(t)) return "petrol";
+      return "";
+    }
+    function guideEngineCc(g) {
+      const m = normalizeText(g.engine || "").match(/\b(\d[.,]\d)\b/);
+      if (!m) return 0;
+      return Math.round(Number(m[1].replace(",", ".")) * 1000);
+    }
+    function guideFuelHint(g) {
+      const t = normalizeText([g.engine, g.title].filter(Boolean).join(" "));
+      if (/\b(electric|bev)\b/.test(t) && !/hybrid/.test(t)) return "electric";
+      if (/\b(hdi|tdi|cdti|dci|crdi|crd|d4d|jtd|diesel|bluetec|cdi|sdi)\b/.test(t)) return "diesel";
+      if (/\b(tsi|tfsi|ecoboost|puretech|vti|mpi|gdi|tgdi|petrol|gasoline|tce)\b/.test(t)) return "petrol";
+      if (/\bhybrid\b/.test(t)) return "hybrid";
+      return "";
+    }
     function guideFitsVrm(g, vrm) {
       if (!vrm || !vrm.make) return true;
-      if (normalizeBrand(g.brand || "") !== normalizeBrand(vrm.make)) return false;
-      const info = vehicleModelInfo(vrm.make, g.model);
-      if (!info.ys && !info.ye && !info.ccs.length) return true;
+      const gMake = findCatalogMake(g.brand || "") || g.brand || "";
+      const vMake = findCatalogMake(vrm.make) || vrm.make;
+      if (vehicleName(gMake) !== vehicleName(vMake)) return false;
+      const info = vehicleModelInfo(vMake, g.model);
+      const textYears = [...String(g.model || "").matchAll(/\b(19[5-9]\d|20[0-3]\d)\b/g)]
+        .map(m => Number(m[1])).filter(y => y >= 1950 && y <= 2030);
+      const ys = info.ys || (textYears.length ? Math.min(...textYears) : 0);
+      const ye = info.ye || (textYears.length ? Math.max(...textYears) : 0);
       const yr = Number(vrm.year);
-      if (yr && info.ys) {
-        const ye = info.ye || Math.max(new Date().getFullYear(), 2026);
-        if (yr < info.ys || yr > ye) return false;
+      if (yr) {
+        // Keep out guides with no model year evidence when a VRM year is known.
+        if (!ys && !ye) return false;
+        const upper = ye || Math.max(new Date().getFullYear(), 2026);
+        if (yr < ys || yr > upper) return false;
       }
       const cc = Number(vrm.cc);
-      if (cc && info.ccs.length && !info.ccs.some(c => Math.abs(c - cc) <= 60)) return false;
+      const tol = cc ? Math.max(25, Math.round(cc * 0.02)) : 0;
+      let engines = info.engines || [];
+      if (cc && info.ccs.length) {
+        engines = engines.filter(e => e.cc && Math.abs(e.cc - cc) <= tol);
+        if (!engines.length) return false;
+        // The engine row must also cover the registration year.
+        if (yr && !engines.some(e => (!e.ys || yr >= e.ys) && (!e.ye || yr <= e.ye))) return false;
+      }
+      const fuel = vrmFuelKind(vrm.fuel);
+      if (fuel) {
+        const pool = (cc && engines.length ? engines : (info.engines || [])).filter(e => e.fuel);
+        const kinds = new Set(pool.map(e => vrmFuelKind(e.fuel)).filter(Boolean));
+        if (kinds.size) {
+          if (fuel === "electric" && !kinds.has("electric")) return false;
+          if (fuel === "diesel" && !kinds.has("diesel")) return false;
+          if (fuel === "petrol" && !(kinds.has("petrol") || kinds.has("hybrid"))) return false;
+          if (fuel === "hybrid" && !(kinds.has("hybrid") || kinds.has("electric") || kinds.has("petrol"))) return false;
+        }
+      }
+      // The guide's own engine label (e.g. "1.6 HDi") must not contradict the VRM.
+      const gcc = guideEngineCc(g);
+      if (cc && gcc && Math.abs(gcc - cc) > 200) return false;
+      const ghf = guideFuelHint(g);
+      if (fuel && ghf) {
+        if (fuel === "electric" && ghf !== "electric") return false;
+        if (fuel === "diesel" && ghf !== "diesel" && ghf !== "hybrid") return false;
+        if (fuel !== "diesel" && ghf === "diesel") return false;
+      }
       return true;
     }
     function vrmFilterText(vrm) {
@@ -3457,20 +3482,31 @@
       const global = crossReference || !makeSel.value;
       const matches = term ? smartSearch(term) : null;
       const applyingVrm = Boolean(vrmFilter && vrmFilter.make);
-      const baseMatching = catalog.filter(g =>
-        (global || (g.brand === makeSel.value && (!modelSel.value || cleanModelName(g.model) === modelSel.value) &&
-          (!engineSel.value || g.engine === engineSel.value))) &&
-        (!matches || matches(g, searchIndex.get(g.id))));
+      const vrmMake = applyingVrm ? (findCatalogMake(vrmFilter.make) || vrmFilter.make) : "";
+      const baseMatching = applyingVrm
+        ? catalog.filter(g => vehicleName(findCatalogMake(g.brand || "") || g.brand) === vehicleName(vrmMake) && (!matches || matches(g, searchIndex.get(g.id))))
+        : catalog.filter(g =>
+          (global || (g.brand === makeSel.value && (!modelSel.value || cleanModelName(g.model) === modelSel.value) &&
+            (!engineSel.value || g.engine === engineSel.value))) &&
+          (!matches || matches(g, searchIndex.get(g.id))));
       const matching = applyingVrm ? baseMatching.filter(g => guideFitsVrm(g, vrmFilter)) : baseMatching;
       if (!matching.length) {
-        if (applyingVrm && baseMatching.length) {
-          const models = [...new Set(baseMatching.map(g => cleanModelName(g.model)).filter(Boolean))].sort(modelSorter);
-          msg.textContent = `No ${vrmFilter.make} manual covers ${vrmFilterText(vrmFilter).replace(vrmFilter.make + " · ", "")} yet.` +
-            (models.length ? ` The ${vrmFilter.make} guides in the library are for ${models.slice(0, 4).join(", ")}${models.length > 4 ? " and more" : ""}.` : "");
-          const showAll = el("button", "action", `Show all ${vrmFilter.make} guides (${baseMatching.length})`);
-          showAll.type = "button";
-          showAll.addEventListener("click", () => { vrmFilter = null; renderList(); });
-          list.append(showAll);
+        if (applyingVrm) {
+          if (baseMatching.length) {
+            const models = [...new Set(baseMatching.map(g => cleanModelName(g.model)).filter(Boolean))].sort(modelSorter);
+            msg.textContent = `No ${vrmFilter.make} manual covers ${vrmFilterText(vrmFilter).replace(vrmFilter.make + " · ", "")} yet.` +
+              (models.length ? ` The ${vrmFilter.make} guides in the library are for ${models.slice(0, 4).join(", ")}${models.length > 4 ? " and more" : ""}.` : "");
+            const showAll = el("button", "action", `Show all ${vrmFilter.make} guides (${baseMatching.length})`);
+            showAll.type = "button";
+            showAll.addEventListener("click", () => { vrmFilter = null; renderList(); });
+            list.append(showAll);
+            return;
+          }
+          msg.textContent = `No ${vrmFilter.make} guides in the library yet.`;
+          const showAny = el("button", "action", "Show all guides");
+          showAny.type = "button";
+          showAny.addEventListener("click", () => { vrmFilter = null; makeSel.value = ""; updateOptions(modelSel, "All Models", [], modelSorter); updateOptions(engineSel, "All Engines", []); updateFilters(); renderList(); });
+          list.append(showAny);
           return;
         }
         msg.textContent = catalog.length ? "Showing 0 guides for this filter (vehicle specs shown above when available)." : "No guides yet. Use Upload PDF to add one.";
@@ -3479,7 +3515,7 @@
       const shown = Math.min(visibleCount, matching.length);
       const count = shown === matching.length ? String(shown) : `${shown} of ${matching.length}`;
       msg.textContent = applyingVrm
-        ? `Showing ${count} ${matching.length === 1 ? "guide" : "guides"} for ${vrmFilterText(vrmFilter)}.`
+        ? `Showing ${count} ${matching.length === 1 ? "guide" : "guides"} for ${vrmFilterText(vrmFilter)}. The DVLA record has no model name, so guides for other ${vrmFilter.make} models with this year, engine size and fuel can appear. Check the model and engine code.`
         : `Showing ${count} ${matching.length === 1 ? "guide" : "guides"}${term && global ? " across all makes and models." : "."}`;
       list.append(...matching.slice(0, shown).map(summaryCard));
       more.hidden = shown === matching.length;
@@ -3813,7 +3849,7 @@
         }
         // The function returns DVLA fields inside data.dvla. Fall back to the top level.
         const dvla = data.dvla || data;
-        const make = normalizeBrand(dvla.make || "");
+        const make = findCatalogMake(dvla.make || "") || (dvla.make ? normalizeBrand(dvla.make) : "");
         const year = dvla.yearOfManufacture || (dvla.monthOfFirstRegistration ? String(dvla.monthOfFirstRegistration).slice(0, 4) : "");
         const bits = [make || "Unknown make"];
         if (year) bits.push(String(year));
@@ -3828,16 +3864,16 @@
         const vrmData = {make, year: String(year || ""), fuel: dvla.fuelType || "", cc: dvla.engineCapacity ? String(dvla.engineCapacity) : ""};
         const btn = el("button", "action", "Filter Manuals: " + ([make || "All", year].filter(Boolean).join(" "))); btn.type = "button";
         btn.addEventListener("click", () => {
-          vrmFilter = vrmData;
+          const canon = findCatalogMake(make) || make;
+          vrmFilter = {...vrmData, make: canon};
           crossReference = false; toggle.setAttribute("aria-pressed", "false");
           treeMode = false; browseModeBtn.setAttribute("aria-pressed", "false");
           qInp.value = "";
           updateOptions(makeSel, "All Makes", getAllMakes());
-          updateOptions(modelSel, "All Models", getModelsForMake(make), modelSorter);
+          const known = Boolean(canon) && [...makeSel.options].some(o => o.value === canon);
+          makeSel.value = known ? canon : "";
+          updateOptions(modelSel, "All Models", known ? getModelsForMake(canon) : [], modelSorter);
           updateOptions(engineSel, "All Engines", []);
-          const known = Boolean(make) && [...makeSel.options].some(o => o.value === make);
-          makeSel.value = known ? make : "";
-          if (!known) { crossReference = true; toggle.setAttribute("aria-pressed", "true"); }
           updateFilters();
           applySearch();
           results.scrollIntoView({block: "start"});
@@ -3870,7 +3906,7 @@
         const j = await res.json();
         const r = (j.Results || [])[0] || {};
         vinOut.replaceChildren();
-        if (!r.Make) { vinOut.append(el("p", "muted", "No vehicle data found for this VIN. NHTSA covers mostly North American vehicles.")); return; }
+        if (!r.Make) { vinOut.append(el("p", "muted", "No vehicle data found for this VIN. Data covers mostly North American vehicles.")); return; }
         const box = el("div", "garage-card");
         const table = el("table", "part-table");
         const tb = table.createTBody();
@@ -3894,7 +3930,7 @@
             box.append(btn);
           }
         }
-        box.append(el("p", "fluid-meta", "Decoded by the NHTSA vPIC API (US government, free). Data covers mostly North American vehicles. Check the VIN plate on your car."));
+        box.append(el("p", "fluid-meta", "Data covers mostly North American vehicles. Check the VIN plate on your car."));
         vinOut.append(box);
       } catch (err) {
         vinOut.replaceChildren(el("p", "muted", "VIN decode failed: " + (err && err.message ? err.message : String(err))));
