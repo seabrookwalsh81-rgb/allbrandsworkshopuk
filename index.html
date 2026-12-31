@@ -763,8 +763,8 @@
         return short.length >= 4 && long.includes(short);
       });
       if (rows.length <= 1) return rows;
-      const engText = normalizeText(guide.engine);
-      const disp = (engText.match(/\b(\d[.,]\d)\b/) || [])[1]?.replace(",", ".");
+      const engText = normalizeText([guide.engine, guide.fuel].filter(Boolean).join(" "));
+      const disp = (engText.match(/\b(\d[.,]\d)(?:l)?\b/) || [])[1]?.replace(",", ".");
       if (disp) {
         const byDisp = rows.filter(r => String(r.engine || "").includes(disp));
         if (byDisp.length) rows = byDisp;
@@ -1606,6 +1606,46 @@
       box.append(scroll);
       box.append(el("p", "charm-note", `Schedule: ${data.source || "daimik/Car-Log + Vehicle Databases ServiceItem schema"}. General UK guide for all models; check your service book for model-specific intervals.`));
     }
+    function serviceRowMatchesYear(row, year) {
+      const y = Number(year);
+      if (!Number.isFinite(y)) return true;
+      const from = Number(row.yearFrom), to = Number(row.yearTo);
+      if (Number.isFinite(from) && from && y < from) return false;
+      if (Number.isFinite(to) && to && y > to) return false;
+      return true;
+    }
+    function filterRowsForSelectedEngine(rows, engine) {
+      if (!engine || !rows.length) return rows;
+      const eng = normalizeText(engine);
+      const disp = (eng.match(/\b(\d\.\d)(?:l)?\b/) || [])[1] || "";
+      const wantsESky = /\be skyactiv\b/.test(eng);
+      const wantsDiesel = /\bdiesel\b/.test(eng);
+      const matched = rows.filter(row => {
+        if (!row.engine) return true;
+        const re = normalizeText(row.engine);
+        if (!wantsDiesel && /\b(diesel|skyactiv d|dv5|dv6|tdi|dci|cdti|hdi|tdci|d4d)\b/.test(re)) return false;
+        if (disp && re.includes(disp)) return true;
+        if (wantsESky && /\be skyactiv\b/.test(re)) return true;
+        return false;
+      });
+      return matched.some(row => row.engine) ? matched : rows;
+    }
+    function appendServiceSource(li, row) {
+      const meta = el("div", "fluid-meta");
+      if (row.note) meta.append(row.note);
+      if (row.source) {
+        if (meta.childNodes.length) meta.append(" ");
+        meta.append("Source: ");
+        if (/^https?:\/\//i.test(String(row.sourceUrl || ""))) {
+          const a = el("a", "", row.source); a.href = row.sourceUrl; a.target = "_blank"; a.rel = "noopener";
+          meta.append(a);
+        } else {
+          meta.append(row.source);
+        }
+        if (row.checked) meta.append(" (checked " + row.checked + ")");
+      }
+      if (meta.childNodes.length) li.append(meta);
+    }
     function fillVehicleSpecs(panel, ctx, signal) {
       panel.append(el("h3", "vd-h", "Specifications"));
       if (ctx.spec || ctx.modelObj) {
@@ -1613,6 +1653,53 @@
         if (ctx.engine && !ctx.spec) panel.append(el("p", "muted", "No exact spec row for this engine label; showing model-level data."));
       } else {
         panel.append(el("p", "muted", "No specification data is stored for this model in vehicles.js yet."));
+      }
+      const serviceGuide = {brand: ctx.make, model: ctx.vehicleModelName || ctx.model, engine: ctx.engine, fuel: ctx.spec?.[4] || "", year: ctx.year};
+      const yearOk = row => serviceRowMatchesYear(row, ctx.year);
+      const oilRows = oilRowsFor(serviceGuide).filter(yearOk);
+      const coolantRows = filterRowsForSelectedEngine(coolantRowsFor(serviceGuide).filter(yearOk), ctx.engine);
+      const torqueRows = filterRowsForSelectedEngine(torqueRowsFor(serviceGuide).filter(yearOk), ctx.engine);
+      if (oilRows.length || coolantRows.length || torqueRows.length) {
+        const svcBox = el("div", "fluid-block");
+        svcBox.append(el("h3", "vd-h", "Oil, Coolant & Torque Data"), el("p", "fluid-meta", "Official manufacturer data for this model. Check the engine code and model year before use."));
+        const addGroup = (title, rows, textFn) => {
+          if (!rows.length) return;
+          const group = el("div", "fluid-block");
+          group.append(el("h4", "", title));
+          const ul = el("ul", "fluid-items");
+          const seen = new Set();
+          for (const row of rows) {
+            const main = textFn(row);
+            if (!main || seen.has(main)) continue;
+            seen.add(main);
+            const li = el("li", "", main);
+            appendServiceSource(li, row);
+            ul.append(li);
+          }
+          group.append(ul);
+          svcBox.append(group);
+        };
+        addGroup("Engine Oil", oilRows, row => {
+          const years = [row.yearFrom, row.yearTo].filter(Boolean).join("\u2013");
+          const bits = [];
+          if (row.capacityL) bits.push(row.capacityL + " L" + (row.capacityNote ? " (" + row.capacityNote + ")" : ""));
+          if (row.viscosity) bits.push(row.viscosity);
+          if (row.grade) bits.push(row.grade);
+          if (row.interval) bits.push(row.interval);
+          return [row.engine || "Engine", years].filter(Boolean).join(" \u00b7 ") + (bits.length ? " \u2014 " + bits.join(" \u00b7 ") : "");
+        });
+        addGroup("Coolant", coolantRows, row => {
+          const circuit = row.circuit && !/^coolant( \(.*\))?$/i.test(row.circuit) ? row.circuit : "Coolant";
+          const bits = [];
+          if (row.spec) bits.push(row.spec);
+          if (row.capacityL) bits.push(row.capacityL + " L");
+          return [row.engine, circuit].filter(Boolean).join(" \u00b7 ") + (bits.length ? " \u2014 " + bits.join(" \u00b7 ") : "");
+        });
+        addGroup("Torque Settings", torqueRows, row => {
+          const head = [row.engine, row.component].filter(Boolean).join(" \u00b7 ") || "Torque";
+          return head + " \u2014 " + torqueValueText(row);
+        });
+        panel.append(svcBox);
       }
       const genBox = el("div", "fluid-block");
       genBox.append(el("h4", "", "Chassis Generations"), el("p", "muted", "Loading generations…"));
