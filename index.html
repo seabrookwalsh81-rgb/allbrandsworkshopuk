@@ -1748,11 +1748,41 @@
         if (!signal?.aborted) schedBox.replaceChildren(el("h4", "", "Service Schedule (UK Miles)"), el("p", "muted", "Service schedule data is not available right now."));
       });
     }
+    // Guide rows sometimes carry chassis codes, years or old model names in the
+    // model field (e.g. "BENZ A 160d 608 915 2019", "Cooper S 16V W11B16A 2004").
+    // These keys pull out the family name so the guide still finds its vehicle.
+    function guideModelKeys(g) {
+      const out = new Set();
+      const brand = String(g.brand || "").trim();
+      const add = s => { const k = atNorm(s); if (k) out.add(k); };
+      let m = String(g.model || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+      const toks = m.split(" ").filter(Boolean);
+      add(m);
+      if (toks[0]) add(toks[0]);
+      if (toks.length > 1) add(toks[0] + toks[1]);
+      m = m.replace(/^(mercedes benz|benz|mercedes)\s+/, "");
+      const mb = m.match(/^([a-z])\s*(class|klasse)\b/) || m.match(/^([a-z])\s+\d/);
+      if (mb) add(mb[1] + "class");
+      if (/^mini$/i.test(brand) && /^(cooper|one|jcw)\b/.test(m)) add("hatch");
+      if (/^mazda$/i.test(brand)) add(m.replace(/^mazda\s*(?=\d)/, ""));
+      if (/^bmw$/i.test(brand)) { const b = m.match(/^([1-8])\s+\d/); if (b) add(b[1] + "series"); }
+      if (/^mg$/i.test(brand)) add(m.replace(/^mg\s*(?=\d)/, ""));
+      return out;
+    }
     function vehicleCatalogGuides(ctx) {
+      const mkNorm = atNorm(ctx.make), vm = atNorm(ctx.model);
+      if (!mkNorm || !vm) return [];
+      const mkn = atNorm(displayMake({brand: ctx.make, model: ctx.model}));
+      const vmAlts = [vm];
+      if (mkn && vm.startsWith(mkn) && vm.length > mkn.length + 1) vmAlts.push(vm.slice(mkn.length));
       return (catalog || []).filter(g => {
-        if (atNorm(g.brand) !== atNorm(ctx.make)) return false;
-        const gm = atNorm(g.model), vm = atNorm(ctx.model);
-        return gm === vm || (Math.min(gm.length, vm.length) >= 3 && (gm.startsWith(vm) || vm.startsWith(gm)));
+        if (atNorm(displayMake(g)) !== mkNorm) return false;
+        for (const gm of guideModelKeys(g)) {
+          for (const v of vmAlts) {
+            if (gm === v || (Math.min(gm.length, v.length) >= 3 && (gm.startsWith(v) || v.startsWith(gm)))) return true;
+          }
+        }
+        return false;
       });
     }
     function oemDiagramMatchesVehicle(r, make, model) {
