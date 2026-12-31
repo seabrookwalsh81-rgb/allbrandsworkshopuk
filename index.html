@@ -319,7 +319,16 @@
     .footer-beta-text { font-size: .75rem; color: #94a3b8; max-width: 34rem; margin: .2rem 0 0; }
     .footer-mail { display: inline-flex; align-items: center; gap: .4rem; padding: .55rem .8rem; border-radius: .75rem; background: #1e293b; border: 1px solid #334155; color: #fde047; font-size: .75rem; font-weight: 600; }
     @media (max-width: 40rem) { .topnav { gap: .55rem; font-size: .78rem; } .topbar-row { height: auto; padding-top: .6rem; padding-bottom: .6rem; } .hero { margin-top: 1.2rem; } }
+    .garage-card { border: 1px solid #1e293b; border-radius: .8rem; padding: .85rem; margin: .8rem 0; }
+    .garage-canvas { width: 100%; height: 320px; display: block; border-radius: .6rem; background: #f1f5f9; cursor: grab; touch-action: none; }
+    .garage-job { border-top: 1px solid #1e293b; padding: .45rem 0; }
+    .garage-job summary { cursor: pointer; font-weight: 600; }
+    .garage-steps li { margin: .35rem 0; }
+    .garage-spec { font-size: .85rem; color: #93c5fd; }
+    .garage-warn { font-size: .85rem; color: #fbbf24; }
+    .garage-parts { font-size: .82rem; color: #94a3b8; margin: .25rem 0; }
   </style>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
 </head>
 <body>
   <header class="topbar">
@@ -2049,6 +2058,97 @@
         }
       })();
     }
+    // 3D repair guides and step-by-step jobs from the Garage dataset (CC BY-SA 4.0).
+    function garageRepairBlock(ctx, signal) {
+      const box = el("div");
+      loadJsonOnce("garage-repair.json").then(cars => {
+        if (signal?.aborted) return;
+        const make = vehicleName(findCatalogMake(ctx.make) || ctx.make);
+        const model = normModelName(ctx.vehicleModelName || ctx.model);
+        const modelAlts = [model];
+        if (make && model.startsWith(make) && model.length > make.length + 1) modelAlts.push(model.slice(make.length));
+        const hits = (Array.isArray(cars) ? cars : []).filter(c => {
+          const cmake = vehicleName(c.make);
+          if (!(cmake === make || (cmake.length >= 3 && (make.startsWith(cmake) || cmake.startsWith(make))))) return false;
+          const cm = normModelName(c.model);
+          return Boolean(cm) && modelAlts.some(vm => vm && (cm === vm ||
+            (Math.min(cm.length, vm.length) >= 2 && (cm.startsWith(vm) || vm.startsWith(cm)))));
+        });
+        if (!hits.length) return;
+        box.append(el("h3", "vd-h", "3D Repair Guides & Step-by-Step Jobs"));
+        box.append(el("p", "fluid-meta", "3D models and repair jobs from Garage by iprotsiuk and contributors (github.com/iprotsiuk/garage, CC BY-SA 4.0), changed for this site. Drag a model to turn it. Check torque values against the manual for your own car."));
+        for (const car of hits) {
+          const card = el("div", "garage-card");
+          card.append(el("h4", "", car.name || (car.make + " " + car.model)));
+          const modelFiles = Array.isArray(car.modelFiles) ? car.modelFiles : [];
+          if (modelFiles.length) {
+            const preferred = ["body", "exterior", "base", "underbody", "cab_trim"].filter(n => modelFiles.includes(n));
+            const ordered = [...preferred, ...modelFiles.filter(n => !preferred.includes(n))];
+            const sel = el("select");
+            sel.setAttribute("aria-label", "3D model layer");
+            for (const n of ordered) sel.append(new Option(n.replace(/_/g, " "), n));
+            const stage = el("canvas", "garage-canvas");
+            const note = el("p", "fluid-meta", "");
+            const mount = () => {
+              const url = U + "/storage/v1/object/public/vehicle-models/garage/" + car.id + "/" + sel.value + ".glb";
+              if (typeof window.abbView3D !== "function") { note.textContent = "3D viewer is still loading."; return; }
+              try {
+                if (stage._abbView) stage._abbView.destroy();
+                window.abbView3D(stage, url, note);
+              } catch { note.textContent = "Could not load the 3D model."; }
+            };
+            sel.addEventListener("change", mount);
+            const bar = el("div", "row");
+            bar.append(el("strong", "", "3D model"), sel);
+            card.append(bar, stage, note);
+            const tryMount = (tries) => {
+              if (typeof window.abbView3D === "function") mount();
+              else if (tries > 0) setTimeout(() => tryMount(tries - 1), 400);
+              else note.textContent = "3D viewer could not start.";
+            };
+            tryMount(25);
+          } else {
+            card.append(el("p", "muted", "No 3D model is ready for this car yet."));
+          }
+          const jobs = Array.isArray(car.jobs) ? car.jobs : [];
+          if (!jobs.length) {
+            card.append(el("p", "muted", "The 3D model is here. Step-by-step jobs for this car are not in the dataset yet."));
+          } else {
+            card.append(el("p", "fluid-meta", `${jobs.length} step-by-step job(s) for this car.`));
+            for (const job of jobs) {
+              const det = el("details", "garage-job");
+              const meta = [job.area, (job.parts || []).join(", ")].filter(Boolean).join(" · ");
+              det.append(el("summary", "", job.name + (meta ? " · " + meta : "")));
+              if (job.parts && job.parts.length) det.append(el("p", "garage-parts", "Parts: " + [...new Set(job.parts)].join(", ")));
+              if (job.tools && job.tools.length) det.append(el("p", "garage-parts", "Tools: " + job.tools.join(", ")));
+              for (const proc of (job.procedures || [])) {
+                if (proc.name) det.append(el("h5", "", proc.name));
+                if (proc.safety && proc.safety.length) {
+                  const ul = el("ul", "garage-safety");
+                  proc.safety.forEach(s => ul.append(el("li", "", s)));
+                  det.append(ul);
+                }
+                const ol = el("ol", "garage-steps");
+                for (const st of (proc.steps || [])) {
+                  const li = el("li");
+                  if (st.do) li.append(el("div", "", st.do));
+                  if (st.part) li.append(el("div", "fluid-meta", "Part: " + st.part));
+                  if (st.tools && st.tools.length) li.append(el("div", "fluid-meta", "Tools: " + st.tools.join(", ")));
+                  if (st.specs && st.specs.length) for (const sp of st.specs) li.append(el("div", "garage-spec", Array.isArray(sp) ? sp.join(": ") : String(sp)));
+                  if (st.stuck && st.stuck.length) for (const s of st.stuck) li.append(el("div", "garage-warn", "Caution: " + s));
+                  if (st.note) li.append(el("div", "fluid-meta", st.note));
+                  ol.append(li);
+                }
+                if (ol.childElementCount) det.append(ol);
+              }
+              card.append(det);
+            }
+          }
+          box.append(card);
+        }
+      }).catch(() => {});
+      return box;
+    }
     function fillVehicleRepairTab(panel, ctx, signal) {
       panel.append(el("h3", "vd-h", "Repair Guides"));
       const guideBox = el("div");
@@ -2076,6 +2176,7 @@
         guideBox.append(el("p", "muted", "Loading guides…"));
         catalogReady.then(renderGuides);
       }
+      panel.append(garageRepairBlock(ctx, signal));
       panel.append(oemDiagramBlock(ctx, signal));
       panel.append(el("h3", "vd-h", "Service Manual & Wiring Diagrams"));
       const pseudo = {brand: ctx.make, model: ctx.match.model || ctx.model, engine: ctx.engine, year: ctx.year, title: "", steps: []};
@@ -3753,6 +3854,77 @@ if (typeof module !== 'undefined' && module.exports) {
   };
 }
 
+  </script>
+  <script type="module">
+    import * as THREE from "three";
+    import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+    window.abbView3D = function (canvas, url, noteEl) {
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0xf1f5f9);
+      scene.add(new THREE.HemisphereLight(0xffffff, 0x64748b, 2.4));
+      const key = new THREE.DirectionalLight(0xffffff, 1.8); key.position.set(6, 10, 8); scene.add(key);
+      const fill = new THREE.DirectionalLight(0xffffff, 0.9); fill.position.set(-6, 4, -6); scene.add(fill);
+      const camera = new THREE.PerspectiveCamera(38, 16 / 9, 0.05, 5000);
+      const target = new THREE.Vector3();
+      let theta = 0.7, phi = 1.05, radius = 10, raf = 0, alive = true, drag = false, lx = 0, ly = 0;
+      function fit() {
+        const w = canvas.clientWidth || 640, h = canvas.clientHeight || 320;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h; camera.updateProjectionMatrix();
+      }
+      function place() {
+        camera.position.set(
+          target.x + radius * Math.sin(phi) * Math.sin(theta),
+          target.y + radius * Math.cos(phi),
+          target.z + radius * Math.sin(phi) * Math.cos(theta)
+        );
+        camera.lookAt(target);
+      }
+      function spin() { if (!alive) return; raf = requestAnimationFrame(spin); renderer.render(scene, camera); }
+      canvas.addEventListener("pointerdown", e => { drag = true; lx = e.clientX; ly = e.clientY; canvas.setPointerCapture(e.pointerId); });
+      canvas.addEventListener("pointermove", e => {
+        if (!drag) return;
+        theta -= (e.clientX - lx) * 0.01;
+        phi = Math.max(0.15, Math.min(Math.PI - 0.15, phi - (e.clientY - ly) * 0.01));
+        lx = e.clientX; ly = e.clientY; place();
+      });
+      const end = () => { drag = false; };
+      canvas.addEventListener("pointerup", end); canvas.addEventListener("pointercancel", end);
+      canvas.addEventListener("wheel", e => {
+        e.preventDefault();
+        radius = Math.max(0.5, Math.min(radius * (1 + Math.sign(e.deltaY) * 0.1), 5000));
+        place();
+      }, { passive: false });
+      const ro = new ResizeObserver(fit); ro.observe(canvas);
+      fit(); place(); spin();
+      if (noteEl) noteEl.textContent = "Loading 3D model…";
+      new GLTFLoader().load(url, gltf => {
+        if (!alive) return;
+        scene.add(gltf.scene);
+        const box = new THREE.Box3().setFromObject(gltf.scene);
+        const c = box.getCenter(new THREE.Vector3());
+        const size = box.getSize(new THREE.Vector3());
+        target.copy(c);
+        radius = Math.max(size.x, size.y, size.z) * 1.35 || 5;
+        place();
+        if (noteEl) noteEl.textContent = "Drag to turn the model. Scroll to zoom.";
+      }, undefined, () => { if (noteEl) noteEl.textContent = "Could not load this 3D model."; });
+      canvas._abbView = {
+        destroy() {
+          alive = false; cancelAnimationFrame(raf); ro.disconnect();
+          scene.traverse(o => {
+            if (o.geometry) o.geometry.dispose();
+            if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => {
+              for (const k in m) { const v = m[k]; if (v && v.isTexture) v.dispose(); }
+              m.dispose();
+            });
+          });
+          renderer.dispose();
+        }
+      };
+    };
   </script>
 </body>
 </html>
