@@ -134,6 +134,38 @@
     .charm-html table { border-collapse: collapse; width: 100%; }
     .charm-html td, .charm-html th { border: 1px solid #334155; padding: .3rem .4rem; vertical-align: top; }
     .charm-note { color: #b1bed0; font-size: .78rem; margin-top: .6rem; }
+    .vd-tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin: .75rem 0; border-bottom: 1px solid #334155; padding-bottom: .55rem; }
+    .vd-tab { background: #1e293b; border: 1px solid #334155; color: #cbd5e1; border-radius: .5rem; padding: .5rem .75rem; font-size: .84rem; font-weight: 600; cursor: pointer; }
+    .vd-tab:hover { border-color: #fbbf24; color: #f1f5f9; }
+    .vd-tab.active { background: #422d16; border-color: #fbbf24; color: #fbbf24; }
+    .vd-panel { padding-top: .25rem; }
+    .vd-h { color: #fbbf24; font-size: .95rem; margin: .85rem 0 .4rem; }
+    .vd-tools { display: flex; flex-wrap: wrap; gap: .45rem; margin: .5rem 0 .65rem; }
+    .vd-tools input[type="search"] { flex: 1; min-width: 12rem; }
+    .vd-link { display: inline-block; margin: .1rem 0 .65rem; color: #fbbf24; font-size: .85rem; }
+    .part-pills { display: flex; flex-wrap: wrap; gap: .35rem; margin: .35rem 0 .65rem; }
+    .part-pill { background: #1e293b; border: 1px solid #334155; border-radius: 999px; color: #cbd5e1; padding: .28rem .6rem; font-size: .78rem; cursor: pointer; }
+    .part-pill.active { background: #422d16; border-color: #fbbf24; color: #fbbf24; }
+    .part-group { margin-top: .7rem; }
+    .part-group h4 { margin: 0 0 .35rem; color: #6ee7b7; font-size: .88rem; }
+    .part-list { display: flex; flex-wrap: wrap; gap: .3rem; }
+    .part-chip { background: #1e293b; border: 1px solid #334155; border-radius: .4rem; padding: .22rem .45rem; font-size: .78rem; color: #e2e8f0; }
+    .part-cat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .5rem; }
+    .part-cat { text-align: left; background: #0f172a; border: 1px solid #334155; border-radius: .55rem; padding: .6rem .7rem; color: #f1f5f9; cursor: pointer; }
+    .part-cat:hover { border-color: #fbbf24; background: #131f35; }
+    .part-cat strong { color: #fbbf24; }
+    .part-cat .fluid-meta { display: block; margin-top: .15rem; }
+    .gen-list { list-style: none; padding: 0; margin: .3rem 0; display: grid; gap: .25rem; font-size: .875rem; }
+    .gen-list li { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+    .obd-list { display: grid; gap: .35rem; }
+    .obd-item { border: 1px solid #334155; border-radius: .5rem; overflow: hidden; background: #0b1629; }
+    .obd-row { width: 100%; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; text-align: left; background: transparent; border: 0; color: #f1f5f9; padding: .5rem .6rem; cursor: pointer; }
+    .obd-row:hover { background: #131f35; }
+    .obd-code { font-weight: 700; color: #fbbf24; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .82rem; min-width: 3.6rem; }
+    .obd-title { flex: 1; min-width: 10rem; font-size: .86rem; }
+    .obd-detail { padding: .55rem .7rem .7rem; border-top: 1px solid #334155; font-size: .86rem; }
+    .obd-detail h4 { margin: .55rem 0 .25rem; color: #6ee7b7; font-size: .85rem; }
+    .obd-detail p { margin: .25rem 0; }
     .diagram { display: block; padding: 0; border: 1px solid #475569; border-radius: .5rem; margin-top: .5rem; overflow: hidden; background: #020617; }
     .diagram img { display: block; max-width: 100%; max-height: 18rem; }
     dialog { padding: .65rem; max-width: 95vw; max-height: 92vh; border: 1px solid #475569; border-radius: .75rem; background: #0f172a; color: #f1f5f9; }
@@ -998,18 +1030,90 @@
     }
 
     // --- charm.li repair guide + wiring diagram cache (edge function) ---
+    function atNorm(value) {
+      return normalizeText(String(value ?? "")).replace(/[^a-z0-9]/g, "");
+    }
     function charmVehicleQuery(guide, match) {
       const make = displayMake(guide) || String(guide.brand || "").trim();
       let model = String((match && match.model) || guide.model || "").trim();
       model = model.replace(/\([^)]*\)/g, " ").replace(/\b(19|20)\d{2}\b/g, " ").replace(/\s+/g, " ").trim();
       if (!model) model = String(guide.model || "").trim();
-      let year = "";
-      const text = [guide.model, guide.title].join(" ");
-      const ym = text.match(/\b(19[89]\d|20[0-3]\d)\b/);
-      if (ym) year = ym[1];
+      let year = guide.year ? String(guide.year) : "";
+      if (!year) {
+        const text = [guide.model, guide.title].join(" ");
+        const ym = text.match(/\b(19[89]\d|20[0-3]\d)\b/);
+        if (ym) year = ym[1];
+      }
       if (!year && match && match.spec) year = String(match.spec[1] || match.spec[2] || "");
       if (!year && match && match.modelObj) year = String(match.modelObj.ys || match.modelObj.ye || "");
       return {make, model, year};
+    }
+    // Direct AutoTools API fallback (used when the charm-guide edge function is not deployed yet).
+    // The AutoTools public API sends Access-Control-Allow-Origin: * so the browser can call it.
+    const AUTOTOOLS_BASE = "https://autotools.brightcoding.dev";
+    const AT_BRAND_ALIASES = {vw: "Volkswagen", mercedesbenz: "Mercedes-Benz", mercedes: "Mercedes-Benz", vauxhall: "Opel", opel: "Opel"};
+    function atTokens(value) { return normalizeText(String(value ?? "")).split(/\s+/).filter(t => t.length >= 2); }
+    function atRowMatches(model, rowModel) {
+      const req = atTokens(model), row = atTokens(rowModel || "");
+      return req.some(t => row.includes(t)) || row.some(t => req.includes(t));
+    }
+    async function atGetJson(url) {
+      try { const res = await fetch(url, {headers: {Accept: "application/json"}}); if (!res.ok) return null; return await res.json(); } catch { return null; }
+    }
+    async function autoToolsPayload(q) {
+      const make = q.make, model = q.model, year = Number(q.year) || 0;
+      const brand = AT_BRAND_ALIASES[atNorm(make)] || make;
+      const brandKey = atNorm(brand);
+      const oil = [], torque = [], partsRes = [];
+      let vehicle = null;
+      const oilRaw = await atGetJson(`${AUTOTOOLS_BASE}/api/oil-specs?brand=${encodeURIComponent(brand)}`);
+      if (Array.isArray(oilRaw)) {
+        const brandRows = oilRaw.filter(r => atNorm(r && r.brand) === brandKey);
+        const matched = brandRows.filter(r => atRowMatches(model, r && r.model));
+        for (const r of (matched.length ? matched : brandRows.slice(0, 6))) {
+          oil.push({engine: r.engine || "", model: r.model || "", oilCapacityL: r.oil_qty_l ?? null, viscosity: r.viscosity ?? null, oilFilter: r.oil_filter ?? null, intervalKm: r.interval_km ?? null, note: r.note ?? null, modelMatch: matched.length > 0});
+        }
+      }
+      const torqueRaw = await atGetJson(`${AUTOTOOLS_BASE}/api/torque-specs?brand=${encodeURIComponent(brand)}`);
+      const specs = Array.isArray(torqueRaw && torqueRaw.specs) ? torqueRaw.specs : [];
+      if (specs.length) {
+        const matched = specs.filter(r => atRowMatches(model, r && r.model));
+        for (const r of (matched.length ? matched : specs.filter(r => atNorm(r && r.brand) === brandKey)).slice(0, 16)) {
+          torque.push({component: r.component_label || r.component || "", model: r.model || "", engine: r.engine ?? null, torqueNm: r.torque_nm ?? null, torqueLbFt: r.torque_lbft ?? null, note: r.note ?? null, modelMatch: matched.length > 0});
+        }
+      }
+      let candidates = [];
+      for (const query of [`${make} ${model}`, `${make} ${model} ${year}`]) {
+        const s = await atGetJson(`${AUTOTOOLS_BASE}/api/vehicles/search?q=${encodeURIComponent(query)}&per_page=8`);
+        const found = Array.isArray(s && s.data) ? s.data : [];
+        if (found.length) { candidates = found; break; }
+      }
+      if (candidates.length) {
+        const wanted = atNorm(make);
+        let best = candidates.find(c => atNorm(c.make) === wanted && atRowMatches(model, c.model)) || candidates.find(c => atRowMatches(model, c.model)) || candidates[0];
+        const same = candidates.filter(c => atNorm(c.make) === atNorm(best.make) && atNorm(c.model) === atNorm(best.model));
+        same.sort((a, b) => Math.abs(Number(a.year || year) - year) - Math.abs(Number(b.year || year) - year));
+        best = same[0] || best;
+        const apiUrl = String(best.api_url || "").replace(/\/+$/, "");
+        vehicle = {id: apiUrl ? apiUrl.split("/").pop() : null, make: best.make, model: best.model, year: best.year, trim: best.trim, engine: best.engine, fuelType: best.fuel_type, apiUrl: apiUrl || null};
+        if (/^https:\/\/autotools\.brightcoding\.dev\/api\/vehicles\/\d+$/.test(apiUrl)) {
+          const partsRaw = await atGetJson(`${apiUrl}/parts`);
+          const items = partsRaw && partsRaw.data && partsRaw.data.items && partsRaw.data.items.items;
+          if (Array.isArray(items)) {
+            for (const it of items.slice(0, 20)) partsRes.push({category: it.category_label || it.category || "", name: it.name || "", partNumber: it.part_number ?? null, notes: it.notes ?? null, source: it.source ?? null});
+          }
+          if (!oil.some(r => r.modelMatch)) {
+            const oilV = await atGetJson(`${apiUrl}/oil`);
+            const vOils = oilV && oilV.data && oilV.data.items && oilV.data.items.oils;
+            if (Array.isArray(vOils)) {
+              for (const o of vOils.slice(0, 3)) {
+                oil.push({engine: best.engine || "", model: `${best.make || ""} ${best.model || ""} ${best.year || ""}`.trim(), oilCapacityL: o.capacity_l ?? o.capacity_with_filter_l ?? o.capacity_dry_l ?? null, viscosity: o.viscosity ?? null, oilFilter: null, intervalKm: o.interval_km ?? o.interval ?? null, note: [o.manufacturer_spec, o.capacity_note].filter(Boolean).join(" · ") || null, modelMatch: true, source: "vehicle"});
+              }
+            }
+          }
+        }
+      }
+      return {oil, torque, parts: partsRes, vehicle};
     }
     function sanitizeCharmHtml(html) {
       const doc = new DOMParser().parseFromString("<div id='charm-root'>" + String(html || "") + "</div>", "text/html");
@@ -1129,17 +1233,496 @@
         try {
           const params = new URLSearchParams({make: q.make, model: q.model, year: q.year});
           if (key) params.set("path", key);
-          const res = await fetch(`${U}/functions/v1/charm-guide?` + params.toString(), {headers: {"apikey": K, "Authorization": "Bearer " + K}});
-          const data = await res.json().catch(() => ({}));
-          if (!res.ok || data.ok === false) throw new Error(data.message || data.error || `HTTP ${res.status}`);
-          cache.set(key, data);
-          render(data, key);
-        } catch (err) {
+          let data = null, httpStatus = 0;
+          try {
+            const res = await fetch(`${U}/functions/v1/charm-guide?` + params.toString(), {headers: {"apikey": K, "Authorization": "Bearer " + K}});
+            httpStatus = res.status;
+            data = await res.json().catch(() => ({}));
+          } catch { data = null; }
+          if (httpStatus === 404 && data && data.error === "page_not_found") {
+            status.textContent = "That manual page is not on charm.li.";
+            nav.replaceChildren(); sectionsBox.replaceChildren(); view.replaceChildren();
+            return;
+          }
+          if (data && data.ok && data.available !== false) {
+            cache.set(key, data);
+            render(data, key);
+            return;
+          }
+          if (data && data.ok === false && data.error === "page_not_found") {
+            status.textContent = "That manual page is not on charm.li.";
+            nav.replaceChildren(); sectionsBox.replaceChildren(); view.replaceChildren();
+            return;
+          }
+          if (data && data.ok && data.available === false) {
+            cache.set(key, data);
+            render(data, key);
+            return;
+          }
+          // charm.li cache is not available yet (function not deployed or upstream error): use AutoTools directly.
+          if (!key) {
+            status.textContent = "Loading oil capacities, torque specs and part numbers from AutoTools\u2026";
+            const payload = await autoToolsPayload(q);
+            if (payload && (payload.oil.length || payload.torque.length || payload.parts.length)) {
+              const fb = {
+                available: false, fallback: true,
+                message: "The charm.li manual cache is not available right now. Showing oil capacities, torque specs and consumable part numbers from the free AutoTools API instead.",
+                data: payload,
+              };
+              cache.set(key, fb);
+              render(fb, key);
+              return;
+            }
+          }
+          status.textContent = "Online service manual is not available right now." + (data && (data.message || data.error) ? " " + (data.message || data.error) : "");
           nav.replaceChildren(); sectionsBox.replaceChildren(); view.replaceChildren();
-          status.textContent = "Online service manual is not available right now. " + (err && err.message ? err.message : "");
         } finally { busy = false; }
       }
       return {body, ensureLoaded() { if (!started) { started = true; load(""); } }};
+    }
+
+    // --- Vehicle Detail page: specs, service schedule, parts, guides, fault codes ---
+    const DATA_BASE = "data/";
+    const jsonCache = new Map();
+    function loadJsonOnce(rel) {
+      if (!jsonCache.has(rel)) {
+        const p = fetch(DATA_BASE + rel).then(r => {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        });
+        jsonCache.set(rel, p);
+        p.catch(() => jsonCache.delete(rel));
+      }
+      return jsonCache.get(rel);
+    }
+    function vehicleHash(make, model, engine, year, tab) {
+      const p = new URLSearchParams();
+      p.set("make", make || "");
+      if (model) p.set("model", model);
+      if (engine) p.set("engine", engine);
+      if (year) p.set("year", String(year));
+      if (tab) p.set("tab", tab);
+      return "#vehicle&" + p.toString();
+    }
+    function fuelKind(spec, engine) {
+      const fuel = String(spec?.[4] || "").toLowerCase();
+      if (/electric|battery/.test(fuel)) return "ev";
+      if (/diesel/.test(fuel)) return "diesel";
+      if (/petrol|gasoline/.test(fuel)) return "petrol";
+      const eng = String(engine || "").toLowerCase();
+      if (/\b(diesel|tdi|tdci|dci|cdti|hdi|bluehdi|crdi|jtd|multijet|d4d|sdi|gtd)\b/.test(eng)) return "diesel";
+      return "petrol";
+    }
+    function specsTilesBlock(modelObj, spec) {
+      const grid = el("div", "specs-grid");
+      const addTile = (lbl, val, accent) => {
+        if (val === null || val === undefined || val === "") return;
+        const t = el("div", "spec-tile");
+        t.append(el("div", "lbl", lbl), el("div", "val" + (accent ? " accent" : ""), String(val)));
+        grid.append(t);
+      };
+      if (spec) {
+        addTile("Generation", spec[0], false);
+        addTile("Model Years", getYearLabel(modelObj), false);
+        addTile("Power", spec[6] ? `${spec[6]} hp` : null, true);
+        addTile("Torque", spec[7] ? `${spec[7]} Nm` : null, true);
+        addTile("0–100 km/h", spec[10] ? `${spec[10]} s` : null, false);
+        addTile("Top Speed", spec[11] ? `${spec[11]} km/h (${Math.round(spec[11] * 0.621371)} mph)` : null, false);
+        addTile("Displacement", spec[5] ? `${spec[5]} cc` : null, false);
+        addTile("Fuel", spec[4], false);
+        addTile("Transmission", spec[8], false);
+        addTile("Drivetrain", spec[9], false);
+        addTile("Combined Fuel", spec[12] ? `${spec[12]} L/100km (${(282.481453 / spec[12]).toFixed(1)} mpg UK)` : null, false);
+        addTile("Kerb Weight", spec[13] ? `${spec[13]} kg` : null, false);
+      } else {
+        addTile("Model Years", getYearLabel(modelObj), false);
+        addTile("Engine Variants", `${modelObj?.eng?.length || 0} in database`, true);
+      }
+      return grid;
+    }
+    function findModelGenerations(genData, make, model) {
+      const brand = genData?.brands?.[atNorm(make)];
+      if (!brand || !brand.models) return null;
+      const mk = atNorm(model);
+      let hitKey = brand.models[mk] ? mk : null;
+      if (!hitKey) {
+        hitKey = Object.keys(brand.models).find(k => k.length >= 3 && (mk.startsWith(k) || k.startsWith(mk))) || null;
+      }
+      if (!hitKey) return null;
+      const hit = brand.models[hitKey];
+      return {model: hit.name, gens: hit.gens || []};
+    }
+    function fillScheduleTable(box, data, kind) {
+      const items = (data.items || []).filter(it => {
+        const f = it.applies_fuel || "any";
+        if (f === "any") return true;
+        if (f === "ice") return kind !== "ev";
+        if (f === "ev") return kind === "ev";
+        if (f === "petrol") return kind === "petrol";
+        if (f === "diesel") return kind === "diesel";
+        return true;
+      }).sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
+      if (!items.length) { box.append(el("p", "muted", "No service schedule items for this fuel type.")); return; }
+      const scroll = el("div", "comparison-scroll");
+      const table = el("table", "part-table");
+      const thead = table.createTHead().insertRow();
+      for (const h of ["Service", "Mileage", "Time", "Fluid / Part", "Notes"]) { const th = el("th", "", h); th.scope = "col"; thead.append(th); }
+      const tb = table.createTBody();
+      for (const it of items) {
+        const row = tb.insertRow();
+        const tdS = el("td");
+        tdS.append(el("strong", "", it.name), el("div", "fluid-meta", it.description || ""));
+        row.append(tdS);
+        row.append(el("td", "torque", it.interval_miles ? Number(it.interval_miles).toLocaleString("en-GB") + " mi" : "Check at service"));
+        row.append(el("td", "", it.interval_months ? it.interval_months + " months" : "—"));
+        row.append(el("td", "fluid-meta", [it.fluid_spec, it.quantity].filter(Boolean).join(" · ") || "—"));
+        row.append(el("td", "fluid-meta", it.note || ""));
+      }
+      scroll.append(table);
+      box.append(scroll);
+      box.append(el("p", "charm-note", `Schedule: ${data.source || "daimik/Car-Log + Vehicle Databases ServiceItem schema"}. General UK guide for all models; check your service book for model-specific intervals.`));
+    }
+    function fillVehicleSpecs(panel, ctx, signal) {
+      panel.append(el("h3", "vd-h", "Specifications"));
+      if (ctx.spec || ctx.modelObj) {
+        panel.append(specsTilesBlock(ctx.modelObj, ctx.spec));
+        if (ctx.engine && !ctx.spec) panel.append(el("p", "muted", "No exact spec row for this engine label; showing model-level data."));
+      } else {
+        panel.append(el("p", "muted", "No specification data is stored for this model in vehicles.js yet."));
+      }
+      const genBox = el("div", "fluid-block");
+      genBox.append(el("h4", "", "Chassis Generations"), el("p", "muted", "Loading generations…"));
+      panel.append(genBox);
+      loadJsonOnce("generations.json").then(d => {
+        if (signal?.aborted) return;
+        genBox.replaceChildren(el("h4", "", "Chassis Generations"));
+        const res = findModelGenerations(d, ctx.make, ctx.model);
+        if (!res) { genBox.append(el("p", "muted", "No chassis generation data matches this model in the car-api dataset.")); return; }
+        const ul = el("ul", "gen-list");
+        for (const g of res.gens) {
+          const li = el("li");
+          const from = g[1] ?? "?", to = g[2] ?? "present";
+          const inYear = ctx.year && g[1] && Number(ctx.year) >= g[1] && (!g[2] || Number(ctx.year) <= g[2]);
+          li.append(el("strong", "", g[0]), el("span", "fluid-meta", ` · ${from}–${to}`));
+          if (inYear) li.append(el("span", "badge live", "matches selected year"));
+          ul.append(li);
+        }
+        genBox.append(ul, el("p", "charm-note", `Matched to car-api model “${res.model}”. Source: lifeofcapo/car-api car-brands.json.`));
+      }).catch(() => {
+        if (!signal?.aborted) genBox.replaceChildren(el("h4", "", "Chassis Generations"), el("p", "muted", "Generation data is not available right now."));
+      });
+      const schedBox = el("div", "fluid-block");
+      schedBox.append(el("h4", "", "Service Schedule (UK Miles)"), el("p", "muted", "Loading service schedule…"));
+      panel.append(schedBox);
+      loadJsonOnce("service-schedules.json").then(d => {
+        if (signal?.aborted) return;
+        const kind = fuelKind(ctx.spec, ctx.engine);
+        schedBox.replaceChildren(el("h4", "", "Service Schedule (UK Miles)"));
+        const label = kind === "ev" ? "Electric" : kind === "diesel" ? "Diesel" : "Petrol";
+        schedBox.append(el("p", "fluid-meta", `Service items for a ${label.toLowerCase()} vehicle. ${kind === "ev" ? "Engine oil, spark plugs and belts are hidden for EVs." : ""}`));
+        fillScheduleTable(schedBox, d, kind);
+      }).catch(() => {
+        if (!signal?.aborted) schedBox.replaceChildren(el("h4", "", "Service Schedule (UK Miles)"), el("p", "muted", "Service schedule data is not available right now."));
+      });
+    }
+    function fillPartsTab(panel, ctx, signal) {
+      const state = {cat: null, q: ""};
+      const intro = el("p", "muted", `Parts catalogue for ${ctx.make} ${ctx.model}. Standardised parts tree from lifeofcapo/car-api; check fitment for your vehicle by registration or VIN before you buy.`);
+      const searchRow = el("div", "vd-tools");
+      const input = el("input"); input.type = "search"; input.placeholder = "Search parts (e.g. brake pad, filter, shock absorber)…"; input.setAttribute("aria-label", "Search parts");
+      const clear = el("button", "action", "Clear"); clear.type = "button";
+      searchRow.append(input, clear); searchRow.hidden = true;
+      const pills = el("div", "part-pills"); pills.hidden = true;
+      const status = el("p", "muted", "Loading parts catalogue…");
+      const content = el("div");
+      panel.append(intro, searchRow, pills, status, content);
+      let data = null;
+      function renderParts() {
+        if (!data) return;
+        pills.replaceChildren();
+        const cats = data.categories || [];
+        const pill = (id, label) => {
+          const b = el("button", "part-pill" + ((state.cat === id ? true : false) ? " active" : ""), label);
+          b.type = "button";
+          b.addEventListener("click", () => { state.cat = id; state.q = ""; input.value = ""; renderParts(); });
+          return b;
+        };
+        pills.append(pill(null, `All (${Number(data.count || 0).toLocaleString("en-GB")})`));
+        for (const c of cats) pills.append(pill(c.id, `${c.name} (${c.count})`));
+        content.replaceChildren();
+        const q = state.q.toLowerCase();
+        if (q) {
+          const tokens = q.split(/\s+/).filter(Boolean);
+          const hits = [];
+          for (const c of cats) for (const s of c.subcategories) for (const p of s.parts) {
+            const name = p.name.toLowerCase();
+            if (tokens.every(t => name.includes(t))) hits.push({p, c, s});
+            if (hits.length >= 300) break;
+          }
+          content.append(el("p", "fluid-meta", `${hits.length}${hits.length >= 300 ? "+" : ""} part(s) matching “${state.q}”.`));
+          if (!hits.length) { content.append(el("p", "muted", "No parts match that search. Try a different word.")); return; }
+          const ul = el("ul", "fluid-items");
+          for (const h of hits.slice(0, 300)) ul.append(el("li", "", `${h.p.name} — ${h.c.name} / ${h.s.name}`));
+          content.append(ul);
+          return;
+        }
+        if (state.cat) {
+          const c = cats.find(x => x.id === state.cat);
+          if (!c) return;
+          for (const s of c.subcategories) {
+            const g = el("div", "part-group");
+            g.append(el("h4", "", `${s.name} (${s.parts.length})`));
+            const wrap = el("div", "part-list");
+            for (const p of s.parts) wrap.append(el("span", "part-chip", p.name));
+            g.append(wrap);
+            content.append(g);
+          }
+          return;
+        }
+        const grid = el("div", "part-cat-grid");
+        for (const c of cats) {
+          const b = el("button", "part-cat"); b.type = "button";
+          b.append(el("strong", "", `${c.name} (${c.count})`), el("span", "fluid-meta", c.subcategories.slice(0, 4).map(s => s.name).join(" · ") + (c.subcategories.length > 4 ? " · …" : "")));
+          b.addEventListener("click", () => { state.cat = c.id; state.q = ""; input.value = ""; renderParts(); });
+          grid.append(b);
+        }
+        content.append(grid);
+      }
+      input.addEventListener("input", () => { state.q = input.value.trim(); state.cat = state.q ? null : state.cat; renderParts(); });
+      clear.addEventListener("click", () => { input.value = ""; state.q = ""; state.cat = null; renderParts(); });
+      loadJsonOnce("parts-catalog.json").then(d => {
+        if (signal?.aborted) return;
+        data = d;
+        status.textContent = `${Number(d.count || 0).toLocaleString("en-GB")} parts in ${(d.categories || []).length} categories · source: ${d.source || "lifeofcapo/car-api"}`;
+        searchRow.hidden = false; pills.hidden = false;
+        renderParts();
+      }).catch(() => {
+        if (!signal?.aborted) status.textContent = "Could not load the parts catalogue right now.";
+      });
+    }
+    function fillVehicleRepairTab(panel, ctx, signal) {
+      panel.append(el("h3", "vd-h", "Repair Guides"));
+      const guides = (catalog || []).filter(g => {
+        if (atNorm(g.brand) !== atNorm(ctx.make)) return false;
+        const gm = atNorm(g.model), vm = atNorm(ctx.model);
+        return gm === vm || (Math.min(gm.length, vm.length) >= 3 && (gm.startsWith(vm) || vm.startsWith(gm)));
+      });
+      if (!catalog) {
+        panel.append(el("p", "muted", "Guides are still loading. Open this tab again in a moment."));
+      } else if (!guides.length) {
+        panel.append(el("p", "muted", `No uploaded guides for ${ctx.make} ${ctx.model} yet.`));
+      } else {
+        panel.append(el("p", "fluid-meta", `${guides.length} uploaded guide(s) for this vehicle.`));
+        const ul = el("ul", "fluid-items");
+        for (const g of guides.slice(0, 80)) {
+          const li = el("li");
+          li.append(guideLink(g, "", guideTitle(g)), el("span", "fluid-meta", " · " + [g.engine, g.category].filter(Boolean).join(" · ")));
+          ul.append(li);
+        }
+        panel.append(ul);
+        if (guides.length > 80) panel.append(el("p", "muted", `Showing 80 of ${guides.length}. Use the search filters on the main list to narrow it.`));
+      }
+      panel.append(el("h3", "vd-h", "Service Manual & Wiring Diagrams (charm.li)"));
+      const pseudo = {brand: ctx.make, model: ctx.match.model || ctx.model, engine: ctx.engine, year: ctx.year, title: "", steps: []};
+      const charm = charmManualBody(pseudo, {model: ctx.match.model || ctx.model, modelObj: ctx.modelObj, spec: ctx.spec});
+      panel.append(accordionSection("charm-vd", "Open service manual & wiring diagrams", "charm.li cache · AutoTools fallback", charm.body, true));
+      charm.ensureLoaded();
+    }
+    function fillFaultCodes(panel, ctx, signal) {
+      const info = el("p", "muted", "Loading fault codes…");
+      const searchRow = el("div", "vd-tools");
+      const input = el("input"); input.type = "search"; input.placeholder = "Search code or fault (e.g. P0420, EGR, misfire)"; input.setAttribute("aria-label", "Search fault codes");
+      const clear = el("button", "action", "Clear"); clear.type = "button";
+      searchRow.append(input, clear); searchRow.hidden = true;
+      const status = el("p", "fluid-meta", "");
+      const results = el("div");
+      const intro = el("p", "muted", `Common fault codes for ${ctx.make} ${ctx.model}${ctx.engine ? " · " + ctx.engine : ""}. Search a code or a symptom. Generic OBD-II codes fit all EOBD cars; manufacturer codes are specific to ${ctx.make}.`);
+      panel.append(info, intro, searchRow, status, results);
+      let mfgRows = [], genericIndex = [], common = [];
+      let showAllMfg = false;
+      const chunkCache = new Map();
+      function loadChunk(prefix) {
+        if (!chunkCache.has(prefix)) {
+          chunkCache.set(prefix, loadJsonOnce(`obd/generic/${prefix}.json`).then(d => d.entries || {}));
+          chunkCache.get(prefix).catch(() => chunkCache.delete(prefix));
+        }
+        return chunkCache.get(prefix);
+      }
+      function makeRow(item, sourceLabel) {
+        const wrap = el("div", "obd-item");
+        const btn = el("button", "obd-row"); btn.type = "button";
+        btn.setAttribute("aria-expanded", "false");
+        btn.append(el("span", "obd-code", item.code), el("span", "obd-title", item.title || ""), el("span", "badge", sourceLabel));
+        const det = el("div", "obd-detail"); det.hidden = true;
+        let loaded = false;
+        btn.addEventListener("click", async () => {
+          const open = det.hidden;
+          det.hidden = !open; btn.setAttribute("aria-expanded", String(open));
+          if (!open || loaded) return;
+          loaded = true;
+          if (!item.generic) {
+            det.replaceChildren(el("p", "", item.desc || item.title || ""));
+            return;
+          }
+          det.append(el("p", "muted", "Loading code details…"));
+          try {
+            const entries = await loadChunk(item.code.slice(0, 3));
+            const e = entries[item.code];
+            det.replaceChildren();
+            if (!e) { det.append(el("p", "muted", "No detailed description is stored for this code.")); return; }
+            if (e.description) det.append(el("p", "", e.description));
+            if (e.symptoms && e.symptoms.length) {
+              det.append(el("h4", "", "Common symptoms"));
+              const ul = el("ul", "fluid-items");
+              e.symptoms.forEach(s => ul.append(el("li", "", s)));
+              det.append(ul);
+            }
+            if (e.causes && e.causes.length) {
+              det.append(el("h4", "", "Likely causes"));
+              const ul = el("ul", "fluid-items");
+              e.causes.forEach(c => ul.append(el("li", "", `${c.label} (${c.likelihood} likelihood)`)));
+              det.append(ul);
+            }
+            if (e.repair) {
+              const bits = [];
+              if (e.repair.difficulty) bits.push("Difficulty: " + e.repair.difficulty);
+              if (e.repair.hours) bits.push(`Time: ${e.repair.hours[0]}–${e.repair.hours[1]} h`);
+              if (e.repair.costEur) bits.push(`Est. cost: €${e.repair.costEur[0]}–${e.repair.costEur[1]}`);
+              if (e.repair.diyPossible != null) bits.push(e.repair.diyPossible ? "DIY possible" : "Workshop job");
+              if (bits.length) det.append(el("p", "fluid-meta", bits.join(" · ")));
+            }
+            if (e.flags) {
+              const f = [];
+              if (e.flags.mil) f.push("Engine light");
+              if (e.flags.emissions) f.push("Emissions related");
+              if (e.flags.driveCycle) f.push("Drive cycle to confirm");
+              if (e.flags.limpMode) f.push("Limp mode possible");
+              if (f.length) det.append(el("p", "fluid-meta", f.join(" · ")));
+            }
+            if (e.related && e.related.length) det.append(el("p", "fluid-meta", "Related codes: " + e.related.join(", ")));
+          } catch {
+            det.replaceChildren(el("p", "muted", "Could not load code details."));
+          }
+        });
+        wrap.append(btn, det);
+        return wrap;
+      }
+      function renderObd() {
+        results.replaceChildren();
+        const raw = input.value.trim();
+        if (!raw) {
+          info.textContent = "";
+          if (mfgRows.length) {
+            results.append(el("h4", "vd-h", `Manufacturer-specific codes for ${ctx.make} (${mfgRows.length})`));
+            const list = el("div", "obd-list");
+            const rows = showAllMfg ? mfgRows : mfgRows.slice(0, 40);
+            rows.forEach(r => list.append(makeRow({code: r.code, title: r.title, desc: r.desc, generic: false}, r.group || ctx.make)));
+            results.append(list);
+            if (!showAllMfg && mfgRows.length > 40) {
+              const moreBtn = el("button", "action", `Show all ${mfgRows.length} ${ctx.make} codes`); moreBtn.type = "button";
+              moreBtn.addEventListener("click", () => { showAllMfg = true; renderObd(); });
+              results.append(moreBtn);
+            }
+          } else {
+            results.append(el("p", "muted", `No manufacturer-specific code list is stored for ${ctx.make} yet. Common generic OBD-II codes are shown below.`));
+          }
+          results.append(el("h4", "vd-h", `Common generic OBD-II codes (${common.length})`));
+          const list = el("div", "obd-list");
+          common.forEach(c => list.append(makeRow({code: c.code, title: c.title, generic: true}, "Generic")));
+          results.append(list);
+          results.append(el("p", "charm-note", "Sources: generic codes and details from foerbsnavi/OBDex (CC0) merged with Wal33D/dtc-database; manufacturer codes from Wal33D/dtc-database. Check the exact meaning with your scan tool and handbook. Generic codes apply to OBD-II/EOBD cars (UK petrol from 2001, diesel from 2004)."));
+          return;
+        }
+        const q = raw.toUpperCase();
+        const isCode = /^[PBCU][0-9A-F]{1,5}$/.test(q);
+        const tokens = raw.toLowerCase().split(/\s+/).filter(Boolean);
+        const genericHits = isCode
+          ? genericIndex.filter(g => g[0].startsWith(q)).slice(0, 80)
+          : genericIndex.filter(g => tokens.every(t => String(g[1]).toLowerCase().includes(t))).slice(0, 80);
+        const mfgHits = isCode
+          ? mfgRows.filter(r => r.code.startsWith(q)).slice(0, 80)
+          : mfgRows.filter(r => tokens.every(t => String(r.desc).toLowerCase().includes(t))).slice(0, 80);
+        info.textContent = `Search results for “${raw}”.`;
+        const total = genericHits.length + mfgHits.length;
+        results.append(el("p", "fluid-meta", `${total} matching code(s). Search covers all generic codes and ${ctx.make} manufacturer codes.`));
+        const list = el("div", "obd-list");
+        mfgHits.forEach(r => list.append(makeRow({code: r.code, title: r.title, desc: r.desc, generic: false}, r.group || ctx.make)));
+        genericHits.forEach(g => list.append(makeRow({code: g[0], title: g[1], generic: true}, "Generic")));
+        if (!total) list.append(el("p", "muted", "No fault codes match that search. Try a code such as P0420 or a word such as EGR or oxygen."));
+        results.append(list);
+      }
+      let timer = null;
+      input.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(renderObd, 140); });
+      clear.addEventListener("click", () => { input.value = ""; renderObd(); });
+      Promise.all([loadJsonOnce("obd/manufacturers.json"), loadJsonOnce("obd/generic-index.json"), loadJsonOnce("obd/common.json")]).then(([m, gi, c]) => {
+        if (signal?.aborted) return;
+        genericIndex = gi.codes || [];
+        common = c.codes || [];
+        const keys = (m.makeGroups?.[atNorm(ctx.make)] || []).filter(k => m.groups && m.groups[k]);
+        const seen = new Set();
+        mfgRows = [];
+        for (const k of keys) for (const [code, desc] of m.groups[k].codes) {
+          if (seen.has(code)) continue;
+          seen.add(code);
+          mfgRows.push({code, title: desc, desc, group: m.groups[k].label});
+        }
+        mfgRows.sort((a, b) => a.code.localeCompare(b.code));
+        status.textContent = `${genericIndex.length.toLocaleString("en-GB")} generic codes searchable` + (mfgRows.length ? ` · ${mfgRows.length} ${ctx.make}-specific codes` : "");
+        searchRow.hidden = false;
+        renderObd();
+      }).catch(() => {
+        if (!signal?.aborted) { info.textContent = ""; status.textContent = "Could not load the fault code dataset right now."; }
+      });
+    }
+    function renderVehiclePage(params, signal) {
+      const makeRaw = String(params.get("make") || "").trim();
+      const model = String(params.get("model") || "").trim();
+      const engine = String(params.get("engine") || "").trim();
+      let year = String(params.get("year") || "").trim();
+      if (!makeRaw || !model) { msg.textContent = "Choose a vehicle first."; renderList(); return; }
+      const make = displayMake({brand: makeRaw}) || makeRaw;
+      const match = findVehicleMatch({brand: makeRaw, model, engine, title: ""});
+      const modelObj = match.modelObj || null;
+      const spec = match.spec || null;
+      if (!year) year = spec?.[1] ? String(spec[1]) : (modelObj?.ys ? String(modelObj.ys) : "");
+      const ctx = {make, model, engine, year, match: {model: match.model || model, modelObj, spec}, modelObj, spec};
+      const tabs = [["specs", "Specs & Service Schedule"], ["parts", "Parts Categories"], ["repair", "Repair Guides & Diagrams"], ["faults", "Fault Codes"]];
+      const requested = params.get("tab");
+      const active = tabs.some(t => t[0] === requested) ? requested : "specs";
+      const back = el("a", "back", "← Back"); back.href = "#";
+      const title = el("h2", "detail-title", `${ctx.make} ${ctx.model}`); title.tabIndex = -1;
+      const fuelLabel = ctx.spec?.[4] || (fuelKind(ctx.spec, ctx.engine) === "ev" ? "Electric" : "");
+      const sub = el("p", "muted", [ctx.engine || "All engines", modelObj ? getYearLabel(modelObj) : "", fuelLabel].filter(Boolean).join(" · "));
+      const tabBar = el("div", "vd-tabs"); tabBar.setAttribute("role", "tablist"); tabBar.setAttribute("aria-label", "Vehicle sections");
+      const host = el("div", "vd-panels");
+      const built = new Map();
+      function selectTab(id, updateHash) {
+        if (updateHash) history.replaceState(null, "", vehicleHash(ctx.make, ctx.model, ctx.engine, ctx.year, id));
+        tabBar.querySelectorAll(".vd-tab").forEach(b => { const on = b.dataset.tab === id; b.classList.toggle("active", on); b.setAttribute("aria-selected", String(on)); });
+        if (!built.has(id)) {
+          const panel = el("section", "vd-panel"); panel.setAttribute("role", "tabpanel");
+          built.set(id, panel); host.append(panel);
+          try {
+            if (id === "specs") fillVehicleSpecs(panel, ctx, signal);
+            else if (id === "parts") fillPartsTab(panel, ctx, signal);
+            else if (id === "repair") fillVehicleRepairTab(panel, ctx, signal);
+            else fillFaultCodes(panel, ctx, signal);
+          } catch {
+            panel.append(el("p", "muted", "Could not load this section."));
+          }
+        }
+        built.forEach((panel, key) => { panel.hidden = key !== id; });
+      }
+      for (const [id, label] of tabs) {
+        const b = el("button", "vd-tab", label); b.type = "button"; b.dataset.tab = id; b.setAttribute("role", "tab");
+        b.addEventListener("click", () => selectTab(id, true));
+        tabBar.append(b);
+      }
+      detail.replaceChildren(back, title, sub, tabBar, host);
+      msg.textContent = "";
+      title.focus({preventScroll: true});
+      window.scrollTo(0, 0);
+      selectTab(active, false);
     }
 
     // --- App setup ---
@@ -1206,6 +1789,10 @@
       const head = el("div", "row");
       head.append(el("strong", "", `${mk} ${md}` + (en ? ` · ${en}` : "")));
       head.append(el("span", "badge", spec ? (spec[0] || getYearLabel(modelObj)) : getYearLabel(modelObj)));
+      const vdHref = vehicleHash(mk, md, en, spec?.[1] ? String(spec[1]) : (modelObj?.ys ? String(modelObj.ys) : ""), "specs");
+      const vdLink = el("a", "action", "Vehicle Detail");
+      vdLink.href = vdHref;
+      head.append(vdLink);
       const grid = el("div", "specs-grid");
       const addTile = (lbl, val, accent) => {
         if (val === null || val === undefined || val === "") return;
@@ -1361,18 +1948,8 @@
           if (spec?.[10]) parts.push(`0–100: ${spec[10]}s`);
           parts.push(`${gCount} guide(s)`);
           grid.append(treeButton(eng, parts.join(" · "), !gCount, () => {
-            treeMode = false;
-            browseModeBtn.setAttribute("aria-pressed", "false");
-            treeView.hidden = true;
-            results.hidden = false;
-            makeSel.value = treeState.brand;
-            updateOptions(modelSel, "All Models", getModelsForMake(makeSel.value));
-            modelSel.value = treeState.model;
-            updateOptions(engineSel, "All Engines", getEnginesForMakeModel(makeSel.value, modelSel.value));
-            engineSel.value = eng;
-            updateFilters();
-            renderVehicleSpecCard();
-            renderList();
+            const yr = spec?.[1] ? String(spec[1]) : (mObj?.ys ? String(mObj.ys) : "");
+            location.hash = vehicleHash(treeState.brand, treeState.model, eng, yr, "specs");
           }));
         });
         msg.textContent = `${treeState.brand} ${treeState.model} (${treeState.year}) — ${engineLabels.length} engine(s).`;
@@ -1413,7 +1990,7 @@
 
     function applySearch() {
       visibleCount = displayBatch;
-      if (location.hash.startsWith("#guide=")) {
+      if (location.hash.startsWith("#guide=") || location.hash.startsWith("#vehicle")) {
         history.pushState(null, "", location.pathname + location.search);
         void showRoute();
       } else {
@@ -1444,7 +2021,7 @@
     browseModeBtn.addEventListener("click", () => {
       treeMode = !treeMode;
       browseModeBtn.setAttribute("aria-pressed", String(treeMode));
-      if (location.hash.startsWith("#guide=")) history.pushState(null, "", location.pathname + location.search);
+      if (location.hash.startsWith("#guide=") || location.hash.startsWith("#vehicle")) history.pushState(null, "", location.pathname + location.search);
       renderList();
     });
     more.addEventListener("click", () => {
@@ -1504,6 +2081,9 @@
       const title = el("h2", "detail-title", guideTitle(guide)); title.tabIndex = -1;
       const make = displayMake(guide);
       const vehicleLine = el("p", "muted", [make, guide.model, guide.engine].filter(Boolean).join(" · "));
+      const vq = charmVehicleQuery(guide, match);
+      const vLink = el("a", "vd-link", "Open full vehicle page: specs, service schedule, parts, guides & fault codes →");
+      vLink.href = vehicleHash(vq.make || make, guide.model, guide.engine, vq.year, "specs");
 
       const stack = el("div", "section-stack");
       stack.append(overviewCard(guide, match, ev));
@@ -1613,7 +2193,7 @@
       refBody.append(status, comp);
       stack.append(accordionSection("crossref", "Cross-Reference", "Shared engines across other vehicles", refBody, false));
 
-      detail.replaceChildren(back, vehicleLine, title, stack);
+      detail.replaceChildren(back, vehicleLine, title, vLink, stack);
       msg.textContent = "";
       title.focus({preventScroll: true});
       window.scrollTo(0, 0);
@@ -1622,7 +2202,16 @@
     async function showRoute() {
       detailRequest?.abort();
       if (modal.open) modal.close();
-      const id = new URLSearchParams(location.hash.slice(1)).get("guide");
+      const params = new URLSearchParams(location.hash.slice(1));
+      const id = params.get("guide");
+      if (params.has("vehicle")) {
+        detailRequest = new AbortController();
+        treeView.hidden = true; results.hidden = true; detail.hidden = false;
+        detail.replaceChildren();
+        msg.textContent = "Loading vehicle…";
+        renderVehiclePage(params, detailRequest.signal);
+        return;
+      }
       if (!id) { detail.replaceChildren(); renderList(); return; }
       detailRequest = new AbortController();
       const {signal} = detailRequest;

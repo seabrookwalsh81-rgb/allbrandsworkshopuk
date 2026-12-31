@@ -1,0 +1,44 @@
+{
+  "generated": "2026-12-31",
+  "sources": {
+    "lifeofcapo/car-api": "https://github.com/lifeofcapo/car-api (car-parts.json, car-brands.json)",
+    "Wal33D/dtc-database": "https://github.com/Wal33D/dtc-database (data/dtc_codes.db)",
+    "foerbsnavi/OBDex": "https://github.com/foerbsnavi/OBDex (data/generic/*.yaml)",
+    "daimik/Car-Log": "https://github.com/daimik/Car-Log (app/db.py SEED_TYPES)",
+    "api-evangelist/vehicle-databases": "https://apis.io/json-structure/vehicle-databases/vehicle-databases-service-item-structure/ (ServiceItem schema)"
+  },
+  "files": {
+    "generations.json": {
+      "brands": 137,
+      "models": 2291,
+      "generations": 4550,
+      "openEnded": 1203,
+      "bytes": 195328
+    },
+    "parts-catalog.json": {
+      "parts": 1521,
+      "categories": 16,
+      "subcategories": 62,
+      "bytes": 95257
+    },
+    "service-schedules.json": {
+      "items": 16,
+      "withMiles": 14,
+      "withMonths": 15,
+      "bytes": 12717
+    },
+    "obd": {
+      "dbRows": 18939,
+      "generic": 9625,
+      "enriched": 9533,
+      "manufacturerSpecific": 9314,
+      "manufacturerGroups": 32,
+      "genericIndexCodes": 9625,
+      "chunks": 62,
+      "common": 63,
+      "manufacturersBytes": 496582,
+      "genericIndexBytes": 586075,
+      "chunksBytes": 11187786
+    }
+  }
+}

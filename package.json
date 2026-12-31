@@ -1,0 +1,13 @@
+{
+  "name": "allbrandsworkshopuk-data-tools",
+  "private": true,
+  "type": "module",
+  "description": "Build and import scripts for external automotive datasets (car-api, dtc-database, OBDex, Car-Log, Vehicle Databases schema).",
+  "scripts": {
+    "build:data": "node scripts/build-external-data.mjs",
+    "import:supabase": "node scripts/import-vehicle-datasets.mjs"
+  },
+  "dependencies": {
+    "yaml": "^2.5.0"
+  }
+}
