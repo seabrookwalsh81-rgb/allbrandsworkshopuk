@@ -1762,7 +1762,7 @@
       const box = el("div");
       box.append(el("h4", "", "Owner Manual"));
       const p = el("p", "fluid-meta", "Find the free owner manual (PDF) for this make on MyCarUserManual.com. Pick the model and year on that page.");
-      const a = el("a", "action", "Open " + name + " owner manuals");
+      const a = el("a", "action", "Open " + (ctx.make || name) + " owner manuals");
       a.href = "https://www.mycarusermanual.com/" + slug;
       a.target = "_blank";
       a.rel = "noopener noreferrer";
