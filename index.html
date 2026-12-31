@@ -173,6 +173,11 @@
     .obd-detail p { margin: .25rem 0; }
     .diagram { display: block; padding: 0; border: 1px solid #475569; border-radius: .5rem; margin-top: .5rem; overflow: hidden; background: #020617; }
     .diagram img { display: block; max-width: 100%; max-height: 18rem; }
+    details.oem-diagram { border: 1px solid #334155; border-radius: .55rem; padding: .45rem .65rem; margin-top: .5rem; background: #0b1322; }
+    details.oem-diagram summary { cursor: pointer; font-weight: 600; line-height: 1.35; }
+    details.oem-diagram[open] summary { margin-bottom: .45rem; color: #fbbf24; }
+    details.oem-diagram .diagram img { max-height: 26rem; width: 100%; object-fit: contain; background: #fff; }
+    .oem-cat h4 { margin: .85rem 0 .2rem; color: #fbbf24; font-size: .88rem; }
     dialog { padding: .65rem; max-width: 95vw; max-height: 92vh; border: 1px solid #475569; border-radius: .75rem; background: #0f172a; color: #f1f5f9; }
     dialog::backdrop { background: rgb(2 6 23 / .9); }
     dialog img { display: block; max-width: 90vw; max-height: 78vh; }
@@ -1750,6 +1755,75 @@
         return gm === vm || (Math.min(gm.length, vm.length) >= 3 && (gm.startsWith(vm) || vm.startsWith(gm)));
       });
     }
+    function oemDiagramMatchesVehicle(r, make, model) {
+      if (!r || !r.diagramUrl) return false;
+      if (make && r.make && vehicleName(r.make) !== make) return false;
+      const rm = normModelName(r.model);
+      return Boolean(rm && model && (rm === model ||
+        (Math.min(rm.length, model.length) >= 2 && (rm.startsWith(model) || model.startsWith(rm))) ||
+        (Math.min(rm.length, model.length) >= 4 && (rm.includes(model) || model.includes(rm)))));
+    }
+    function oemDiagramBlock(ctx, signal) {
+      const box = el("div", "fluid-block");
+      box.append(el("h3", "vd-h", "OEM Parts Diagrams with Part Numbers"), el("p", "muted", "Loading OEM diagrams…"));
+      loadJsonOnce("oem-diagrams.json").then(list => {
+        if (signal?.aborted) return;
+        box.replaceChildren();
+        box.append(el("h3", "vd-h", "OEM Parts Diagrams with Part Numbers"));
+        const rows = Array.isArray(list) ? list : [];
+        const make = vehicleName(findCatalogMake(ctx.make) || ctx.make);
+        const model = normModelName(ctx.vehicleModelName || ctx.model);
+        const hits = rows.filter(r => oemDiagramMatchesVehicle(r, make, model));
+        if (!hits.length) {
+          box.append(el("p", "muted", "No OEM parts diagrams are saved for this vehicle yet. Check the manufacturer catalogue or ask your parts supplier by VIN."));
+          return;
+        }
+        box.append(el("p", "fluid-meta", `${hits.length} OEM diagram(s) with part numbers from the Catcar.info original catalogue. Click a diagram to enlarge it. The diagram fits the listed series and variant, so check the engine code, model year and VIN before you buy or fit a part.`));
+        const catOrder = ["Brakes", "Service & Filters", "Engine & Timing", "Suspension & Steering", "Transmission & Driveline", "Electrical", "Cooling & HVAC", "Fuel & Exhaust", "Mounts", "Repair"];
+        const cats = [...new Set(hits.map(r => r.category || "Repair"))].sort((a, b) => {
+          const ai = catOrder.indexOf(a), bi = catOrder.indexOf(b);
+          return (ai < 0 ? 99 : ai) - (bi < 0 ? 99 : bi) || a.localeCompare(b);
+        });
+        for (const cat of cats) {
+          const catRows = hits.filter(r => (r.category || "Repair") === cat);
+          const catBox = el("div", "oem-cat");
+          catBox.append(el("h4", "", `${cat} (${catRows.length})`));
+          for (const r of catRows.slice(0, 60)) {
+            const det = el("details", "oem-diagram");
+            det.append(el("summary", "", [r.title || "OEM diagram", r.series, r.variant].filter(Boolean).join(" · ")));
+            if (r.diagramUrl) det.append(diagramButton(r.diagramUrl, r.title || ""));
+            const parts = Array.isArray(r.parts) ? r.parts : [];
+            if (parts.length) {
+              const table = el("table", "part-table");
+              const head = table.createTHead().insertRow();
+              for (const label of ["Code", "OEM Part Number", "Part Name", "Note"]) {
+                const th = el("th", "", label); th.scope = "col"; head.append(th);
+              }
+              const tbody = table.createTBody();
+              for (const p of parts.slice(0, 80)) {
+                const row = tbody.insertRow();
+                row.append(el("td", "", p.code || ""));
+                row.append(el("td", "part-no", p.partNumber || ""));
+                row.append(el("td", "", p.name || ""));
+                row.append(el("td", "fluid-meta", p.comment || p.qty || ""));
+              }
+              det.append(table);
+            }
+            if (r.sourceUrl) {
+              const link = el("a", "fluid-meta", "Open the Catcar original diagram page");
+              link.href = r.sourceUrl; link.target = "_blank"; link.rel = "noopener";
+              det.append(link);
+            }
+            catBox.append(det);
+          }
+          if (catRows.length > 60) catBox.append(el("p", "fluid-meta", `Showing 60 of ${catRows.length} diagrams in this group. Use a closer model or year to narrow the list.`));
+          box.append(catBox);
+        }
+      }).catch(() => {
+        if (!signal?.aborted) box.replaceChildren(el("h3", "vd-h", "OEM Parts Diagrams with Part Numbers"), el("p", "muted", "Could not load OEM diagrams right now."));
+      });
+      return box;
+    }
     function fillPartsTab(panel, ctx, signal) {
       const state = {cat: null, q: ""};
       const serviceGuide = {brand: ctx.make, model: ctx.vehicleModelName || ctx.model, engine: ctx.engine, fuel: ctx.spec?.[4] || "", year: ctx.year};
@@ -1822,6 +1896,7 @@
       const diagramBox = el("div", "fluid-block");
       diagramBox.append(el("h3", "vd-h", "Diagrams for this vehicle"), el("p", "muted", "Loading workshop diagrams…"));
       panel.append(diagramBox);
+      panel.append(oemDiagramBlock(ctx, signal));
       panel.append(el("h3", "vd-h", "Parts Categories"));
       const searchRow = el("div", "vd-tools");
       const input = el("input"); input.type = "search"; input.placeholder = "Search parts (e.g. brake pad, filter, shock absorber)…"; input.setAttribute("aria-label", "Search parts");
@@ -1988,6 +2063,7 @@
         guideBox.append(el("p", "muted", "Loading guides…"));
         catalogReady.then(renderGuides);
       }
+      panel.append(oemDiagramBlock(ctx, signal));
       panel.append(el("h3", "vd-h", "Service Manual & Wiring Diagrams (charm.li)"));
       const pseudo = {brand: ctx.make, model: ctx.match.model || ctx.model, engine: ctx.engine, year: ctx.year, title: "", steps: []};
       const charm = charmManualBody(pseudo, {model: ctx.match.model || ctx.model, modelObj: ctx.modelObj, spec: ctx.spec});
