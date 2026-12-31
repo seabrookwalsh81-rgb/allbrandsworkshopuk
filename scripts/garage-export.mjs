@@ -9,7 +9,8 @@ import path from "path";
 import { fileURLToPath } from "url";
 
 const SRC = process.argv[2] || "/tmp/garage";
-const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "data", "garage-repair.json");
+const OUT = process.argv.find(a => a.endsWith(".json")) || path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "data", "garage-repair.json");
+const MERGE = process.argv.includes("--merge");
 const base = path.join(SRC, "cars") + "/";
 const list = (await import("file://" + base + "index.js")).default;
 
@@ -21,6 +22,8 @@ const meta = {
   "ram-1500-2023": { make: "Ram", model: "1500" },
   "jeep-wrangler-unlimited-2014": { make: "Jeep", model: "Wrangler" },
   "mazda-mx5-nc-2006": { make: "Mazda", model: "MX-5" },
+  "gmc-sonoma-1995-reg": { make: "GMC", model: "Sonoma" },
+  "toyota-yaris-2015": { make: "Toyota", model: "Yaris" },
 };
 const txt = v => (v == null ? "" : String(v).replace(/\s+/g, " ").trim());
 async function imp(p) { try { return (await import(p)).default || {}; } catch { return {}; } }
@@ -95,5 +98,12 @@ for (const c of list) {
   });
   console.error(c.id, "jobs", outJobs.length, "parts kept", partIdsUsed.size, "of", Object.keys(parts).length, "models", modelFiles.join(","));
 }
-fs.writeFileSync(OUT, JSON.stringify(out));
+let final = out;
+if (MERGE && fs.existsSync(OUT)) {
+  const prev = JSON.parse(fs.readFileSync(OUT, "utf8"));
+  const byId = new Map((Array.isArray(prev) ? prev : []).map(c => [c.id, c]));
+  for (const c of out) byId.set(c.id, c);
+  final = [...byId.values()];
+}
+fs.writeFileSync(OUT, JSON.stringify(final));
 console.error("wrote", OUT, fs.statSync(OUT).size, "bytes");

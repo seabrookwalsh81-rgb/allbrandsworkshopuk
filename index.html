@@ -1817,6 +1817,155 @@
       }).catch(() => {});
       return box;
     }
+    // US safety recalls and crash ratings from NHTSA (US government, public domain, no key).
+    function nhtsaSafetyBlock(ctx, signal) {
+      const box = el("div");
+      const make = String(findCatalogMake(ctx.make) || ctx.make || "").trim();
+      const model = String((ctx.match && ctx.match.model) || ctx.vehicleModelName || ctx.model || "").trim();
+      const year = ctx.year;
+      if (!make || !model || !year) return box;
+      const q = encodeURIComponent;
+      (async () => {
+        try {
+          const recallsRes = await fetch(`https://api.nhtsa.gov/recalls/recallsByVehicle?make=${q(make)}&model=${q(model)}&modelYear=${q(String(year))}`);
+          const rd = await recallsRes.json();
+          const recalls = Array.isArray(rd.results) ? rd.results : [];
+          let rating = null;
+          try {
+            const r1 = await fetch(`https://api.nhtsa.gov/SafetyRatings/modelyear/${q(String(year))}/make/${q(make)}/model/${q(model)}`);
+            const d1 = await r1.json();
+            const vid = d1.Results && d1.Results[0] && d1.Results[0].VehicleId;
+            if (vid) {
+              const r2 = await fetch(`https://api.nhtsa.gov/SafetyRatings/VehicleId/${vid}`);
+              const d2 = await r2.json();
+              rating = d2.Results && d2.Results[0];
+            }
+          } catch {}
+          if (signal?.aborted || (!recalls.length && !rating)) return;
+          box.append(el("h4", "", "US Safety Recalls & Ratings"));
+          box.append(el("p", "fluid-meta", "US market data from NHTSA (public domain). UK cars may differ. Check your VIN on nhtsa.gov for open recalls."));
+          const rate = v => (v && !/not rated/i.test(v) ? `${v} / 5 stars` : "");
+          if (rating) {
+            const rows = [["Overall rating", rate(rating.OverallRating)], ["Front crash (driver)", rate(rating.OverallFrontCrashRating)], ["Side crash (front seat)", rate(rating.OverallSideCrashRating)], ["Rollover", rate(rating.RolloverRating)]].filter(r => r[1]);
+            if (rows.length) {
+              const t = el("table", "part-table"); const tb = t.createTBody();
+              rows.forEach(([k, v]) => { const tr = tb.insertRow(); tr.append(el("th", "", k), el("td", "", v)); });
+              box.append(t);
+            }
+          }
+          if (recalls.length) {
+            box.append(el("p", "fluid-meta", `${recalls.length} US recall campaign(s) for ${year} ${make} ${model}.`));
+            recalls.slice(0, 12).forEach(rc => {
+              const det = el("details", "garage-job");
+              det.append(el("summary", "", `${rc.NHTSACampaignNumber || "Recall"} \u00b7 ${rc.Component || ""}`));
+              if (rc.Summary) det.append(el("p", "", rc.Summary));
+              if (rc.Consequence) det.append(el("p", "fluid-meta", "Risk: " + rc.Consequence));
+              if (rc.Remedy) det.append(el("p", "fluid-meta", "Fix: " + rc.Remedy));
+              if (rc.parkIt || rc.parkOutSide) det.append(el("p", "garage-warn", "Do not drive this car until the recall is fixed."));
+              if (rc.ReportReceivedDate) det.append(el("p", "fluid-meta", "Reported: " + rc.ReportReceivedDate));
+              box.append(det);
+            });
+            if (recalls.length > 12) box.append(el("p", "muted", `Showing 12 of ${recalls.length}. See nhtsa.gov for all campaigns.`));
+          }
+          const link = el("a", "action", "Check recalls on NHTSA");
+          link.href = "https://www.nhtsa.gov/recalls"; link.target = "_blank"; link.rel = "noopener noreferrer";
+          box.append(el("p", "fluid-meta", ""), link);
+        } catch {}
+      })();
+      return box;
+    }
+    // Maintenance schedules by model year (Servlog open dataset, CC BY 4.0).
+    function maintenanceScheduleBlock(ctx, signal) {
+      const box = el("div");
+      loadJsonOnce("maintenance-schedules.json").then(raw => {
+        if (signal?.aborted) return;
+        const make = vehicleName(findCatalogMake(ctx.make) || ctx.make);
+        const model = normModelName(ctx.vehicleModelName || ctx.model);
+        const rows = ((raw && Array.isArray(raw.models)) ? raw.models : []).filter(r => {
+          if (vehicleName(r.make) !== make) return false;
+          const rm = normModelName(r.model);
+          return Boolean(rm && model && (rm === model || rm.startsWith(model) || model.startsWith(rm)));
+        });
+        if (!rows.length) return;
+        const yearOk = r => {
+          if (!ctx.year) return true;
+          const ys = String(r.years || "").match(/(?:19|20)\d{2}/g);
+          if (!ys || !ys.length) return true;
+          const from = Number(ys[0]); const to = Number(ys[ys.length - 1]);
+          const y = Number(ctx.year);
+          return y >= from && y <= to;
+        };
+        const hits = rows.filter(yearOk);
+        const list = hits.length ? hits : rows;
+        box.append(el("h4", "", "Maintenance Schedule"));
+        if (!hits.length) box.append(el("p", "muted", "Year range differs. Showing other model years for this model."));
+        const labels = { oil_change: "Oil change", tire_rotation: "Tyre rotation", brake_fluid: "Brake fluid", engine_air_filter: "Engine air filter", cabin_air_filter: "Cabin air filter", transmission_fluid: "Transmission fluid", coolant: "Coolant", spark_plugs: "Spark plugs", timing_belt_or_chain: "Timing belt or chain", major_service_milestones: "Major service milestones" };
+        for (const r of list) {
+          box.append(el("p", "fluid-meta", `${r.make} ${r.model}${r.years ? " (" + r.years + ")" : ""}${r.engine_note ? " \u00b7 " + r.engine_note : ""}`));
+          const t = el("table", "part-table"); const tb = t.createTBody();
+          const it = r.intervals || {};
+          for (const k of Object.keys(labels)) {
+            if (!it[k]) continue;
+            const tr = tb.insertRow(); tr.append(el("th", "", labels[k]), el("td", "", String(it[k])));
+          }
+          box.append(t);
+          if (r.model_specific_note) box.append(el("p", "fluid-meta", r.model_specific_note));
+        }
+        const credit = (raw && raw.credit) || "Maintenance schedules: Servlog (servlog.app), CC BY 4.0";
+        const p = el("p", "fluid-meta", credit + ". ");
+        const a = el("a", "action", "Source");
+        a.href = (raw && raw.sourceUrl) || "https://servlog.app"; a.target = "_blank"; a.rel = "noopener noreferrer";
+        p.append(a); box.append(p);
+        box.append(el("p", "charm-note", "Service intervals are a guide. Check your car's service book or handbook."));
+      }).catch(() => {});
+      return box;
+    }
+    // Extra repair data: torque specs and oil specs (AutoTools free public API, used with attribution).
+    function repairExtrasBlock(ctx, signal) {
+      const box = el("div");
+      const make = vehicleName(findCatalogMake(ctx.make) || ctx.make);
+      const model = normModelName(ctx.vehicleModelName || ctx.model);
+      const modelMatch = (str) => {
+        const parts = String(str || "").split("/").map(s => normModelName(s.trim())).filter(Boolean);
+        return parts.some(p => p === model || (Math.min(p.length, model.length) >= 2 && (p.startsWith(model) || model.startsWith(p))));
+      };
+      Promise.all([loadJsonOnce("torque-specs.json"), loadJsonOnce("oil-specs.json")]).then(([tq, oil]) => {
+        if (signal?.aborted) return;
+        const tRows = ((tq && tq.specs) || []).filter(r => vehicleName(r.brand) === make && modelMatch(r.model));
+        const oRows = ((oil && oil.items) || []).filter(r => vehicleName(r.brand) === make && modelMatch(r.model));
+        if (!tRows.length && !oRows.length) return;
+        if (tRows.length) {
+          box.append(el("h4", "", "Torque Specs (Brand Guide)"));
+          const t = el("table", "part-table"); const tb = t.createTBody();
+          tRows.forEach(r => {
+            const tr = tb.insertRow();
+            const val = [r.torque_nm ? r.torque_nm + " Nm" : "", r.torque_lbft ? r.torque_lbft + " lb-ft" : ""].filter(Boolean).join(" / ");
+            tr.append(el("th", "", [r.component_label || r.component, r.model, r.engine].filter(Boolean).join(" \u00b7 ")), el("td", "", val + (r.note ? " \u2014 " + r.note : "")));
+          });
+          box.append(t);
+        }
+        if (oRows.length) {
+          box.append(el("h4", "", "Oil & Filter Guide"));
+          const t = el("table", "part-table"); const tb = t.createTBody();
+          oRows.forEach(r => {
+            const tr = tb.insertRow();
+            const bits = [];
+            if (r.oil_qty_l) bits.push(r.oil_qty_l + " L");
+            if (r.viscosity) bits.push(r.viscosity);
+            if (r.interval_km) bits.push("every " + Number(r.interval_km).toLocaleString("en-GB") + " km");
+            if (r.oil_filter) bits.push("filter: " + r.oil_filter);
+            if (r.note) bits.push(r.note);
+            tr.append(el("th", "", [r.model, r.engine].filter(Boolean).join(" \u00b7 ")), el("td", "", bits.join(" \u00b7 ")));
+          });
+          box.append(t);
+        }
+        const p = el("p", "fluid-meta", "Torque and oil guide data: AutoTools. ");
+        const a = el("a", "action", "Source"); a.href = "https://autotools.brightcoding.dev"; a.target = "_blank"; a.rel = "noopener noreferrer";
+        p.append(a); box.append(p);
+        box.append(el("p", "charm-note", "Brand-level guide values. Check the torque and oil spec for your exact engine and year."));
+      }).catch(() => {});
+      return box;
+    }
     // Cross-brand OEM numbers (data/oem-crossrefs.json): one OEM number used by many makes.
     function apiCrossRefsBlock(ctx, signal) {
       const box = el("div");
@@ -1944,6 +2093,8 @@
       }).catch(() => {
         if (!signal?.aborted) schedBox.replaceChildren(el("h4", "", "Service Schedule (UK Miles)"), el("p", "muted", "Service schedule data is not available right now."));
       });
+      panel.append(maintenanceScheduleBlock(ctx, signal));
+      panel.append(nhtsaSafetyBlock(ctx, signal));
     }
     // Guide rows sometimes carry chassis codes, years or old model names in the
     // model field (e.g. "BENZ A 160d 608 915 2019", "Cooper S 16V W11B16A 2004").
@@ -2380,6 +2531,7 @@
         catalogReady.then(renderGuides);
       }
       panel.append(garageRepairBlock(ctx, signal));
+      panel.append(repairExtrasBlock(ctx, signal));
       panel.append(oemDiagramBlock(ctx, signal));
       panel.append(el("h3", "vd-h", "Service Manual & Wiring Diagrams"));
       const pseudo = {brand: ctx.make, model: ctx.match.model || ctx.model, engine: ctx.engine, year: ctx.year, title: "", steps: []};
