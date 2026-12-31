@@ -24,7 +24,11 @@ serve(async (req) => {
   try {
     const supabaseUrl = Deno.env.get("SUPABASE_URL");
     const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-    const dvlaApiKey = Deno.env.get("DVLA_API_KEY");
+    // Keys copied from an email can carry spaces, quotes or a newline.
+    const dvlaApiKey = (Deno.env.get("DVLA_API_KEY") || "")
+      .trim()
+      .replace(/^["']|["']$/g, "")
+      .trim();
 
     if (!supabaseUrl || !serviceRoleKey) {
       return new Response(JSON.stringify({ error: "Missing Supabase env vars" }), {
@@ -103,10 +107,34 @@ serve(async (req) => {
 
         if (!dvlaRes.ok) {
           const text = await dvlaRes.text();
+          let keyKind: string | undefined;
+          if (dvlaRes.status === 401 || dvlaRes.status === 403) {
+            // DVLA sends a test key and a live key. Probe the DVLA test service
+            // to find out whether the saved key is the test key.
+            try {
+              const uatRes = await fetch(
+                "https://uat.driver-vehicle-licensing.api.gov.uk/vehicle-enquiry/v1/vehicles",
+                {
+                  method: "POST",
+                  headers: {
+                    "Content-Type": "application/json",
+                    "x-api-key": dvlaApiKey,
+                  },
+                  body: JSON.stringify({ registrationNumber: "AA19AAA" }),
+                },
+              );
+              keyKind = uatRes.status === 401 || uatRes.status === 403
+                ? "not_authorised"
+                : "test";
+            } catch {
+              keyKind = undefined;
+            }
+          }
           return new Response(
             JSON.stringify({
               error: "DVLA lookup failed",
               status: dvlaRes.status,
+              keyKind,
               details: text,
             }),
             {

@@ -133,7 +133,9 @@ The GitHub Action **Apply Supabase migrations and deploy functions** runs on eve
 
 ### Registration lookup (DVLA)
 
-The **Look up VRM** card on the home page calls the Supabase edge function `vrm-resolve`. Tick **Demo lookup (mock DVLA)** to try it with sample data. For real lookups, add `DVLA_API_KEY` as a GitHub repository secret (Settings -> Secrets and variables -> Actions); the **Apply Supabase migrations and deploy functions** workflow pushes it to the Supabase function. You can also add it directly in Supabase (Edge Functions -> Secrets). Demo results are marked as demo and never answer a real lookup. The page explains DVLA errors: a 404 means DVLA has no record for that registration; a 403 means the key is not authorised for the Vehicle Enquiry Service yet.
+The **Look up VRM** card on the home page calls the Supabase edge function `vrm-resolve`. Tick **Demo lookup (mock DVLA)** to try it with sample data. For real lookups, add `DVLA_API_KEY` as a GitHub repository secret (Settings -> Secrets and variables -> Actions); the **Apply Supabase migrations and deploy functions** workflow pushes it to the Supabase function. You can also add it directly in Supabase (Edge Functions -> Secrets). Demo results are marked as demo and never answer a real lookup. The page explains DVLA errors: a 404 means DVLA has no record for that registration; a 403 means DVLA did not accept the saved key.
+
+DVLA has no login portal for the Vehicle Enquiry Service key. DVLA sends the key by email after approving the application. DVLA can send two keys: a **test** key and a **live** key. The live service needs the live key. Copy the live key from the DVLA email and update the GitHub repository secret `DVLA_API_KEY` (Settings -> Secrets and variables -> Actions -> `DVLA_API_KEY` -> Update). Then run the **Apply Supabase migrations and deploy functions** workflow. If the saved key is the test key, the lookup page says so.
 
 ### Admin: Flip Image / Replace Photo
 

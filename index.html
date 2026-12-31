@@ -2710,7 +2710,10 @@
           if (data.error === "DVLA lookup failed") {
             const st = Number(data.status || res.status);
             if (st === 404) throw new Error("DVLA has no record for that registration. Check the number and try again.");
-            if (st === 403 || st === 401) throw new Error("The DVLA key is not authorised for vehicle lookups yet. Check the DVLA key in Supabase, or tick Demo lookup.");
+            if (st === 403 || st === 401) {
+              if (data.keyKind === "test") throw new Error("The saved DVLA key is the test key. Use the live key from the DVLA email.");
+              throw new Error("DVLA did not accept the saved key. Copy the live key from the DVLA email into the DVLA_API_KEY secret, then run the Supabase deploy workflow.");
+            }
             if (st === 400) throw new Error("DVLA rejected that registration. Check the number and try again.");
             if (st === 429) throw new Error("DVLA is busy right now. Wait a minute and try again.");
             throw new Error("DVLA lookup failed (HTTP " + st + "). Try again later.");
