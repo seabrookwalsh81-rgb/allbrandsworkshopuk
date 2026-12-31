@@ -2117,9 +2117,10 @@
             card.append(el("p", "fluid-meta", `${jobs.length} step-by-step job(s) for this car.`));
             for (const job of jobs) {
               const det = el("details", "garage-job");
-              const meta = [job.area, (job.parts || []).join(", ")].filter(Boolean).join(" · ");
+              const uniqParts = [...new Set((job.parts || []).filter(Boolean))];
+              const meta = [job.area, uniqParts.join(", ")].filter(Boolean).join(" · ");
               det.append(el("summary", "", job.name + (meta ? " · " + meta : "")));
-              if (job.parts && job.parts.length) det.append(el("p", "garage-parts", "Parts: " + [...new Set(job.parts)].join(", ")));
+              if (uniqParts.length) det.append(el("p", "garage-parts", "Parts: " + uniqParts.join(", ")));
               if (job.tools && job.tools.length) det.append(el("p", "garage-parts", "Tools: " + job.tools.join(", ")));
               for (const proc of (job.procedures || [])) {
                 if (proc.name) det.append(el("h5", "", proc.name));
