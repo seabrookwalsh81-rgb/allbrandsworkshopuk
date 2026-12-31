@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T08:42:08.333Z",
+ "generated": "2026-12-31T09:08:29.700Z",
  "size": {
   "width": 400,
   "height": 250
@@ -2134,5 +2134,9 @@
    "gen": "XP210"
   }
  },
- "missing": {}
+ "missing": {},
+ "storage": {
+  "bucket": "vehicle-images",
+  "publicBase": "https://mgluitlhxwygauyseqeb.supabase.co/storage/v1/object/public/vehicle-images"
+ }
 }
