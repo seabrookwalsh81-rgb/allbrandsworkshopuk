@@ -1031,7 +1031,8 @@
     function torqueValueText(r) {
       const nm = String(r.nm ?? "").trim();
       const nmText = !nm ? "" : /^\d+(\.\d+)?$/.test(nm) ? Number(nm) + " Nm" : nm.replace(/\s*-\s*/g, "\u2013") + " Nm";
-      const lb = r.lbft ? " (" + Number(r.lbft).toFixed(1) + " lb-ft)" : "";
+      const lbRaw = String(r.lbft ?? "").trim();
+      const lb = !lbRaw ? "" : /^\d+(\.\d+)?$/.test(lbRaw) ? " (" + Number(lbRaw).toFixed(1) + " lb-ft)" : " (" + lbRaw.replace(/\s*-\s*/g, "\u2013") + " lb-ft)";
       return nmText + lb;
     }
     function torqueRowsFor(guide) {
