@@ -417,13 +417,21 @@ export async function lookupOemParts(
   const baseLink = decodeLink(chosenType.href);
   if (!baseLink) return unavailable("source_error");
 
+  // Fetch the part-group pages one at a time. Catcar throttles parallel requests
+  // from Cloudflare, so a short pause and a per-page timeout keeps the lookup
+  // useful even when one heavy page is slow.
   const requestedGroups = GROUPS;
-  const pages = await Promise.all(requestedGroups.map(async (group) => {
+  const pages: Array<{ group: { name: string; id: number }; url: string; res: { ok: boolean; status: number; text: string; error?: string } }> = [];
+  let failed = 0;
+  for (const group of requestedGroups) {
     const link = b64(baseLink + `||spare_id==${group.id}`);
     const url = CATALOG + "?st=50&l=" + encodeURIComponent(link) + "&lang=en";
-    const res = await fetchPage(url, 30000);
-    return { group, url, res };
-  }));
+    const res = await fetchPage(url, 12000);
+    pages.push({ group, url, res });
+    failed = res.ok ? 0 : failed + 1;
+    if (failed >= 2) break;
+    await new Promise((r) => setTimeout(r, 150));
+  }
 
   const mspan = yearSpan(chosenModel.from, chosenModel.to);
   const tspan = typeYearSpan(chosenType.years);
