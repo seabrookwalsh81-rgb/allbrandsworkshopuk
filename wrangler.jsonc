@@ -2,9 +2,7 @@
   "previews": {},
   
   "compatibility_date": "2026-12-29",
-  "main": "worker.js",
   "assets": {
-    "directory": "./",
-    "binding": "ASSETS"
+    "directory": "./"
   }
 }

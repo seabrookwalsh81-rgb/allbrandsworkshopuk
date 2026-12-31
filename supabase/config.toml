@@ -9,5 +9,3 @@ verify_jwt = false
 [functions.charm-guide]
 verify_jwt = false
 
-[functions.oem-lookup]
-verify_jwt = false

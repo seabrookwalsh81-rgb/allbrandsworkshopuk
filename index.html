@@ -1764,7 +1764,7 @@
           return rn && (rn === pn || singular(rn) === singular(pn));
         });
       };
-      const intro = el("p", "muted", `Parts and diagrams for ${ctx.make} ${ctx.model}. OEM numbers come from saved service data and an online Catcar.info lookup for this vehicle. The parts tree below is a standardised catalogue from lifeofcapo/car-api; check fitment for your vehicle by registration or VIN before you buy.`);
+      const intro = el("p", "muted", `Parts and diagrams for ${ctx.make} ${ctx.model}. OEM numbers come from saved service data and the Catcar.info online catalogue. The parts tree below is a standardised catalogue from lifeofcapo/car-api; check fitment for your vehicle by registration or VIN before you buy.`);
       const oemBox = el("div", "fluid-block");
       let oemLookupNote = "";
       const renderOemBox = () => {
@@ -1789,57 +1789,36 @@
         } else if (oemLookupNote) {
           oemBox.append(el("p", "muted", oemLookupNote));
         } else {
-          oemBox.append(el("p", "muted", "No OEM part numbers are recorded for this vehicle yet. Checking the online catalogue…"));
+          oemBox.append(el("p", "muted", "No OEM part numbers are recorded for this vehicle yet. Check with your dealer or parts supplier by VIN."));
         }
       };
       renderOemBox();
       panel.append(intro, oemBox);
-      (async () => {
-        const lookupParams = new URLSearchParams({
-          make: ctx.make,
-          model: ctx.vehicleModelName || ctx.model,
-          year: String(ctx.year || ""),
-          engine: ctx.engine || "",
-          fuel: ctx.spec?.[4] || "",
-        });
-        for (const [k, v] of [...lookupParams.entries()]) if (!v) lookupParams.delete(k);
-        try {
-          const res = await fetch("/api/oem?" + lookupParams.toString(), { signal });
-          const data = await res.json().catch(() => null);
-          if (signal?.aborted) return;
-          if (!data || !data.ok) {
-            oemLookupNote = "Online OEM lookup is not available right now. Check with your dealer or parts supplier by VIN.";
-            renderOemBox();
-            return;
-          }
-          let added = 0;
-          for (const r of (Array.isArray(data.rows) ? data.rows : [])) {
-            if (!r || !r.partNumber) continue;
-            const pn = String(r.partNumber).trim();
-            if (!pn) continue;
-            const key = partKey([r.name || r.category || "", pn].join("|"));
-            if (oemRows.some(x => partKey([x.name || x.category || "", x.partNumber || ""].join("|")) === key)) continue;
-            oemRows = [...oemRows, r];
-            added++;
-          }
-          if (added) {
-            const m = data.match || {};
-            oemLookupNote = m.engineType
-              ? `Online lookup: matched ${m.engineType}${m.engineCode ? " (" + m.engineCode + ")" : ""} in the Catcar.info aftermarket catalogue. Check the engine code and VIN before you buy.`
-              : "Online lookup from the Catcar.info aftermarket catalogue. Check by VIN before you buy.";
-          } else if (data.available) {
-            oemLookupNote = "Online catalogue returned OEM numbers that are already listed above.";
-          } else {
-            oemLookupNote = "No OEM part numbers found online for this vehicle yet. Check with your dealer or parts supplier by VIN.";
-          }
-          renderOemBox();
-          if (added) renderParts();
-        } catch {
-          if (signal?.aborted) return;
-          oemLookupNote = "Could not reach the online OEM catalogue right now. Check with your dealer or parts supplier by VIN.";
-          renderOemBox();
+      loadJsonOnce("oem-parts.json").then(list => {
+        if (signal?.aborted) return;
+        const rows = Array.isArray(list) ? list : [];
+        const make = vehicleName(findCatalogMake(serviceGuide.brand) || serviceGuide.brand);
+        const model = normModelName(serviceGuide.model);
+        let added = 0;
+        for (const r of rows) {
+          if (!r || !r.partNumber) continue;
+          if (make && r.make && vehicleName(r.make) !== make) continue;
+          const rm = normModelName(r.model);
+          const modelMatch = rm && model && (rm === model ||
+            (Math.min(rm.length, model.length) >= 2 && (rm.startsWith(model) || model.startsWith(rm))) ||
+            (Math.min(rm.length, model.length) >= 4 && (rm.includes(model) || model.includes(rm))));
+          if (!modelMatch) continue;
+          const key = partKey([r.name || r.category || "", r.partNumber].join("|"));
+          if (oemRows.some(x => partKey([x.name || x.category || "", x.partNumber || ""].join("|")) === key)) continue;
+          oemRows = [...oemRows, r];
+          added++;
         }
-      })();
+        if (added) {
+          oemLookupNote = "Catcar.info aftermarket catalogue rows show a matched engine type. Check the engine code and VIN before you buy.";
+          renderOemBox();
+          renderParts();
+        }
+      }).catch(() => {});
       const diagramBox = el("div", "fluid-block");
       diagramBox.append(el("h3", "vd-h", "Diagrams for this vehicle"), el("p", "muted", "Loading workshop diagrams…"));
       panel.append(diagramBox);
