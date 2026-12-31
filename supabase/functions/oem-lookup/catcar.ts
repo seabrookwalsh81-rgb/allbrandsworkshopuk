@@ -166,11 +166,26 @@ function inYear(span: { start: number; end: number }, year: number): boolean {
   return (!span.start || year >= span.start) && (!span.end || year <= span.end);
 }
 
+// Catcar resets some HTTP/2 clients. Use an HTTP/1.1 client when the runtime
+// supports one (Supabase Edge Functions run on Deno).
+// deno-lint-ignore no-explicit-any
+const HTTP1_CLIENT: any = (() => {
+  try {
+    // deno-lint-ignore no-explicit-any
+    const D = Deno as any;
+    return D.createHttpClient ? D.createHttpClient({ http1: true }) : undefined;
+  } catch {
+    return undefined;
+  }
+})();
+
 async function fetchPage(url: string, timeoutMs = 30000): Promise<{ ok: boolean; status: number; text: string; error?: string }> {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
-    const res = await fetch(url, { headers: HEADERS, signal: ctrl.signal, redirect: "follow" });
+    const init: RequestInit & { client?: unknown } = { headers: HEADERS, signal: ctrl.signal, redirect: "follow" };
+    if (HTTP1_CLIENT) init.client = HTTP1_CLIENT;
+    const res = await fetch(url, init);
     const text = await res.text().catch(() => "");
     return { ok: res.ok && text.length > 0, status: res.status, text };
   } catch (err) {

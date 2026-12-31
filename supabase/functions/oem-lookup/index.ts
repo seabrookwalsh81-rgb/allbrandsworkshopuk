@@ -106,14 +106,16 @@ serve(async (req) => {
     // network errors, so a later visit can retry the online source.
     const settled = !String(result.reason || "").startsWith("source_error");
     let stored = false;
+    let storeError = "";
     if (settled) {
       const { error: saveErr } = await supabase
         .from("oem_part_cache")
         .upsert({ cache_key: cacheKey, payload }, { onConflict: "cache_key" });
       stored = !saveErr;
+      if (saveErr) storeError = String(saveErr.message || saveErr.code || "cache write failed").slice(0, 180);
     }
 
-    return json({ ...payload, cached: false, stored });
+    return json({ ...payload, cached: false, stored, ...(storeError ? { storeError } : {}) });
   } catch (err) {
     return json({ ok: false, error: err instanceof Error ? err.message : "Unexpected error" }, 500);
   }
