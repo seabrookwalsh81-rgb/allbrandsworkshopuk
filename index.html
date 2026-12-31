@@ -736,7 +736,7 @@
     function getModelsForMake(make) {
       const dbModels = (catalog || []).filter(g => g.brand === make).map(g => cleanModelName(g.model)).filter(Boolean);
       const csvModels = VEHICLE_DATA[make] ? Object.keys(VEHICLE_DATA[make]).filter(m => VEHICLE_DATA[make][m]?.eng?.length) : [];
-      return [...new Set([...csvModels, ...dbModels])].sort(sorter.compare);
+      return [...new Set([...csvModels, ...dbModels])].sort(modelSorter);
     }
     function getEnginesForMakeModel(make, model) {
       const dbEngines = (catalog || []).filter(g => g.brand === make && cleanModelName(g.model) === model).map(g => cleanEngineName(g.engine)).filter(Boolean);
@@ -1388,7 +1388,7 @@
         container.append(block);
       }
       function renderFallback(container, data) {
-        container.append(el("div", "notice", data.message || "charm.li has no manual for this vehicle. Showing service data from AutoTools."));
+        container.append(el("div", "notice", "No online service manual is available for this vehicle. Showing oil capacities, torque specs and consumable part numbers."));
         const payload = data.data || {};
         const oil = Array.isArray(payload.oil) ? payload.oil : [];
         const torque = Array.isArray(payload.torque) ? payload.torque : [];
@@ -1402,9 +1402,9 @@
         if (!oil.length && !torque.length && !parts.length) {
           container.append(el("p", "muted", "No fallback data is available for this vehicle yet."));
         } else if ([...oil, ...torque].some(r => r.modelMatch === false)) {
-          container.append(el("p", "muted", "Some rows are brand-level data: this exact model is not listed by AutoTools. Check the engine and model year before use."));
+          container.append(el("p", "muted", "Some rows are brand-level data: this exact model is not listed. Check the engine and model year before use."));
         }
-        container.append(el("p", "charm-note", "Fallback data: free AutoTools public API (autotools.brightcoding.dev). Check the engine code and model year before use."));
+        container.append(el("p", "charm-note", "Check the engine code and model year before use."));
       }
       function renderSections(data) {
         sectionsBox.replaceChildren();
@@ -1442,7 +1442,6 @@
             nav.append(el("span", "fluid-meta", "\u203a"), b);
           }
         }
-        if (data.resolved && data.resolved.charmModelLabel) nav.append(el("span", "fluid-meta", "\u00b7 charm.li: " + data.resolved.charmModelLabel));
         if (data.title) view.append(el("h4", "", data.title));
         view.append(sanitizeCharmHtml(data.html || ""));
         view.querySelectorAll("a[data-charm-path]").forEach(a => {
@@ -1450,7 +1449,7 @@
         });
         view.querySelectorAll("img").forEach(img => { img.loading = "lazy"; });
         renderSections(data);
-        status.textContent = (data.cached ? "Loaded from cache" : "Fetched from charm.li and cached") + (data.path ? " \u00b7 “" + data.path + "”" : "");
+        status.textContent = (data.cached ? "Loaded from cache" : "Loaded and cached") + (data.path ? " \u00b7 “" + data.path + "”" : "");
       }
       async function load(path) {
         if (busy) return;
@@ -1469,7 +1468,7 @@
             data = await res.json().catch(() => ({}));
           } catch { data = null; }
           if (httpStatus === 404 && data && data.error === "page_not_found") {
-            status.textContent = "That manual page is not on charm.li.";
+            status.textContent = "That manual page is not available.";
             nav.replaceChildren(); sectionsBox.replaceChildren(); view.replaceChildren();
             return;
           }
@@ -1479,7 +1478,7 @@
             return;
           }
           if (data && data.ok === false && data.error === "page_not_found") {
-            status.textContent = "That manual page is not on charm.li.";
+            status.textContent = "That manual page is not available.";
             nav.replaceChildren(); sectionsBox.replaceChildren(); view.replaceChildren();
             return;
           }
@@ -1490,12 +1489,12 @@
           }
           // charm.li cache is not available yet (function not deployed or upstream error): use AutoTools directly.
           if (!key) {
-            status.textContent = "Loading oil capacities, torque specs and part numbers from AutoTools\u2026";
+            status.textContent = "Loading oil capacities, torque specs and part numbers\u2026";
             const payload = await autoToolsPayload(q);
             if (payload && (payload.oil.length || payload.torque.length || payload.parts.length)) {
               const fb = {
                 available: false, fallback: true,
-                message: "The charm.li manual cache is not available right now. Showing oil capacities, torque specs and consumable part numbers from the free AutoTools API instead.",
+                message: "The online manual is not available right now. Showing oil capacities, torque specs and consumable part numbers.",
                 data: payload,
               };
               cache.set(key, fb);
@@ -1616,7 +1615,7 @@
       }
       scroll.append(table);
       box.append(scroll);
-      box.append(el("p", "charm-note", `Schedule: ${data.source || "daimik/Car-Log + Vehicle Databases ServiceItem schema"}. General UK guide for all models; check your service book for model-specific intervals.`));
+      box.append(el("p", "charm-note", "General UK guide for all models; check your service book for model-specific intervals."));
     }
     function serviceRowMatchesYear(row, year) {
       const y = Number(year);
@@ -1645,17 +1644,6 @@
     function appendServiceSource(li, row) {
       const meta = el("div", "fluid-meta");
       if (row.note) meta.append(row.note);
-      if (row.source) {
-        if (meta.childNodes.length) meta.append(" ");
-        meta.append("Source: ");
-        if (/^https?:\/\//i.test(String(row.sourceUrl || ""))) {
-          const a = el("a", "", row.source); a.href = row.sourceUrl; a.target = "_blank"; a.rel = "noopener";
-          meta.append(a);
-        } else {
-          meta.append(row.source);
-        }
-        if (row.checked) meta.append(" (checked " + row.checked + ")");
-      }
       if (meta.childNodes.length) li.append(meta);
     }
     function fillVehicleSpecs(panel, ctx, signal) {
@@ -1720,7 +1708,7 @@
         if (signal?.aborted) return;
         genBox.replaceChildren(el("h4", "", "Chassis Generations"));
         const res = findModelGenerations(d, ctx.make, ctx.model);
-        if (!res) { genBox.append(el("p", "muted", "No chassis generation data matches this model in the car-api dataset.")); return; }
+        if (!res) { genBox.append(el("p", "muted", "No chassis generation data matches this model.")); return; }
         const ul = el("ul", "gen-list");
         for (const g of res.gens) {
           const li = el("li");
@@ -1730,7 +1718,7 @@
           if (inYear) li.append(el("span", "badge live", "matches selected year"));
           ul.append(li);
         }
-        genBox.append(ul, el("p", "charm-note", `Matched to car-api model “${res.model}”. Source: lifeofcapo/car-api car-brands.json.`));
+        genBox.append(ul, el("p", "charm-note", "Chassis generation dates are a guide only. Check the VIN or registration before ordering parts."));
       }).catch(() => {
         if (!signal?.aborted) genBox.replaceChildren(el("h4", "", "Chassis Generations"), el("p", "muted", "Generation data is not available right now."));
       });
@@ -1808,7 +1796,7 @@
           box.append(el("p", "muted", "No OEM parts diagrams are saved for this vehicle yet. Check the manufacturer catalogue or ask your parts supplier by VIN."));
           return;
         }
-        box.append(el("p", "fluid-meta", `${hits.length} OEM diagram(s) with part numbers from the Catcar.info original catalogue. Click a diagram to enlarge it. The diagram fits the listed series and variant, so check the engine code, model year and VIN before you buy or fit a part.`));
+        box.append(el("p", "fluid-meta", `${hits.length} OEM diagram(s) with part numbers. Click a diagram to enlarge it. The diagram fits the listed series and variant, so check the engine code, model year and VIN before you buy or fit a part.`));
         const catOrder = ["Brakes", "Service & Filters", "Engine & Timing", "Suspension & Steering", "Transmission & Driveline", "Electrical", "Cooling & HVAC", "Fuel & Exhaust", "Mounts", "Repair"];
         const cats = [...new Set(hits.map(r => r.category || "Repair"))].sort((a, b) => {
           const ai = catOrder.indexOf(a), bi = catOrder.indexOf(b);
@@ -1839,11 +1827,6 @@
               }
               det.append(table);
             }
-            if (r.sourceUrl) {
-              const link = el("a", "fluid-meta", "Open the Catcar original diagram page");
-              link.href = r.sourceUrl; link.target = "_blank"; link.rel = "noopener";
-              det.append(link);
-            }
             catBox.append(det);
           }
           if (catRows.length > 60) catBox.append(el("p", "fluid-meta", `Showing 60 of ${catRows.length} diagrams in this group. Use a closer model or year to narrow the list.`));
@@ -1868,7 +1851,7 @@
           return rn && (rn === pn || singular(rn) === singular(pn));
         });
       };
-      const intro = el("p", "muted", `Parts and diagrams for ${ctx.make} ${ctx.model}. OEM numbers come from saved service data and the Catcar.info online catalogue. The parts tree below is a standardised catalogue from lifeofcapo/car-api; check fitment for your vehicle by registration or VIN before you buy.`);
+      const intro = el("p", "muted", `Parts and diagrams for ${ctx.make} ${ctx.model}. OEM numbers come from saved service data and the OEM parts catalogue; check fitment for your vehicle by registration or VIN before you buy.`);
       const oemBox = el("div", "fluid-block");
       let oemLookupNote = "";
       const renderOemBox = () => {
@@ -1918,7 +1901,7 @@
           added++;
         }
         if (added) {
-          oemLookupNote = "Catcar.info aftermarket catalogue rows show a matched engine type. Check the engine code and VIN before you buy.";
+          oemLookupNote = "OEM catalogue rows show a matched engine type. Check the engine code and VIN before you buy.";
           renderOemBox();
           renderParts();
         }
@@ -2007,7 +1990,7 @@
       loadJsonOnce("parts-catalog.json").then(d => {
         if (signal?.aborted) return;
         data = d;
-        status.textContent = `${Number(d.count || 0).toLocaleString("en-GB")} parts in ${(d.categories || []).length} categories · source: ${d.source || "lifeofcapo/car-api"}`;
+        status.textContent = `${Number(d.count || 0).toLocaleString("en-GB")} parts in ${(d.categories || []).length} categories`;
         searchRow.hidden = false; pills.hidden = false;
         renderParts();
       }).catch(() => {
@@ -2028,7 +2011,7 @@
           }
           diagramBox.replaceChildren(el("h3", "vd-h", "Diagrams for this vehicle"));
           if (!unique.length) {
-            diagramBox.append(el("p", "muted", "No uploaded diagrams for this vehicle yet. Open the Repair Guides & Diagrams tab to check the charm.li manual."));
+            diagramBox.append(el("p", "muted", "No uploaded diagrams for this vehicle yet. Open the Repair Guides & Diagrams tab to check the online manual."));
             return;
           }
           const chosen = unique.slice(0, 8);
@@ -2060,7 +2043,7 @@
             shown++;
           }
           if (shown) diagramBox.append(el("p", "fluid-meta", "Diagrams come from the uploaded workshop guides for this vehicle. Click a diagram to enlarge it."));
-          else diagramBox.append(el("p", "muted", "No uploaded diagrams for this vehicle yet. Open the Repair Guides & Diagrams tab to check the charm.li manual."));
+          else diagramBox.append(el("p", "muted", "No uploaded diagrams for this vehicle yet. Open the Repair Guides & Diagrams tab to check the online manual."));
         } catch {
           if (!signal?.aborted) diagramBox.replaceChildren(el("h3", "vd-h", "Diagrams for this vehicle"), el("p", "muted", "Could not load diagrams for this vehicle right now."));
         }
@@ -2094,10 +2077,10 @@
         catalogReady.then(renderGuides);
       }
       panel.append(oemDiagramBlock(ctx, signal));
-      panel.append(el("h3", "vd-h", "Service Manual & Wiring Diagrams (charm.li)"));
+      panel.append(el("h3", "vd-h", "Service Manual & Wiring Diagrams"));
       const pseudo = {brand: ctx.make, model: ctx.match.model || ctx.model, engine: ctx.engine, year: ctx.year, title: "", steps: []};
       const charm = charmManualBody(pseudo, {model: ctx.match.model || ctx.model, modelObj: ctx.modelObj, spec: ctx.spec});
-      panel.append(accordionSection("charm-vd", "Open service manual & wiring diagrams", "charm.li cache · AutoTools fallback", charm.body, true));
+      panel.append(accordionSection("charm-vd", "Open service manual & wiring diagrams", "Service manual · wiring diagrams", charm.body, true));
       charm.ensureLoaded();
     }
     function fillFaultCodes(panel, ctx, signal) {
@@ -2205,7 +2188,7 @@
           const list = el("div", "obd-list");
           common.forEach(c => list.append(makeRow({code: c.code, title: c.title, generic: true}, "Generic")));
           results.append(list);
-          results.append(el("p", "charm-note", "Sources: generic codes and details from foerbsnavi/OBDex (CC0) merged with Wal33D/dtc-database; manufacturer codes from Wal33D/dtc-database. Check the exact meaning with your scan tool and handbook. Generic codes apply to OBD-II/EOBD cars (UK petrol from 2001, diesel from 2004)."));
+          results.append(el("p", "charm-note", "Check the exact meaning with your scan tool and handbook. Generic codes apply to OBD-II/EOBD cars (UK petrol from 2001, diesel from 2004)."));
           return;
         }
         const q = raw.toUpperCase();
@@ -2441,7 +2424,7 @@
       for (const g of catalog || []) if (atNorm(g.brand) === atNorm(make) && g.model) add(cleanModelName(g.model));
       const brand = genBrandForMake(genData, make);
       for (const m of Object.values(brand?.models || {})) add(prettyGenModelName(make, m.name || ""));
-      return [...map.values()].sort(sorter.compare);
+      return [...map.values()].sort(modelSorter);
     }
     function selectorYears(make, model, gens, modelObj) {
       const currentYear = Math.max(new Date().getFullYear(), 2026);
@@ -2661,7 +2644,7 @@
       credits.append(el("summary", "", "Photo credits & sources"));
       const ul = el("ul");
       if (step === 1) {
-        const li = el("li", "", "Brand logos: filippofilip95/car-logos-dataset (logos/optimized PNGs). Missing logos show a generic badge.");
+        const li = el("li", "", "Brand logos show the make badge. Missing logos show a generic badge.");
         ul.append(li);
       } else {
         for (const [p, c] of creditEntries) {
@@ -2673,7 +2656,7 @@
         }
         if (!ul.childElementCount) ul.append(el("li", "", "No Commons photo is cached for this view yet. Generic left-facing silhouette shown."));
       }
-      credits.append(ul, el("p", "sel-credit-note", "Car photos: Wikimedia Commons (Creative Commons; credit links above). Background removed, mirrored to face left and normalised to a 400×250 transparent PNG. Brand logos: filippofilip95/car-logos-dataset."));
+      credits.append(ul, el("p", "sel-credit-note", "Car photos use one standard style: background removed, mirrored to face left and normalised to a 400×250 transparent PNG."));
       panel.append(credits);
 
       selectorView.replaceChildren(panel);
@@ -2686,6 +2669,12 @@
     const K = "sb_publishable_I2Ty2iMHdGfuGpVzmrvV8A_mzLNtogI";
     const D = U + "/storage/v1/object/public/diagrams";
     const sorter = new Intl.Collator(undefined, {numeric: true, sensitivity: "base"});
+    // Models that start with a letter come first (A1, A2 ... Q8), then number names (80, 208).
+    const modelSorter = (a, b) => {
+      const da = /^\d/.test(String(a).trim()), db = /^\d/.test(String(b).trim());
+      if (da !== db) return da ? 1 : -1;
+      return sorter.compare(a, b);
+    };
     const displayBatch = 50;
 
     const makeSel = document.getElementById("bSel");
@@ -2814,8 +2803,8 @@
         sorter.compare(a.model || "", b.model || "") ||
         sorter.compare(a.title || "", b.title || ""));
     }
-    function updateOptions(select, label, values) {
-      const options = [...new Set(values.filter(Boolean))].sort(sorter.compare);
+    function updateOptions(select, label, values, cmp) {
+      const options = [...new Set(values.filter(Boolean))].sort(cmp || sorter.compare);
       select.replaceChildren(new Option(label, ""), ...options.map(v => new Option(v, v)));
     }
     function updateFilters() {
@@ -3019,7 +3008,7 @@
       const matching = applyingVrm ? baseMatching.filter(g => guideFitsVrm(g, vrmFilter)) : baseMatching;
       if (!matching.length) {
         if (applyingVrm && baseMatching.length) {
-          const models = [...new Set(baseMatching.map(g => cleanModelName(g.model)).filter(Boolean))].sort(sorter.compare);
+          const models = [...new Set(baseMatching.map(g => cleanModelName(g.model)).filter(Boolean))].sort(modelSorter);
           msg.textContent = `No ${vrmFilter.make} manual covers ${vrmFilterText(vrmFilter).replace(vrmFilter.make + " · ", "")} yet.` +
             (models.length ? ` The ${vrmFilter.make} guides in the library are for ${models.slice(0, 4).join(", ")}${models.length > 4 ? " and more" : ""}.` : "");
           const showAll = el("button", "action", `Show all ${vrmFilter.make} guides (${baseMatching.length})`);
@@ -3052,7 +3041,7 @@
 
     makeSel.addEventListener("change", () => {
       vrmFilter = null;
-      updateOptions(modelSel, "All Models", getModelsForMake(makeSel.value));
+      updateOptions(modelSel, "All Models", getModelsForMake(makeSel.value), modelSorter);
       updateOptions(engineSel, "All Engines", []);
       updateFilters();
       applySearch();
@@ -3179,7 +3168,7 @@
               const rows = (Array.isArray(payload?.oil) ? payload.oil : []).filter(r => r.modelMatch !== false && (r.oilCapacityL || r.viscosity || r.note));
               if (!rows.length) return;
               oilList.replaceChildren(...rows.map(r => el("li", "", [r.engine || "Engine", r.oilCapacityL ? r.oilCapacityL + " L" : "", r.viscosity, r.oilFilter].filter(Boolean).join(" \u00b7 "))));
-              oilBlock.append(el("p", "fluid-meta", "Oil data: free AutoTools public API. Check the engine code and model year before use."));
+              oilBlock.append(el("p", "fluid-meta", "Check the engine code and model year before use."));
             }).catch(() => {});
           }
         }
@@ -3261,7 +3250,7 @@
 
       // Service manual and wiring diagrams (charm.li cache via edge function, AutoTools fallback)
       const charm = charmManualBody(guide, match);
-      const charmAcc = accordionSection("charm", "Service Manual & Wiring Diagrams", "charm.li manuals \u00b7 AutoTools fallback", charm.body, false);
+      const charmAcc = accordionSection("charm", "Service Manual & Wiring Diagrams", "Service manual · wiring diagrams", charm.body, false);
       charmAcc.querySelector(".acc-btn").addEventListener("click", () => {
         const panel = charmAcc.querySelector(".acc-panel");
         if (panel && !panel.hidden) charm.ensureLoaded();
@@ -3388,7 +3377,7 @@
           treeMode = false; browseModeBtn.setAttribute("aria-pressed", "false");
           qInp.value = "";
           updateOptions(makeSel, "All Makes", getAllMakes());
-          updateOptions(modelSel, "All Models", getModelsForMake(make));
+          updateOptions(modelSel, "All Models", getModelsForMake(make), modelSorter);
           updateOptions(engineSel, "All Engines", []);
           const known = Boolean(make) && [...makeSel.options].some(o => o.value === make);
           makeSel.value = known ? make : "";
