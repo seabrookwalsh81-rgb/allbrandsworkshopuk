@@ -60,4 +60,4 @@ jobs:
           SEED_MAX_VEHICLES: ${{ inputs.max_vehicles }}
           SEED_DRY_RUN: ${{ inputs.dry_run }}
           SEED_FORCE: ${{ inputs.force }}
-        run: node scripts/seed-charm-guides.mjs
+        run: supabase functions deploy charm-guide --remote=$SUPABASE_PROJECT_ID --yes
