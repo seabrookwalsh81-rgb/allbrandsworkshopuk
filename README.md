@@ -127,6 +127,10 @@ Set `UPLOAD_TO_STORAGE=1` (or pass `--upload-only`) to create the public Storage
 - On push (paths `data/images/**`, `data/vehicle-images.json`, the script or the workflow): runs `--upload-only` with the `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` secrets, creates the `vehicle-images` bucket if needed and uploads the committed images.
 - On manual run (**Fetch & Upload Vehicle Selector Images**): fetches photos (optional `models`, `makes`, `limit`, `force`), uploads them, and commits the new PNGs and manifest back to `main` with `[skip ci]`.
 
+### Supabase deploy workflow (`deploy-supabase.yml`)
+
+The GitHub Action **Apply Supabase migrations and deploy functions** runs on every push that touches `supabase/**` or `scripts/apply-supabase-migrations.mjs` (and on manual dispatch). It needs the repository secrets `SUPABASE_ACCESS_TOKEN` and `SUPABASE_PROJECT_ID`. It runs every file in `supabase/migrations/` in name order through the Supabase Management API, then deploys the `vrm-resolve` and `charm-guide` edge functions. If the repository secret `DVLA_API_KEY` exists, it also sets that function secret. No local Supabase CLI or service key is needed.
+
 ### Registration lookup (DVLA)
 
 The **Look up VRM** card on the home page calls the Supabase edge function `vrm-resolve`. Tick **Demo lookup (mock DVLA)** to try it with sample data. For real lookups, add the secret `DVLA_API_KEY` to the Supabase project (Edge Functions -> Secrets, or `supabase secrets set DVLA_API_KEY=... --project-ref mgluitlhxwygauyseqeb`). Demo results are marked as demo and never answer a real lookup. If the key is missing, the page says "Real DVLA lookup is not switched on yet".
