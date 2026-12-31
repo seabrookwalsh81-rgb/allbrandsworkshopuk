@@ -2195,6 +2195,9 @@
     const searchIndex = new Map();
     let catalogFailed = false;
     let crossReference = false;
+    let vrmFilter = null; // {make, year, fuel, cc} set by the Filter Manuals button after a DVLA lookup
+    let genDataCache = null;
+    loadJsonOnce("generations.json").then(d => { genDataCache = d || null; }).catch(() => {});
     let treeMode = false;
     let treeState = { level: "brand", brand: "", model: "", year: "", engine: "", cat: "All" };
     let visibleCount = displayBatch;
@@ -2398,6 +2401,73 @@
       treeView.append(grid);
     }
 
+    function isJunkGuide(g) {
+      if (!cleanModelName(g.model)) return true;
+      return /^(show _|general|engine \(general\))$/i.test(String(g.title || "").trim());
+    }
+    function vehicleModelCandidates(make, modelName) {
+      const raw = cleanModelName(modelName);
+      const out = new Set();
+      if (!raw) return out;
+      const a = imgAlnum(raw), n = normModelName(raw), s = selModelNorm(make, raw);
+      [a, n, s].forEach(v => { if (v) out.add(v); });
+      const mk = imgAlnum(make);
+      if (mk && a.startsWith(mk) && a.length > mk.length + 1) out.add(a.slice(mk.length));
+      return out;
+    }
+    function vehicleModelInfo(make, modelName) {
+      const canon = findCatalogMake(make) || make;
+      const info = {ys: 0, ye: 0, ccs: []};
+      const wanted = vehicleModelCandidates(canon, modelName);
+      if (!wanted.size) return info;
+      const table = VEHICLE_DATA[canon] || {};
+      let hit = null;
+      for (const k of Object.keys(table)) {
+        const names = [selModelNorm(canon, k), imgAlnum(k), ...String(k).split("/").map(p => imgAlnum(p.trim()))];
+        if (names.some(v => wanted.has(v))) { hit = table[k]; break; }
+      }
+      if (hit) {
+        info.ys = Number(hit.ys) || 0;
+        info.ye = Number(hit.ye) || 0;
+        info.ccs = [...new Set((hit.eng || []).map(r => Number(r[5])).filter(Boolean))];
+      }
+      if ((!info.ys || !info.ye) && genDataCache?.brands) {
+        const brand = genBrandForMake(genDataCache, canon);
+        const froms = [], tos = [];
+        for (const m of Object.values(brand?.models || {})) {
+          const names = [m.name || "", prettyGenModelName(canon, m.name || "")].flatMap(n => {
+            const al = imgAlnum(n);
+            return [selModelNorm(canon, n), al, ...String(n).split("/").map(p => imgAlnum(p.trim()))];
+          });
+          if (!names.some(v => wanted.has(v))) continue;
+          for (const g of m.gens || []) {
+            const f = Number(g[1]); if (!f) continue;
+            froms.push(f);
+            const t = Number(g[2]); if (t) tos.push(t);
+          }
+        }
+        if (froms.length && !info.ys) info.ys = Math.min(...froms);
+        if (tos.length && !info.ye) info.ye = Math.max(...tos);
+      }
+      return info;
+    }
+    function guideFitsVrm(g, vrm) {
+      if (!vrm || !vrm.make) return true;
+      if (normalizeBrand(g.brand || "") !== normalizeBrand(vrm.make)) return false;
+      const info = vehicleModelInfo(vrm.make, g.model);
+      if (!info.ys && !info.ye && !info.ccs.length) return true;
+      const yr = Number(vrm.year);
+      if (yr && info.ys) {
+        const ye = info.ye || Math.max(new Date().getFullYear(), 2026);
+        if (yr < info.ys || yr > ye) return false;
+      }
+      const cc = Number(vrm.cc);
+      if (cc && info.ccs.length && !info.ccs.some(c => Math.abs(c - cc) <= 60)) return false;
+      return true;
+    }
+    function vrmFilterText(vrm) {
+      return [vrm.make, vrm.year, vrm.fuel ? String(vrm.fuel).toLowerCase() : "", vrm.cc ? vrm.cc + " cc" : ""].filter(Boolean).join(" · ");
+    }
     function renderList() {
       selectorView.hidden = true; selectorModeBtn.setAttribute("aria-pressed", "false");
       const vrmCardEl = document.getElementById("vrmCard"); if (vrmCardEl) vrmCardEl.hidden = false;
@@ -2416,17 +2486,31 @@
       const term = qInp.value.trim();
       const global = crossReference || !makeSel.value;
       const matches = term ? smartSearch(term) : null;
-      const matching = catalog.filter(g =>
+      const applyingVrm = Boolean(vrmFilter && vrmFilter.make);
+      const baseMatching = catalog.filter(g =>
         (global || (g.brand === makeSel.value && (!modelSel.value || cleanModelName(g.model) === modelSel.value) &&
           (!engineSel.value || g.engine === engineSel.value))) &&
         (!matches || matches(g, searchIndex.get(g.id))));
+      const matching = applyingVrm ? baseMatching.filter(g => guideFitsVrm(g, vrmFilter)) : baseMatching;
       if (!matching.length) {
+        if (applyingVrm && baseMatching.length) {
+          const models = [...new Set(baseMatching.map(g => cleanModelName(g.model)).filter(Boolean))].sort(sorter.compare);
+          msg.textContent = `No ${vrmFilter.make} manual covers ${vrmFilterText(vrmFilter).replace(vrmFilter.make + " · ", "")} yet.` +
+            (models.length ? ` The ${vrmFilter.make} guides in the library are for ${models.slice(0, 4).join(", ")}${models.length > 4 ? " and more" : ""}.` : "");
+          const showAll = el("button", "action", `Show all ${vrmFilter.make} guides (${baseMatching.length})`);
+          showAll.type = "button";
+          showAll.addEventListener("click", () => { vrmFilter = null; renderList(); });
+          list.append(showAll);
+          return;
+        }
         msg.textContent = catalog.length ? "Showing 0 guides for this filter (vehicle specs shown above when available)." : "No guides yet. Use Upload PDF to add one.";
         return;
       }
       const shown = Math.min(visibleCount, matching.length);
       const count = shown === matching.length ? String(shown) : `${shown} of ${matching.length}`;
-      msg.textContent = `Showing ${count} ${matching.length === 1 ? "guide" : "guides"}${term && global ? " across all makes and models." : "."}`;
+      msg.textContent = applyingVrm
+        ? `Showing ${count} ${matching.length === 1 ? "guide" : "guides"} for ${vrmFilterText(vrmFilter)}.`
+        : `Showing ${count} ${matching.length === 1 ? "guide" : "guides"}${term && global ? " across all makes and models." : "."}`;
       list.append(...matching.slice(0, shown).map(summaryCard));
       more.hidden = shown === matching.length;
     }
@@ -2442,20 +2526,23 @@
     }
 
     makeSel.addEventListener("change", () => {
+      vrmFilter = null;
       updateOptions(modelSel, "All Models", getModelsForMake(makeSel.value));
       updateOptions(engineSel, "All Engines", []);
       updateFilters();
       applySearch();
     });
     modelSel.addEventListener("change", () => {
+      vrmFilter = null;
       updateOptions(engineSel, "All Engines", getEnginesForMakeModel(makeSel.value, modelSel.value));
       updateFilters();
       applySearch();
     });
-    engineSel.addEventListener("change", applySearch);
-    qInp.addEventListener("input", applySearch);
-    clearSearchBtn.addEventListener("click", () => { qInp.value = ""; applySearch(); });
+    engineSel.addEventListener("change", () => { vrmFilter = null; applySearch(); });
+    qInp.addEventListener("input", () => { vrmFilter = null; applySearch(); });
+    clearSearchBtn.addEventListener("click", () => { vrmFilter = null; qInp.value = ""; applySearch(); });
     toggle.addEventListener("click", () => {
+      vrmFilter = null;
       crossReference = !crossReference;
       toggle.setAttribute("aria-pressed", String(crossReference));
       updateFilters();
@@ -2759,8 +2846,10 @@
           el("strong", "", vrm),
           " · " + bits.join(" · ") + " ",
         );
-        const btn = el("button", "action", "Filter Manuals: " + (make || "All")); btn.type = "button";
+        const vrmData = {make, year: String(year || ""), fuel: dvla.fuelType || "", cc: dvla.engineCapacity ? String(dvla.engineCapacity) : ""};
+        const btn = el("button", "action", "Filter Manuals: " + ([make || "All", year].filter(Boolean).join(" "))); btn.type = "button";
         btn.addEventListener("click", () => {
+          vrmFilter = vrmData;
           crossReference = false; toggle.setAttribute("aria-pressed", "false");
           treeMode = false; browseModeBtn.setAttribute("aria-pressed", "false");
           qInp.value = "";
@@ -2784,6 +2873,8 @@
     document.getElementById("clearVrmBtn").addEventListener("click", () => {
       vrmInput.value = "";
       vrmOut.replaceChildren();
+      vrmFilter = null;
+      if (detail.hidden && location.hash === "") renderList();
     });
 
     // Populate makes immediately from VEHICLE_DATA before Supabase returns
@@ -2793,7 +2884,7 @@
     window.addEventListener("hashchange", () => void showRoute());
     void showRoute();
     void fetchAll({select: "id,brand,model,engine,category,title,torque_specs,tools_needed,steps"}).then(rows => {
-      catalog = sortGuides(rows.map(g => {
+      catalog = sortGuides(rows.filter(g => !isJunkGuide(g)).map(g => {
         const brand = normalizeBrand(g.brand || "");
         const normalized = {...g, brand};
         searchIndex.set(g.id, guideSearchEntry(normalized));
