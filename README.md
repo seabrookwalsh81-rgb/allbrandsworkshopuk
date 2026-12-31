@@ -133,7 +133,7 @@ The GitHub Action **Apply Supabase migrations and deploy functions** runs on eve
 
 ### Registration lookup (DVLA)
 
-The **Look up VRM** card on the home page calls the Supabase edge function `vrm-resolve`. Tick **Demo lookup (mock DVLA)** to try it with sample data. For real lookups, add the secret `DVLA_API_KEY` to the Supabase project (Edge Functions -> Secrets, or `supabase secrets set DVLA_API_KEY=... --project-ref mgluitlhxwygauyseqeb`). Demo results are marked as demo and never answer a real lookup. If the key is missing, the page says "Real DVLA lookup is not switched on yet".
+The **Look up VRM** card on the home page calls the Supabase edge function `vrm-resolve`. Tick **Demo lookup (mock DVLA)** to try it with sample data. For real lookups, add `DVLA_API_KEY` as a GitHub repository secret (Settings -> Secrets and variables -> Actions); the **Apply Supabase migrations and deploy functions** workflow pushes it to the Supabase function. You can also add it directly in Supabase (Edge Functions -> Secrets). Demo results are marked as demo and never answer a real lookup. The page explains DVLA errors: a 404 means DVLA has no record for that registration; a 403 means the key is not authorised for the Vehicle Enquiry Service yet.
 
 ### Admin: Flip Image / Replace Photo
 
