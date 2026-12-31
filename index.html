@@ -370,6 +370,14 @@
           </div>
           <div id="vrmResult"></div>
         </section>
+        <section id="vinCard" aria-label="Free VIN decoder" style="margin-top:.8rem;">
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;">
+            <input id="vinInput" class="brand-search" type="search" maxlength="17" placeholder="Enter 17-digit VIN (free NHTSA decoder)…" aria-label="VIN" autocomplete="off" spellcheck="false" style="max-width:22rem;">
+            <button id="vinDecodeBtn" class="action primary" type="button">Decode VIN</button>
+            <button id="vinClearBtn" class="action" type="button">Clear</button>
+          </div>
+          <div id="vinResult" style="max-width:34rem;margin:.6rem auto 0;text-align:left;"></div>
+        </section>
         <button type="button" class="hero-link" onclick="document.getElementById('manual-selector').scrollIntoView({behavior:'smooth'})">Or browse by brand badge →</button>
       </section>
 
@@ -3655,6 +3663,54 @@
       vrmFilter = null;
       if (detail.hidden && location.hash === "") renderList();
     });
+
+    // Free VIN decoder: NHTSA vPIC, public US government data. No key, no quota.
+    const vinInput = document.getElementById("vinInput");
+    const vinOut = document.getElementById("vinResult");
+    async function decodeVin() {
+      const vin = vinInput.value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+      vinOut.replaceChildren();
+      if (vin.length !== 17) { vinOut.append(el("p", "muted", "Enter a 17-character VIN.")); return; }
+      vinOut.append(el("p", "muted", "Decoding VIN…"));
+      try {
+        const res = await fetch("https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/" + encodeURIComponent(vin) + "?format=json");
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const j = await res.json();
+        const r = (j.Results || [])[0] || {};
+        vinOut.replaceChildren();
+        if (!r.Make) { vinOut.append(el("p", "muted", "No vehicle data found for this VIN. NHTSA covers mostly North American vehicles.")); return; }
+        const box = el("div", "garage-card");
+        const table = el("table", "part-table");
+        const tb = table.createTBody();
+        const add = (k, v) => { const s = String(v == null ? "" : v).trim(); if (!s) return; const row = tb.insertRow(); row.append(el("th", "", k), el("td", "", s)); };
+        add("VIN", vin);
+        add("Make", r.Make); add("Model", r.Model); add("Model year", r.ModelYear);
+        add("Body", r.BodyClass); add("Vehicle type", r.VehicleType); add("Series", r.Series); add("Trim", r.Trim);
+        add("Engine", [r.DisplacementL ? Number(r.DisplacementL).toFixed(1) + " L" : "", r.EngineCylinders ? r.EngineCylinders + " cyl" : "", r.EngineHP ? Math.round(Number(r.EngineHP)) + " hp" : ""].filter(Boolean).join(" · "));
+        add("Fuel", r.FuelTypePrimary); add("Drive", r.DriveType); add("Gearbox", r.TransmissionStyle); add("Plant country", r.PlantCountry);
+        box.append(table);
+        const catMake = findCatalogMake(r.Make);
+        if (catMake) {
+          const modelKeys = Object.keys(VEHICLE_DATA[catMake] || {});
+          const want = String(r.Model || "").toLowerCase();
+          const mk = modelKeys.find(k => k.toLowerCase() === want) || (want.length > 1 ? modelKeys.find(k => k.toLowerCase().includes(want) || want.includes(k.toLowerCase())) : null);
+          if (mk) {
+            const btn = el("button", "action", "Open " + catMake + " " + mk + " on this site →");
+            btn.type = "button";
+            btn.style.marginTop = ".6rem";
+            btn.addEventListener("click", () => { location.hash = vehicleHash(catMake, mk, "", r.ModelYear || "", "specs"); window.scrollTo({top: 0, behavior: "smooth"}); });
+            box.append(btn);
+          }
+        }
+        box.append(el("p", "fluid-meta", "Decoded by the NHTSA vPIC API (US government, free). Data covers mostly North American vehicles. Check the VIN plate on your car."));
+        vinOut.append(box);
+      } catch (err) {
+        vinOut.replaceChildren(el("p", "muted", "VIN decode failed: " + (err && err.message ? err.message : String(err))));
+      }
+    }
+    document.getElementById("vinDecodeBtn").addEventListener("click", decodeVin);
+    vinInput.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); void decodeVin(); } });
+    document.getElementById("vinClearBtn").addEventListener("click", () => { vinInput.value = ""; vinOut.replaceChildren(); });
 
     // Populate makes immediately from VEHICLE_DATA before Supabase returns
     updateOptions(makeSel, "All Makes", getAllMakes());
