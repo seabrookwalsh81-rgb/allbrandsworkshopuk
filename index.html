@@ -560,7 +560,7 @@
       if (code && code[1].trim()) name = code[1].trim();
       if (!name) return "";
       if (/^(unknownmodel|unknown model|unknown|noengine|general|general models)$/i.test(name)) return "";
-      if (/\btechnical data\b|^dtc\b|^fault codes?\b|^engine \(general\)$|^show _$/i.test(name)) return "";
+      if (/\btechnical data\b|\btechnical da$|^dtc\b|^fault codes?\b|^engine \(general\)$|^show _$/i.test(name)) return "";
       return name;
     }
     function cleanEngineName(engine) {
