@@ -53,6 +53,7 @@ Built by `node scripts/build-external-data.mjs` from cloned copies of the source
 - `data/obd/manufacturers.json` - 9,314 manufacturer-specific codes in 32 groups (Wal33D/dtc-database).
 - `data/obd/generic-index.json` + `data/obd/generic/<prefix>.json` - 9,625 generic codes (9,533 enriched with OBDex descriptions, symptoms, causes, repair data and flags; details lazy-loaded by 3-character code prefix).
 - `data/obd/common.json` - 63 common generic codes shown by default.
+- `vehicles.js` - 160 makes, 2,985 models, 31,438 engine rows. Dimensions (length, width, height, wheelbase) and body types were added from gor3a/vehicle-makes-models (ODbL) for 30,366 engine rows; missing top speed, 0-100, fuel economy and kerb weight values were also filled where the source had them.
 - `data/vehicle-datasets-manifest.json` - counts and source list.
 
 The build script needs `npm install` once (the only dependency is `yaml` for the OBDex files).

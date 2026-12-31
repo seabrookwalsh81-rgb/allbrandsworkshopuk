@@ -459,7 +459,7 @@
     <form method="dialog"><button type="submit" class="action">Close diagram</button></form>
   </dialog>
 
-  <!-- Vehicle database lives in vehicles.js. Row indices: [0:gen, 1:ys, 2:ye, 3:label, 4:fuel, 5:cc, 6:hp, 7:nm, 8:trans, 9:drive, 10:z100, 11:ts, 12:fe, 13:wt] -->
+  <!-- Vehicle database lives in vehicles.js. Row indices: [0:gen, 1:ys, 2:ye, 3:label, 4:fuel, 5:cc, 6:hp, 7:nm, 8:trans, 9:drive, 10:z100, 11:ts, 12:fe, 13:wt, 14:lengthMm, 15:widthMm, 16:heightMm, 17:wheelbaseMm, 18:bodyType] -->
   <script src="vehicles.js"></script>
   <script src="service-data.js"></script>
   <script type="module">
@@ -1120,6 +1120,11 @@
         addTile("Drivetrain", spec[9], false);
         addTile("Combined Fuel", spec[12] ? `${(282.481453 / spec[12]).toFixed(1)} mpg UK` : null, false);
         addTile("Kerb Weight", spec[13] ? `${spec[13]} kg` : null, false);
+        addTile("Length", spec[14] ? `${spec[14]} mm` : null, false);
+        addTile("Width", spec[15] ? `${spec[15]} mm` : null, false);
+        addTile("Height", spec[16] ? `${spec[16]} mm` : null, false);
+        addTile("Wheelbase", spec[17] ? `${spec[17]} mm` : null, false);
+        addTile("Body Type", spec[18] || null, false);
         addTile("Model Years", getYearLabel(match.modelObj), false);
       } else if (match.modelObj) {
         addTile("Model Years", getYearLabel(match.modelObj), false);
@@ -1545,6 +1550,11 @@
         addTile("Drivetrain", spec[9], false);
         addTile("Combined Fuel", spec[12] ? `${spec[12]} L/100km (${(282.481453 / spec[12]).toFixed(1)} mpg UK)` : null, false);
         addTile("Kerb Weight", spec[13] ? `${spec[13]} kg` : null, false);
+        addTile("Length", spec[14] ? `${spec[14]} mm` : null, false);
+        addTile("Width", spec[15] ? `${spec[15]} mm` : null, false);
+        addTile("Height", spec[16] ? `${spec[16]} mm` : null, false);
+        addTile("Wheelbase", spec[17] ? `${spec[17]} mm` : null, false);
+        addTile("Body Type", spec[18] || null, false);
       } else {
         addTile("Model Years", getYearLabel(modelObj), false);
         addTile("Engine Variants", `${modelObj?.eng?.length || 0} in database`, true);
@@ -2400,7 +2410,7 @@
         grid.append(t);
       };
       if (spec) {
-        // [0:gen, 1:ys, 2:ye, 3:label, 4:fuel, 5:cc, 6:hp, 7:nm, 8:trans, 9:drive, 10:z100, 11:ts, 12:fe, 13:wt]
+        // [0:gen, 1:ys, 2:ye, 3:label, 4:fuel, 5:cc, 6:hp, 7:nm, 8:trans, 9:drive, 10:z100, 11:ts, 12:fe, 13:wt, 14:lengthMm, 15:widthMm, 16:heightMm, 17:wheelbaseMm, 18:bodyType]
         addTile("Power", spec[6] ? `${spec[6]} hp` : null, true);
         addTile("Torque", spec[7] ? `${spec[7]} Nm` : null, true);
         addTile("0–100 km/h", spec[10] ? `${spec[10]} s` : null, false);
@@ -2411,6 +2421,11 @@
         addTile("Drivetrain", spec[9], false);
         addTile("Combined Fuel", spec[12] ? `${spec[12]} L/100km (${(282.481453 / spec[12]).toFixed(1)} mpg UK)` : null, false);
         addTile("Kerb Weight", spec[13] ? `${spec[13]} kg` : null, false);
+        addTile("Length", spec[14] ? `${spec[14]} mm` : null, false);
+        addTile("Width", spec[15] ? `${spec[15]} mm` : null, false);
+        addTile("Height", spec[16] ? `${spec[16]} mm` : null, false);
+        addTile("Wheelbase", spec[17] ? `${spec[17]} mm` : null, false);
+        addTile("Body Type", spec[18] || null, false);
       } else {
         const count = modelObj?.eng?.length || 0;
         addTile("Model Years", getYearLabel(modelObj), false);
