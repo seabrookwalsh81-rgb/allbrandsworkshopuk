@@ -1210,7 +1210,10 @@
           if (!g || g.id === guide.id) continue;
           if (guide.engine && g.engine && normalizeText(guide.engine) !== normalizeText(g.engine)) continue;
           const key = sectionForCategory(g.category);
-          (out[key] ||= []).push(g);
+          const list = (out[key] ||= []);
+          const title = guideTitle(g);
+          if (list.some(x => guideTitle(x) === title)) continue;
+          list.push(g);
         }
       }
       return out;
@@ -1241,7 +1244,7 @@
         }
         if (!items.length && !guides.length) subBody.append(el("p", "muted", `No ${SECTION_LABEL[key].toLowerCase()} data recorded for this vehicle yet.`));
         const count = [items.length ? items.length + " item(s)" : "", guides.length ? guides.length + " guide(s)" : ""].filter(Boolean).join(" \u00b7 ");
-        body.append(accordionSection("repair-" + key, SECTION_LABEL[key], count, subBody, false, true));
+        body.append(accordionSection("repair-" + key, SECTION_LABEL[key], count, subBody, items.length > 0, true));
       }
       return body;
     }
@@ -1898,7 +1901,10 @@
               const bits = [];
               if (e.repair.difficulty) bits.push("Difficulty: " + e.repair.difficulty);
               if (e.repair.hours) bits.push(`Time: ${e.repair.hours[0]}–${e.repair.hours[1]} h`);
-              if (e.repair.costEur) bits.push(`Est. cost: €${e.repair.costEur[0]}–${e.repair.costEur[1]}`);
+              if (e.repair.costEur) {
+                const gbp = e.repair.costEur.map(v => Math.round(v * 0.85));
+                bits.push(`Est. cost: £${gbp[0]}–${gbp[1]} (approx.)`);
+              }
               if (e.repair.diyPossible != null) bits.push(e.repair.diyPossible ? "DIY possible" : "Workshop job");
               if (bits.length) det.append(el("p", "fluid-meta", bits.join(" · ")));
             }
@@ -2844,7 +2850,13 @@
         } else {
           th.append(guideLink(g, "", g.title || "Untitled guide"));
         }
-        row.append(th, el("td", "torque", specs.torque.join(" · ") || "Unavailable"), el("td", "", specs.tools.join(" · ") || "Unavailable"));
+        const torqueLines = [...specs.torque];
+        for (const r of filterRowsForSelectedEngine(torqueRowsFor(g), g.engine)) {
+          const bits = [torqueValueText(r)];
+          if (r.note) bits.push(r.note);
+          torqueLines.push([r.engine, r.component].filter(Boolean).join(" \u00b7 ") + " \u2014 " + bits.filter(Boolean).join(" \u00b7 "));
+        }
+        row.append(th, el("td", "torque", unique(torqueLines).join(" · ") || "Unavailable"), el("td", "", specs.tools.join(" · ") || "Unavailable"));
       }
       scroll.append(table);
       return scroll;
@@ -2985,7 +2997,7 @@
       stack.append(accordionSection("parts", "OEM Part Numbers", parts.length ? `${parts.length} part(s)` : "", partsBody, false));
 
       // Repair guides
-      stack.append(accordionSection("repair", "Repair Guides", "Engine, gearbox, drivetrain and more", repairGuidesBody(guide, ev), false));
+      stack.append(accordionSection("repair", "Repair Guides", "Engine, gearbox, drivetrain and more", repairGuidesBody(guide, ev), !isLubricantSheet(guide)));
 
       // Service manual and wiring diagrams (charm.li cache via edge function, AutoTools fallback)
       const charm = charmManualBody(guide, match);
