@@ -91,7 +91,34 @@
     .oil-source { margin-top: .55rem; font-size: .8rem; }
     .step label { display: flex; align-items: flex-start; gap: .6rem; cursor: pointer; }
     .step input { accent-color: #fbbf24; margin-top: .2rem; }
-    .diagram { display: block; padding: 0; border: 1px solid #475569; border-radius: .5rem; margin-top: .75rem; overflow: hidden; background: #020617; }
+    .section-stack { display: grid; gap: .6rem; margin-top: .75rem; }
+    .acc { padding: 0; overflow: hidden; margin-bottom: 0; }
+    .acc-btn { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: .75rem; background: #0f172a; border: 0; color: #f1f5f9; padding: .95rem 1rem; text-align: left; }
+    .acc-btn:hover { background: #131f35; }
+    .acc-head { display: flex; flex-direction: column; gap: .15rem; }
+    .acc-title { font-weight: 700; color: #fbbf24; font-size: 1rem; }
+    .acc-chevron { color: #94a3b8; font-size: .8rem; }
+    .acc.open .acc-chevron { transform: rotate(180deg); }
+    .acc-panel { padding: .75rem 1rem 1rem; border-top: 1px solid #334155; }
+    .overview-title { color: #fbbf24; font-size: 1rem; }
+    .overview-line { margin-top: .4rem; font-size: 1rem; }
+    .overview .specs-grid { margin-top: .65rem; }
+    .notice { background: #132034; border: 1px solid #3b82f6; color: #dbeafe; border-radius: .5rem; padding: .55rem .7rem; margin: .55rem 0; font-size: .875rem; }
+    .fluid-block { border: 1px solid #334155; border-radius: .55rem; padding: .6rem .7rem; margin-top: .55rem; }
+    .fluid-block h4 { margin: 0 0 .3rem; color: #6ee7b7; font-size: .9rem; }
+    .fluid-items { margin: 0; padding-left: 1.1rem; display: grid; gap: .2rem; font-size: .875rem; }
+    .fluid-items li { color: #e2e8f0; }
+    .fluid-meta { color: #b1bed0; font-size: .8rem; }
+    .procedure-list { margin: .2rem 0 0; padding-left: 1.35rem; display: grid; gap: .35rem; font-size: .9rem; }
+    .procedure-item p { margin: 0; }
+    .sub-acc { border: 1px solid #334155; border-radius: .55rem; margin-top: .5rem; overflow: hidden; }
+    .sub-acc .acc-btn { padding: .65rem .75rem; background: #111c31; }
+    .sub-acc .acc-title { font-size: .9rem; color: #e2e8f0; }
+    .part-table { width: 100%; border-collapse: collapse; font-size: .875rem; }
+    .part-table th, .part-table td { text-align: left; padding: .45rem .5rem; border-top: 1px solid #334155; vertical-align: top; }
+    .part-table thead th { border-top: 0; color: #94a3b8; font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; }
+    .part-no { color: #6ee7b7; font-weight: 600; }
+    .diagram { display: block; padding: 0; border: 1px solid #475569; border-radius: .5rem; margin-top: .5rem; overflow: hidden; background: #020617; }
     .diagram img { display: block; max-width: 100%; max-height: 18rem; }
     dialog { padding: .65rem; max-width: 95vw; max-height: 92vh; border: 1px solid #475569; border-radius: .75rem; background: #0f172a; color: #f1f5f9; }
     dialog::backdrop { background: rgb(2 6 23 / .9); }
@@ -120,6 +147,9 @@
       .muted, .spec-tile .lbl, .spec-groups dt, .category, .badge { color: #333 !important; }
       h1, .detail-title, .specs h3, .step-number, .torque, .spec-tile .val, .spec-tile .val.accent, a { color: #111 !important; }
       .diagram img { max-height: 8rem; }
+      .acc-panel[hidden] { display: block !important; }
+      .acc-btn { background: #fff !important; color: #111 !important; border-bottom: 1px solid #999; }
+      .acc-title, .fluid-block h4, .part-no, .overview-title { color: #111 !important; }
       .comparison { min-width: 0; }
       .cmp-footer { color: #333 !important; }
     }
@@ -493,26 +523,257 @@
       }
       return rows;
     }
-    function oilCard(rows) {
-      const card = el("div", "card spec-card");
-      card.append(el("h3", "torque", "Oil Data"));
-      const listEl = el("div", "oil-list");
-      for (const r of rows) {
-        const row = el("div", "oil-row");
-        const years = [r.yearFrom, r.yearTo].filter(Boolean).join("\u2013");
-        row.append(el("div", "oil-main", [r.engine || "Engine", years].filter(Boolean).join(" \u00b7 ")));
-        const bits = [];
-        if (r.capacityL) bits.push(r.capacityL + " L" + (r.capacityNote ? " (" + r.capacityNote + ")" : ""));
-        if (r.viscosity) bits.push(r.viscosity);
-        if (r.grade) bits.push(r.grade);
-        if (r.interval) bits.push(r.interval);
-        if (r.note) bits.push(r.note);
-        if (bits.length) row.append(el("div", "oil-spec", bits.join(" \u00b7 ")));
-        listEl.append(row);
+    // --- Vehicle lookup for a guide ---
+    function findCatalogMake(brand) {
+      const wanted = vehicleName(brand);
+      if (!wanted) return null;
+      const keys = Object.keys(VEHICLE_DATA);
+      return keys.find(k => vehicleName(k) === wanted) ||
+        keys.find(k => (makeAliasesMap.get(vehicleName(k)) || vehicleName(k)) === (makeAliasesMap.get(wanted) || wanted)) || null;
+    }
+    function findVehicleMatch(guide) {
+      const make = findCatalogMake(guide.brand);
+      const modelNorm = normModelName(guide.model);
+      let model = null;
+      if (make && modelNorm && !/^unknownmodel/.test(modelNorm)) {
+        const keys = Object.keys(VEHICLE_DATA[make] || {});
+        model = keys.find(k => normModelName(k) === modelNorm) ||
+          keys.find(k => normModelName(k).startsWith(modelNorm) || modelNorm.startsWith(normModelName(k))) ||
+          keys.find(k => Math.min(normModelName(k).length, modelNorm.length) >= 3 && normModelName(k).includes(modelNorm)) || null;
       }
-      card.append(listEl);
-      card.append(el("p", "oil-source muted", "Check engine code and model year before use."));
-      return card;
+      const modelObj = (make && model) ? VEHICLE_DATA[make][model] : null;
+      const rows = modelObj?.eng || [];
+      const engNorm = normalizeText(guide.engine);
+      const engCode = (String(guide.engine || "").match(/\(([^)]+)\)/) || [])[1] || "";
+      let spec = rows.find(r => normalizeText(r[3]) === engNorm) ||
+        rows.find(r => engNorm && !/^(noengine|unknown)$/.test(engNorm) && (normalizeText(r[3]).includes(engNorm) || engNorm.includes(normalizeText(r[3])))) ||
+        rows.find(r => engCode && normalizeText(r[3]).includes(normalizeText(engCode))) || null;
+      if (!spec && rows.length && engNorm && !/^(\d+(\.\d+)?|noengine|unknown|all)$/.test(engNorm)) {
+        const disp = (engNorm.match(/\b(\d[.,]\d)\b/) || [])[1]?.replace(",", ".");
+        const nums = engNorm.match(/\b\d{2,3}\b/g) || [];
+        const tokens = engNorm.split(/[^a-z0-9]+/).filter(w => w.length >= 3);
+        let best = null, bestScore = 0;
+        for (const r of rows) {
+          const t = normalizeText(r[3]);
+          let score = 0;
+          if (disp && t.includes(disp + "l")) score += 2;
+          for (const n of nums) if (t.includes("(" + n + " hp") || t.includes(" " + n + " hp")) score += 2;
+          for (const w of tokens) if (t.includes(w)) score += 1;
+          if (score > bestScore) { best = r; bestScore = score; }
+        }
+        if (best && bestScore >= 2) spec = best;
+      }
+      return {make, model, modelObj, spec};
+    }
+    function displayMake(guide) {
+      const known = findCatalogMake(guide.brand);
+      if (known) return known;
+      const brand = String(guide.brand || "");
+      if (!/^unknown/i.test(brand)) return brand;
+      const first = String(guide.model || "").trim().split(/\s+/)[0] || "";
+      const key = Object.keys(VEHICLE_DATA).find(k => k.toLowerCase() === first.toLowerCase());
+      return key || brand;
+    }
+
+    const EV_FUEL = /\b(electric|battery electric|bev)\b|kwh/i;
+    function isEvGuide(guide, match) {
+      const text = (Array.isArray(guide.steps) ? guide.steps : []).map(stepText).join("\n");
+      const hasEngineOil = /\bengine oil\b/i.test(text);
+      const hasEvContent = /\belectric drive unit\b|\bhigh[- ]voltage battery\b|\btraction battery\b|\bbattery pack\b|\bcharging system\b/i.test(text);
+      if (match?.spec && EV_FUEL.test(String(match.spec[4] || ""))) return true;
+      if (hasEngineOil && !hasEvContent) return false;
+      const idText = normalizeText([guide.brand, guide.model, guide.engine, guide.title].join(" "));
+      if (/\b(tesla|polestar|byd|taycan|e tron|etron|ev3|ev6|ev9|ioniq|kona electric|zoe|leaf|enyaq|elroq|id 3|id 4|id 5|corsa e|e 208|e 2008|mokka e|mg4|mg zs ev|mach e|\bev\b|electric vehicle)\b/.test(idText)) return true;
+      return hasEvContent && !hasEngineOil;
+    }
+
+    // --- Coolant and OEM part rows for a vehicle ---
+    function coolantRowsFor(guide) {
+      const make = vehicleName(guide.brand), model = normModelName(guide.model);
+      if (!model) return [];
+      return (SERVICE_DATA.coolant || []).filter(r => {
+        if (!r.model) return false;
+        const rm = normModelName(r.model);
+        if (!rm) return false;
+        const modelMatch = rm === model ||
+          (Math.min(rm.length, model.length) >= 3 && (rm.startsWith(model) || model.startsWith(rm))) ||
+          (Math.min(rm.length, model.length) >= 4 && (rm.includes(model) || model.includes(rm)));
+        if (!modelMatch) return false;
+        const rmake = vehicleName(r.make);
+        if (rmake && make && rmake !== make && make !== "unknownbrand" && make !== "unknownmake") return false;
+        if (/^coolant\s*(pump|temperature)/i.test(r.circuit || "") || /renewal is recommended/i.test(r.circuit || "")) return false;
+        return true;
+      });
+    }
+    function partsRowsFor(guide) {
+      const make = vehicleName(findCatalogMake(guide.brand) || guide.brand);
+      const model = normModelName(guide.model);
+      const engineText = normalizeText([guide.model, guide.engine, guide.title].join(" ")).replace(/\s+/g, "");
+      return (SERVICE_DATA.parts || []).filter(r => {
+        if (make && r.make && vehicleName(r.make) !== make) return false;
+        const rm = normModelName(r.model);
+        const modelMatch = rm && model && (rm === model || (Math.min(rm.length, model.length) >= 2 && (rm.startsWith(model) || model.startsWith(rm))) ||
+          (Math.min(rm.length, model.length) >= 4 && (rm.includes(model) || model.includes(rm))));
+        if (modelMatch) return true;
+        const eng = normalizeText(r.engine || "").replace(/\s+/g, "");
+        return Boolean(eng && eng.length >= 5 && engineText.includes(eng));
+      });
+    }
+
+    // --- Guide text helpers, fluid parsing and system grouping ---
+    const STEP_BOILER = /^(technical diagram|december \d{1,2}, \d{4}|all trademarks?.*|all trademark names.*|companies\.|this publication contains.*|no further reproduction.*|warnings and recommendations|data provided by.*|data re-edited.*|version-.*|back to overview|print|enlarge|contents|repair manuals|general information|zzzz|go to lubricants page|powered by.*|plug location.*|d|x)$/i;
+    function stepText(step) {
+      return String((step && typeof step === "object" ? (step.instruction ?? step.text ?? "") : step) ?? "").trim();
+    }
+    const FLUID_HEAD = [
+      ["engineOil", /^(engine oil|engine sump|engine oil drain plug|engine oil capacity|engine lubrication)\b/i],
+      ["coolant", /^(coolant|engine coolant|cooling system)\b/i],
+      ["brake", /^(brake fluid|brake system)\b/i],
+      ["gearbox", /^(gear oil|gearbox|gearbox refill|manual transmission|automatic transmission|zf,?\s*automatic transmission|transmission fluid|atf\b|dual clutch|dsg\b|cvt\b)/i],
+      ["drive", /^((front |rear )?electric drive unit|drive unit|rear differential|front differential|differential|transfer box|final drive|axle oil|haldex)\b/i],
+      ["powerSteering", /^(power steering|steering fluid)\b/i],
+      ["ac", /^(refrigerant|compressor oil|air conditioning|a\/c|air-conditioning)\b/i],
+      ["adblue", /^(diesel exhaust fluid|adblue|aus32|selective catalytic reduction|scr)\b/i],
+    ];
+    const FLUID_STOP = /^(engine oil|engine sump|gear oil|gearbox|brake fluid|brake system|power steering|refrigerant|compressor oil|air conditioning|diesel exhaust|adblue|aus32|automatic transmission|manual transmission|zf\b|transmission|(front |rear )?electric drive unit|drive unit|transfer box|rear differential|differential|final drive|axle oil|hydraulic|battery|tyre|tire|wheel|spark plug|valve|fuel|exhaust|clutch|suspension|steering|plug location|capacity|bulb|electrical|emissions|engine\b|engine \(|wheels|general data|technical data|torque settings|adjustment data|fuel consumption|cylinders|cap pressure|thermostat|temperature|pressure|oil pressure|interval|service)\b/i;
+    function fluidGroupFor(text) {
+      for (const [key, re] of FLUID_HEAD) if (re.test(text)) return key;
+      return null;
+    }
+    function parseGuideFluids(guide) {
+      const indexed = [];
+      (Array.isArray(guide.steps) ? guide.steps : []).forEach((step, idx) => {
+        const t = stepText(step);
+        if (t && !STEP_BOILER.test(t)) indexed.push({t, idx});
+      });
+      const used = new Set();
+      const groups = {};
+      const valueLike = next => /^(above|below|with|without|up to|from|all temperatures|temperate|cold|warm|hot|arctic|severe)/i.test(next) ||
+        /^-?\d/.test(next) || /^\(?[\d.,]+\s*[-\u2013]?\s*[\d.,]*\)?\s*\(?[a-z\u00b0%/]+\)?$/i.test(next) ||
+        (/[A-Z0-9]{2,}/.test(next) && next.length <= 55 && !/[.!?]$/.test(next) &&
+          !/^(remove|disconnect|install|drain|fill|check|tighten|ensure|make|use|apply|refit|replace|undo|unscrew|lever|press|open|close|raise|lower|support|release|connect|mount|attach|clean|measure|inspect|note|caution|renew)\b/i.test(next));
+      for (let i = 0; i < indexed.length; i++) {
+        const text = indexed[i].t;
+        if (/:\s*(general|technical)\s+data\b/i.test(text)) continue;
+        const key = fluidGroupFor(text);
+        if (!key) continue;
+        if (!groups[key]) groups[key] = {items: [], seen: new Set()};
+        const group = groups[key];
+        let j = i + 1;
+        let heading = text;
+        used.add(indexed[i].idx);
+        let open = (heading.match(/\(/g) || []).length - (heading.match(/\)/g) || []).length;
+        while (open > 0 && j < indexed.length && indexed[j].t.length <= 50 && !FLUID_STOP.test(indexed[j].t) && !fluidGroupFor(indexed[j].t)) {
+          heading += " " + indexed[j].t;
+          open += (indexed[j].t.match(/\(/g) || []).length - (indexed[j].t.match(/\)/g) || []).length;
+          used.add(indexed[j].idx);
+          j++;
+        }
+        const vals = [];
+        while (j < indexed.length) {
+          const next = indexed[j].t;
+          if (fluidGroupFor(next) || FLUID_STOP.test(next) || /\b(transmission|gearbox|differential|transfer box|reduction gear|refrigerant|compressor oil)\b/i.test(next) || next.length > 90) break;
+          if (!valueLike(next)) break;
+          vals.push(next);
+          used.add(indexed[j].idx);
+          j++;
+          if (vals.length >= 5) break;
+        }
+        const bareHeading = /^(cooling system|brake system|brake fluid|air conditioning|refrigerant|compressor oil|engine oil|gear oil|gearbox|power steering|diesel exhaust fluid|electric drive unit|transfer box)$/i.test(heading.trim());
+        if (vals.length || !bareHeading) {
+          const entry = vals.length ? heading + " \u2014 " + vals.join(" \u00b7 ") : heading;
+          const k = normalizeText(entry);
+          if (k && !group.seen.has(k) && group.items.length < 18) {
+            group.seen.add(k);
+            group.items.push(entry);
+          }
+        }
+        i = Math.max(i, j - 1);
+      }
+      Object.defineProperty(groups, "used", {value: used});
+      return groups;
+    }
+    const FLUID_VALUE_LINE = /^(sae\b|acea\b|api\b|ilsac\b|vw\s|tl-vw\b|bmw\b|mb\s|ford\b|stellantis\b|fiat\b|psa\b|dexos\b|glysantin\b|hydraulan\b|llc\d|coolant\b|brake fluid\b|gear oil\b|gearbox refill\b|engine oil\b|refrigerant\b|compressor oil\b|diesel exhaust\b|adblue\b|aus32\b|automatic transmission\b|manual transmission\b|electric drive unit\b|transfer box\b|dot\s*[345]\b|astm\b)/i;
+    function isFluidValueLine(text) {
+      return FLUID_VALUE_LINE.test(text) || /\b\d{1,2}W-\d{2}\b/.test(text) ||
+        /^\d+([.,]\d+)?(?:\s*[-\u2013]\s*\d+([.,]\d+)?)?\s*\((?:l|Nm|bar|\u00b0C|g|ml)\)$/i.test(text) ||
+        /^(above|below) -?\d+\s*\u00b0C$/i.test(text) || /^(all temperatures|temperate regions|cold regions)$/i.test(text);
+    }
+    const REPAIR_SECTIONS = [
+      {key: "engine", label: "Engine", cat: /engine|timing|general repair|adjustment|motor/i},
+      {key: "gearbox", label: "Gearbox", cat: /transmission|gearbox/i},
+      {key: "drivetrain", label: "Drivetrain", cat: /drivetrain|axle|4wd/i},
+      {key: "brakes", label: "Brakes", cat: /brake/i},
+      {key: "suspension", label: "Suspension & Steering", cat: /suspension|steering|wheel/i},
+      {key: "electrical", label: "Electrical", cat: /electric|charging|battery/i},
+      {key: "cooling", label: "Cooling & HVAC", cat: /cool/i},
+      {key: "body", label: "Body & Interior", cat: /body|interior|air conditioning/i},
+    ];
+    const SECTION_ORDER = ["engine", "gearbox", "drivetrain", "brakes", "suspension", "electrical", "cooling", "body", "general"];
+    const SECTION_LABEL = Object.assign(Object.fromEntries(REPAIR_SECTIONS.map(s => [s.key, s.label])), {general: "General"});
+    const STEP_SECTION_RULES = [
+      ["gearbox", /\b(gearbox|transmission|gear selector|gear-shift|gear shift|shift cable|gear linkage|clutch|flywheel|torque converter|mechatronic|dual clutch|dsg|atf|cvt)\b/i],
+      ["drivetrain", /\b(transfer box|differential|propell?er shaft|drive ?shaft|half ?shaft|cv joint|final drive|4wd|awd|all-wheel|haldex|drivetrain|rear axle|front axle)\b/i],
+      ["brakes", /\b(brake|caliper|abs sensor|handbrake|parking brake)\b/i],
+      ["suspension", /\b(suspension|shock absorber|damper|coil spring|wishbone|control arm|track rod|ball joint|anti-roll|stabiliser|subframe|steering|power steering|wheel alignment)\b/i],
+      ["cooling", /\b(coolant|cooling system|radiator|coolant pump|water pump|thermostat|heater|intercooler|air conditioning|a\/c|refrigerant|compressor)\b/i],
+      ["electrical", /\b(battery|alternator|starter motor|wiring|connector|fuse|relay|sensor|control unit|ecu|pcm|bcm|high[- ]voltage|inverter|charger|charging)\b/i],
+      ["body", /\b(bumper|bonnet|boot lid|tailgate|door|wing mirror|windscreen|window|seat|trim|headlight|tail light|body panel)\b/i],
+    ];
+    function sectionForCategory(cat) {
+      const text = String(cat || "");
+      for (const s of REPAIR_SECTIONS) if (s.cat.test(text)) return s.key;
+      return "general";
+    }
+    function sectionForStep(text) {
+      for (const [key, re] of STEP_SECTION_RULES) if (re.test(text)) return key;
+      return null;
+    }
+    function isLubricantSheet(guide) {
+      return /lubricants?\s*(&|and)\s*fluids/i.test(String(guide.category || ""));
+    }
+    function buildProcedureSections(guide) {
+      const defaultKey = sectionForCategory(guide.category);
+      const fluids = parseGuideFluids(guide);
+      const used = fluids.used || new Set();
+      const sections = {};
+      const push = (key, item) => { (sections[key] ||= []).push(item); };
+      let prevKey = null;
+      const steps = Array.isArray(guide.steps) ? guide.steps : [];
+      for (let idx = 0; idx < steps.length; idx++) {
+        const step = steps[idx];
+        const raw = stepText(step);
+        const diagram = step && typeof step === "object" ? step.diagram : null;
+        const skipText = !raw || STEP_BOILER.test(raw) || used.has(idx) || /^[A-Z][A-Z0-9 ]{2,}\S*.*\b(19|20)\d{2}\s*-\s*(\.\.\.)?$/.test(raw);
+        if (skipText) {
+          if (diagram) push(prevKey || defaultKey, {text: "", diagram});
+          continue;
+        }
+        let key = sectionForStep(raw) || defaultKey;
+        if (key === "engine" && defaultKey !== "engine" && defaultKey !== "general" && !/\bengine\b/i.test(raw)) key = defaultKey;
+        const item = {text: raw, diagram};
+        push(key, item);
+        prevKey = key;
+      }
+      return sections;
+    }
+    function stepTorqueItems(guide) {
+      const lines = (Array.isArray(guide.steps) ? guide.steps : []).map(stepText).filter(Boolean);
+      const out = [];
+      for (let i = 0; i < lines.length; i++) {
+        const m = lines[i].match(/^(.+?)\s*(\d+(?:[.,]\d+)?(?:\s*[-\u2013]\s*\d+(?:[.,]\d+)?)?)\s*\((Nm|\u00b0)\)$/i);
+        if (!m) continue;
+        const label = (m[1] || (i > 0 ? lines[i - 1] : "")).trim();
+        if (!label || label.length >= 70 || /^stage\s*\d+$/i.test(label) || /^\d+$/.test(label)) continue;
+        out.push(label + " \u2014 " + m[2] + " " + m[3]);
+      }
+      return out;
+    }
+    function torqueValueText(r) {
+      const nm = String(r.nm ?? "").trim();
+      const nmText = !nm ? "" : /^\d+(\.\d+)?$/.test(nm) ? Number(nm) + " Nm" : nm.replace(/\s*-\s*/g, "\u2013") + " Nm";
+      const lb = r.lbft ? " (" + Number(r.lbft).toFixed(1) + " lb-ft)" : "";
+      return nmText + lb;
     }
     function torqueRowsFor(guide) {
       const make = vehicleName(guide.brand), model = normModelName(guide.model);
@@ -525,21 +786,199 @@
         });
       });
     }
-    function torqueCard(rows) {
-      const card = el("div", "card spec-card");
-      card.append(el("h3", "torque", "Common Torque Values"));
-      const listEl = el("div", "oil-list");
-      for (const r of rows) {
-        const row = el("div", "oil-row");
-        row.append(el("div", "oil-main", [r.component || "Torque", r.model].filter(Boolean).join(" · ")));
-        const bits = [];
-        if (r.nm) bits.push(Number(r.nm) + " Nm" + (r.lbft ? " (" + Number(r.lbft) + " lb-ft)" : ""));
-        if (r.note) bits.push(r.note);
-        if (bits.length) row.append(el("div", "oil-spec", bits.join(" · ")));
-        listEl.append(row);
+    // --- Guide page section builders ---
+    function diagramButton(diagram, label) {
+      const btn = el("button", "diagram"); btn.type = "button";
+      btn.setAttribute("aria-label", "Enlarge diagram" + (label ? " for " + label : ""));
+      const img = el("img"); img.alt = "Workshop diagram" + (label ? " for " + label : ""); img.loading = "lazy";
+      img.src = /^https?:\/\//i.test(diagram) ? diagram : D + "/" + String(diagram).replace(/^diagrams\//i, "").split("/").map(encodeURIComponent).join("/");
+      img.addEventListener("error", () => btn.remove());
+      btn.append(img);
+      btn.addEventListener("click", () => { mImg.src = img.src; modal.showModal(); });
+      return btn;
+    }
+    function accordionSection(key, title, meta, body, open, nested) {
+      const wrap = el("section", (nested ? "acc sub-acc" : "card acc") + (open ? " open" : ""));
+      const btn = el("button", "acc-btn"); btn.type = "button";
+      btn.setAttribute("aria-expanded", String(Boolean(open)));
+      const head = el("span", "acc-head");
+      head.append(el("span", "acc-title", title));
+      if (meta) head.append(el("span", "fluid-meta", meta));
+      btn.append(head, el("span", "acc-chevron", "\u25bc"));
+      const panel = el("div", "acc-panel"); panel.hidden = !open;
+      if (body) panel.append(body);
+      btn.addEventListener("click", () => {
+        const next = panel.hidden;
+        panel.hidden = !next;
+        wrap.classList.toggle("open", next);
+        btn.setAttribute("aria-expanded", String(next));
+      });
+      wrap.append(btn, panel);
+      return wrap;
+    }
+    function guideTitle(g) {
+      const raw = String(g.title || "").trim();
+      if (!raw || /^show[\s_-]*$/i.test(raw) || /^untitled guide$/i.test(raw)) {
+        return (SECTION_LABEL[sectionForCategory(g.category)] || "Repair guide") + " guide";
       }
-      card.append(listEl, el("p", "oil-source muted", "Check the vehicle manual before use."));
+      return raw;
+    }
+    function overviewCard(guide, match, ev) {
+      const card = el("div", "card overview");
+      card.append(el("h3", "overview-title", "Vehicle Overview"));
+      const make = displayMake(guide);
+      card.append(el("p", "overview-line", [make, guide.model, guide.engine].filter(Boolean).join(" \u00b7 ")));
+      const spec = match.spec;
+      const bits = [];
+      if (spec) {
+        if (spec[4]) bits.push(spec[4]);
+        if (match.modelObj) bits.push(getYearLabel(match.modelObj));
+        if (spec[6]) bits.push(spec[6] + " hp");
+        if (spec[7]) bits.push(spec[7] + " Nm");
+        if (spec[8]) bits.push(spec[8]);
+        if (spec[9]) bits.push(spec[9]);
+      } else if (match.modelObj) {
+        bits.push(getYearLabel(match.modelObj), `${match.modelObj.eng?.length || 0} engine variants in database`);
+      }
+      if (bits.length) card.append(el("p", "muted", bits.join(" \u00b7 ")));
+      if (ev) card.append(el("p", "notice", "Electric vehicle: this vehicle has no engine oil. Check coolant, drive unit oil and brake fluid in Lubricants."));
+      const grid = el("div", "specs-grid");
+      const addTile = (lbl, val, accent) => {
+        if (val === null || val === undefined || val === "") return;
+        const t = el("div", "spec-tile");
+        t.append(el("div", "lbl", lbl), el("div", "val" + (accent ? " accent" : ""), String(val)));
+        grid.append(t);
+      };
+      if (spec) {
+        addTile("Engine / Motor", spec[3] || guide.engine, false);
+        addTile("Power", spec[6] ? `${spec[6]} hp` : null, true);
+        addTile("Torque", spec[7] ? `${spec[7]} Nm` : null, true);
+        addTile("Fuel", spec[4], false);
+        addTile("0\u201362 mph", spec[10] ? `${spec[10]} s` : null, false);
+        addTile("Top Speed", spec[11] ? `${Math.round(spec[11] * 0.621371)} mph` : null, false);
+        addTile("Displacement", spec[5] ? `${spec[5]} cc` : null, false);
+        addTile("Transmission", spec[8], false);
+        addTile("Drivetrain", spec[9], false);
+        addTile("Combined Fuel", spec[12] ? `${(282.481453 / spec[12]).toFixed(1)} mpg UK` : null, false);
+        addTile("Kerb Weight", spec[13] ? `${spec[13]} kg` : null, false);
+        addTile("Model Years", getYearLabel(match.modelObj), false);
+      } else if (match.modelObj) {
+        addTile("Model Years", getYearLabel(match.modelObj), false);
+        addTile("Engine Variants", `${match.modelObj.eng?.length || 0}`, true);
+      }
+      if (grid.childElementCount) card.append(grid);
       return card;
+    }
+    function lubricantGroups(guide, ev) {
+      const groups = parseGuideFluids(guide);
+      for (const key of Object.keys(groups)) {
+        groups[key].items = groups[key].items.filter(v => !/(general data|technical data)$/i.test(v.trim()));
+      }
+      const has = key => Boolean(groups[key] && groups[key].items.length);
+      const result = [];
+      const makeList = () => {
+        const items = [], seen = new Set();
+        return {
+          items,
+          push(v) {
+            const k = normalizeText(v);
+            if (!k || seen.has(k)) return;
+            seen.add(k);
+            items.push(v);
+          },
+        };
+      };
+      if (!ev) {
+        const oil = makeList();
+        for (const r of oilRowsFor(guide)) {
+          const bits = [];
+          if (r.capacityL) bits.push(r.capacityL + " L" + (r.capacityNote ? " (" + r.capacityNote + ")" : ""));
+          if (r.viscosity) bits.push(r.viscosity);
+          if (r.grade) bits.push(r.grade);
+          if (r.interval) bits.push(r.interval);
+          const years = [r.yearFrom, r.yearTo].filter(Boolean).join("\u2013");
+          oil.push([r.engine || "Engine", years].filter(Boolean).join(" \u00b7 ") + (bits.length ? " \u2014 " + bits.join(" \u00b7 ") : ""));
+        }
+        const gs = guideSpecs(guide);
+        gs.oils.forEach(v => oil.push(v));
+        gs.approvals.forEach(v => oil.push(v));
+        gs.capacities.forEach(v => oil.push(v + " capacity"));
+        if (has("engineOil")) groups.engineOil.items.forEach(v => oil.push(v));
+        if (!oil.items.length) oil.push("No engine oil data recorded for this vehicle yet.");
+        result.push({key: "engineOil", label: "Engine Oil", items: oil.items});
+      }
+      const coolant = makeList();
+      for (const r of coolantRowsFor(guide)) {
+        const bits = [];
+        if (r.spec) bits.push(r.spec);
+        if (r.capacityL) bits.push(r.capacityL + " L");
+        const label = r.circuit && !/^coolant( \(.*\))?$/i.test(r.circuit) ? r.circuit : "Coolant";
+        coolant.push(bits.length ? label + " \u2014 " + bits.join(" \u00b7 ") : label);
+      }
+      if (!coolant.items.length && has("coolant")) groups.coolant.items.forEach(v => coolant.push(v));
+      result.push({key: "coolant", label: "Coolant", items: coolant.items});
+      const others = [
+        ["brake", "Brake Fluid"],
+        ["gearbox", "Gearbox Oil"],
+        ["drive", ev ? "Electric Drive Unit Oil" : "Differential & Transfer Box Oil"],
+        ["powerSteering", "Power Steering Fluid"],
+        ["ac", "Air Conditioning"],
+        ["adblue", "AdBlue / Diesel Exhaust Fluid"],
+      ];
+      for (const [key, label] of others) if (has(key)) result.push({key, label, items: groups[key].items});
+      return result.filter(g => g.items.length);
+    }
+    function procedureList(items) {
+      const list = el("ol", "procedure-list");
+      for (const item of items) {
+        const li = el("li", "procedure-item");
+        if (item.text) li.append(el("p", "", item.text));
+        if (item.diagram) li.append(diagramButton(item.diagram, ""));
+        list.append(li);
+      }
+      return list;
+    }
+    function relatedVehicleGuides(guide) {
+      const out = {};
+      for (const g of (catalog || [])) {
+        if (!g || sameVehicle(guide, g)) {
+          if (!g || g.id === guide.id) continue;
+          if (guide.engine && g.engine && normalizeText(guide.engine) !== normalizeText(g.engine)) continue;
+          const key = sectionForCategory(g.category);
+          (out[key] ||= []).push(g);
+        }
+      }
+      return out;
+    }
+    function repairGuidesBody(guide, ev) {
+      const body = el("div");
+      if (isLubricantSheet(guide)) {
+        body.append(el("p", "muted", "This sheet lists lubricants and fluids. See the Lubricants section above."));
+      }
+      const procedure = isLubricantSheet(guide) ? {} : buildProcedureSections(guide);
+      const related = relatedVehicleGuides(guide);
+      for (const key of SECTION_ORDER) {
+        const items = procedure[key] || [];
+        const guides = related[key] || [];
+        const isCore = key === "engine" || key === "gearbox" || key === "drivetrain";
+        if (!items.length && !guides.length && !isCore) continue;
+        const subBody = el("div");
+        if (items.length) subBody.append(procedureList(items));
+        if (guides.length) {
+          subBody.append(el("p", "fluid-meta", "More guides for this vehicle:"));
+          const ul = el("ul", "fluid-items");
+          for (const g of guides) {
+            const li = el("li");
+            li.append(guideLink(g, "", guideTitle(g)));
+            ul.append(li);
+          }
+          subBody.append(ul);
+        }
+        if (!items.length && !guides.length) subBody.append(el("p", "muted", `No ${SECTION_LABEL[key].toLowerCase()} data recorded for this vehicle yet.`));
+        const count = [items.length ? items.length + " item(s)" : "", guides.length ? guides.length + " guide(s)" : ""].filter(Boolean).join(" \u00b7 ");
+        body.append(accordionSection("repair-" + key, SECTION_LABEL[key], count, subBody, false, true));
+      }
+      return body;
     }
 
     // --- App setup ---
@@ -854,56 +1293,6 @@
       list.children[firstNew]?.focus();
     });
 
-    function detailSpecs(specs, guide) {
-      const grid = el("div", "specs grid three-columns");
-      if (specs.oils.length || specs.approvals.length || specs.capacities.length) {
-        const fluids = el("div", "card spec-card");
-        fluids.append(el("h3", "", "Fluids, Oil & Spec Summary"));
-        const dl = el("dl", "spec-groups");
-        for (const [label, vals] of [["Oil Viscosity", specs.oils], ["Approvals", specs.approvals], ["Fluid Capacities", specs.capacities]]) {
-          dl.append(el("dt", "", label), el("dd", "", vals.join(" · ") || "Unavailable"));
-        }
-        fluids.append(dl);
-        grid.append(fluids);
-      }
-      if (specs.tools.length) {
-        const toolsCard = el("div", "card spec-card");
-        toolsCard.append(el("h3", "", "Tools Needed"), el("p", "muted", specs.tools.join(" · ")));
-        grid.append(toolsCard);
-      }
-      if (specs.torque.length) {
-        const torqueCard = el("div", "card spec-card");
-        torqueCard.append(el("h3", "torque", "Torque Specs"), el("p", "torque", specs.torque.join(" · ")));
-        grid.append(torqueCard);
-      }
-      const oilRows = guide ? oilRowsFor(guide) : [];
-      if (oilRows.length) grid.append(oilCard(oilRows));
-      const torqueRows = guide ? torqueRowsFor(guide) : [];
-      if (torqueRows.length) grid.append(torqueCard(torqueRows));
-      return grid.childElementCount ? grid : null;
-    }
-    function stepCard(step, idx) {
-      const card = el("div", "card step");
-      const label = el("label");
-      const check = el("input"); check.type = "checkbox";
-      const body = el("div");
-      const num = step?.step_number ?? (idx + 1);
-      body.append(el("div", "step-number", "STEP " + num), el("p", "", step?.instruction ?? step?.text ?? String(step)));
-      label.append(check, body);
-      card.append(label);
-      if (step?.diagram) {
-        const btn = el("button", "diagram"); btn.type = "button";
-        btn.setAttribute("aria-label", "Enlarge diagram for step " + num);
-        const img = el("img"); img.alt = "Diagram for step " + num; img.loading = "lazy";
-        img.src = /^https?:\/\//i.test(step.diagram) ? step.diagram : D + "/" + String(step.diagram).replace(/^diagrams\//i, "").split("/").map(encodeURIComponent).join("/");
-        // Hide the diagram button when the file is missing from storage.
-        img.addEventListener("error", () => btn.remove());
-        btn.append(img);
-        btn.addEventListener("click", () => { mImg.src = img.src; modal.showModal(); });
-        card.append(btn);
-      }
-      return card;
-    }
     function referenceTable(current, related) {
       const scroll = el("div", "comparison-scroll");
       const table = el("table", "comparison");
@@ -949,16 +1338,112 @@
     }
     function renderDetail(guide, signal) {
       const back = el("a", "back", "← Back to guides"); back.href = "#";
-      const title = el("h2", "detail-title", guide.title || "Untitled guide"); title.tabIndex = -1;
-      const steps = el("div", "grid");
-      (Array.isArray(guide.steps) ? guide.steps : []).forEach((s, i) => steps.append(stepCard(s, i)));
-      const refs = el("section", "card references");
-      const heading = el("h2", "", "Cross-Reference: Shared Engine & Specs Across Other Vehicles");
+      const match = findVehicleMatch(guide);
+      const ev = isEvGuide(guide, match);
+      const title = el("h2", "detail-title", guideTitle(guide)); title.tabIndex = -1;
+      const make = displayMake(guide);
+      const vehicleLine = el("p", "muted", [make, guide.model, guide.engine].filter(Boolean).join(" · "));
+
+      const stack = el("div", "section-stack");
+      stack.append(overviewCard(guide, match, ev));
+
+      // Lubricants
+      const lubBody = el("div");
+      const lubGroups = lubricantGroups(guide, ev);
+      if (lubGroups.length) {
+        for (const group of lubGroups) {
+          const block = el("div", "fluid-block");
+          block.append(el("h4", "", group.label));
+          const ul = el("ul", "fluid-items");
+          for (const item of group.items) ul.append(el("li", "", item));
+          block.append(ul);
+          lubBody.append(block);
+        }
+        lubBody.append(el("p", "fluid-meta", "Check engine code and model year before use."));
+      } else {
+        lubBody.append(el("p", "muted", ev ? "No coolant data recorded for this vehicle yet." : "No lubricant data recorded for this vehicle yet."));
+      }
+      stack.append(accordionSection("lubricants", "Lubricants", ev ? "Coolant and other liquids" : "Oil, coolant and other liquids", lubBody, true));
+
+      // Service data and torque
+      const serviceBody = el("div");
+      const torqueItems = [], seenTorque = new Set();
+      const pushTorque = v => { const k = normalizeText(v); if (k && !seenTorque.has(k)) { seenTorque.add(k); torqueItems.push(v); } };
+      const gs = guideSpecs(guide);
+      for (const r of torqueRowsFor(guide)) {
+        const bits = [torqueValueText(r)];
+        if (r.note) bits.push(r.note);
+        pushTorque((r.component || "Torque") + " \u2014 " + bits.filter(Boolean).join(" \u00b7 "));
+      }
+      gs.torque.forEach(v => pushTorque(v));
+      stepTorqueItems(guide).forEach(v => pushTorque(v));
+      const intervals = [...new Set((oilRowsFor(guide).map(r => r.interval).filter(Boolean)))];
+      if (torqueItems.length) {
+        const block = el("div", "fluid-block");
+        block.append(el("h4", "", "Torque Values"));
+        const ul = el("ul", "fluid-items");
+        for (const item of torqueItems) ul.append(el("li", "", item));
+        block.append(ul, el("p", "fluid-meta", "Check the vehicle manual before use."));
+        serviceBody.append(block);
+      }
+      if (gs.capacities.length) {
+        const block = el("div", "fluid-block");
+        block.append(el("h4", "", "Capacities"));
+        const ul = el("ul", "fluid-items");
+        for (const item of gs.capacities) ul.append(el("li", "", item));
+        block.append(ul);
+        serviceBody.append(block);
+      }
+      if (intervals.length) {
+        const block = el("div", "fluid-block");
+        block.append(el("h4", "", "Service Intervals"));
+        const ul = el("ul", "fluid-items");
+        for (const item of intervals) ul.append(el("li", "", item));
+        block.append(ul);
+        serviceBody.append(block);
+      }
+      if (gs.tools.length) {
+        const block = el("div", "fluid-block");
+        block.append(el("h4", "", "Tools Needed"), el("p", "fluid-meta", gs.tools.join(" \u00b7 ")));
+        serviceBody.append(block);
+      }
+      if (!serviceBody.childElementCount) serviceBody.append(el("p", "muted", "No service data recorded for this vehicle yet."));
+      const serviceCount = [torqueItems.length ? torqueItems.length + " torque value(s)" : "", gs.tools.length ? "tools" : ""].filter(Boolean).join(" \u00b7 ");
+      stack.append(accordionSection("service", "Service Data & Torque", serviceCount, serviceBody, false));
+
+      // OEM part numbers
+      const parts = partsRowsFor(guide);
+      const partsBody = el("div");
+      if (parts.length) {
+        const table = el("table", "part-table");
+        const thead = table.createTHead().insertRow();
+        for (const label of ["Part", "OEM Part Number", "Note"]) {
+          const th = el("th", "", label); th.scope = "col"; thead.append(th);
+        }
+        const tbody = table.createTBody();
+        for (const r of parts) {
+          const row = tbody.insertRow();
+          row.append(el("td", "", [r.name || r.category, r.year].filter(Boolean).join(" · ")));
+          row.append(el("td", "part-no", r.partNumber));
+          row.append(el("td", "fluid-meta", r.note || ""));
+        }
+        partsBody.append(table, el("p", "fluid-meta", "Part numbers are a guide only. Confirm the number with your parts supplier or by VIN."));
+      } else {
+        partsBody.append(el("p", "muted", "No OEM part numbers recorded for this vehicle yet. Check the part with your dealer or parts supplier by registration or VIN."));
+      }
+      stack.append(accordionSection("parts", "OEM Part Numbers", parts.length ? `${parts.length} part(s)` : "", partsBody, false));
+
+      // Repair guides
+      stack.append(accordionSection("repair", "Repair Guides", "Engine, gearbox, drivetrain and more", repairGuidesBody(guide, ev), false));
+
+      // Cross-reference
+      const refBody = el("div");
       const status = el("p", "muted", ""); status.setAttribute("role", "status");
       const comp = el("div");
-      refs.append(heading, status, comp);
-      const specsBlock = detailSpecs(guideSpecs(guide), guide);
-      detail.replaceChildren(back, el("p", "muted", vehicleLabel(guide)), title, ...(specsBlock ? [specsBlock] : []), steps, refs);
+      refBody.append(status, comp);
+      stack.append(accordionSection("crossref", "Cross-Reference", "Shared engines across other vehicles", refBody, false));
+
+      detail.replaceChildren(back, vehicleLine, title, stack);
       msg.textContent = "";
       title.focus({preventScroll: true});
       window.scrollTo(0, 0);
