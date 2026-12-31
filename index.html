@@ -3858,6 +3858,7 @@ if (typeof module !== 'undefined' && module.exports) {
   <script type="module">
     import * as THREE from "three";
     import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+    import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
     window.abbView3D = function (canvas, url, noteEl) {
       const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -3900,7 +3901,9 @@ if (typeof module !== 'undefined' && module.exports) {
       const ro = new ResizeObserver(fit); ro.observe(canvas);
       fit(); place(); spin();
       if (noteEl) noteEl.textContent = "Loading 3D model…";
-      new GLTFLoader().load(url, gltf => {
+      const loader = new GLTFLoader();
+      loader.setMeshoptDecoder(MeshoptDecoder);
+      loader.load(url, gltf => {
         if (!alive) return;
         scene.add(gltf.scene);
         const box = new THREE.Box3().setFromObject(gltf.scene);
