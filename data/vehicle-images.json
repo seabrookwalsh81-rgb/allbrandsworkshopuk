@@ -1,0 +1,2121 @@
+{
+ "generated": "2026-12-31T08:15:47.974Z",
+ "size": {
+  "width": 400,
+  "height": 250
+ },
+ "brands": {
+  "Abarth": {
+   "image": "brands/abarth.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "abarth.png"
+  },
+  "AC": {
+   "image": "brands/ac.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "ac.png"
+  },
+  "Acura": {
+   "image": "brands/acura.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "acura.png"
+  },
+  "Aito": {
+   "image": "brands/aito.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "aito.png"
+  },
+  "Aiways": {
+   "image": "brands/aiways.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "aiways.png"
+  },
+  "Aixam": {
+   "image": "brands/aixam.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "aixam.png"
+  },
+  "Alfa Romeo": {
+   "image": "brands/alfa-romeo.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "alfa-romeo.png"
+  },
+  "Alpina": {
+   "image": "brands/alpina.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "alpina.png"
+  },
+  "Alpine": {
+   "image": "brands/alpine.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "alpine.png"
+  },
+  "Arcfox": {
+   "image": "brands/arcfox.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "arcfox.png"
+  },
+  "Ariel": {
+   "image": "brands/ariel.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "ariel.png"
+  },
+  "Aro": {
+   "image": "brands/aro.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "aro.png"
+  },
+  "Artega": {
+   "image": "brands/artega.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "artega.png"
+  },
+  "Aston Martin": {
+   "image": "brands/aston-martin.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "aston-martin.png"
+  },
+  "Audi": {
+   "image": "brands/audi.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "audi.png"
+  },
+  "Aurus": {
+   "image": "brands/aurus.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "aurus.png"
+  },
+  "Austin": {
+   "image": "brands/austin.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "austin.png"
+  },
+  "Avatr": {
+   "image": "brands/avatr.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "avatr.png"
+  },
+  "Bentley": {
+   "image": "brands/bentley.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "bentley.png"
+  },
+  "Bertone": {
+   "image": "brands/bertone.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "bertone.png"
+  },
+  "Bestune": {
+   "image": "brands/bestune.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "bestune.png"
+  },
+  "BMW": {
+   "image": "brands/bmw.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "bmw.png"
+  },
+  "Borgward": {
+   "image": "brands/borgward.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "borgward.png"
+  },
+  "Bristol": {
+   "image": "brands/bristol.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "bristol.png"
+  },
+  "Bufori": {
+   "image": "brands/bufori.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "bufori.png"
+  },
+  "Bugatti": {
+   "image": "brands/bugatti.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "bugatti.png"
+  },
+  "Buick": {
+   "image": "brands/buick.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "buick.png"
+  },
+  "BYD": {
+   "image": "brands/byd.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "byd.png"
+  },
+  "Cadillac": {
+   "image": "brands/cadillac.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "cadillac.png"
+  },
+  "Caterham": {
+   "image": "brands/caterham.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "caterham.png"
+  },
+  "Changan": {
+   "image": "brands/changan.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "changan.png"
+  },
+  "Chery": {
+   "image": "brands/chery.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "chery.png"
+  },
+  "Chevrolet": {
+   "image": "brands/chevrolet.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "chevrolet.png"
+  },
+  "Chrysler": {
+   "image": "brands/chrysler.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "chrysler.png"
+  },
+  "Citroën": {
+   "image": "brands/citroen.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "citroen.png"
+  },
+  "Cupra": {
+   "image": "brands/cupra.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "cupra.png"
+  },
+  "Dacia": {
+   "image": "brands/dacia.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "dacia.png"
+  },
+  "Daewoo": {
+   "image": "brands/daewoo.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "daewoo.png"
+  },
+  "DAF": {
+   "image": "brands/daf.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "daf.png"
+  },
+  "Daihatsu": {
+   "image": "brands/daihatsu.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "daihatsu.png"
+  },
+  "Daimler": {
+   "image": "brands/daimler.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "daimler.png"
+  },
+  "Datsun": {
+   "image": "brands/datsun.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "datsun.png"
+  },
+  "De Tomaso": {
+   "image": "brands/de-tomaso.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "de-tomaso.png"
+  },
+  "Deepal": {
+   "image": "brands/deepal.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "deepal.png"
+  },
+  "Denza": {
+   "image": "brands/denza.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "denza.png"
+  },
+  "DMC": {
+   "image": "brands/dmc.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "dmc.png"
+  },
+  "Dodge": {
+   "image": "brands/dodge.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "dodge.png"
+  },
+  "Dongfeng": {
+   "image": "brands/dongfeng.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "dongfeng.png"
+  },
+  "Donkervoort": {
+   "image": "brands/donkervoort.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "donkervoort.png"
+  },
+  "DS": {
+   "image": "brands/ds.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "ds.png"
+  },
+  "Eagle": {
+   "image": "brands/eagle.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "eagle.png"
+  },
+  "Eicher": {
+   "image": "brands/eicher.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "eicher.png"
+  },
+  "Exeed": {
+   "image": "brands/exeed.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "exeed.png"
+  },
+  "FAW": {
+   "image": "brands/faw.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "faw.png"
+  },
+  "Ferrari": {
+   "image": "brands/ferrari.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "ferrari.png"
+  },
+  "Fiat": {
+   "image": "brands/fiat.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "fiat.png"
+  },
+  "Fisker": {
+   "image": "brands/fisker.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "fisker.png"
+  },
+  "Ford": {
+   "image": "brands/ford.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "ford.png"
+  },
+  "FSO": {
+   "image": "brands/fso.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "fso.png"
+  },
+  "Geely": {
+   "image": "brands/geely.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "geely.png"
+  },
+  "Genesis": {
+   "image": "brands/genesis.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "genesis.png"
+  },
+  "Geo": {
+   "image": "brands/geo.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "geo.png"
+  },
+  "GMC": {
+   "image": "brands/gmc.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "gmc.png"
+  },
+  "Great Wall": {
+   "image": "brands/great-wall.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "great-wall.png"
+  },
+  "Haval": {
+   "image": "brands/haval.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "haval.png"
+  },
+  "Holden": {
+   "image": "brands/holden.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "holden.png"
+  },
+  "Honda": {
+   "image": "brands/honda.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "honda.png"
+  },
+  "Hongqi": {
+   "image": "brands/hongqi.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "hongqi.png"
+  },
+  "Hummer": {
+   "image": "brands/hummer.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "hummer.png"
+  },
+  "Hyundai": {
+   "image": "brands/hyundai.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "hyundai.png"
+  },
+  "Ineos": {
+   "image": "brands/ineos.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "ineos.png"
+  },
+  "Infiniti": {
+   "image": "brands/infiniti.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "infiniti.png"
+  },
+  "Isuzu": {
+   "image": "brands/isuzu.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "isuzu.png"
+  },
+  "Iveco": {
+   "image": "brands/iveco.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "iveco.png"
+  },
+  "JAC": {
+   "image": "brands/jac.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "jac.png"
+  },
+  "Jaecoo": {
+   "image": "brands/jaecoo.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "jaecoo.png"
+  },
+  "Jaguar": {
+   "image": "brands/jaguar.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "jaguar.png"
+  },
+  "Jeep": {
+   "image": "brands/jeep.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "jeep.png"
+  },
+  "Jetour": {
+   "image": "brands/jetour.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "jetour.png"
+  },
+  "Jetta": {
+   "image": "brands/jetta.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "jetta.png"
+  },
+  "Kaiyi": {
+   "image": "brands/kaiyi.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "kaiyi.png"
+  },
+  "Karma": {
+   "image": "brands/karma.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "karma.png"
+  },
+  "KGM": {
+   "image": "brands/kgm.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "kgm.png"
+  },
+  "Kia": {
+   "image": "brands/kia.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "kia.png"
+  },
+  "Koenigsegg": {
+   "image": "brands/koenigsegg.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "koenigsegg.png"
+  },
+  "KTM": {
+   "image": "brands/ktm.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "ktm.png"
+  },
+  "Lada": {
+   "image": "brands/lada.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "lada.png"
+  },
+  "Lamborghini": {
+   "image": "brands/lamborghini.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "lamborghini.png"
+  },
+  "Lancia": {
+   "image": "brands/lancia.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "lancia.png"
+  },
+  "Land Rover": {
+   "image": "brands/land-rover.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "land-rover.png"
+  },
+  "Leapmotor": {
+   "image": "brands/leapmotor.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "leapmotor.png"
+  },
+  "Lexus": {
+   "image": "brands/lexus.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "lexus.png"
+  },
+  "Li Auto": {
+   "image": "brands/li-auto.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "li-auto.png"
+  },
+  "Lifan": {
+   "image": "brands/lifan.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "lifan.png"
+  },
+  "Ligier": {
+   "image": "brands/ligier.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "ligier.png"
+  },
+  "Lincoln": {
+   "image": "brands/lincoln.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "lincoln.png"
+  },
+  "Livan": {
+   "image": "brands/livan.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "livan.png"
+  },
+  "Lotus": {
+   "image": "brands/lotus.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "lotus.png"
+  },
+  "Lucid": {
+   "image": "brands/lucid.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "lucid.png"
+  },
+  "Mahindra": {
+   "image": "brands/mahindra.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "mahindra.png"
+  },
+  "MAN": {
+   "image": "brands/man.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "man.png"
+  },
+  "Maserati": {
+   "image": "brands/maserati.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "maserati.png"
+  },
+  "Maxus": {
+   "image": "brands/maxus.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "maxus.png"
+  },
+  "Maybach": {
+   "image": "brands/maybach.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "maybach.png"
+  },
+  "Mazda": {
+   "image": "brands/mazda.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "mazda.png"
+  },
+  "McLaren": {
+   "image": "brands/mclaren.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "mclaren.png"
+  },
+  "Mercedes-AMG": {
+   "image": "brands/mercedes-amg.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "mercedes-amg.png"
+  },
+  "Mercedes-Benz": {
+   "image": "brands/mercedes-benz.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "mercedes-benz.png"
+  },
+  "Mercury": {
+   "image": "brands/mercury.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "mercury.png"
+  },
+  "MG": {
+   "image": "brands/mg.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "mg.png"
+  },
+  "MINI": {
+   "image": "brands/mini.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "mini.png"
+  },
+  "Mitsubishi": {
+   "image": "brands/mitsubishi.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "mitsubishi.png"
+  },
+  "Morgan": {
+   "image": "brands/morgan.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "morgan.png"
+  },
+  "Morris": {
+   "image": "brands/morris.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "morris.png"
+  },
+  "NIO": {
+   "image": "brands/nio.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "nio.png"
+  },
+  "Nissan": {
+   "image": "brands/nissan.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "nissan.png"
+  },
+  "Noble": {
+   "image": "brands/noble.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "noble.png"
+  },
+  "Oldsmobile": {
+   "image": "brands/oldsmobile.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "oldsmobile.png"
+  },
+  "Omoda": {
+   "image": "brands/omoda.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "omoda.png"
+  },
+  "Opel": {
+   "image": "brands/opel.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "opel.png"
+  },
+  "Ora": {
+   "image": "brands/ora.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "ora.png"
+  },
+  "Pagani": {
+   "image": "brands/pagani.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "pagani.png"
+  },
+  "Panoz": {
+   "image": "brands/panoz.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "panoz.png"
+  },
+  "Perodua": {
+   "image": "brands/perodua.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "perodua.png"
+  },
+  "Peugeot": {
+   "image": "brands/peugeot.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "peugeot.png"
+  },
+  "Pininfarina": {
+   "image": "brands/pininfarina.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "pininfarina.png"
+  },
+  "Plymouth": {
+   "image": "brands/plymouth.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "plymouth.png"
+  },
+  "Polestar": {
+   "image": "brands/polestar.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "polestar.png"
+  },
+  "Pontiac": {
+   "image": "brands/pontiac.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "pontiac.png"
+  },
+  "Porsche": {
+   "image": "brands/porsche.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "porsche.png"
+  },
+  "Proton": {
+   "image": "brands/proton.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "proton.png"
+  },
+  "Qoros": {
+   "image": "brands/qoros.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "qoros.png"
+  },
+  "Ram": {
+   "image": "brands/ram.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "ram.png"
+  },
+  "Renault": {
+   "image": "brands/renault.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "renault.png"
+  },
+  "Rimac": {
+   "image": "brands/rimac.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "rimac.png"
+  },
+  "Rivian": {
+   "image": "brands/rivian.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "rivian.png"
+  },
+  "Rolls-Royce": {
+   "image": "brands/rolls-royce.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "rolls-royce.png"
+  },
+  "Rover": {
+   "image": "brands/rover.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "rover.png"
+  },
+  "RUF": {
+   "image": "brands/ruf.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "ruf.png"
+  },
+  "Saab": {
+   "image": "brands/saab.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "saab.png"
+  },
+  "Saleen": {
+   "image": "brands/saleen.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "saleen.png"
+  },
+  "Saturn": {
+   "image": "brands/saturn.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "saturn.png"
+  },
+  "Scania": {
+   "image": "brands/scania.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "scania.png"
+  },
+  "Scion": {
+   "image": "brands/scion.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "scion.png"
+  },
+  "SEAT": {
+   "image": "brands/seat.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "seat.png"
+  },
+  "Setra": {
+   "image": "brands/setra.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "setra.png"
+  },
+  "Škoda": {
+   "image": "brands/skoda.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "skoda.png"
+  },
+  "Smart": {
+   "image": "brands/smart.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "smart.png"
+  },
+  "Soueast": {
+   "image": "brands/soueast.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "soueast.png"
+  },
+  "Spyker": {
+   "image": "brands/spyker.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "spyker.png"
+  },
+  "SsangYong": {
+   "image": "brands/ssangyong.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "ssangyong.png"
+  },
+  "Subaru": {
+   "image": "brands/subaru.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "subaru.png"
+  },
+  "Suzuki": {
+   "image": "brands/suzuki.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "suzuki.png"
+  },
+  "Talbot": {
+   "image": "brands/talbot.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "talbot.png"
+  },
+  "Tank": {
+   "image": "brands/tank.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "tank.png"
+  },
+  "Tata": {
+   "image": "brands/tata.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "tata.png"
+  },
+  "Tatra": {
+   "image": "brands/tatra.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "tatra.png"
+  },
+  "Tesla": {
+   "image": "brands/tesla.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "tesla.png"
+  },
+  "Toyota": {
+   "image": "brands/toyota.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "toyota.png"
+  },
+  "Triumph": {
+   "image": "brands/triumph.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "triumph.png"
+  },
+  "TVR": {
+   "image": "brands/tvr.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "tvr.png"
+  },
+  "Vauxhall": {
+   "image": "brands/vauxhall.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "vauxhall.png"
+  },
+  "VinFast": {
+   "image": "brands/vinfast.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "vinfast.png"
+  },
+  "Volkswagen": {
+   "image": "brands/volkswagen.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "volkswagen.png"
+  },
+  "Volvo": {
+   "image": "brands/volvo.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "volvo.png"
+  },
+  "Voyah": {
+   "image": "brands/voyah.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "voyah.png"
+  },
+  "Wartburg": {
+   "image": "brands/wartburg.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "wartburg.png"
+  },
+  "Westfield": {
+   "image": "brands/westfield.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "westfield.png"
+  },
+  "Wiesmann": {
+   "image": "brands/wiesmann.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "wiesmann.png"
+  },
+  "Xiaomi": {
+   "image": "brands/xiaomi.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "xiaomi.png"
+  },
+  "XPeng": {
+   "image": "brands/xpeng.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "xpeng.png"
+  },
+  "Zeekr": {
+   "image": "brands/zeekr.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "zeekr.png"
+  },
+  "Zenvo": {
+   "image": "brands/zenvo.png",
+   "source": "filippofilip95/car-logos-dataset",
+   "logoFile": "zenvo.png"
+  },
+  "BAIC": {
+   "image": "brands/baic.png",
+   "source": "generic-badge",
+   "logoFile": ""
+  },
+  "Belgee": {
+   "image": "brands/belgee.png",
+   "source": "generic-badge",
+   "logoFile": ""
+  },
+  "DFSK": {
+   "image": "brands/dfsk.png",
+   "source": "generic-badge",
+   "logoFile": ""
+  },
+  "DR": {
+   "image": "brands/dr.png",
+   "source": "generic-badge",
+   "logoFile": ""
+  },
+  "e.GO": {
+   "image": "brands/e-go.png",
+   "source": "generic-badge",
+   "logoFile": ""
+  },
+  "EMC": {
+   "image": "brands/emc.png",
+   "source": "generic-badge",
+   "logoFile": ""
+  },
+  "Evolute": {
+   "image": "brands/evolute.png",
+   "source": "generic-badge",
+   "logoFile": ""
+  },
+  "Exlantix": {
+   "image": "brands/exlantix.png",
+   "source": "generic-badge",
+   "logoFile": ""
+  },
+  "Forthing": {
+   "image": "brands/forthing.png",
+   "source": "generic-badge",
+   "logoFile": ""
+  },
+  "GAC": {
+   "image": "brands/gac.png",
+   "source": "generic-badge",
+   "logoFile": ""
+  },
+  "Gordon Murray Automotive": {
+   "image": "brands/gordon-murray-automotive.png",
+   "source": "generic-badge",
+   "logoFile": ""
+  },
+  "GTA": {
+   "image": "brands/gta.png",
+   "source": "generic-badge",
+   "logoFile": ""
+  },
+  "Hanomag": {
+   "image": "brands/hanomag.png",
+   "source": "generic-badge",
+   "logoFile": ""
+  },
+  "Hindustan": {
+   "image": "brands/hindustan.png",
+   "source": "generic-badge",
+   "logoFile": ""
+  },
+  "John Deere": {
+   "image": "brands/john-deere.png",
+   "source": "generic-badge",
+   "logoFile": ""
+  },
+  "Kogel": {
+   "image": "brands/kogel.png",
+   "source": "generic-badge",
+   "logoFile": ""
+  },
+  "Komatsu": {
+   "image": "brands/komatsu.png",
+   "source": "generic-badge",
+   "logoFile": ""
+  },
+  "Krone": {
+   "image": "brands/krone.png",
+   "source": "generic-badge",
+   "logoFile": ""
+  },
+  "LDV": {
+   "image": "brands/ldv.png",
+   "source": "generic-badge",
+   "logoFile": ""
+  },
+  "Lightyear": {
+   "image": "brands/lightyear.png",
+   "source": "generic-badge",
+   "logoFile": ""
+  },
+  "Lynk & Co": {
+   "image": "brands/lynk-and-co.png",
+   "source": "generic-badge",
+   "logoFile": ""
+  },
+  "Marussia": {
+   "image": "brands/marussia.png",
+   "source": "generic-badge",
+   "logoFile": ""
+  },
+  "Maruti Suzuki": {
+   "image": "brands/maruti-suzuki.png",
+   "source": "generic-badge",
+   "logoFile": ""
+  },
+  "Microlino": {
+   "image": "brands/microlino.png",
+   "source": "generic-badge",
+   "logoFile": ""
+  },
+  "Neta": {
+   "image": "brands/neta.png",
+   "source": "generic-badge",
+   "logoFile": ""
+  },
+  "Polaris": {
+   "image": "brands/polaris.png",
+   "source": "generic-badge",
+   "logoFile": ""
+  },
+  "Ravon": {
+   "image": "brands/ravon.png",
+   "source": "generic-badge",
+   "logoFile": ""
+  },
+  "Reliant": {
+   "image": "brands/reliant.png",
+   "source": "generic-badge",
+   "logoFile": ""
+  },
+  "Samsung": {
+   "image": "brands/samsung.png",
+   "source": "generic-badge",
+   "logoFile": ""
+  },
+  "Santana": {
+   "image": "brands/santana.png",
+   "source": "generic-badge",
+   "logoFile": ""
+  },
+  "Schmitz": {
+   "image": "brands/schmitz.png",
+   "source": "generic-badge",
+   "logoFile": ""
+  },
+  "Seres": {
+   "image": "brands/seres.png",
+   "source": "generic-badge",
+   "logoFile": ""
+  },
+  "Skywell": {
+   "image": "brands/skywell.png",
+   "source": "generic-badge",
+   "logoFile": ""
+  },
+  "Solaris": {
+   "image": "brands/solaris.png",
+   "source": "generic-badge",
+   "logoFile": ""
+  },
+  "Sollers": {
+   "image": "brands/sollers.png",
+   "source": "generic-badge",
+   "logoFile": ""
+  },
+  "SWM": {
+   "image": "brands/swm.png",
+   "source": "generic-badge",
+   "logoFile": ""
+  },
+  "Tenet": {
+   "image": "brands/tenet.png",
+   "source": "generic-badge",
+   "logoFile": ""
+  },
+  "Togg": {
+   "image": "brands/togg.png",
+   "source": "generic-badge",
+   "logoFile": ""
+  },
+  "Xcite": {
+   "image": "brands/xcite.png",
+   "source": "generic-badge",
+   "logoFile": ""
+  }
+ },
+ "models": {
+  "audi|a1": {
+   "image": "cars/audi/a1/gb-second-gen-2018.png",
+   "make": "Audi",
+   "model": "A1",
+   "latestFrom": 2018,
+   "credit": "Calreyn88 · CC BY-SA 4.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:2021_Audi_A1_S_Line_30_TFSI.jpg",
+   "sourceTitle": "File:2021 Audi A1 S Line 30 TFSI.jpg"
+  },
+  "audi|a3": {
+   "image": "cars/audi/a3/8y-fourth-gen-2020.png",
+   "make": "Audi",
+   "model": "A3",
+   "latestFrom": 2020,
+   "credit": "Harvey Bold · CC BY 4.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:2022_Audi_A3_S_Line_35TFSI_-_1498cc_1.5_(150PS)_Petrol_-_Grey_-_04-2024,_Front.jpg",
+   "sourceTitle": "File:2022 Audi A3 S Line 35TFSI - 1498cc 1.5 (150PS) Petrol - Grey - 04-2024, Front.jpg"
+  },
+  "bmw|3series": {
+   "image": "cars/bmw/3-series/g20-g21-g28-2019.png",
+   "make": "BMW",
+   "model": "3 Series",
+   "latestFrom": 2019,
+   "credit": "Nan Palmero from San Antonio, TX, USA · CC BY 2.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:BMW_3201_(32360476908).jpg",
+   "sourceTitle": "File:BMW 3201 (32360476908).jpg"
+  },
+  "ford|fiesta": {
+   "image": "cars/ford/fiesta/mk-vii-2013.png",
+   "make": "Ford",
+   "model": "Fiesta",
+   "latestFrom": 2013,
+   "credit": "Tokumeigakarinoaoshima · CC0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:The_frontview_of_Ford_Fiesta_Mk_VII_1.0_ECOBOOST.JPG",
+   "sourceTitle": "File:The frontview of Ford Fiesta Mk VII 1.0 ECOBOOST.JPG"
+  },
+  "ford|focus": {
+   "image": "cars/ford/focus/mk-iv-2018.png",
+   "make": "Ford",
+   "model": "Focus",
+   "latestFrom": 2018,
+   "credit": "Vauxford · CC BY-SA 4.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:2018_Ford_Focus_ST-Line_TDCi_1.5_Side.jpg",
+   "sourceTitle": "File:2018 Ford Focus ST-Line TDCi 1.5 Side.jpg"
+  },
+  "mercedesbenz|aclass": {
+   "image": "cars/mercedes-benz/a-class/w177-2018.png",
+   "make": "Mercedes-Benz",
+   "model": "A-Class",
+   "latestFrom": 2018,
+   "credit": "Calreyn88 · CC BY-SA 4.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Mercedes_A35_AMG.jpg",
+   "sourceTitle": "File:Mercedes A35 AMG.jpg"
+  },
+  "nissan|qashqai": {
+   "image": "cars/nissan/qashqai/j12-2021.png",
+   "make": "Nissan",
+   "model": "Qashqai",
+   "latestFrom": 2021,
+   "credit": "AutobildEs · CC BY 3.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:2021_Nissan_Qashqai_front_view.png",
+   "sourceTitle": "File:2021 Nissan Qashqai front view.png"
+  },
+  "opel|corsa": {
+   "image": "cars/opel/corsa/f-2019.png",
+   "make": "Opel",
+   "model": "Corsa",
+   "latestFrom": 2019,
+   "credit": "Charles from Port Chester, New York · CC0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Opel_Corsa_Electric_(2023)_(54832847709).jpg",
+   "sourceTitle": "File:Opel Corsa Electric (2023) (54832847709).jpg"
+  },
+  "skoda|octavia": {
+   "image": "cars/skoda/octavia/mk4-n3-2020.png",
+   "make": "Skoda",
+   "model": "Octavia",
+   "latestFrom": 2020,
+   "credit": "Vauxford · CC BY-SA 4.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:2021_Skoda_Octavia_SE_First_Edition_TSi_e-TEC_SA_1.0_Front.jpg",
+   "sourceTitle": "File:2021 Skoda Octavia SE First Edition TSi e-TEC SA 1.0 Front.jpg"
+  },
+  "toyota|yaris": {
+   "image": "cars/toyota/yaris/xp130-2011.png",
+   "make": "Toyota",
+   "model": "Yaris",
+   "latestFrom": 2011,
+   "credit": "Cutlass · CC0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:2013_Toyota_Yaris_LE_in_Super_White,_front_right,_5-7-2022.jpg",
+   "sourceTitle": "File:2013 Toyota Yaris LE in Super White, front right, 5-7-2022.jpg"
+  },
+  "volkswagen|golf": {
+   "image": "cars/volkswagen/golf/mk8-type-5h-2019.png",
+   "make": "Volkswagen",
+   "model": "Golf",
+   "latestFrom": 2019,
+   "credit": "Vauxford · CC BY-SA 4.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:2020_Volkswagen_Golf_Style_1.5_Side.jpg",
+   "sourceTitle": "File:2020 Volkswagen Golf Style 1.5 Side.jpg"
+  },
+  "volkswagen|polo": {
+   "image": "cars/volkswagen/polo/mk6-facelift-2017.png",
+   "make": "Volkswagen",
+   "model": "Polo",
+   "latestFrom": 2017,
+   "credit": "© M 93 · CC BY-SA 3.0 de",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:VW_Polo_MOVE_(VI,_Facelift)_%E2%80%93_f_18042025.jpg",
+   "sourceTitle": "File:VW Polo MOVE (VI, Facelift) – f 18042025.jpg"
+  },
+  "peugeot|208": {
+   "image": "cars/peugeot/208/mk2-2019.png",
+   "make": "Peugeot",
+   "model": "208",
+   "latestFrom": 2019,
+   "credit": "Vauxford · CC BY-SA 4.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:2019_Peugeot_208_GT_Line_PureTech_Automatic_1.2_Front_(1).jpg",
+   "sourceTitle": "File:2019 Peugeot 208 GT Line PureTech Automatic 1.2 Front (1).jpg"
+  },
+  "tesla|model3": {
+   "image": "cars/tesla/model-3/highland-2023.png",
+   "make": "Tesla",
+   "model": "Model 3",
+   "latestFrom": 2023,
+   "credit": "Chanokchon · CC BY-SA 4.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:2023_Tesla_Model_3_Highland_Long_Range_AWD.jpg",
+   "sourceTitle": "File:2023 Tesla Model 3 Highland Long Range AWD.jpg"
+  }
+ },
+ "generations": {
+  "audi|a1|8X (First Gen)": {
+   "image": "cars/audi/a1/8x-first-gen-2010.png",
+   "from": 2010,
+   "to": 2018,
+   "credit": "M 93 · Attribution",
+   "license": "Attribution",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Audi_A1_1.2_TFSI_Ambition_%E2%80%93_Seitenansicht,_27._M%C3%A4rz_2011,_W%C3%BClfrath.jpg",
+   "sourceTitle": "File:Audi A1 1.2 TFSI Ambition – Seitenansicht, 27. März 2011, Wülfrath.jpg",
+   "via": "Category:Audi A1 8X",
+   "flipped": true,
+   "model": "A1",
+   "make": "Audi",
+   "gen": "8X (First Gen)"
+  },
+  "audi|a1|GB (Second Gen)": {
+   "image": "cars/audi/a1/gb-second-gen-2018.png",
+   "from": 2018,
+   "to": null,
+   "credit": "Calreyn88 · CC BY-SA 4.0",
+   "license": "CC BY-SA 4.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:2021_Audi_A1_S_Line_30_TFSI.jpg",
+   "sourceTitle": "File:2021 Audi A1 S Line 30 TFSI.jpg",
+   "via": "Category:Audi A1 GB",
+   "flipped": true,
+   "model": "A1",
+   "make": "Audi",
+   "gen": "GB (Second Gen)"
+  },
+  "audi|a3|8L (First Gen)": {
+   "image": "cars/audi/a3/8l-first-gen-1996.png",
+   "from": 1996,
+   "to": 2003,
+   "credit": "No machine-readable author provided. M 93 assumed (based on copyright claims). · CC BY-SA 3.0",
+   "license": "CC BY-SA 3.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Audi_A3_I_(Facelift_2000%E2%80%932003)_front_MJ.JPG",
+   "sourceTitle": "File:Audi A3 I (Facelift 2000–2003) front MJ.JPG",
+   "via": "Category:Audi A3 8L",
+   "flipped": true,
+   "model": "A3",
+   "make": "Audi",
+   "gen": "8L (First Gen)"
+  },
+  "audi|a3|8P (Second Gen)": {
+   "image": "cars/audi/a3/8p-second-gen-2003.png",
+   "from": 2003,
+   "to": 2013,
+   "credit": "Luftfahrrad · CC BY-SA 3.0",
+   "license": "CC BY-SA 3.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Audi_A3_8P_1.9TDI_2.Facelift_front.jpg",
+   "sourceTitle": "File:Audi A3 8P 1.9TDI 2.Facelift front.jpg",
+   "via": "Category:Audi A3 8P",
+   "flipped": true,
+   "model": "A3",
+   "make": "Audi",
+   "gen": "8P (Second Gen)"
+  },
+  "audi|a3|8V (Third Gen)": {
+   "image": "cars/audi/a3/8v-third-gen-2012.png",
+   "from": 2012,
+   "to": 2020,
+   "credit": "Thomas doerfer · CC BY 3.0",
+   "license": "CC BY 3.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Audi_A3_8V_1.4_TFSI_Ambiente_Misanorot_Seite.JPG",
+   "sourceTitle": "File:Audi A3 8V 1.4 TFSI Ambiente Misanorot Seite.JPG",
+   "via": "Category:Audi A3 8V",
+   "flipped": true,
+   "model": "A3",
+   "make": "Audi",
+   "gen": "8V (Third Gen)"
+  },
+  "audi|a3|8Y (Fourth Gen)": {
+   "image": "cars/audi/a3/8y-fourth-gen-2020.png",
+   "from": 2020,
+   "to": null,
+   "credit": "Harvey Bold · CC BY 4.0",
+   "license": "CC BY 4.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:2022_Audi_A3_S_Line_35TFSI_-_1498cc_1.5_(150PS)_Petrol_-_Grey_-_04-2024,_Front.jpg",
+   "sourceTitle": "File:2022 Audi A3 S Line 35TFSI - 1498cc 1.5 (150PS) Petrol - Grey - 04-2024, Front.jpg",
+   "via": "Category:Audi A3 8Y",
+   "flipped": true,
+   "model": "A3",
+   "make": "Audi",
+   "gen": "8Y (Fourth Gen)"
+  },
+  "bmw|3series|E21": {
+   "image": "cars/bmw/3-series/e21-1975.png",
+   "from": 1975,
+   "to": 1983,
+   "credit": "Nan Palmero from San Antonio, TX, USA · CC BY 2.0",
+   "license": "CC BY 2.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:BMW_3201_(32360476908).jpg",
+   "sourceTitle": "File:BMW 3201 (32360476908).jpg",
+   "via": "Category:BMW 3 Series",
+   "flipped": true,
+   "model": "3 Series",
+   "make": "BMW",
+   "gen": "E21"
+  },
+  "bmw|3series|E30": {
+   "image": "cars/bmw/3-series/e30-1982.png",
+   "from": 1982,
+   "to": 1994,
+   "credit": "Nan Palmero from San Antonio, TX, USA · CC BY 2.0",
+   "license": "CC BY 2.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:BMW_3201_(32360476908).jpg",
+   "sourceTitle": "File:BMW 3201 (32360476908).jpg",
+   "via": "Category:BMW 3 Series",
+   "flipped": true,
+   "model": "3 Series",
+   "make": "BMW",
+   "gen": "E30"
+  },
+  "bmw|3series|E36": {
+   "image": "cars/bmw/3-series/e36-1990.png",
+   "from": 1990,
+   "to": 2000,
+   "credit": "Nan Palmero from San Antonio, TX, USA · CC BY 2.0",
+   "license": "CC BY 2.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:BMW_3201_(32360476908).jpg",
+   "sourceTitle": "File:BMW 3201 (32360476908).jpg",
+   "via": "Category:BMW 3 Series",
+   "flipped": true,
+   "model": "3 Series",
+   "make": "BMW",
+   "gen": "E36"
+  },
+  "bmw|3series|E46": {
+   "image": "cars/bmw/3-series/e46-1998.png",
+   "from": 1998,
+   "to": 2006,
+   "credit": "Nan Palmero from San Antonio, TX, USA · CC BY 2.0",
+   "license": "CC BY 2.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:BMW_3201_(32360476908).jpg",
+   "sourceTitle": "File:BMW 3201 (32360476908).jpg",
+   "via": "Category:BMW 3 Series",
+   "flipped": true,
+   "model": "3 Series",
+   "make": "BMW",
+   "gen": "E46"
+  },
+  "bmw|3series|E90/E91/E92/E93": {
+   "image": "cars/bmw/3-series/e90-e91-e92-e93-2005.png",
+   "from": 2005,
+   "to": 2013,
+   "credit": "Nan Palmero from San Antonio, TX, USA · CC BY 2.0",
+   "license": "CC BY 2.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:BMW_3201_(32360476908).jpg",
+   "sourceTitle": "File:BMW 3201 (32360476908).jpg",
+   "via": "Category:BMW 3 Series",
+   "flipped": true,
+   "model": "3 Series",
+   "make": "BMW",
+   "gen": "E90/E91/E92/E93"
+  },
+  "bmw|3series|F30/F31/F34/F35": {
+   "image": "cars/bmw/3-series/f30-f31-f34-f35-2012.png",
+   "from": 2012,
+   "to": 2019,
+   "credit": "Nan Palmero from San Antonio, TX, USA · CC BY 2.0",
+   "license": "CC BY 2.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:BMW_3201_(32360476908).jpg",
+   "sourceTitle": "File:BMW 3201 (32360476908).jpg",
+   "via": "Category:BMW 3 Series",
+   "flipped": true,
+   "model": "3 Series",
+   "make": "BMW",
+   "gen": "F30/F31/F34/F35"
+  },
+  "bmw|3series|G20/G21/G28": {
+   "image": "cars/bmw/3-series/g20-g21-g28-2019.png",
+   "from": 2019,
+   "to": null,
+   "credit": "Nan Palmero from San Antonio, TX, USA · CC BY 2.0",
+   "license": "CC BY 2.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:BMW_3201_(32360476908).jpg",
+   "sourceTitle": "File:BMW 3201 (32360476908).jpg",
+   "via": "Category:BMW 3 Series",
+   "flipped": true,
+   "model": "3 Series",
+   "make": "BMW",
+   "gen": "G20/G21/G28"
+  },
+  "ford|fiesta|Mk III": {
+   "image": "cars/ford/fiesta/mk-iii-1989.png",
+   "from": 1989,
+   "to": 1996,
+   "credit": "Rudolf Stricker · CC BY-SA 3.0",
+   "license": "CC BY-SA 3.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Ford_Fiesta_MK3_front_20070926.jpg",
+   "sourceTitle": "File:Ford Fiesta MK3 front 20070926.jpg",
+   "via": "search:Ford Fiesta Mk III",
+   "flipped": true,
+   "model": "Fiesta",
+   "make": "Ford",
+   "gen": "Mk III"
+  },
+  "ford|fiesta|Mk IV": {
+   "image": "cars/ford/fiesta/mk-iv-1996.png",
+   "from": 1996,
+   "to": 2002,
+   "credit": "Kieran White from Manchester, England · CC BY 2.0",
+   "license": "CC BY 2.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:1996_Ford_Fiesta_1.3_LX_(13163971835).jpg",
+   "sourceTitle": "File:1996 Ford Fiesta 1.3 LX (13163971835).jpg",
+   "via": "search:Ford Fiesta 1996",
+   "flipped": true,
+   "model": "Fiesta",
+   "make": "Ford",
+   "gen": "Mk IV"
+  },
+  "ford|fiesta|Mk VII": {
+   "image": "cars/ford/fiesta/mk-vii-2013.png",
+   "from": 2013,
+   "to": 2017,
+   "credit": "Tokumeigakarinoaoshima · CC0",
+   "license": "CC0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:The_frontview_of_Ford_Fiesta_Mk_VII_1.0_ECOBOOST.JPG",
+   "sourceTitle": "File:The frontview of Ford Fiesta Mk VII 1.0 ECOBOOST.JPG",
+   "via": "search:Ford Fiesta Mk VII",
+   "flipped": false,
+   "model": "Fiesta",
+   "make": "Ford",
+   "gen": "Mk VII"
+  },
+  "ford|focus|Mk I": {
+   "image": "cars/ford/focus/mk-i-1998.png",
+   "from": 1998,
+   "to": 2004,
+   "credit": "Im Fokus · CC BY-SA 4.0",
+   "license": "CC BY-SA 4.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Wuppertal,_Arnoldstr._13,_schr%C3%A4g_von_rechts.jpg",
+   "sourceTitle": "File:Wuppertal, Arnoldstr. 13, schräg von rechts.jpg",
+   "via": "Category:Ford Focus Mk I",
+   "flipped": false,
+   "model": "Focus",
+   "make": "Ford",
+   "gen": "Mk I"
+  },
+  "ford|focus|Mk II": {
+   "image": "cars/ford/focus/mk-ii-2004.png",
+   "from": 2004,
+   "to": 2010,
+   "credit": "玄史生 · CC0",
+   "license": "CC0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:ALN-5763_right_side,_Loving_Kindness_Animal_Hospital_ad_and_CHB_Chiencheng_Building_reconstruction_project_site_(54371551047).jpg",
+   "sourceTitle": "File:ALN-5763 right side, Loving Kindness Animal Hospital ad and CHB Chiencheng Building reconstruction project site (54371551047).jpg",
+   "via": "Category:Ford Focus Mk II",
+   "flipped": true,
+   "model": "Focus",
+   "make": "Ford",
+   "gen": "Mk II"
+  },
+  "ford|focus|Mk III": {
+   "image": "cars/ford/focus/mk-iii-2011.png",
+   "from": 2011,
+   "to": 2015,
+   "credit": "M 93 · CC BY-SA 3.0 de",
+   "license": "CC BY-SA 3.0 de",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Ford_Focus_1.6_EcoBoost_Titanium_(III)_%E2%80%93_Frontansicht,_2._Juni_2011,_Mettmann.jpg",
+   "sourceTitle": "File:Ford Focus 1.6 EcoBoost Titanium (III) – Frontansicht, 2. Juni 2011, Mettmann.jpg",
+   "via": "Category:Ford Focus Mk III",
+   "flipped": true,
+   "model": "Focus",
+   "make": "Ford",
+   "gen": "Mk III"
+  },
+  "ford|focus|Mk IV": {
+   "image": "cars/ford/focus/mk-iv-2018.png",
+   "from": 2018,
+   "to": null,
+   "credit": "Vauxford · CC BY-SA 4.0",
+   "license": "CC BY-SA 4.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:2018_Ford_Focus_ST-Line_TDCi_1.5_Side.jpg",
+   "sourceTitle": "File:2018 Ford Focus ST-Line TDCi 1.5 Side.jpg",
+   "via": "Category:Ford Focus Mk IV",
+   "flipped": true,
+   "model": "Focus",
+   "make": "Ford",
+   "gen": "Mk IV"
+  },
+  "mercedesbenz|aclass|W168": {
+   "image": "cars/mercedes-benz/a-class/w168-1997.png",
+   "from": 1997,
+   "to": 2004,
+   "credit": "Calreyn88 · CC BY-SA 4.0",
+   "license": "CC BY-SA 4.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Mercedes_A35_AMG.jpg",
+   "sourceTitle": "File:Mercedes A35 AMG.jpg",
+   "via": "Category:Mercedes-Benz A-Class",
+   "flipped": false,
+   "model": "A-Class",
+   "make": "Mercedes-Benz",
+   "gen": "W168"
+  },
+  "mercedesbenz|aclass|W169": {
+   "image": "cars/mercedes-benz/a-class/w169-2004.png",
+   "from": 2004,
+   "to": 2012,
+   "credit": "Calreyn88 · CC BY-SA 4.0",
+   "license": "CC BY-SA 4.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Mercedes_A35_AMG.jpg",
+   "sourceTitle": "File:Mercedes A35 AMG.jpg",
+   "via": "Category:Mercedes-Benz A-Class",
+   "flipped": false,
+   "model": "A-Class",
+   "make": "Mercedes-Benz",
+   "gen": "W169"
+  },
+  "mercedesbenz|aclass|W176": {
+   "image": "cars/mercedes-benz/a-class/w176-2012.png",
+   "from": 2012,
+   "to": 2018,
+   "credit": "Calreyn88 · CC BY-SA 4.0",
+   "license": "CC BY-SA 4.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Mercedes_A35_AMG.jpg",
+   "sourceTitle": "File:Mercedes A35 AMG.jpg",
+   "via": "Category:Mercedes-Benz A-Class",
+   "flipped": false,
+   "model": "A-Class",
+   "make": "Mercedes-Benz",
+   "gen": "W176"
+  },
+  "mercedesbenz|aclass|W177": {
+   "image": "cars/mercedes-benz/a-class/w177-2018.png",
+   "from": 2018,
+   "to": null,
+   "credit": "Calreyn88 · CC BY-SA 4.0",
+   "license": "CC BY-SA 4.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Mercedes_A35_AMG.jpg",
+   "sourceTitle": "File:Mercedes A35 AMG.jpg",
+   "via": "Category:Mercedes-Benz A-Class",
+   "flipped": false,
+   "model": "A-Class",
+   "make": "Mercedes-Benz",
+   "gen": "W177"
+  },
+  "nissan|qashqai|J10": {
+   "image": "cars/nissan/qashqai/j10-2006.png",
+   "from": 2006,
+   "to": 2013,
+   "credit": "Vauxford · CC BY-SA 4.0",
+   "license": "CC BY-SA 4.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:2009_Nissan_Qashqai_Acenta_DCi_1.5_Front.jpg",
+   "sourceTitle": "File:2009 Nissan Qashqai Acenta DCi 1.5 Front.jpg",
+   "via": "Category:Nissan Qashqai (J10)",
+   "flipped": false,
+   "model": "Qashqai",
+   "make": "Nissan",
+   "gen": "J10"
+  },
+  "nissan|qashqai|J11": {
+   "image": "cars/nissan/qashqai/j11-2013.png",
+   "from": 2013,
+   "to": 2021,
+   "credit": "Car leasing made simple from Slough, UK · CC BY 2.0",
+   "license": "CC BY 2.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:2014_Nissan_Qashqai_Front_Right_Side_On.jpg",
+   "sourceTitle": "File:2014 Nissan Qashqai Front Right Side On.jpg",
+   "via": "Category:Nissan Qashqai (J11)",
+   "flipped": false,
+   "model": "Qashqai",
+   "make": "Nissan",
+   "gen": "J11"
+  },
+  "nissan|qashqai|J12": {
+   "image": "cars/nissan/qashqai/j12-2021.png",
+   "from": 2021,
+   "to": null,
+   "credit": "AutobildEs · CC BY 3.0",
+   "license": "CC BY 3.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:2021_Nissan_Qashqai_front_view.png",
+   "sourceTitle": "File:2021 Nissan Qashqai front view.png",
+   "via": "Category:Nissan Qashqai (J12)",
+   "flipped": true,
+   "model": "Qashqai",
+   "make": "Nissan",
+   "gen": "J12"
+  },
+  "opel|corsa|B": {
+   "image": "cars/opel/corsa/b-1993.png",
+   "from": 1993,
+   "to": 2000,
+   "credit": "Interesting.cars.insta · CC0",
+   "license": "CC0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:1993-1995_Opel_Corsa_B_GSi_16V_01_Front_Right.jpg",
+   "sourceTitle": "File:1993-1995 Opel Corsa B GSi 16V 01 Front Right.jpg",
+   "via": "Category:Opel Corsa B",
+   "flipped": false,
+   "model": "Corsa",
+   "make": "Opel",
+   "gen": "B"
+  },
+  "opel|corsa|C": {
+   "image": "cars/opel/corsa/c-2000.png",
+   "from": 2000,
+   "to": 2006,
+   "credit": "M 93 · Attribution",
+   "license": "Attribution",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Opel_Corsa_1.2_16V_ECOTEC_(C)_%E2%80%93_Frontansicht,_1._April_2011,_Mettmann.jpg",
+   "sourceTitle": "File:Opel Corsa 1.2 16V ECOTEC (C) – Frontansicht, 1. April 2011, Mettmann.jpg",
+   "via": "Category:Opel Corsa C",
+   "flipped": false,
+   "model": "Corsa",
+   "make": "Opel",
+   "gen": "C"
+  },
+  "opel|corsa|D": {
+   "image": "cars/opel/corsa/d-2006.png",
+   "from": 2006,
+   "to": 2014,
+   "credit": "Vauxford · CC BY-SA 4.0",
+   "license": "CC BY-SA 4.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:2006-2014_Opel_Corsa_D_Front.jpg",
+   "sourceTitle": "File:2006-2014 Opel Corsa D Front.jpg",
+   "via": "Category:Opel Corsa D",
+   "flipped": false,
+   "model": "Corsa",
+   "make": "Opel",
+   "gen": "D"
+  },
+  "opel|corsa|E": {
+   "image": "cars/opel/corsa/e-2014.png",
+   "from": 2014,
+   "to": 2019,
+   "credit": "Nordenfan · CC BY-SA 4.0",
+   "license": "CC BY-SA 4.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Corsa_E_Seite.JPG",
+   "sourceTitle": "File:Corsa E Seite.JPG",
+   "via": "Category:Opel Corsa E",
+   "flipped": true,
+   "model": "Corsa",
+   "make": "Opel",
+   "gen": "E"
+  },
+  "opel|corsa|F": {
+   "image": "cars/opel/corsa/f-2019.png",
+   "from": 2019,
+   "to": null,
+   "credit": "Charles from Port Chester, New York · CC0",
+   "license": "CC0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Opel_Corsa_Electric_(2023)_(54832847709).jpg",
+   "sourceTitle": "File:Opel Corsa Electric (2023) (54832847709).jpg",
+   "via": "Category:Opel Corsa F",
+   "flipped": false,
+   "model": "Corsa",
+   "make": "Opel",
+   "gen": "F"
+  },
+  "skoda|octavia|MK2 (1Z)": {
+   "image": "cars/skoda/octavia/mk2-1z-2004.png",
+   "from": 2004,
+   "to": 2013,
+   "credit": "ŠJů · CC BY 4.0",
+   "license": "CC BY 4.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Chlumec_(UL),_Holubova_299,_potraviny.jpg",
+   "sourceTitle": "File:Chlumec (UL), Holubova 299, potraviny.jpg",
+   "via": "Category:Skoda Octavia II",
+   "flipped": true,
+   "model": "Octavia",
+   "make": "Skoda",
+   "gen": "MK2 (1Z)"
+  },
+  "skoda|octavia|MK1 (1U)": {
+   "image": "cars/skoda/octavia/mk1-1u-1996.png",
+   "from": 1996,
+   "to": 2004,
+   "credit": "Bukk · Public domain",
+   "license": "Public domain",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Wischerhebel_cr.JPG",
+   "sourceTitle": "File:Wischerhebel cr.JPG",
+   "via": "Category:Škoda Octavia",
+   "flipped": false,
+   "model": "Octavia",
+   "make": "Skoda",
+   "gen": "MK1 (1U)"
+  },
+  "skoda|octavia|MK3 (5E)": {
+   "image": "cars/skoda/octavia/mk3-5e-2013.png",
+   "from": 2013,
+   "to": 2020,
+   "credit": "M 93 · CC BY-SA 3.0 de",
+   "license": "CC BY-SA 3.0 de",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Skoda_Octavia_1.8_TSI_Green_tec_Elegance_(III)_%E2%80%93_Frontansicht,_14._April_2013,_D%C3%BCsseldorf.jpg",
+   "sourceTitle": "File:Skoda Octavia 1.8 TSI Green tec Elegance (III) – Frontansicht, 14. April 2013, Düsseldorf.jpg",
+   "via": "Category:Škoda Octavia III",
+   "flipped": false,
+   "model": "Octavia",
+   "make": "Skoda",
+   "gen": "MK3 (5E)"
+  },
+  "skoda|octavia|MK4 (N3)": {
+   "image": "cars/skoda/octavia/mk4-n3-2020.png",
+   "from": 2020,
+   "to": null,
+   "credit": "Vauxford · CC BY-SA 4.0",
+   "license": "CC BY-SA 4.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:2021_Skoda_Octavia_SE_First_Edition_TSi_e-TEC_SA_1.0_Front.jpg",
+   "sourceTitle": "File:2021 Skoda Octavia SE First Edition TSi e-TEC SA 1.0 Front.jpg",
+   "via": "Category:Škoda Octavia IV",
+   "flipped": true,
+   "model": "Octavia",
+   "make": "Skoda",
+   "gen": "MK4 (N3)"
+  },
+  "toyota|yaris|XP10": {
+   "image": "cars/toyota/yaris/xp10-1999.png",
+   "from": 1999,
+   "to": 2005,
+   "credit": "M 93 · CC BY-SA 3.0",
+   "license": "CC BY-SA 3.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Toyota_Yaris_I_1.5_TS_front.jpg",
+   "sourceTitle": "File:Toyota Yaris I 1.5 TS front.jpg",
+   "via": "Category:Toyota Yaris TS (XP10)",
+   "flipped": false,
+   "model": "Yaris",
+   "make": "Toyota",
+   "gen": "XP10"
+  },
+  "toyota|yaris|XP90": {
+   "image": "cars/toyota/yaris/xp90-2005.png",
+   "from": 2005,
+   "to": 2011,
+   "credit": "Thomas doerfer · CC BY-SA 3.0",
+   "license": "CC BY-SA 3.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Toyota_Yaris_TS.JPG",
+   "sourceTitle": "File:Toyota Yaris TS.JPG",
+   "via": "Category:Toyota Yaris TS (XP90)",
+   "flipped": false,
+   "model": "Yaris",
+   "make": "Toyota",
+   "gen": "XP90"
+  },
+  "toyota|yaris|XP130": {
+   "image": "cars/toyota/yaris/xp130-2011.png",
+   "from": 2011,
+   "to": 2020,
+   "credit": "Cutlass · CC0",
+   "license": "CC0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:2013_Toyota_Yaris_LE_in_Super_White,_front_right,_5-7-2022.jpg",
+   "sourceTitle": "File:2013 Toyota Yaris LE in Super White, front right, 5-7-2022.jpg",
+   "via": "Category:Toyota Yaris (XP130, pre-facelift)",
+   "flipped": false,
+   "model": "Yaris",
+   "make": "Toyota",
+   "gen": "XP130"
+  },
+  "volkswagen|golf|Mk1 (Type 17)": {
+   "image": "cars/volkswagen/golf/mk1-type-17-1974.png",
+   "from": 1974,
+   "to": 1983,
+   "credit": "JulianFranco · CC BY-SA 3.0",
+   "license": "CC BY-SA 3.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:FELGEN5a.jpg",
+   "sourceTitle": "File:FELGEN5a.jpg",
+   "via": "Category:Volkswagen Golf I",
+   "flipped": false,
+   "model": "Golf",
+   "make": "Volkswagen",
+   "gen": "Mk1 (Type 17)"
+  },
+  "volkswagen|golf|Mk2 (Type 1G)": {
+   "image": "cars/volkswagen/golf/mk2-type-1g-1983.png",
+   "from": 1983,
+   "to": 1992,
+   "credit": "Makizox · CC BY-SA 4.0",
+   "license": "CC BY-SA 4.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:1990_Volkswagen_Golf_MkII_1.6_Driver_Front.jpg",
+   "sourceTitle": "File:1990 Volkswagen Golf MkII 1.6 Driver Front.jpg",
+   "via": "Category:Volkswagen Golf II",
+   "flipped": false,
+   "model": "Golf",
+   "make": "Volkswagen",
+   "gen": "Mk2 (Type 1G)"
+  },
+  "volkswagen|golf|Mk3 (Type 1H)": {
+   "image": "cars/volkswagen/golf/mk3-type-1h-1991.png",
+   "from": 1991,
+   "to": 1997,
+   "credit": "Ap320 · CC BY-SA 4.0",
+   "license": "CC BY-SA 4.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:1993_Volkswagen_Golf_3_Cl_Edition_Red_Front.jpg",
+   "sourceTitle": "File:1993 Volkswagen Golf 3 Cl Edition Red Front.jpg",
+   "via": "Category:Volkswagen Golf III",
+   "flipped": false,
+   "model": "Golf",
+   "make": "Volkswagen",
+   "gen": "Mk3 (Type 1H)"
+  },
+  "volkswagen|golf|Mk4 (Type 1J)": {
+   "image": "cars/volkswagen/golf/mk4-type-1j-1997.png",
+   "from": 1997,
+   "to": 2003,
+   "credit": "Johann H. Addicks - addicks@gmx.net · GFDL 1.2",
+   "license": "GFDL 1.2",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Querlenker_Gummilagerbuchse_verschlissen_Golf4_7jahre_165tkm.jpg",
+   "sourceTitle": "File:Querlenker Gummilagerbuchse verschlissen Golf4 7jahre 165tkm.jpg",
+   "via": "Category:Volkswagen Golf IV",
+   "flipped": false,
+   "model": "Golf",
+   "make": "Volkswagen",
+   "gen": "Mk4 (Type 1J)"
+  },
+  "volkswagen|golf|Mk5 (Type 1K)": {
+   "image": "cars/volkswagen/golf/mk5-type-1k-2003.png",
+   "from": 2003,
+   "to": 2008,
+   "credit": "Ferry1405 · CC0",
+   "license": "CC0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:5_door_golf_mk5_r32_side.jpg",
+   "sourceTitle": "File:5 door golf mk5 r32 side.jpg",
+   "via": "Category:Volkswagen Golf V",
+   "flipped": true,
+   "model": "Golf",
+   "make": "Volkswagen",
+   "gen": "Mk5 (Type 1K)"
+  },
+  "volkswagen|golf|Mk6 (Type 5K)": {
+   "image": "cars/volkswagen/golf/mk6-type-5k-2008.png",
+   "from": 2008,
+   "to": 2012,
+   "credit": "Oaktree b ( talk ) · CeCILL",
+   "license": "CeCILL",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:2010_Golf_front_view.JPG",
+   "sourceTitle": "File:2010 Golf front view.JPG",
+   "via": "Category:Volkswagen Golf VI",
+   "flipped": false,
+   "model": "Golf",
+   "make": "Volkswagen",
+   "gen": "Mk6 (Type 5K)"
+  },
+  "volkswagen|golf|Mk7 (Type 5G)": {
+   "image": "cars/volkswagen/golf/mk7-type-5g-2012.png",
+   "from": 2012,
+   "to": 2017,
+   "credit": "Krausing · CC BY-SA 3.0",
+   "license": "CC BY-SA 3.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Ny_VW_Golf_Mk7.jpg",
+   "sourceTitle": "File:Ny VW Golf Mk7.jpg",
+   "via": "Category:Volkswagen Golf VII",
+   "flipped": false,
+   "model": "Golf",
+   "make": "Volkswagen",
+   "gen": "Mk7 (Type 5G)"
+  },
+  "volkswagen|golf|Mk8 (Type 5H)": {
+   "image": "cars/volkswagen/golf/mk8-type-5h-2019.png",
+   "from": 2019,
+   "to": null,
+   "credit": "Vauxford · CC BY-SA 4.0",
+   "license": "CC BY-SA 4.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:2020_Volkswagen_Golf_Style_1.5_Side.jpg",
+   "sourceTitle": "File:2020 Volkswagen Golf Style 1.5 Side.jpg",
+   "via": "Category:Volkswagen Golf VIII",
+   "flipped": false,
+   "model": "Golf",
+   "make": "Volkswagen",
+   "gen": "Mk8 (Type 5H)"
+  },
+  "volkswagen|golf|Mk7 (Facelift)": {
+   "image": "cars/volkswagen/golf/mk7-facelift-2017.png",
+   "from": 2017,
+   "to": 2020,
+   "credit": "Alexander-93 · CC BY-SA 4.0",
+   "license": "CC BY-SA 4.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Volkswagen_Golf_VIII_Variant_Facelift_IMG_8758.jpg",
+   "sourceTitle": "File:Volkswagen Golf VIII Variant Facelift IMG 8758.jpg",
+   "via": "search:Volkswagen Golf facelift",
+   "flipped": true,
+   "model": "Golf",
+   "make": "Volkswagen",
+   "gen": "Mk7 (Facelift)"
+  },
+  "volkswagen|polo|Mk1 (Type 86)": {
+   "image": "cars/volkswagen/polo/mk1-type-86-1975.png",
+   "from": 1975,
+   "to": 1981,
+   "credit": "Rudolf Stricker · Attribution",
+   "license": "Attribution",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:VW_Polo_I_front_20090810.jpg",
+   "sourceTitle": "File:VW Polo I front 20090810.jpg",
+   "via": "Category:Volkswagen Polo I",
+   "flipped": true,
+   "model": "Polo",
+   "make": "Volkswagen",
+   "gen": "Mk1 (Type 86)"
+  },
+  "volkswagen|polo|Mk2 (Type 86C)": {
+   "image": "cars/volkswagen/polo/mk2-type-86c-1981.png",
+   "from": 1981,
+   "to": 1994,
+   "credit": "Vauxford · CC BY-SA 4.0",
+   "license": "CC BY-SA 4.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:1992_Volkswagen_Polo_CL_1.0_Front.jpg",
+   "sourceTitle": "File:1992 Volkswagen Polo CL 1.0 Front.jpg",
+   "via": "Category:Volkswagen Polo II",
+   "flipped": false,
+   "model": "Polo",
+   "make": "Volkswagen",
+   "gen": "Mk2 (Type 86C)"
+  },
+  "volkswagen|polo|Mk3 (Type 6N)": {
+   "image": "cars/volkswagen/polo/mk3-type-6n-1994.png",
+   "from": 1994,
+   "to": 1999,
+   "credit": "Jörg Ostheimer · CC BY-SA 2.0",
+   "license": "CC BY-SA 2.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Hannover_ASTORIA_Ricklingen_(1996)_2_(52060222454).jpg",
+   "sourceTitle": "File:Hannover ASTORIA Ricklingen (1996) 2 (52060222454).jpg",
+   "via": "Category:Volkswagen Polo III",
+   "flipped": false,
+   "model": "Polo",
+   "make": "Volkswagen",
+   "gen": "Mk3 (Type 6N)"
+  },
+  "volkswagen|polo|Mk4 (Type 9N)": {
+   "image": "cars/volkswagen/polo/mk4-type-9n-2001.png",
+   "from": 2001,
+   "to": 2005,
+   "credit": "Vauxford · CC BY-SA 4.0",
+   "license": "CC BY-SA 4.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:2005_Volkswagen_Polo_E_1.2_Front.jpg",
+   "sourceTitle": "File:2005 Volkswagen Polo E 1.2 Front.jpg",
+   "via": "Category:Volkswagen Polo IV",
+   "flipped": true,
+   "model": "Polo",
+   "make": "Volkswagen",
+   "gen": "Mk4 (Type 9N)"
+  },
+  "volkswagen|polo|Mk5 (Type 6R)": {
+   "image": "cars/volkswagen/polo/mk5-type-6r-2009.png",
+   "from": 2009,
+   "to": 2014,
+   "credit": "Nyancatalonia · CC BY-SA 4.0",
+   "license": "CC BY-SA 4.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:VW_Polo_Cross_front_suspension_spanner_for_extra_ground_clearance..jpg",
+   "sourceTitle": "File:VW Polo Cross front suspension spanner for extra ground clearance..jpg",
+   "via": "Category:Volkswagen Polo V",
+   "flipped": false,
+   "model": "Polo",
+   "make": "Volkswagen",
+   "gen": "Mk5 (Type 6R)"
+  },
+  "volkswagen|polo|Mk4 (Facelift)": {
+   "image": "cars/volkswagen/polo/mk4-facelift-2005.png",
+   "from": 2005,
+   "to": 2009,
+   "credit": "Jengtingchen · CC BY-SA 4.0",
+   "license": "CC BY-SA 4.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Volkswagen_Polo_MK4_sedan_facelift_002.jpg",
+   "sourceTitle": "File:Volkswagen Polo MK4 sedan facelift 002.jpg",
+   "via": "search:Volkswagen Polo Mk4",
+   "flipped": false,
+   "model": "Polo",
+   "make": "Volkswagen",
+   "gen": "Mk4 (Facelift)"
+  },
+  "volkswagen|polo|Mk6 (Type AW)": {
+   "image": "cars/volkswagen/polo/mk6-type-aw-2014.png",
+   "from": 2014,
+   "to": 2017,
+   "credit": "Harvey Bold · CC BY 4.0",
+   "license": "CC BY 4.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:2019_Volkswagen_Polo_SEL_TSI_-_999cc_1.0_(115PS)_Petrol_-_Flash_Red_-_03-2024,_Side.jpg",
+   "sourceTitle": "File:2019 Volkswagen Polo SEL TSI - 999cc 1.0 (115PS) Petrol - Flash Red - 03-2024, Side.jpg",
+   "via": "Category:Volkswagen Polo VI",
+   "flipped": true,
+   "model": "Polo",
+   "make": "Volkswagen",
+   "gen": "Mk6 (Type AW)"
+  },
+  "ford|fiesta|Mk I": {
+   "image": "cars/ford/fiesta/mk-i-1976.png",
+   "from": 1976,
+   "to": 1983,
+   "credit": "Mr.choppers · CC BY-SA 3.0",
+   "license": "CC BY-SA 3.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:1979_Ford_Fiesta_Ghia_(US),_front_right.jpg",
+   "sourceTitle": "File:1979 Ford Fiesta Ghia (US), front right.jpg",
+   "via": "Category:Ford Fiesta MK1",
+   "flipped": true,
+   "model": "Fiesta",
+   "make": "Ford",
+   "gen": "Mk I"
+  },
+  "ford|fiesta|Mk V": {
+   "image": "cars/ford/fiesta/mk-v-2002.png",
+   "from": 2002,
+   "to": 2008,
+   "credit": "Vauxford · CC BY-SA 4.0",
+   "license": "CC BY-SA 4.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:2003_Ford_Fiesta_Zetec_1.4_Front.jpg",
+   "sourceTitle": "File:2003 Ford Fiesta Zetec 1.4 Front.jpg",
+   "via": "Category:Ford Fiesta MK5",
+   "flipped": false,
+   "model": "Fiesta",
+   "make": "Ford",
+   "gen": "Mk V"
+  },
+  "ford|fiesta|Mk VI": {
+   "image": "cars/ford/fiesta/mk-vi-2008.png",
+   "from": 2008,
+   "to": 2013,
+   "credit": "DieselFordMondeo · CC BY-SA 4.0",
+   "license": "CC BY-SA 4.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:2009_Ford_Fiesta_Titanium_-_1388cc_1.4_(96PS)_Duratec_Petrol_-_Squeeze_-_04-11-23,_Side.jpg",
+   "sourceTitle": "File:2009 Ford Fiesta Titanium - 1388cc 1.4 (96PS) Duratec Petrol - Squeeze - 04-11-23, Side.jpg",
+   "via": "Category:Ford Fiesta MK6",
+   "flipped": true,
+   "model": "Fiesta",
+   "make": "Ford",
+   "gen": "Mk VI"
+  },
+  "peugeot|208|MK1": {
+   "image": "cars/peugeot/208/mk1-2012.png",
+   "from": 2012,
+   "to": 2019,
+   "credit": "Vauxford · CC BY-SA 4.0",
+   "license": "CC BY-SA 4.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:2014_Peugeot_208_Active_HDi_1.4_Front.jpg",
+   "sourceTitle": "File:2014 Peugeot 208 Active HDi 1.4 Front.jpg",
+   "via": "Category:Peugeot 208 A",
+   "flipped": true,
+   "model": "208",
+   "make": "Peugeot",
+   "gen": "MK1"
+  },
+  "peugeot|208|MK2": {
+   "image": "cars/peugeot/208/mk2-2019.png",
+   "from": 2019,
+   "to": null,
+   "credit": "Vauxford · CC BY-SA 4.0",
+   "license": "CC BY-SA 4.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:2019_Peugeot_208_GT_Line_PureTech_Automatic_1.2_Front_(1).jpg",
+   "sourceTitle": "File:2019 Peugeot 208 GT Line PureTech Automatic 1.2 Front (1).jpg",
+   "via": "Category:Peugeot 208 B",
+   "flipped": false,
+   "model": "208",
+   "make": "Peugeot",
+   "gen": "MK2"
+  },
+  "volkswagen|polo|Mk6 (Facelift)": {
+   "image": "cars/volkswagen/polo/mk6-facelift-2017.png",
+   "from": 2017,
+   "to": null,
+   "credit": "© M 93 · CC BY-SA 3.0 de",
+   "license": "CC BY-SA 3.0 de",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:VW_Polo_MOVE_(VI,_Facelift)_%E2%80%93_f_18042025.jpg",
+   "sourceTitle": "File:VW Polo MOVE (VI, Facelift) – f 18042025.jpg",
+   "via": "Category:Volkswagen Polo VI (2021)",
+   "flipped": false,
+   "model": "Polo",
+   "make": "Volkswagen",
+   "gen": "Mk6 (Facelift)"
+  },
+  "tesla|model3|Facelift": {
+   "image": "cars/tesla/model-3/facelift-2020.png",
+   "from": 2020,
+   "to": 2023,
+   "credit": "Mariordo (Mario Roberto Durán Ortiz) · CC BY-SA 4.0",
+   "license": "CC BY-SA 4.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Tesla_Model_3_SD_RD_10_2020_5342.jpg",
+   "sourceTitle": "File:Tesla Model 3 SD RD 10 2020 5342.jpg",
+   "via": "search:Tesla Model 3 2020",
+   "flipped": false,
+   "model": "Model 3",
+   "make": "Tesla",
+   "gen": "Facelift"
+  },
+  "tesla|model3|First generation": {
+   "image": "cars/tesla/model-3/first-generation-2017.png",
+   "from": 2017,
+   "to": 2020,
+   "credit": "Vauxford · CC BY-SA 4.0",
+   "license": "CC BY-SA 4.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:2019_Tesla_Model_3_Performance_AWD_Front.jpg",
+   "sourceTitle": "File:2019 Tesla Model 3 Performance AWD Front.jpg",
+   "via": "Category:Tesla Model 3 (2017–2023)",
+   "flipped": false,
+   "model": "Model 3",
+   "make": "Tesla",
+   "gen": "First generation"
+  },
+  "tesla|model3|Highland": {
+   "image": "cars/tesla/model-3/highland-2023.png",
+   "from": 2023,
+   "to": null,
+   "credit": "Chanokchon · CC BY-SA 4.0",
+   "license": "CC BY-SA 4.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:2023_Tesla_Model_3_Highland_Long_Range_AWD.jpg",
+   "sourceTitle": "File:2023 Tesla Model 3 Highland Long Range AWD.jpg",
+   "via": "search:Tesla Model 3 Highland",
+   "flipped": false,
+   "model": "Model 3",
+   "make": "Tesla",
+   "gen": "Highland"
+  }
+ },
+ "missing": {
+  "toyota|yaris|XP210": {
+   "reason": "not_found",
+   "make": "Toyota",
+   "model": "Yaris",
+   "gen": "XP210",
+   "from": 2020,
+   "at": "2026-12-31T08:12:32.357Z"
+  },
+  "ford|fiesta|Mk II": {
+   "reason": "not_found",
+   "make": "Ford",
+   "model": "Fiesta",
+   "gen": "Mk II",
+   "from": 1983,
+   "at": "2026-12-31T08:13:04.228Z"
+  },
+  "ford|fiesta|Mk VIII": {
+   "reason": "not_found",
+   "make": "Ford",
+   "model": "Fiesta",
+   "gen": "Mk VIII",
+   "from": 2017,
+   "at": "2026-12-31T08:13:08.798Z"
+  }
+ }
+}

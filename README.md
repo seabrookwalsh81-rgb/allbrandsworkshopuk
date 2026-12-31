@@ -85,3 +85,53 @@ Set `IMPORT_ONLY=parts,generations,schedules,obd` to import some tables, or `DRY
 - api-evangelist/vehicle-databases - ServiceItem / MaintenanceInterval schema published on apis.io (the GitHub repo only links to it)
 
 No app UI code from these repositories is copied; only the data and schema are extracted. The cached charm.li pages still use `charm_guides` (see the section above) so the live `repair_guides` table with your uploaded PDF guides is not changed.
+
+## Three-step vehicle selector and vehicle images
+
+The header button **Select Vehicle** (or `#select`) opens a 7zap-style step-by-step selector in a light panel with white rounded cards and a breadcrumb at the top (`Brands > Audi > A1 > 2019`).
+
+1. **Step 1 - Brands**: responsive card grid of all makes in the database (2 columns on mobile, 4-6 on desktop). The transparent manufacturer logo from `filippofilip95/car-logos-dataset` (`logos/optimized/*.png`) sits on top, with the bold brand name below. Makes missing from that dataset use a neutral generic badge.
+2. **Step 2 - Models**: tap a brand to see every model for it, each with a background-removed, left-facing car cutout and the model name below.
+3. **Step 3 - Years**: tap a model to see every available model year from `generations.json` (with the model years in `vehicles.js` as a fallback), each with the year in bold and the generation name below. Tap a year to open the Vehicle Detail page with breadcrumb, **Engine / Trim** selector, a year photo card, and the four tabs (Specs & Service Schedule, Parts Categories, Repair Guides & Diagrams, Fault Codes).
+
+Vauxhall uses the Opel generation records and photos, because car-api stores the Corsa, Astra, Mokka and Insignia under Opel.
+
+### Image pipeline (`scripts/fetch-vehicle-images.mjs`)
+
+- **Brand logos**: downloads the optimized PNGs for every make and normalises them to 400x250 transparent PNG in `data/images/brands/`.
+- **Car photos**: searches the Wikimedia Commons API for a Creative Commons photo per Brand + Model + generation/facelift, stores the credit and source link in `data/vehicle-images.json`. A photo is cached per generation, so consecutive years in the same body style share one file (`data/images/cars/<make>/<model>/<generation>-<from-year>.png`) and no extra API call is made. Facelift and new-generation years get a different photo (for example Audi A1 2010-2017 8X vs 2018+ GB; VW Golf Mk7 vs Mk7 Facelift; Tesla Model 3 2017-2019 vs 2020-2022 facelift vs 2023+ Highland).
+- **Processing**: `@imgly/background-removal-node` removes the background, a silhouette check mirrors right-facing photos so every car faces left, and the canvas is normalised to a 400x250 transparent PNG. The admin can flip any single year by hand.
+- **Fallback**: when no year photo is found, the frontend shows a left-facing generic car silhouette (`data/images/silhouette-car-left.svg`, also inlined in `index.html`).
+- **Seed run**: the committed data covers 14 UK models (A1, A3, 3 Series, Focus, Fiesta, Golf, Polo, Yaris, Model 3, Octavia, 208, Qashqai, Corsa, A-Class): 64 generation photos and 3 silhouette fallbacks (Fiesta Mk II, Fiesta Mk VIII, Yaris XP210).
+
+Commands:
+
+```
+node scripts/fetch-vehicle-images.mjs --seed                 # priority UK models
+node scripts/fetch-vehicle-images.mjs --logos-only           # brand logos only
+node scripts/fetch-vehicle-images.mjs --models "Audi:A1,BMW:3 Series" --limit 20
+node scripts/fetch-vehicle-images.mjs --makes "Audi,BMW" --workers 2
+node scripts/fetch-vehicle-images.mjs --skip-logos --models "Tesla:Model 3" --force
+SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... node scripts/fetch-vehicle-images.mjs --upload-only
+```
+
+Set `UPLOAD_TO_STORAGE=1` (or pass `--upload-only`) to create the public Storage bucket `vehicle-images` and upload every file in `data/images/`. The script then writes `storage.publicBase` into `data/vehicle-images.json`; the frontend loads the bucket URL first and falls back to the bundled `data/images/` copy. API calls are cached in `IMAGE_CACHE_DIR` (default `/tmp/abb-vehicle-images-cache`) and throttled (`COMMONS_GAP_MS`, default 1500 ms) to respect Wikimedia rate limits. Missing-photo markers are skipped on later runs unless you pass `--force`.
+
+### GitHub Action
+
+`.github/workflows/fetch-vehicle-images.yml`:
+
+- On push (paths `data/images/**`, `data/vehicle-images.json`, the script or the workflow): runs `--upload-only` with the `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` secrets, creates the `vehicle-images` bucket if needed and uploads the committed images.
+- On manual run (**Fetch & Upload Vehicle Selector Images**): fetches photos (optional `models`, `makes`, `limit`, `force`), uploads them, and commits the new PNGs and manifest back to `main` with `[skip ci]`.
+
+### Admin: Flip Image / Replace Photo
+
+`admin.html` -> **3. Vehicle Selector Photos**: choose Brand, Model and Year. Click **Flip Image** to mirror that year's photo, or **Replace Photo** to upload a new one (a transparent PNG cut-out gives the best result). Both buttons need a signed-in admin (step 1). The page normalises the result to 400x250 PNG, uploads it to `vehicle-images/cars/<make>/<model>/year-<year>.png`, and upserts a `vehicle_image_overrides` row. The selector and the Vehicle Detail page read those rows and show the year-specific override with a cache-busting `?v=` value.
+
+Apply the SQL first (Supabase SQL editor, project `mgluitlhxwygauyseqeb`):
+
+- `supabase/migrations/20261231090000_charm_repair_guides.sql`
+- `supabase/migrations/20261231096000_vehicle_datasets.sql`
+- `supabase/migrations/20261231100000_vehicle_images.sql` - table `vehicle_image_overrides` (public read, authenticated write), public bucket `vehicle-images`, and Storage object policies.
+
+Photo credits are shown in the selector's **Photo credits & sources** panel and under the vehicle photo card. Photos come from Wikimedia Commons under their individual Creative Commons licences; logos come from `filippofilip95/car-logos-dataset`.

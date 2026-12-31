@@ -1,0 +1,78 @@
+name: Fetch & Upload Vehicle Selector Images
+
+on:
+  push:
+    paths:
+      - "data/images/**"
+      - "data/vehicle-images.json"
+      - "scripts/fetch-vehicle-images.mjs"
+      - ".github/workflows/fetch-vehicle-images.yml"
+  workflow_dispatch:
+    inputs:
+      models:
+        description: "Comma list Make:Model (empty = built-in UK seed list)"
+        required: false
+        default: ""
+      makes:
+        description: "Comma list of makes, e.g. Audi,BMW (optional)"
+        required: false
+        default: ""
+      limit:
+        description: "Max new car photos this run (0 = all targets)"
+        required: false
+        default: "0"
+      force:
+        description: "Re-fetch and replace existing photos"
+        required: true
+        type: choice
+        default: "false"
+        options:
+          - "false"
+          - "true"
+
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - name: Install script dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Fetch photos and logos (manual run)
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          UPLOAD_TO_STORAGE: "1"
+          IMAGE_MODELS: ${{ inputs.models }}
+          IMAGE_MAKES: ${{ inputs.makes }}
+          IMAGE_LIMIT: ${{ inputs.limit }}
+          IMAGE_FORCE: ${{ inputs.force == 'true' && '1' || '0' }}
+        run: node scripts/fetch-vehicle-images.mjs --workers 2
+
+      - name: Upload committed images to vehicle-images bucket (push run)
+        if: github.event_name == 'push'
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: node scripts/fetch-vehicle-images.mjs --upload-only
+
+      - name: Commit new photos and manifest (manual run)
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/images data/vehicle-images.json
+          if git diff --cached --quiet; then
+            echo "No new images to commit."
+          else
+            git commit -m "Update vehicle selector images [skip ci]"
+            git push
+          fi

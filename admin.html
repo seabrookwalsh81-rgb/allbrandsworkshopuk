@@ -1,20 +1,468 @@
-<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Admin Ingest</title><style>:root{--bg:#0B0C0E;--card:#14161B;--bdr:#242730;--acc:#60A5FA;--txt:#E5E7EB;--mut:#9CA3AF}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Ingest</title>
+<style>
+:root{--bg:#0B0C0E;--card:#14161B;--bdr:#242730;--acc:#60A5FA;--txt:#E5E7EB;--mut:#9CA3AF}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.5 system-ui,sans-serif}
 .wrap{max-width:980px;margin:0 auto;padding:18px}.card{background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:16px;margin-bottom:14px}
 h1,h3{color:var(--acc);margin:0 0 10px}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
 input,select{width:100%;background:#1B1E26;color:var(--txt);border:1px solid var(--bdr);border-radius:8px;padding:8px 10px;margin-top:4px}
-.btn{background:#1B1E26;color:var(--txt);border:1px solid var(--bdr);border-radius:8px;padding:9px 13px;cursor:pointer;text-decoration:none;display:inline-block}
-.pri{background:#2563EB;border-color:#2563EB;color:#fff}.mut{color:var(--mut);font-size:12px;margin-top:8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:12px}.grid img{width:100%;border-radius:6px;border:1px solid var(--bdr)}</style><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script></head><body><div class='wrap'><div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:12px'><h1>Manual Library Admin</h1><a class='btn' href='./index.html'>Library</a></div><div class='card'><h3>1. Supabase Auth</h3><div class='row'><label>Email<input id='email' type='email'></label><label>Password<input id='pass' type='password'></label></div><button class='btn pri' style='margin-top:10px' onclick='login()'>Sign In</button></div><div class='card'><h3>2. PDF.js -> JPEG Ingest</h3><input id='pdf' type='file' accept='application/pdf'><div class='row' style='margin-top:10px'><label>Brand<input id='brand'></label><label>Model<input id='model'></label><label>Engine<input id='engine'></label><label>Component<select id='cat'><option>Engine & Timing</option><option>Transmission & Driveline</option><option>Lubricants & Fluids</option><option>Adjustment Data & Torques</option><option>Brakes</option><option>Suspension & Steering</option><option>Body & Interior</option><option>Electrical & Charging</option><option>Cooling & HVAC</option><option>General Repair</option></select></label><label>Title<input id='title'></label><div style='display:flex;gap:10px;flex-wrap:wrap;margin-top:12px'><button class='btn' onclick='renderPdf()'>Render JPEGs</button><button class='btn pri' onclick='publish()'>Upload & Upsert</button></div><div id='st' class='mut'>Ready</div><div id='prev' class='grid'></div></div></div><script>const SB_URL="https://mgluitlhxwygauyseqeb.supabase.co";const SB_KEY="sb_publishable_I2Ty2iMHdGfuGpVzmrvV8A_mzLNtogI";
-pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-let TOK='',PAGES=[];
-const st=m=>{document.getElementById('st').textContent=m;};
-const v=id=>document.getElementById(id).value.trim();
-async function login(ev){if(ev&&ev.preventDefault)ev.preventDefault();const email=v('email').trim(),password=v('pass');if(!email||!password)return st('Enter email and password');st('Signing in...');try{const r=await fetch(SB_URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email,password})});const txt=await r.text();let d={};try{d=JSON.parse(txt);}catch{}if(!r.ok)return st('Auth failed ('+r.status+'): '+(d.error_description||d.msg||txt));if(!d.access_token)return st('Signed in, but no access_token returned');TOK=d.access_token;st('Signed in as '+email);}catch(e){st('Login error: '+(e&&e.message?e.message:e));}}function detect(name,txt){const s=(name+' '+txt).toLowerCase();const brands=['bmw','mazda','audi','vw','volkswagen','ford','skoda','fiat','peugeot','renault','toyota'];const b=brands.find(x=>new RegExp('\\b'+x+'\\b').test(s));if(b&&!v('brand'))document.getElementById('brand').value=b.toUpperCase();const e=s.match(/\b(\d\.\d[a-z0-9-]*|dv6|ea189|ea288|k9k|n47|b47)\b/);if(e&&!v('engine'))document.getElementById('engine').value=e[0].toUpperCase();if(/brak|disc|pad/.test(s))setCat('Brakes');else if(/tim|chain|belt/.test(s))setCat('Engine & Timing');else if(/elec|fuse|batt/.test(s))setCat('Electrical & Charging');if(!v('title'))document.getElementById('title').value=name.replace(/\.pdf$/i,'').replace(/[_-]+/g,' ');}
-function setCat(c){const el=document.getElementById('cat');if([...el.options].some(o=>o.value===c))el.value=c;}
-async function renderPdf(){const f=document.getElementById('pdf').files[0];if(!f)return st('Pick a PDF first');PAGES=[];const prev=document.getElementById('prev');prev.innerHTML='';const doc=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;let firstTxt='';
-for(let p=1;p<=doc.numPages;p++){st('Rendering '+p+'/'+doc.numPages);const page=await doc.getPage(p);const vp=page.getViewport({scale:1.7});const cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;await page.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;const tc=await page.getTextContent();const txt=tc.items.map(i=>i.str).join(' ').slice(0,300);if(p===1)firstTxt=txt;const blob=await new Promise(res=>cv.toBlob(res,'image/jpeg',0.86));PAGES.push({p,blob,txt});const im=document.createElement('img');im.src=URL.createObjectURL(blob);prev.appendChild(im);}
-detect(f.name,firstTxt);st('Rendered '+PAGES.length+' JPEG pages');}
-async function publish(){if(!TOK)return st('Sign in first');if(!PAGES.length)return st('Render PDF first');const brand=v('brand')||'General Models',model=v('model')||'General Models',engine=v('engine')||'General',category=v('cat'),title=v('title')||brand+' Guide';const slug=(brand+'-'+model+'-'+engine).toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-'+Date.now();const steps=[];
-for(const x of PAGES){const path=slug+'_page'+x.p+'.jpg';st('Uploading '+path);const r=await fetch(SB_URL+'/storage/v1/object/diagrams/'+encodeURIComponent(path),{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+TOK,'Content-Type':'image/jpeg','x-upsert':'true'},body:x.blob});if(!r.ok)return st('Upload failed page '+x.p+': '+r.status);steps.push({step_number:x.p,instruction:x.txt||('Page '+x.p),diagram:path});}
-const row={id:slug,brand,model,engine,category,title,tools_needed:[],torque_specs:[],steps};const r=await fetch(SB_URL+'/rest/v1/repair_guides?on_conflict=id',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+TOK,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates'},body:JSON.stringify(row)});st(r.ok?'Published '+title+' ('+steps.length+' pages)':'DB error: '+r.status);}</script></body></html>
+.btn{background:#1B1E26;color:var(--txt);border:1px solid var(--bdr);border-radius:8px;padding:9px 13px;cursor:pointer;text-decoration:none;display:inline-block;font:inherit}
+.btn.pri{background:#2563EB;border-color:#2563EB;color:#fff}.btn:disabled{opacity:.55;cursor:default}.mut{color:var(--mut);font-size:12px;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:12px}.grid img{width:100%;border-radius:6px;border:1px solid var(--bdr)}
+.photo-grid{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:16px;align-items:start;margin-top:12px}
+@media (max-width:700px){.photo-grid{grid-template-columns:1fr}}
+.photo-preview{background:#fff;border-radius:12px;padding:10px;width:100%;max-width:400px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.photo-preview img{display:block;width:100%;aspect-ratio:400/250;object-fit:contain;background:#fff;border-radius:8px}
+.photo-meta{font-size:12px;color:var(--mut);margin-top:8px;overflow-wrap:anywhere}
+.photo-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:999px;border:1px solid var(--bdr);color:var(--mut);margin-right:4px}
+.tag.custom{color:#FDE68A;border-color:#B45309}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="vehicles.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+    <h1>Manual Library Admin</h1>
+    <div><a class="btn" href="./index.html#select">Vehicle Selector</a> <a class="btn" href="./index.html">Library</a></div>
+  </div>
+
+  <div class="card">
+    <h3>1. Supabase Auth</h3>
+    <div class="row">
+      <label>Email<input id="email" type="email" autocomplete="username"></label>
+      <label>Password<input id="pass" type="password" autocomplete="current-password"></label>
+    </div>
+    <button class="btn pri" style="margin-top:10px" onclick="login()">Sign In</button>
+    <div id="authSt" class="mut">Not signed in.</div>
+  </div>
+
+  <div class="card">
+    <h3>2. PDF.js → JPEG Ingest</h3>
+    <input id="pdf" type="file" accept="application/pdf">
+    <div class="row" style="margin-top:10px">
+      <label>Brand<input id="brand"></label>
+      <label>Model<input id="model"></label>
+      <label>Engine<input id="engine"></label>
+      <label>Component
+        <select id="cat">
+          <option>Engine &amp; Timing</option>
+          <option>Transmission &amp; Driveline</option>
+          <option>Lubricants &amp; Fluids</option>
+          <option>Adjustment Data &amp; Torques</option>
+          <option>Brakes</option>
+          <option>Suspension &amp; Steering</option>
+          <option>Body &amp; Interior</option>
+          <option>Electrical &amp; Charging</option>
+          <option>Cooling &amp; HVAC</option>
+          <option>General Repair</option>
+        </select>
+      </label>
+      <label>Title<input id="title"></label>
+    </div>
+    <div class="photo-actions">
+      <button class="btn" onclick="renderPdf()">Render JPEGs</button>
+      <button class="btn pri" onclick="publish()">Upload &amp; Upsert</button>
+    </div>
+    <div id="st" class="mut">Ready</div>
+    <div id="prev" class="grid"></div>
+  </div>
+
+  <div class="card">
+    <h3>3. Vehicle Selector Photos</h3>
+    <p class="mut" style="margin-top:0">Flip or replace the photo for one brand, model and year. Changes are saved to the public <code>vehicle-images</code> Storage bucket and take effect on the selector and the Vehicle Detail page.</p>
+    <div class="row">
+      <label>Brand<select id="vpBrand"></select></label>
+      <label>Model<select id="vpModel"></select></label>
+      <label>Year<select id="vpYear"></select></label>
+    </div>
+    <div class="photo-grid">
+      <div>
+        <div class="photo-preview"><img id="vpImg" alt="Selected vehicle photo"></div>
+        <div id="vpMeta" class="photo-meta"></div>
+      </div>
+      <div>
+        <div class="photo-actions">
+          <button class="btn pri" id="vpFlip" type="button" onclick="flipCurrent()">Flip Image</button>
+          <button class="btn" id="vpReplaceBtn" type="button" onclick="document.getElementById('vpFile').click()">Replace Photo</button>
+        </div>
+        <input id="vpFile" type="file" accept="image/png,image/jpeg,image/webp" style="display:none" onchange="replaceFileChosen(event)">
+        <p class="mut">Flip Image mirrors the current photo horizontally (left-facing ↔ right-facing) and saves a year-specific copy. Replace Photo uploads your own image for this year. A transparent PNG cut-out gives the best result. Both actions need you to sign in first.</p>
+        <div id="vpSt" class="mut" role="status">Loading vehicle photo data…</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SB_URL = "https://mgluitlhxwygauyseqeb.supabase.co";
+const SB_KEY = "sb_publishable_I2Ty2iMHdGfuGpVzmrvV8A_mzLNtogI";
+const IMG_BUCKET = "vehicle-images";
+const OUT_W = 400, OUT_H = 250;
+pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+let TOK = "", PAGES = [];
+const st = m => { document.getElementById("st").textContent = m; };
+const vs = m => { const el = document.getElementById("vpSt"); if (el) el.textContent = m; };
+const v = id => document.getElementById(id).value.trim();
+
+// ---------- existing PDF ingest ----------
+async function login(ev) {
+  if (ev && ev.preventDefault) ev.preventDefault();
+  const email = v("email").trim(), password = v("pass");
+  if (!email || !password) { st("Enter email and password"); return; }
+  st("Signing in...");
+  try {
+    const r = await fetch(SB_URL + "/auth/v1/token?grant_type=password", {
+      method: "POST",
+      headers: { apikey: SB_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password }),
+    });
+    const txt = await r.text(); let d = {}; try { d = JSON.parse(txt); } catch {}
+    if (!r.ok) return st("Auth failed (" + r.status + "): " + (d.error_description || d.msg || txt));
+    if (!d.access_token) return st("Signed in, but no access_token returned");
+    TOK = d.access_token;
+    st("Signed in as " + email);
+    document.getElementById("authSt").textContent = "Signed in as " + email;
+  } catch (e) { st("Login error: " + (e && e.message ? e.message : e)); }
+}
+function detect(name, txt) {
+  const s = (name + " " + txt).toLowerCase();
+  const brands = ["bmw", "mazda", "audi", "vw", "volkswagen", "ford", "skoda", "fiat", "peugeot", "renault", "toyota"];
+  const b = brands.find(x => new RegExp("\\b" + x + "\\b").test(s));
+  if (b && !v("brand")) document.getElementById("brand").value = b.toUpperCase();
+  const e = s.match(/\b(\d\.\d[a-z0-9-]*|dv6|ea189|ea288|k9k|n47|b47)\b/);
+  if (e && !v("engine")) document.getElementById("engine").value = e[0].toUpperCase();
+  if (/brak|disc|pad/.test(s)) setCat("Brakes");
+  else if (/tim|chain|belt/.test(s)) setCat("Engine & Timing");
+  else if (/elec|fuse|batt/.test(s)) setCat("Electrical & Charging");
+  if (!v("title")) document.getElementById("title").value = name.replace(/\.pdf$/i, "").replace(/[_-]+/g, " ");
+}
+function setCat(c) { const el = document.getElementById("cat"); if ([...el.options].some(o => o.value === c)) el.value = c; }
+async function renderPdf() {
+  const f = document.getElementById("pdf").files[0];
+  if (!f) { st("Pick a PDF first"); return; }
+  PAGES = [];
+  const prev = document.getElementById("prev"); prev.innerHTML = "";
+  const doc = await pdfjsLib.getDocument({ data: await f.arrayBuffer() }).promise;
+  let firstTxt = "";
+  for (let p = 1; p <= doc.numPages; p++) {
+    st("Rendering " + p + "/" + doc.numPages);
+    const page = await doc.getPage(p);
+    const vp = page.getViewport({ scale: 1.7 });
+    const cv = document.createElement("canvas"); cv.width = vp.width; cv.height = vp.height;
+    await page.render({ canvasContext: cv.getContext("2d"), viewport: vp }).promise;
+    const tc = await page.getTextContent();
+    const txt = tc.items.map(i => i.str).join(" ").slice(0, 300);
+    if (p === 1) firstTxt = txt;
+    const blob = await new Promise(res => cv.toBlob(res, "image/jpeg", 0.86));
+    PAGES.push({ p, blob, txt });
+    const im = document.createElement("img"); im.src = URL.createObjectURL(blob); prev.appendChild(im);
+  }
+  detect(f.name, firstTxt);
+  st("Rendered " + PAGES.length + " JPEG pages");
+}
+async function publish() {
+  if (!TOK) { st("Sign in first"); return; }
+  if (!PAGES.length) { st("Render PDF first"); return; }
+  const brand = v("brand") || "General Models", model = v("model") || "General Models", engine = v("engine") || "General", category = v("cat"), title = v("title") || brand + " Guide";
+  const slug = (brand + "-" + model + "-" + engine).toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Date.now();
+  const steps = [];
+  for (const x of PAGES) {
+    const path = slug + "_page" + x.p + ".jpg";
+    st("Uploading " + path);
+    const r = await fetch(SB_URL + "/storage/v1/object/diagrams/" + encodeURIComponent(path), {
+      method: "POST",
+      headers: { apikey: SB_KEY, Authorization: "Bearer " + TOK, "Content-Type": "image/jpeg", "x-upsert": "true" },
+      body: x.blob,
+    });
+    if (!r.ok) { st("Upload failed page " + x.p + ": " + r.status); return; }
+    steps.push({ step_number: x.p, instruction: x.txt || ("Page " + x.p), diagram: path });
+  }
+  const row = { id: slug, brand, model, engine, category, title, tools_needed: [], torque_specs: [], steps };
+  const r = await fetch(SB_URL + "/rest/v1/repair_guides?on_conflict=id", {
+    method: "POST",
+    headers: { apikey: SB_KEY, Authorization: "Bearer " + TOK, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates" },
+    body: JSON.stringify(row),
+  });
+  st(r.ok ? "Published " + title + " (" + steps.length + " pages)" : "DB error: " + r.status);
+}
+
+// ---------- vehicle selector photos ----------
+const VDATA = window.VEHICLE_DATA || {};
+let MANIFEST = {}, GENS = {}, OVERRIDES = new Map();
+const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
+
+function alnum(s) { return String(s ?? "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, ""); }
+function slug(s) { return String(s ?? "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }
+function encPath(p) { return String(p || "").split("/").filter(Boolean).map(encodeURIComponent).join("/"); }
+function prettyName(make, name) {
+  const raw = String(name ?? "");
+  if (/^bmw$/i.test(make)) {
+    const m = raw.match(/^series\s*(\d+)\s*(.*)$/i);
+    if (m) {
+      const suffix = m[2].toLowerCase().replace(/[^a-z]+/g, "");
+      const map = { "": "", touring: " Touring", gt: " Gran Turismo", grancoupe: " Gran Coupé", coupe: " Coupé", cabrio: " Cabriolet", compact: " Compact", activetourer: " Active Tourer", grantourer: " Gran Tourer" };
+      return m[1] + " Series" + (map[suffix] ?? (m[2] ? " " + m[2].trim() : ""));
+    }
+  }
+  return raw;
+}
+function genBrandForMake(make) {
+  const brands = GENS.brands || {};
+  const k = alnum(make);
+  return brands[k] || (k === "ds" ? brands.dsautomobiles : null) || (k === "vauxhall" ? brands.opel : null) || null;
+}
+function selNorm(make, model) {
+  let n = alnum(model); const mk = alnum(make);
+  if (mk && n.startsWith(mk) && n.length > mk.length + 1) n = n.slice(mk.length);
+  return n.replace(/klasse/g, "class");
+}
+function genModelsFor(make, model) {
+  const brand = genBrandForMake(make); if (!brand || !brand.models) return [];
+  const wanted = selNorm(make, model); const out = [];
+  for (const m of Object.values(brand.models)) {
+    const pretty = prettyName(make, m.name || "");
+    if (selNorm(make, pretty) === wanted || selNorm(make, m.name || "") === wanted || alnum(m.name || "") === wanted) {
+      for (const g of m.gens || []) out.push({ genName: g[0], from: g[1], to: g[2], modelName: pretty, manifestMake: brand.name || make });
+    }
+  }
+  return out;
+}
+function makesList() {
+  const map = new Map();
+  const alias = { dsautomobiles: "ds" };
+  const add = n => { if (!n) return; const k = alias[alnum(n)] || alnum(n); if (!map.has(k)) map.set(k, n); };
+  Object.keys(VDATA).forEach(add);
+  Object.values(GENS.brands || {}).forEach(b => add(b && b.name));
+  return [...map.values()].sort(collator.compare);
+}
+function modelsList(make) {
+  const map = new Map();
+  const add = n => { if (!n) return; const k = selNorm(make, n); if (!k) return; if (!map.has(k) || n.length < map.get(k).length) map.set(k, n); };
+  const mk = Object.keys(VDATA).find(k => alnum(k) === alnum(make));
+  if (mk) Object.keys(VDATA[mk] || {}).forEach(add);
+  const brand = genBrandForMake(make);
+  if (brand) Object.values(brand.models || {}).forEach(m => add(prettyName(make, m.name || "")));
+  return [...map.values()].sort(collator.compare);
+}
+function yearsList(make, model) {
+  const cur = Math.max(new Date().getFullYear(), 2026);
+  const gens = genModelsFor(make, model); const out = [];
+  if (gens.length) {
+    const sorted = [...gens].sort((a, b) => (b.from || 0) - (a.from || 0));
+    for (const g of gens) {
+      const from = Number(g.from); if (!from || from < 1900) continue;
+      const to = Math.min(cur, Number(g.to) || cur);
+      for (let y = from; y <= to; y++) {
+        const hit = sorted.find(x => y >= (x.from || 0) && (!x.to || y <= x.to));
+        if (hit) out.push({ year: y, genName: hit.genName, modelName: hit.modelName, from: hit.from, to: hit.to });
+      }
+    }
+  } else {
+    const mk = Object.keys(VDATA).find(k => alnum(k) === alnum(make));
+    const altKey = mk ? Object.keys(VDATA[mk] || {}).find(k => selNorm(make, k) === selNorm(make, model)) : null;
+    const mo = altKey ? VDATA[mk][altKey] : null;
+    if (mo) {
+      const from = Number(mo.ys) || 0, to = Math.min(cur, Number(mo.ye) || cur);
+      if (from >= 1900 && to >= from) for (let y = from; y <= to; y++) out.push({ year: y, genName: mo.gen || "", modelName: null, from, to });
+    }
+  }
+  const seen = new Set();
+  return out.filter(x => { if (seen.has(x.year)) return false; seen.add(x.year); return true; }).sort((a, b) => a.year - b.year);
+}
+function overrideKey(make, model, year) { return alnum(make) + "|" + alnum(model) + "|" + String(year ?? ""); }
+function basePublicUrl(path) { return SB_URL + "/storage/v1/object/public/" + IMG_BUCKET + "/" + encPath(path); }
+
+async function loadVehicleImageData() {
+  try {
+    const [man, gen, ov] = await Promise.all([
+      fetch("data/vehicle-images.json").then(r => r.ok ? r.json() : {}).catch(() => ({})),
+      fetch("data/generations.json").then(r => r.ok ? r.json() : {}).catch(() => ({})),
+      fetch(SB_URL + "/rest/v1/vehicle_image_overrides?select=image_key,storage_path,action,updated_at", {
+        headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY }, cache: "no-store",
+      }).then(r => r.ok ? r.json() : []).catch(() => []),
+    ]);
+    MANIFEST = man || {}; GENS = gen || {};
+    OVERRIDES = new Map();
+    if (Array.isArray(ov)) for (const r of ov) if (r && r.image_key && r.storage_path) OVERRIDES.set(r.image_key, r);
+    const brands = makesList();
+    const bSel = document.getElementById("vpBrand");
+    bSel.replaceChildren(...brands.map(b => new Option(b, b)));
+    const preferred = brands.includes("Audi") ? "Audi" : brands[0];
+    if (preferred) bSel.value = preferred;
+    syncModels();
+    vs("Loaded " + brands.length + " brands. Choose a brand, model and year.");
+  } catch (e) { vs("Could not load vehicle image data: " + (e && e.message ? e.message : e)); }
+}
+function syncModels(preferModel) {
+  const make = document.getElementById("vpBrand").value;
+  const models = modelsList(make);
+  const mSel = document.getElementById("vpModel");
+  mSel.replaceChildren(...models.map(m => new Option(m, m)));
+  if (preferModel && models.includes(preferModel)) mSel.value = preferModel;
+  syncYears();
+}
+function syncYears(preferYear) {
+  const make = document.getElementById("vpBrand").value, model = document.getElementById("vpModel").value;
+  const years = yearsList(make, model);
+  const ySel = document.getElementById("vpYear");
+  ySel.replaceChildren(...years.map(y => new Option(String(y.year), String(y.year))));
+  if (preferYear && years.some(y => String(y.year) === String(preferYear))) ySel.value = String(preferYear);
+  else if (years.length) ySel.value = String(years[years.length - 1].year);
+  renderPreview();
+}
+function currentSelection() {
+  return {
+    make: document.getElementById("vpBrand").value,
+    model: document.getElementById("vpModel").value,
+    year: document.getElementById("vpYear").value,
+  };
+}
+function findBaseEntry(make, model, year) {
+  const gens = genModelsFor(make, model);
+  const y = Number(year);
+  const hit = gens.length ? [...gens].sort((a, b) => (b.from || 0) - (a.from || 0)).find(g => y >= (g.from || 0) && (!g.to || y <= g.to)) : null;
+  if (hit) {
+    const e = MANIFEST.generations && MANIFEST.generations[alnum(hit.manifestMake || make) + "|" + alnum(hit.modelName) + "|" + hit.genName];
+    if (e && e.image) return { relative: e.image, credit: e.credit, creditUrl: e.creditUrl, genName: hit.genName, sourceTitle: e.sourceTitle };
+  }
+  const me = MANIFEST.models && MANIFEST.models[alnum(make) + "|" + alnum(model)];
+  if (me && me.image) return { relative: me.image, credit: me.credit, creditUrl: me.creditUrl, genName: "" };
+  return null;
+}
+function findEntry(make, model, year) {
+  const ov = OVERRIDES.get(overrideKey(make, model, year));
+  if (ov) return { override: true, overrideUrl: basePublicUrl(ov.storage_path) + "?v=" + encodeURIComponent(ov.updated_at || Date.now()), relative: ov.storage_path, action: ov.action || "replace", genName: "", credit: ov.action === "replace" ? "Custom photo (admin)" : "" };
+  const base = findBaseEntry(make, model, year);
+  return base ? { ...base, override: false } : null;
+}
+let LAST_ENTRY = null;
+function renderPreview() {
+  const { make, model, year } = currentSelection();
+  const img = document.getElementById("vpImg");
+  const meta = document.getElementById("vpMeta");
+  const flipBtn = document.getElementById("vpFlip");
+  if (!make || !model || !year) { meta.textContent = "Choose a brand, model and year."; img.removeAttribute("src"); flipBtn.disabled = true; LAST_ENTRY = null; return; }
+  const entry = findEntry(make, model, year);
+  LAST_ENTRY = entry;
+  const fallback = "data:image/svg+xml," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'><path fill='#cbd5e1' d='M48 161c1-9 8-15 20-17l30-4 28-33c7-8 17-12 30-13l77-4c23-1 43 5 60 21l24 23 28 5c13 3 22 11 24 23l1 11c0 7-6 12-15 12h-14c-4-21-17-33-36-33s-32 12-36 33H163c-4-21-17-33-36-33s-32 12-36 33H63c-10 0-16-7-15-15z'/></svg>");
+  img.onerror = () => { img.onerror = null; img.src = fallback; };
+  if (entry && entry.overrideUrl) img.src = entry.overrideUrl;
+  else if (entry && entry.relative) img.src = "data/images/" + encPath(entry.relative);
+  else img.src = fallback;
+  const tags = [];
+  if (entry && entry.override) tags.push('<span class="tag custom">custom ' + (entry.action === "flip" ? "flip" : "replacement") + "</span>");
+  else if (entry) tags.push('<span class="tag">cached photo</span>');
+  else tags.push('<span class="tag">silhouette fallback</span>');
+  if (entry && entry.genName) tags.push('<span class="tag">' + esc(entry.genName) + "</span>");
+  const bits = [tags.join("")];
+  if (entry && entry.credit) bits.push("Credit: " + esc(entry.credit));
+  if (entry && entry.relative) bits.push("File: " + esc(entry.relative));
+  if (!entry) bits.push("No specific photo is cached for this year yet. Upload a replacement with Replace Photo, or run the image workflow.");
+  meta.innerHTML = bits.join("<br>");
+  flipBtn.disabled = !entry;
+}
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function drawContained(ctx, img, w, h) {
+  const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+  if (!iw || !ih) return;
+  const r = Math.min(w / iw, h / ih);
+  const dw = iw * r, dh = ih * r;
+  ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
+}
+function loadImage(url, cors) {
+  return new Promise((res, rej) => {
+    const im = new Image();
+    if (cors) im.crossOrigin = "anonymous";
+    im.onload = () => res(im);
+    im.onerror = () => rej(new Error("Cannot load image (" + url.slice(0, 80) + ")"));
+    im.src = url;
+  });
+}
+async function saveOverride(blob, action) {
+  if (!TOK) { vs("Sign in first (step 1), then try again."); return; }
+  const { make, model, year } = currentSelection();
+  if (!make || !model || !year) { vs("Choose a brand, model and year first."); return; }
+  const rel = "cars/" + slug(make) + "/" + slug(model) + "/year-" + year + ".png";
+  const key = overrideKey(make, model, year);
+  vs("Uploading " + rel + "…");
+  const up = await fetch(SB_URL + "/storage/v1/object/" + IMG_BUCKET + "/" + encPath(rel), {
+    method: "POST",
+    headers: { apikey: SB_KEY, Authorization: "Bearer " + TOK, "Content-Type": "image/png", "x-upsert": "true" },
+    body: blob,
+  });
+  if (!up.ok) {
+    vs("Upload failed (" + up.status + "): " + (await up.text()).slice(0, 180) + " — check that the vehicle-images bucket exists (apply the SQL migration or run the image upload workflow).");
+    return;
+  }
+  const base = findBaseEntry(make, model, year);
+  const row = {
+    image_key: key, storage_path: rel, action,
+    credit: action === "replace" ? "Custom photo (admin)" : (base && base.credit ? base.credit : ""),
+    updated_at: new Date().toISOString(),
+  };
+  const db = await fetch(SB_URL + "/rest/v1/vehicle_image_overrides?on_conflict=image_key", {
+    method: "POST",
+    headers: { apikey: SB_KEY, Authorization: "Bearer " + TOK, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates" },
+    body: JSON.stringify(row),
+  });
+  if (!db.ok) { vs("Image uploaded, but saving the override row failed (" + db.status + "): " + (await db.text()).slice(0, 180)); return; }
+  OVERRIDES.set(key, row);
+  vs("Saved " + (action === "flip" ? "flipped" : "replacement") + " photo for " + make + " " + model + " " + year + ". Reload the selector to see it.");
+  renderPreview();
+}
+async function flipCurrent() {
+  if (!TOK) { vs("Sign in first (step 1), then try again."); return; }
+  const { make, model, year } = currentSelection();
+  let entry = LAST_ENTRY;
+  if (!entry) { vs("No photo to flip for this year (silhouette fallback). Use Replace Photo."); return; }
+  try {
+    vs("Loading current image…");
+    let img = null;
+    if (entry.overrideUrl) {
+      try { img = await loadImage(entry.overrideUrl, true); }
+      catch {
+        const base = findBaseEntry(make, model, year);
+        if (base) img = await loadImage("data/images/" + encPath(base.relative), false);
+      }
+    } else if (entry.relative) {
+      img = await loadImage("data/images/" + encPath(entry.relative), false);
+    }
+    if (!img) { vs("Cannot load the current image. Use Replace Photo."); return; }
+    const cv = document.createElement("canvas"); cv.width = OUT_W; cv.height = OUT_H;
+    const ctx = cv.getContext("2d");
+    ctx.translate(OUT_W, 0); ctx.scale(-1, 1);
+    drawContained(ctx, img, OUT_W, OUT_H);
+    const blob = await new Promise(res => cv.toBlob(res, "image/png"));
+    await saveOverride(blob, "flip");
+  } catch (e) { vs("Flip failed: " + (e && e.message ? e.message : e)); }
+}
+async function replaceFileChosen(ev) {
+  const input = ev.target;
+  const file = input.files && input.files[0];
+  if (!file) return;
+  if (!TOK) { vs("Sign in first (step 1), then try again."); input.value = ""; return; }
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await loadImage(url, false);
+    const cv = document.createElement("canvas"); cv.width = OUT_W; cv.height = OUT_H;
+    const ctx = cv.getContext("2d");
+    drawContained(ctx, img, OUT_W, OUT_H);
+    const blob = await new Promise(res => cv.toBlob(res, "image/png"));
+    await saveOverride(blob, "replace");
+  } catch (e) { vs("Replace failed: " + (e && e.message ? e.message : e)); }
+  URL.revokeObjectURL(url); input.value = "";
+}
+
+document.getElementById("vpBrand").addEventListener("change", () => syncModels());
+document.getElementById("vpModel").addEventListener("change", () => syncYears());
+document.getElementById("vpYear").addEventListener("change", renderPreview);
+loadVehicleImageData();
+</script>
+</body>
+</html>

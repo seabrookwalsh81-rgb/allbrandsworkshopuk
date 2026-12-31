@@ -179,6 +179,46 @@
     .comparison thead th { background: #1e293b; color: #e2e8f0; border-top: 0; }
     .comparison .current-guide { background: #132034; }
     .vrm-note { margin-top: .4rem; }
+    /* --- 3-step visual vehicle selector (7zap-style white cards) --- */
+    .selector { background: #eef1f5; color: #111827; border-radius: 1rem; padding: 1rem; margin-bottom: .75rem; }
+    .sel-crumbs { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; font-size: .9rem; margin-bottom: .85rem; color: #374151; }
+    .sel-crumbs a { color: #1d4ed8; font-weight: 600; }
+    .sel-crumbs .sep { color: #9ca3af; }
+    .sel-crumbs [aria-current="page"] { font-weight: 800; color: #111827; }
+    .sel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: .5rem; margin-bottom: .8rem; }
+    .sel-step { display: block; font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #6b7280; }
+    .sel-title { font-size: 1.15rem; font-weight: 800; color: #111827; margin: 0; outline: none; }
+    .sel-hint { font-size: .85rem; color: #4b5563; }
+    .sel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+    @media (min-width: 640px) { .sel-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem; } }
+    @media (min-width: 1000px) { .sel-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+    @media (min-width: 1240px) { .sel-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+    .sel-card { display: flex; flex-direction: column; align-items: center; width: 100%; background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; box-shadow: 0 4px 14px rgba(15,23,42,.08); padding: .65rem .5rem .8rem; cursor: pointer; color: #111827; transition: transform .15s ease, box-shadow .15s ease; min-width: 0; font: inherit; }
+    .sel-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15,23,42,.15); border-color: #cbd5e1; }
+    .sel-card:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+    .sel-card-img { width: 100%; aspect-ratio: 400 / 250; display: flex; align-items: center; justify-content: center; background: #fff; border-radius: 8px; overflow: hidden; }
+    .sel-card-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .sel-card-name { margin-top: .5rem; font-weight: 800; font-size: .95rem; text-align: center; line-height: 1.2; overflow-wrap: anywhere; }
+    .sel-card-sub { margin-top: .15rem; font-size: .72rem; color: #6b7280; text-align: center; line-height: 1.25; }
+    .sel-empty { padding: 1rem; background: #fff; border-radius: 12px; color: #374151; box-shadow: 0 4px 14px rgba(15,23,42,.06); }
+    .sel-foot { margin-top: .85rem; display: flex; flex-wrap: wrap; gap: .5rem; justify-content: space-between; align-items: center; }
+    .sel-back { display: inline-block; padding: .45rem .8rem; background: #fff; border: 1px solid #d1d5db; border-radius: .55rem; color: #1f2937; font-weight: 600; font-size: .84rem; }
+    .sel-back:hover { background: #f8fafc; text-decoration: none; }
+    .sel-credits { margin-top: .75rem; font-size: .78rem; color: #4b5563; }
+    .sel-credits summary { cursor: pointer; font-weight: 600; color: #374151; }
+    .sel-credits ul { margin: .4rem 0 0; padding-left: 1.1rem; display: grid; gap: .15rem; }
+    .sel-credits a { color: #1d4ed8; }
+    .sel-credit-note { margin-top: .35rem; color: #6b7280; }
+    .vd-crumbs { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; font-size: .86rem; margin: 0 0 .65rem; color: #cbd5e1; }
+    .vd-crumbs a { color: #7cc4ff; font-weight: 600; }
+    .vd-crumbs .sep { color: #64748b; }
+    .vd-crumbs [aria-current="page"] { font-weight: 700; color: #f1f5f9; }
+    .trim-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: 0 0 .75rem; }
+    .trim-row label { font-size: .8rem; font-weight: 700; color: #fbbf24; }
+    .trim-row select { min-width: 14rem; max-width: 100%; }
+    .vd-hero { background: #fff; border-radius: 14px; box-shadow: 0 4px 14px rgba(15,23,42,.18); padding: .5rem; width: min(100%, 20rem); margin: 0 0 .85rem; }
+    .vd-hero img { display: block; width: 100%; aspect-ratio: 400 / 250; object-fit: contain; background: #fff; border-radius: 8px; }
+    .vd-hero figcaption { font-size: .7rem; color: #475569; text-align: center; margin-top: .25rem; overflow-wrap: anywhere; }
     .site-footer { margin-top: 1.5rem; padding-top: 1rem; padding-bottom: 1.5rem; border-top: 1px solid #334155; font-size: .8rem; color: #94a3b8; }
     .site-footer strong { color: #e2e8f0; }
     @media (max-width: 40rem) {
@@ -209,6 +249,7 @@
       <div class="header-row">
         <h1>Workshop UK — Manual Library</h1>
         <div class="row">
+          <button id="selectorModeBtn" class="action primary" type="button" aria-pressed="false">Select Vehicle</button>
           <button id="browseModeBtn" class="action" type="button" aria-pressed="false">Brand / Year Tree</button>
           <a class="action" href="admin.html">+ Upload PDF</a>
         </div>
@@ -244,6 +285,8 @@
 
     <nav id="crumbs" class="crumbs" aria-label="Breadcrumb"></nav>
     <p id="msg" class="muted" role="status">Loading guides…</p>
+
+    <section id="selectorView" class="selector" aria-label="Vehicle selector" hidden></section>
 
     <div id="treeView" hidden></div>
 
@@ -1341,16 +1384,18 @@
       return grid;
     }
     function findModelGenerations(genData, make, model) {
-      const brand = genData?.brands?.[atNorm(make)];
+      const brand = genBrandForMake(genData, make);
       if (!brand || !brand.models) return null;
-      const mk = atNorm(model);
-      let hitKey = brand.models[mk] ? mk : null;
-      if (!hitKey) {
-        hitKey = Object.keys(brand.models).find(k => k.length >= 3 && (mk.startsWith(k) || k.startsWith(mk))) || null;
+      const wanted = selModelNorm(make, model);
+      for (const m of Object.values(brand.models)) {
+        const pretty = prettyGenModelName(make, m.name || "");
+        const keyNorm = selModelNorm(make, pretty);
+        const rawNorm = selModelNorm(make, m.name || "");
+        if (keyNorm === wanted || rawNorm === wanted || imgAlnum(pretty) === imgAlnum(model)) {
+          return {model: pretty, gens: m.gens || []};
+        }
       }
-      if (!hitKey) return null;
-      const hit = brand.models[hitKey];
-      return {model: hit.name, gens: hit.gens || []};
+      return null;
     }
     function fillScheduleTable(box, data, kind) {
       const items = (data.items || []).filter(it => {
@@ -1681,22 +1726,71 @@
       let year = String(params.get("year") || "").trim();
       if (!makeRaw || !model) { msg.textContent = "Choose a vehicle first."; renderList(); return; }
       const make = displayMake({brand: makeRaw}) || makeRaw;
-      const match = findVehicleMatch({brand: makeRaw, model, engine, title: ""});
+      let match = findVehicleMatch({brand: makeRaw, model, engine, title: ""});
+      if (!match.modelObj) {
+        const alt = resolveSelectorVehicle(make, model);
+        if (alt) {
+          const altSpec = findEngineSpec(alt.make, alt.model, engine) || alt.modelObj?.eng?.[0] || null;
+          match = { make: alt.make, model: alt.model, modelObj: alt.modelObj, spec: altSpec };
+        }
+      }
       const modelObj = match.modelObj || null;
       const spec = match.spec || null;
+      const vehicleModelName = match.model || model;
       if (!year) year = spec?.[1] ? String(spec[1]) : (modelObj?.ys ? String(modelObj.ys) : "");
-      const ctx = {make, model, engine, year, match: {model: match.model || model, modelObj, spec}, modelObj, spec};
+      const ctx = {make, model, engine, year, vehicleModelName, match: {model: vehicleModelName, modelObj, spec}, modelObj, spec};
       const tabs = [["specs", "Specs & Service Schedule"], ["parts", "Parts Categories"], ["repair", "Repair Guides & Diagrams"], ["faults", "Fault Codes"]];
       const requested = params.get("tab");
       const active = tabs.some(t => t[0] === requested) ? requested : "specs";
       const back = el("a", "back", "← Back"); back.href = "#";
+      const crumbItems = [
+        { label: "Brands", href: "#select" },
+        { label: ctx.make, href: "#select&make=" + encodeURIComponent(ctx.make) },
+        { label: ctx.model, href: ctx.year ? "#select&make=" + encodeURIComponent(ctx.make) + "&model=" + encodeURIComponent(ctx.model) : null },
+      ];
+      if (ctx.year) crumbItems.push({ label: String(ctx.year), href: null });
+      const vdCrumbs = buildBreadcrumbs(crumbItems, "vd-crumbs");
       const title = el("h2", "detail-title", `${ctx.make} ${ctx.model}`); title.tabIndex = -1;
       const fuelLabel = ctx.spec?.[4] || (fuelKind(ctx.spec, ctx.engine) === "ev" ? "Electric" : "");
-      const sub = el("p", "muted", [ctx.engine || "All engines", modelObj ? getYearLabel(modelObj) : "", fuelLabel].filter(Boolean).join(" · "));
+      const sub = el("p", "muted", [ctx.year ? String(ctx.year) : "", ctx.engine || "All engines", modelObj ? getYearLabel(modelObj) : "", fuelLabel].filter(Boolean).join(" · "));
+
+      // Engine / trim selection on the vehicle detail page.
+      const trimRow = el("div", "trim-row");
+      const trimLabel = el("label", "", "Engine / Trim"); trimLabel.htmlFor = "trimSel";
+      const trimSel = el("select"); trimSel.id = "trimSel";
+      const engineList = [...new Set([...(engine ? [engine] : []), ...getEnginesForMakeModel(ctx.make, vehicleModelName)])].sort(sorter.compare);
+      trimSel.append(new Option(engineList.length ? "Choose engine / trim…" : "No engines stored", ""));
+      for (const e of engineList) trimSel.append(new Option(e, e));
+      if (engine) { if (!engineList.includes(engine)) trimSel.append(new Option(engine, engine)); trimSel.value = engine; }
+      trimSel.disabled = !engineList.length;
+      trimRow.append(trimLabel, trimSel);
+      trimRow.hidden = !engineList.length;
+
+      // Year photo card (same cached generation photo as the year grid).
+      const hero = el("figure", "vd-hero"); hero.hidden = true;
+      if (ctx.year) {
+        Promise.all([loadJsonOnce("generations.json").catch(() => ({})), imageManifest(), loadImageOverrides()]).then(([genData, manifest, overrides]) => {
+          if (signal?.aborted) return;
+          const img = selectorImageForYear(manifest, overrides, genData, ctx.make, ctx.model, ctx.year);
+          if (!img) return;
+          const im = el("img"); im.alt = `${ctx.make} ${ctx.model} ${ctx.year}`; im.loading = "lazy"; im.decoding = "async";
+          wireImage(im, img, manifest);
+          hero.append(im);
+          const capText = img.credit ? `Photo: ${img.credit}` : (img.overrideUrl ? "Photo: custom image" : "");
+          if (capText) hero.append(el("figcaption", "", capText));
+          hero.hidden = false;
+        }).catch(() => {});
+      }
       const tabBar = el("div", "vd-tabs"); tabBar.setAttribute("role", "tablist"); tabBar.setAttribute("aria-label", "Vehicle sections");
       const host = el("div", "vd-panels");
       const built = new Map();
+      let currentTab = active;
+      trimSel.addEventListener("change", () => {
+        if (!trimSel.value) return;
+        location.hash = vehicleHash(ctx.make, ctx.model, trimSel.value, ctx.year, currentTab);
+      });
       function selectTab(id, updateHash) {
+        currentTab = id;
         if (updateHash) history.replaceState(null, "", vehicleHash(ctx.make, ctx.model, ctx.engine, ctx.year, id));
         tabBar.querySelectorAll(".vd-tab").forEach(b => { const on = b.dataset.tab === id; b.classList.toggle("active", on); b.setAttribute("aria-selected", String(on)); });
         if (!built.has(id)) {
@@ -1718,11 +1812,335 @@
         b.addEventListener("click", () => selectTab(id, true));
         tabBar.append(b);
       }
-      detail.replaceChildren(back, title, sub, tabBar, host);
+      detail.replaceChildren(vdCrumbs, back, title, sub, trimRow, hero, tabBar, host);
       msg.textContent = "";
       title.focus({preventScroll: true});
       window.scrollTo(0, 0);
       selectTab(active, false);
+    }
+
+    // --- 3-step visual vehicle selector (Brands > Models > Years) ---
+    const IMG_LOCAL = "data/images/";
+    const SILHOUETTE_SVG = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'><path fill='#cbd5e1' d='M48 161c1-9 8-15 20-17l30-4 28-33c7-8 17-12 30-13l77-4c23-1 43 5 60 21l24 23 28 5c13 3 22 11 24 23l1 11c0 7-6 12-15 12h-14c-4-21-17-33-36-33s-32 12-36 33H163c-4-21-17-33-36-33s-32 12-36 33H63c-10 0-16-7-15-15z'/><path fill='#f8fafc' d='M139 134l20-24c5-6 12-9 21-10l51-3c14-1 26 3 36 12l18 16z'/><circle cx='127' cy='176' r='29' fill='#64748b'/><circle cx='127' cy='176' r='14' fill='#eef2f7'/><circle cx='273' cy='176' r='29' fill='#64748b'/><circle cx='273' cy='176' r='14' fill='#eef2f7'/></svg>`;
+    const SILHOUETTE_IMG = "data:image/svg+xml," + encodeURIComponent(SILHOUETTE_SVG);
+    const BRAND_FALLBACK_SVG = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'><circle cx='200' cy='125' r='54' fill='none' stroke='#94a3b8' stroke-width='9'/><circle cx='200' cy='125' r='17' fill='#94a3b8'/><path d='M200 71v22M200 157v22M146 125h22M232 125h22M162 87l16 16M222 147l16 16M238 87l-16 16M178 147l-16 16' stroke='#94a3b8' stroke-width='9' stroke-linecap='round'/></svg>`;
+    const BRAND_FALLBACK_IMG = "data:image/svg+xml," + encodeURIComponent(BRAND_FALLBACK_SVG);
+    function imgAlnum(v) {
+      return String(v ?? "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+    }
+    function imgSlug(v) {
+      return String(v ?? "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+        .replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    }
+    function prettyGenModelName(make, name) {
+      const raw = String(name ?? "");
+      if (/^bmw$/i.test(String(make ?? ""))) {
+        const m = raw.match(/^series\s*(\d+)\s*(.*)$/i);
+        if (m) {
+          const suffix = m[2].toLowerCase().replace(/[^a-z]+/g, "");
+          const map = { "": "", touring: " Touring", gt: " Gran Turismo", grancoupe: " Gran Coupé", coupe: " Coupé", cabrio: " Cabriolet", compact: " Compact", activetourer: " Active Tourer", grantourer: " Gran Tourer" };
+          return `${m[1]} Series${map[suffix] ?? (m[2] ? " " + m[2].trim() : "")}`;
+        }
+      }
+      return raw;
+    }
+    function imgModelKey(make, model) { return imgAlnum(make) + "|" + imgAlnum(model); }
+    function imgGenKey(make, model, genName) { return imgAlnum(make) + "|" + imgAlnum(model) + "|" + genName; }
+    function imgOverrideKey(make, model, year) { return imgAlnum(make) + "|" + imgAlnum(model) + "|" + String(year ?? ""); }
+    const IMG_MAKE_ALIAS = { dsautomobiles: "ds", vauxhall: "opel" };
+    function genBrandForMake(genData, make) {
+      const brands = genData?.brands || {};
+      const k = imgAlnum(make);
+      return brands[k] || brands[IMG_MAKE_ALIAS[k]] || null;
+    }
+    function selModelNorm(make, model) {
+      let n = imgAlnum(model);
+      const mk = imgAlnum(make);
+      if (mk && n.startsWith(mk) && n.length > mk.length + 1) n = n.slice(mk.length);
+      return n.replace(/klasse/g, "class");
+    }
+    function resolveSelectorVehicle(make, model) {
+      const canon = findCatalogMake(make) || make;
+      const wanted = selModelNorm(canon, model);
+      if (!wanted) return null;
+      const keys = Object.keys(VEHICLE_DATA[canon] || {});
+      const key = keys.find(k => selModelNorm(canon, k) === wanted) ||
+        keys.find(k => { const n = selModelNorm(canon, k); return n.length >= 3 && wanted.length >= 3 && (n.startsWith(wanted) || wanted.startsWith(n)); }) || null;
+      if (!key) return null;
+      return { make: canon, model: key, modelObj: VEHICLE_DATA[canon][key] };
+    }
+    function selectorGenerationsFor(genData, make, model) {
+      const brand = genBrandForMake(genData, make);
+      if (!brand || !brand.models) return [];
+      const wanted = selModelNorm(make, model);
+      const out = [];
+      for (const m of Object.values(brand.models)) {
+        const pretty = prettyGenModelName(make, m.name || "");
+        const keyNorm = selModelNorm(make, pretty);
+        const rawNorm = selModelNorm(make, m.name || "");
+        const rawKeyNorm = imgAlnum(m.name || "");
+        if (keyNorm === wanted || rawNorm === wanted || rawKeyNorm === wanted || imgAlnum(pretty) === imgAlnum(model)) {
+          for (const g of m.gens || []) out.push({ genName: g[0], from: g[1], to: g[2], modelName: pretty, manifestMake: brand.name || make });
+        }
+      }
+      const seen = new Set();
+      return out.filter(g => { const k = g.genName + "|" + g.from; if (seen.has(k)) return false; seen.add(k); return true; })
+        .sort((a, b) => (a.from ?? 9999) - (b.from ?? 9999));
+    }
+    function selectorMakes(genData) {
+      const map = new Map();
+      const add = name => {
+        if (!name) return;
+        const k = IMG_MAKE_ALIAS[imgAlnum(name)] || imgAlnum(name);
+        if (!map.has(k)) map.set(k, name);
+      };
+      for (const m of getAllMakes()) add(m);
+      for (const b of Object.values(genData?.brands || {})) add(b?.name);
+      return [...map.values()].sort(sorter.compare);
+    }
+    function selectorModelsFor(genData, make) {
+      const map = new Map();
+      const add = name => {
+        if (!name) return;
+        const k = selModelNorm(make, name);
+        if (!k) return;
+        if (!map.has(k) || name.length < map.get(k).length) map.set(k, name);
+      };
+      const vehMake = findCatalogMake(make);
+      if (vehMake) getModelsForMake(vehMake).forEach(add);
+      for (const g of catalog || []) if (atNorm(g.brand) === atNorm(make) && g.model) add(g.model);
+      const brand = genBrandForMake(genData, make);
+      for (const m of Object.values(brand?.models || {})) add(prettyGenModelName(make, m.name || ""));
+      return [...map.values()].sort(sorter.compare);
+    }
+    function selectorYears(make, model, gens, modelObj) {
+      const currentYear = Math.max(new Date().getFullYear(), 2026);
+      const out = [];
+      if (gens.length) {
+        const sorted = [...gens].sort((a, b) => (b.from ?? 0) - (a.from ?? 0));
+        for (const g of gens) {
+          const from = Number(g.from); if (!from || from < 1900) continue;
+          const to = Math.min(currentYear, Number(g.to) || currentYear);
+          for (let y = from; y <= to; y++) {
+            const hit = sorted.find(x => y >= (x.from ?? 0) && (!x.to || y <= x.to));
+            if (!hit) continue;
+            out.push({ year: y, genName: hit.genName, modelName: hit.modelName, manifestMake: hit.manifestMake, from: hit.from, to: hit.to });
+          }
+        }
+      } else if (modelObj) {
+        const from = Number(modelObj.ys) || 0, to = Math.min(currentYear, Number(modelObj.ye) || currentYear);
+        if (from >= 1900 && to >= from) for (let y = from; y <= to; y++) out.push({ year: y, genName: modelObj.gen || "", modelName: null, from, to });
+      }
+      const seen = new Set();
+      return out.filter(x => { if (seen.has(x.year)) return false; seen.add(x.year); return true; }).sort((a, b) => a.year - b.year);
+    }
+    async function imageManifest() {
+      try { return await loadJsonOnce("vehicle-images.json"); } catch { return {}; }
+    }
+    let overrideCache = null, overrideAt = 0;
+    async function loadImageOverrides(force) {
+      if (!force && overrideCache && Date.now() - overrideAt < 30000) return overrideCache;
+      const map = new Map();
+      try {
+        const res = await fetch(U + "/rest/v1/vehicle_image_overrides?select=image_key,storage_path,updated_at", {
+          headers: { apikey: K, Authorization: "Bearer " + K }, cache: "no-store",
+        });
+        if (res.ok) {
+          const rows = await res.json();
+          if (Array.isArray(rows)) for (const r of rows) {
+            if (!r?.image_key || !r?.storage_path) continue;
+            map.set(r.image_key, { path: r.storage_path, url: imgBucketBase() + "/" + encodeImagePath(r.storage_path) + "?v=" + encodeURIComponent(r.updated_at || String(Date.now())) });
+          }
+        }
+      } catch { /* table not created yet */ }
+      overrideCache = map; overrideAt = Date.now(); return map;
+    }
+    function imgBucketBase() { return U + "/storage/v1/object/public/vehicle-images"; }
+    function encodeImagePath(p) { return String(p || "").split("/").filter(Boolean).map(encodeURIComponent).join("/"); }
+    function showFallbackImage(img, fallbackSrc) {
+      img.onerror = null;
+      img.src = fallbackSrc || SILHOUETTE_IMG;
+      img.classList.add("is-fallback");
+    }
+    function wireImage(img, image, manifest, fallbackSrc) {
+      const fb = fallbackSrc || SILHOUETTE_IMG;
+      const local = image?.path ? IMG_LOCAL + encodeImagePath(image.path) : "";
+      if (image?.overrideUrl) {
+        img.src = image.overrideUrl;
+        img.onerror = () => { if (local) { img.onerror = () => showFallbackImage(img, fb); img.src = local; } else showFallbackImage(img, fb); };
+        return;
+      }
+      const base = manifest?.storage?.publicBase || "";
+      if (base && local) {
+        img.src = base + "/" + encodeImagePath(image.path);
+        img.onerror = () => { img.onerror = () => showFallbackImage(img, fb); img.src = local; };
+      } else if (local) {
+        img.src = local;
+        img.onerror = () => showFallbackImage(img, fb);
+      } else {
+        img.src = fb;
+        img.classList.add("is-fallback");
+      }
+    }
+    function buildBreadcrumbs(items, cls) {
+      const nav = el("nav", cls);
+      nav.setAttribute("aria-label", "Breadcrumb");
+      items.forEach((it, i) => {
+        if (i) nav.append(el("span", "sep", ">"));
+        if (it.href) { const a = el("a", "", it.label); a.href = it.href; nav.append(a); }
+        else { const s = el("span", "", it.label); s.setAttribute("aria-current", "page"); nav.append(s); }
+      });
+      return nav;
+    }
+    function selectorImageForYear(manifest, overrides, genData, make, model, year) {
+      const y = Number(year);
+      const ov = overrides.get(imgOverrideKey(make, model, year));
+      if (ov) return { overrideUrl: ov.url };
+      const gens = selectorGenerationsFor(genData, make, model);
+      if (year && gens.length) {
+        const hit = [...gens].sort((a, b) => (b.from ?? 0) - (a.from ?? 0)).find(g => y >= (g.from ?? 0) && (!g.to || y <= g.to));
+        const e = hit ? manifest?.generations?.[imgGenKey(hit.manifestMake || make, hit.modelName, hit.genName)] : null;
+        if (e?.image) return { path: e.image, credit: e.credit, creditUrl: e.creditUrl };
+      }
+      return null;
+    }
+    function selectorCard({ manifest, image, label, sub, alt, fallbackSrc, onClick }) {
+      const btn = el("button", "sel-card"); btn.type = "button";
+      const box = el("span", "sel-card-img");
+      const img = el("img"); img.alt = alt || label; img.loading = "lazy"; img.decoding = "async";
+      wireImage(img, image, manifest, fallbackSrc);
+      box.append(img);
+      btn.append(box, el("span", "sel-card-name", label));
+      if (sub) btn.append(el("span", "sel-card-sub", sub));
+      btn.addEventListener("click", onClick);
+      return btn;
+    }
+    async function renderSelector(params, signal) {
+      selectorView.hidden = false;
+      selectorView.replaceChildren(el("p", "sel-hint", "Loading vehicle selector…"));
+      const [genData, manifest, overrides] = await Promise.all([
+        loadJsonOnce("generations.json").catch(() => ({})),
+        imageManifest(),
+        loadImageOverrides(),
+      ]);
+      if (signal?.aborted) return;
+      const makes = selectorMakes(genData);
+      const makeRaw = String(params.get("make") || "").trim();
+      const make = makeRaw ? (makes.find(m => imgAlnum(m) === imgAlnum(makeRaw)) || makeRaw) : "";
+      const models = make ? selectorModelsFor(genData, make) : [];
+      const modelRaw = String(params.get("model") || "").trim();
+      const model = modelRaw ? (models.find(m => selModelNorm(make, m) === selModelNorm(make, modelRaw)) || modelRaw) : "";
+      const step = !make ? 1 : !model ? 2 : 3;
+
+      const panel = el("div", "sel-panel");
+      const crumbItems = [{ label: "Brands", href: make ? "#select" : null }];
+      if (make) crumbItems.push({ label: make, href: model ? "#select&make=" + encodeURIComponent(make) : null });
+      if (model) crumbItems.push({ label: model, href: null });
+      panel.append(buildBreadcrumbs(crumbItems, "sel-crumbs"));
+
+      const head = el("div", "sel-head");
+      const titleBox = el("div");
+      const stepTitle = step === 1 ? "Choose a brand" : step === 2 ? `Choose a model for ${make}` : `Choose a year for ${make} ${model}`;
+      titleBox.append(el("span", "sel-step", `Step ${step} of 3`), el("h2", "sel-title", stepTitle)); titleBox.querySelector(".sel-title").tabIndex = -1;
+      head.append(titleBox);
+      panel.append(head);
+
+      const grid = el("div", "sel-grid");
+      const creditEntries = new Map();
+      let hint = "";
+
+      if (step === 1) {
+        hint = `${makes.length} brands in the database`;
+        for (const b of makes) {
+          const entry = manifest?.brands?.[b];
+          const image = entry?.image ? { path: entry.image } : null;
+          grid.append(selectorCard({
+            manifest, image, label: b, alt: `${b} logo`, fallbackSrc: BRAND_FALLBACK_IMG,
+            onClick: () => { location.hash = "#select&make=" + encodeURIComponent(b); },
+          }));
+        }
+      } else if (step === 2) {
+        hint = `${models.length} model(s) for ${make}`;
+        for (const m of models) {
+          let imagePath = manifest?.models?.[imgModelKey(make, m)]?.image || null;
+          const gens = selectorGenerationsFor(genData, make, m);
+          if (!imagePath) {
+            let best = null;
+            for (const g of gens) {
+              const e = manifest?.generations?.[imgGenKey(g.manifestMake || make, g.modelName, g.genName)];
+              if (e?.image && (!best || (g.from ?? 0) >= (best.from ?? 0))) best = { image: e.image, from: g.from ?? 0 };
+            }
+            if (best) imagePath = best.image;
+          }
+          const alt = resolveSelectorVehicle(make, m);
+          const ys = gens.length ? Math.min(...gens.map(g => g.from || 9999)) : (alt?.modelObj?.ys || null);
+          const ye = gens.length ? Math.max(...gens.map(g => g.to || new Date().getFullYear())) : (alt?.modelObj?.ye || new Date().getFullYear());
+          const sub = ys ? `${ys}–${ye}` : `${gens.length} generation(s)`;
+          grid.append(selectorCard({
+            manifest, image: imagePath ? { path: imagePath } : null, label: m, sub, alt: `${make} ${m}`,
+            onClick: () => { location.hash = "#select&make=" + encodeURIComponent(make) + "&model=" + encodeURIComponent(m); },
+          }));
+        }
+      } else {
+        const gens = selectorGenerationsFor(genData, make, model);
+        const alt = resolveSelectorVehicle(make, model);
+        const years = selectorYears(make, model, gens, alt?.modelObj || null);
+        hint = `${years.length} model year(s) for ${make} ${model}`;
+        const modelImage = manifest?.models?.[imgModelKey(make, model)]?.image || null;
+        for (const y of years) {
+          const ov = overrides.get(imgOverrideKey(make, model, y.year));
+          let image = null;
+          if (ov) image = { overrideUrl: ov.url };
+          else if (gens.length) {
+            const e = manifest?.generations?.[imgGenKey(y.manifestMake || make, y.modelName, y.genName)];
+            if (e?.image) {
+              image = { path: e.image };
+              const ce = creditEntries.get(e.image) || { credit: e.credit || "Wikimedia Commons", creditUrl: e.creditUrl || "", first: y.year, last: y.year };
+              ce.last = y.year; creditEntries.set(e.image, ce);
+            }
+          } else if (modelImage) image = { path: modelImage };
+          const sub = gens.length ? (y.genName || "") : "";
+          grid.append(selectorCard({
+            manifest, image, label: String(y.year), sub, alt: `${make} ${model} ${y.year}`,
+            onClick: () => { location.hash = vehicleHash(make, model, "", String(y.year), "specs"); },
+          }));
+        }
+      }
+      panel.append(grid);
+      if (step === 2 && !models.length) panel.append(el("p", "sel-empty", `No models are stored for ${make} yet.`));
+      if (step === 3 && !grid.childElementCount) panel.append(el("p", "sel-empty", `No model years are stored for ${make} ${model} yet.`));
+
+      const foot = el("div", "sel-foot");
+      if (step === 2) { const a = el("a", "sel-back", "← All brands"); a.href = "#select"; foot.append(a); }
+      else if (step === 3) { const a = el("a", "sel-back", `← ${make} models`); a.href = "#select&make=" + encodeURIComponent(make); foot.append(a); }
+      else foot.append(el("span", "sel-hint", "Tap a brand to see its models."));
+      panel.append(foot);
+
+      if (step >= 2) {
+        panel.querySelector(".sel-head")?.append(el("span", "sel-hint", hint));
+      }
+      const credits = el("details", "sel-credits");
+      credits.append(el("summary", "", "Photo credits & sources"));
+      const ul = el("ul");
+      if (step === 1) {
+        const li = el("li", "", "Brand logos: filippofilip95/car-logos-dataset (logos/optimized PNGs). Missing logos show a generic badge.");
+        ul.append(li);
+      } else {
+        for (const [p, c] of creditEntries) {
+          const li = el("li");
+          const span = c.last > c.first ? `${c.first}–${c.last}` : `${c.first}`;
+          li.append(document.createTextNode(`${span}: ${c.credit}${c.creditUrl ? " — " : ""}`));
+          if (c.creditUrl) { const a = el("a", "", "source"); a.href = c.creditUrl; a.target = "_blank"; a.rel = "noopener"; li.append(a); }
+          ul.append(li);
+        }
+        if (!ul.childElementCount) ul.append(el("li", "", "No Commons photo is cached for this view yet. Generic left-facing silhouette shown."));
+      }
+      credits.append(ul, el("p", "sel-credit-note", "Car photos: Wikimedia Commons (Creative Commons; credit links above). Background removed, mirrored to face left and normalised to a 400×250 transparent PNG. Brand logos: filippofilip95/car-logos-dataset."));
+      panel.append(credits);
+
+      selectorView.replaceChildren(panel);
+      msg.textContent = "";
+      titleBox.querySelector(".sel-title")?.focus({ preventScroll: true });
     }
 
     // --- App setup ---
@@ -1739,6 +2157,8 @@
     const toggle = document.getElementById("engineMode");
     const clearSearchBtn = document.getElementById("clearSearchBtn");
     const browseModeBtn = document.getElementById("browseModeBtn");
+    const selectorModeBtn = document.getElementById("selectorModeBtn");
+    const selectorView = document.getElementById("selectorView");
     const vehicleSpecCard = document.getElementById("vehicleSpecCard");
     const crumbs = document.getElementById("crumbs");
     const treeView = document.getElementById("treeView");
@@ -1958,6 +2378,8 @@
     }
 
     function renderList() {
+      selectorView.hidden = true; selectorModeBtn.setAttribute("aria-pressed", "false");
+      const vrmCardEl = document.getElementById("vrmCard"); if (vrmCardEl) vrmCardEl.hidden = false;
       if (treeMode) {
         results.hidden = true; detail.hidden = true; treeView.hidden = false;
         renderTree();
@@ -1990,7 +2412,7 @@
 
     function applySearch() {
       visibleCount = displayBatch;
-      if (location.hash.startsWith("#guide=") || location.hash.startsWith("#vehicle")) {
+      if (location.hash.startsWith("#guide=") || location.hash.startsWith("#vehicle") || location.hash.startsWith("#select")) {
         history.pushState(null, "", location.pathname + location.search);
         void showRoute();
       } else {
@@ -2021,8 +2443,13 @@
     browseModeBtn.addEventListener("click", () => {
       treeMode = !treeMode;
       browseModeBtn.setAttribute("aria-pressed", String(treeMode));
-      if (location.hash.startsWith("#guide=") || location.hash.startsWith("#vehicle")) history.pushState(null, "", location.pathname + location.search);
+      if (location.hash.startsWith("#guide=") || location.hash.startsWith("#vehicle") || location.hash.startsWith("#select")) history.pushState(null, "", location.pathname + location.search);
       renderList();
+    });
+    selectorModeBtn.addEventListener("click", () => {
+      if (location.hash.startsWith("#select")) return;
+      treeMode = false; browseModeBtn.setAttribute("aria-pressed", "false");
+      location.hash = "#select";
     });
     more.addEventListener("click", () => {
       const firstNew = visibleCount;
@@ -2204,9 +2631,22 @@
       if (modal.open) modal.close();
       const params = new URLSearchParams(location.hash.slice(1));
       const id = params.get("guide");
+      const selectorOn = params.has("select");
+      selectorModeBtn.setAttribute("aria-pressed", String(selectorOn));
+      if (selectorOn) {
+        detailRequest = new AbortController();
+        treeView.hidden = true; results.hidden = true; detail.hidden = true; vehicleSpecCard.hidden = true; crumbs.replaceChildren();
+        const vrmCardEl = document.getElementById("vrmCard"); if (vrmCardEl) vrmCardEl.hidden = true;
+        selectorView.hidden = false; selectorView.replaceChildren();
+        msg.textContent = ""; window.scrollTo(0, 0);
+        renderSelector(params, detailRequest.signal);
+        return;
+      }
+      selectorView.hidden = true;
       if (params.has("vehicle")) {
         detailRequest = new AbortController();
-        treeView.hidden = true; results.hidden = true; detail.hidden = false;
+        treeView.hidden = true; results.hidden = true; detail.hidden = false; vehicleSpecCard.hidden = true; crumbs.replaceChildren();
+        const vrmCardEl = document.getElementById("vrmCard"); if (vrmCardEl) vrmCardEl.hidden = true;
         detail.replaceChildren();
         msg.textContent = "Loading vehicle…";
         renderVehiclePage(params, detailRequest.signal);
@@ -2215,7 +2655,8 @@
       if (!id) { detail.replaceChildren(); renderList(); return; }
       detailRequest = new AbortController();
       const {signal} = detailRequest;
-      treeView.hidden = true; results.hidden = true; detail.hidden = false;
+      treeView.hidden = true; results.hidden = true; detail.hidden = false; vehicleSpecCard.hidden = true; crumbs.replaceChildren();
+      const vrmCardEl = document.getElementById("vrmCard"); if (vrmCardEl) vrmCardEl.hidden = true;
       detail.replaceChildren();
       msg.textContent = "Loading guide…";
       try {

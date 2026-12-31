@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250">
+  <!-- Left-facing generic car silhouette, fallback when no year photo is found. -->
+  <path fill="#cbd5e1" d="M48 161c1-9 8-15 20-17l30-4 28-33c7-8 17-12 30-13l77-4c23-1 43 5 60 21l24 23 28 5c13 3 22 11 24 23l1 11c0 7-6 12-15 12h-14c-4-21-17-33-36-33s-32 12-36 33H163c-4-21-17-33-36-33s-32 12-36 33H63c-10 0-16-7-15-15z"/>
+  <path fill="#f8fafc" d="M139 134l20-24c5-6 12-9 21-10l51-3c14-1 26 3 36 12l18 16z"/>
+  <circle cx="127" cy="176" r="29" fill="#64748b"/>
+  <circle cx="127" cy="176" r="14" fill="#eef2f7"/>
+  <circle cx="273" cy="176" r="29" fill="#64748b"/>
+  <circle cx="273" cy="176" r="14" fill="#eef2f7"/>
+</svg>
