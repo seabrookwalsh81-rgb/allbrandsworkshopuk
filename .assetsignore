@@ -1,0 +1,7 @@
+# Files that must not be uploaded as Cloudflare Workers static assets.
+.git
+.github
+.wrangler
+node_modules
+scripts
+supabase
