@@ -7,9 +7,11 @@
     "build:data": "node scripts/build-external-data.mjs",
     "import:supabase": "node scripts/import-vehicle-datasets.mjs",
     "images:fetch": "node scripts/fetch-vehicle-images.mjs",
-    "images:upload": "node scripts/fetch-vehicle-images.mjs --upload-only"
+    "images:upload": "node scripts/fetch-vehicle-images.mjs --upload-only",
+    "facts:manuals": "node scripts/extract-manual-facts.mjs"
   },
   "dependencies": {
+    "pdf-parse": "^2.4.5",
     "yaml": "^2.5.0"
   }
 }

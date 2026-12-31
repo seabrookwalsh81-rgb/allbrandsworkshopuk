@@ -1778,6 +1778,45 @@
       box.append(p);
       return box;
     }
+    // Safe facts from owner manual PDFs (data/manual-facts.json), with credit and link back.
+    function manualFactsBlock(ctx, signal) {
+      const box = el("div");
+      loadJsonOnce("manual-facts.json").then(list => {
+        if (signal?.aborted) return;
+        const make = vehicleName(findCatalogMake(ctx.make) || ctx.make);
+        const model = normModelName(ctx.vehicleModelName || ctx.model);
+        const rows = (Array.isArray(list) ? list : []).filter(r => {
+          if (vehicleName(r.make) !== make) return false;
+          const rm = normModelName(r.model);
+          return Boolean(rm && model && (rm === model || rm.startsWith(model) || model.startsWith(rm)));
+        });
+        if (!rows.length) return;
+        box.append(el("h4", "", "Owner Manual Facts"));
+        for (const r of rows) {
+          box.append(el("p", "fluid-meta", `${r.make} ${r.model}${r.year ? " (" + r.year + ")" : ""} owner manual.`));
+          const table = el("table", "part-table");
+          const tb = table.createTBody();
+          const addSection = (label, arr) => {
+            if (!arr || !arr.length) return;
+            arr.forEach((v, i) => { const row = tb.insertRow(); row.append(el("th", "", i === 0 ? label : ""), el("td", "", v)); });
+          };
+          addSection("Tyre pressures", r.tyrePressures);
+          addSection("Oil grades", r.oilGrades);
+          addSection("Fluid capacities", r.fluidCapacities);
+          addSection("Service intervals", r.serviceIntervals);
+          box.append(table);
+          const p = el("p", "fluid-meta", (r.credit || "Owner manual facts from mycarusermanual.com") + ". ");
+          if (r.sourceUrl) {
+            const a = el("a", "action", "Manual source");
+            a.href = r.sourceUrl; a.target = "_blank"; a.rel = "noopener noreferrer";
+            p.append(a);
+          }
+          box.append(p);
+        }
+        box.append(el("p", "charm-note", "Facts come from the owner manual. Check your car's handbook and labels before you rely on them."));
+      }).catch(() => {});
+      return box;
+    }
     // Cross-brand OEM numbers (data/oem-crossrefs.json): one OEM number used by many makes.
     function apiCrossRefsBlock(ctx, signal) {
       const box = el("div");
@@ -1869,6 +1908,7 @@
         panel.append(apiEnginesBlock(ctx, signal));
         const ownerManual = ownerManualBlock(ctx);
         if (ownerManual) panel.append(ownerManual);
+        panel.append(manualFactsBlock(ctx, signal));
       }
       const genBox = el("div", "fluid-block");
       genBox.append(el("h4", "", "Chassis Generations"), el("p", "muted", "Loading generations…"));
