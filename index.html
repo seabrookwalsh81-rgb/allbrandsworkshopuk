@@ -1754,12 +1754,14 @@
       const state = {cat: null, q: ""};
       const serviceGuide = {brand: ctx.make, model: ctx.vehicleModelName || ctx.model, engine: ctx.engine, fuel: ctx.spec?.[4] || "", year: ctx.year};
       const oemRows = partsRowsFor(serviceGuide);
+      const partKey = value => normalizeText(value).replace(/\s+/g, " ").trim();
+      const singular = value => value.replace(/s$/, "");
       const oemForPart = name => {
-        const pn = normalizeText(name);
+        const pn = partKey(name);
         if (!pn) return [];
         return oemRows.filter(r => {
-          const rn = normalizeText(r.name || r.category || "");
-          return rn && (rn === pn || pn.includes(rn) || rn.includes(pn));
+          const rn = partKey(r.name || r.category || "");
+          return rn && (rn === pn || singular(rn) === singular(pn));
         });
       };
       const intro = el("p", "muted", `Parts and diagrams for ${ctx.make} ${ctx.model}. OEM numbers come from the saved service data. The parts tree below is a standardised catalogue from lifeofcapo/car-api; check fitment for your vehicle by registration or VIN before you buy.`);
