@@ -102,7 +102,7 @@ Vauxhall uses the Opel generation records and photos, because car-api stores the
 - **Car photos**: searches the Wikimedia Commons API for a Creative Commons photo per Brand + Model + generation/facelift, stores the credit and source link in `data/vehicle-images.json`. A photo is cached per generation, so consecutive years in the same body style share one file (`data/images/cars/<make>/<model>/<generation>-<from-year>.png`) and no extra API call is made. Facelift and new-generation years get a different photo (for example Audi A1 2010-2017 8X vs 2018+ GB; VW Golf Mk7 vs Mk7 Facelift; Tesla Model 3 2017-2019 vs 2020-2022 facelift vs 2023+ Highland).
 - **Processing**: `@imgly/background-removal-node` removes the background, a silhouette check mirrors right-facing photos so every car faces left, and the canvas is normalised to a 400x250 transparent PNG. The admin can flip any single year by hand.
 - **Fallback**: when no year photo is found, the frontend shows a left-facing generic car silhouette (`data/images/silhouette-car-left.svg`, also inlined in `index.html`).
-- **Seed run**: the committed data covers 14 UK models (A1, A3, 3 Series, Focus, Fiesta, Golf, Polo, Yaris, Model 3, Octavia, 208, Qashqai, Corsa, A-Class): 64 generation photos and 3 silhouette fallbacks (Fiesta Mk II, Fiesta Mk VIII, Yaris XP210).
+- **Seed run**: the committed data covers 14 UK models (A1, A3, 3 Series, Focus, Fiesta, Golf, Polo, Yaris, Model 3, Octavia, 208, Qashqai, Corsa, A-Class): 67 generation photos and no missing generations. Three generations that the automatic search could not match (Fiesta Mk II, Fiesta Mk VIII, Yaris XP210) use exact Commons file titles pinned in `GEN_FILE_OVERRIDES`. Keep this list tidy: pick exterior front/side photos, never rear views.
 
 The image script dependencies (`@imgly/background-removal-node`, `sharp`) live in `scripts/package.json`, not in the root `package.json`, so the Cloudflare static build stays light. Install them once with `npm ci --prefix scripts`. The GitHub workflow does this automatically.
 
@@ -114,6 +114,7 @@ node scripts/fetch-vehicle-images.mjs --logos-only           # brand logos only
 node scripts/fetch-vehicle-images.mjs --models "Audi:A1,BMW:3 Series" --limit 20
 node scripts/fetch-vehicle-images.mjs --makes "Audi,BMW" --workers 2
 node scripts/fetch-vehicle-images.mjs --skip-logos --models "Tesla:Model 3" --force
+node scripts/fetch-vehicle-images.mjs --skip-logos --retry-missing    # retry missing photos, refresh pinned overrides
 SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... node scripts/fetch-vehicle-images.mjs --upload-only
 ```
 
@@ -125,6 +126,10 @@ Set `UPLOAD_TO_STORAGE=1` (or pass `--upload-only`) to create the public Storage
 
 - On push (paths `data/images/**`, `data/vehicle-images.json`, the script or the workflow): runs `--upload-only` with the `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` secrets, creates the `vehicle-images` bucket if needed and uploads the committed images.
 - On manual run (**Fetch & Upload Vehicle Selector Images**): fetches photos (optional `models`, `makes`, `limit`, `force`), uploads them, and commits the new PNGs and manifest back to `main` with `[skip ci]`.
+
+### Registration lookup (DVLA)
+
+The **Look up VRM** card on the home page calls the Supabase edge function `vrm-resolve`. Tick **Demo lookup (mock DVLA)** to try it with sample data. For real lookups, add the secret `DVLA_API_KEY` to the Supabase project (Edge Functions -> Secrets, or `supabase secrets set DVLA_API_KEY=... --project-ref mgluitlhxwygauyseqeb`). Demo results are marked as demo and never answer a real lookup. If the key is missing, the page says "Real DVLA lookup is not switched on yet".
 
 ### Admin: Flip Image / Replace Photo
 

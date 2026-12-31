@@ -61,8 +61,12 @@ serve(async (req) => {
       if (cacheErr) throw cacheErr;
 
       if (cached?.dvla_payload) {
-        dvlaPayload = cached.dvla_payload as Record<string, unknown>;
-        cacheHit = true;
+        const cachedPayload = cached.dvla_payload as Record<string, unknown>;
+        // Demo/mock rows must never answer a real lookup.
+        if (mockMode || cachedPayload._source === "dvla") {
+          dvlaPayload = cachedPayload;
+          cacheHit = true;
+        }
       }
     }
 
@@ -75,6 +79,7 @@ serve(async (req) => {
           engineCapacity: body?.mockEngineCc ?? 2143,
           yearOfManufacture: body?.mockYear ?? 2016,
           monthOfFirstRegistration: body?.mockFirstReg ?? "2016-03",
+          _source: "demo",
         };
       } else {
         if (!dvlaApiKey) {
@@ -111,7 +116,10 @@ serve(async (req) => {
           );
         }
 
-        dvlaPayload = (await dvlaRes.json()) as Record<string, unknown>;
+        dvlaPayload = {
+          ...((await dvlaRes.json()) as Record<string, unknown>),
+          _source: "dvla",
+        };
       }
 
       const { error: upsertErr } = await supabase
@@ -128,15 +136,18 @@ serve(async (req) => {
       if (upsertErr) throw upsertErr;
     }
 
-    const rawMake = String(dvlaPayload?.make ?? "");
-    const fuelType = (dvlaPayload?.fuelType as string | null) ?? null;
+    const dvlaOut = Object.fromEntries(
+      Object.entries(dvlaPayload || {}).filter(([k]) => !k.startsWith("_")),
+    );
+    const rawMake = String(dvlaOut?.make ?? "");
+    const fuelType = (dvlaOut?.fuelType as string | null) ?? null;
     const engineCc =
-      typeof dvlaPayload?.engineCapacity === "number"
-        ? dvlaPayload.engineCapacity
+      typeof dvlaOut?.engineCapacity === "number"
+        ? dvlaOut.engineCapacity
         : null;
     const year =
-      parseYear(dvlaPayload?.monthOfFirstRegistration as string | null) ??
-      parseYear(dvlaPayload?.yearOfManufacture?.toString() ?? null);
+      parseYear(dvlaOut?.monthOfFirstRegistration as string | null) ??
+      parseYear(dvlaOut?.yearOfManufacture?.toString() ?? null);
 
     const { data: catalogue, error: rpcErr } = await supabase.rpc(
       "resolve_vrm_catalogue",
@@ -156,7 +167,7 @@ serve(async (req) => {
         vrm: vrmNormalized,
         cacheHit,
         mot: null,
-        dvla: dvlaPayload,
+        dvla: dvlaOut,
         catalogue,
       }),
       {

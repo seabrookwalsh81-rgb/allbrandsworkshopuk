@@ -12,7 +12,7 @@
 // Usage:
 //   node scripts/fetch-vehicle-images.mjs [--logos-only] [--skip-logos]
 //        [--seed] [--models "Audi:A1,Audi:A3"] [--makes "Audi,BMW"] [--limit 20]
-//        [--workers 2] [--force] [--upload-only]
+//        [--workers 2] [--force] [--retry-missing] [--upload-only]
 //
 // Env:
 //   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY  (needed for upload)
@@ -45,6 +45,7 @@ const opt = (name, def = "") => {
 const UPLOAD_ONLY = flag("--upload-only");
 const UPLOAD = UPLOAD_ONLY || flag("--upload") || process.env.UPLOAD_TO_STORAGE === "1";
 const FORCE = flag("--force") || process.env.IMAGE_FORCE === "1";
+const RETRY_MISSING = flag("--retry-missing");
 const WORKERS = Math.max(1, parseInt(opt("--workers", process.env.IMAGE_WORKERS || "2"), 10) || 2);
 const LIMIT = parseInt(opt("--limit", process.env.IMAGE_LIMIT || "0"), 10) || 0;
 const COMMONS_GAP = Math.max(300, parseInt(process.env.COMMONS_GAP_MS || "1500", 10) || 1500);
@@ -209,6 +210,27 @@ const GEN_HINT_OVERRIDES = {
   // Wikimedia Commons uses letter generations for the Peugeot 208.
   "peugeot|208|mk1": ["A"], "peugeot|208|mk2": ["B"],
 };
+// Exact Wikimedia Commons file titles for generations that the automatic search cannot match.
+// Keys use the manifest generation key: <make alnum>|<model alnum>|<raw generation name>.
+const GEN_FILE_OVERRIDES = {
+  "ford|fiesta|Mk II": "File:1985 Ford Fiesta MK2 1.0 Holiday Classic-Gala 2025 DSC 0801.jpg",
+  "ford|fiesta|Mk VIII": "File:2017 Ford Fiesta Titanium Turbo 1.0 Front.jpg",
+  "toyota|yaris|XP210": "File:2020 Toyota Yaris Design HEV CVT 1.5 Front.jpg",
+};
+async function fileByTitle(title) {
+  const t = /^File:/i.test(title) ? title : `File:${title}`;
+  const data = await cachedFetchJson(commonsUrl({ titles: t, ...IMAGE_PROPS }));
+  const page = Object.values(data?.query?.pages || {}).find(p => p?.imageinfo?.[0]);
+  if (!page) return null;
+  const info = page.imageinfo[0];
+  const credit = metaCredit(info);
+  const url = info.thumburl || info.url;
+  if (!url) return null;
+  return {
+    title: page.title, url, descriptionurl: credit.creditUrl, credit: credit.credit,
+    license: credit.license, mime: info.mime, score: 99, via: "override",
+  };
+}
 function hintInfo(genName, from, makeQ, modelQ) {
   const raw = String(genName || "");
   const inside = (raw.match(/\(([^)]+)\)/) || [])[1]?.trim() || "";
@@ -307,6 +329,11 @@ const CATEGORY_BAD = /\b(st|rs|opc|vxr|gti|gtd|cupra|amg|abt|alpina|m|quattro|sl
 async function resolveCommonsPhoto({ make, model, genName, from, to, makeQ, modelQ, usedTitles = null }) {
   const { hints, facelift, base } = hintInfo(genName, from, makeQ, modelQ);
   const makeKey = alnum(makeQ), modelKeyA = alnum(modelQ);
+  const overrideFile = GEN_FILE_OVERRIDES[`${makeKey}|${modelKeyA}|${genName}`];
+  if (overrideFile && !(usedTitles && usedTitles.has(overrideFile))) {
+    const pick = await fileByTitle(overrideFile);
+    if (pick) return pick;
+  }
   const yearRange = { from: Number(from) || 0, to: Number(to) || (Number(from) || 0) + 4 };
   const modelTokens = String(modelQ).split(/\s+/).map(alnum).filter(Boolean);
   // Recognised base category names first (cheap, no category-search call).
@@ -601,8 +628,16 @@ async function fetchCarPhotos(manifest) {
         const rel = `cars/${slug(makeName)}/${slug(pretty)}/${genSlug(genName, from)}.png`;
         if (!FORCE) {
           const have = manifest.generations[gKey];
-          if (have?.image && fs.existsSync(path.join(IMG_DIR, have.image))) continue;
-          if (manifest.missing?.[gKey] && manifest.missing[gKey].reason === "not_found") continue;
+          const haveImage = have?.image && fs.existsSync(path.join(IMG_DIR, have.image));
+          if (RETRY_MISSING) {
+            // Retry generations with no photo yet, and always refresh generations pinned in
+            // GEN_FILE_OVERRIDES (so a changed override file takes effect on the next run).
+            if (haveImage && !GEN_FILE_OVERRIDES[gKey]) continue;
+            if (!haveImage && !manifest.missing?.[gKey]) continue;
+          } else {
+            if (haveImage) continue;
+            if (manifest.missing?.[gKey] && manifest.missing[gKey].reason === "not_found") continue;
+          }
         }
         tasks.push({ make: makeName, makeQ: makeName, model: pretty, modelQ: pretty, modelRawName: model.name || pretty, genName, from, to, gKey, mKey, rel });
       }

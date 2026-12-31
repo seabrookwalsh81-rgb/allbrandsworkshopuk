@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T08:15:47.974Z",
+ "generated": "2026-12-31T08:42:08.333Z",
  "size": {
   "width": 400,
   "height": 250
@@ -1095,13 +1095,13 @@
    "sourceTitle": "File:BMW 3201 (32360476908).jpg"
   },
   "ford|fiesta": {
-   "image": "cars/ford/fiesta/mk-vii-2013.png",
+   "image": "cars/ford/fiesta/mk-viii-2017.png",
    "make": "Ford",
    "model": "Fiesta",
-   "latestFrom": 2013,
-   "credit": "Tokumeigakarinoaoshima · CC0",
-   "creditUrl": "https://commons.wikimedia.org/wiki/File:The_frontview_of_Ford_Fiesta_Mk_VII_1.0_ECOBOOST.JPG",
-   "sourceTitle": "File:The frontview of Ford Fiesta Mk VII 1.0 ECOBOOST.JPG"
+   "latestFrom": 2017,
+   "credit": "Vauxford · CC BY-SA 4.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:2017_Ford_Fiesta_Titanium_Turbo_1.0_Front.jpg",
+   "sourceTitle": "File:2017 Ford Fiesta Titanium Turbo 1.0 Front.jpg"
   },
   "ford|focus": {
    "image": "cars/ford/focus/mk-iv-2018.png",
@@ -1149,13 +1149,13 @@
    "sourceTitle": "File:2021 Skoda Octavia SE First Edition TSi e-TEC SA 1.0 Front.jpg"
   },
   "toyota|yaris": {
-   "image": "cars/toyota/yaris/xp130-2011.png",
+   "image": "cars/toyota/yaris/xp210-2020.png",
    "make": "Toyota",
    "model": "Yaris",
-   "latestFrom": 2011,
-   "credit": "Cutlass · CC0",
-   "creditUrl": "https://commons.wikimedia.org/wiki/File:2013_Toyota_Yaris_LE_in_Super_White,_front_right,_5-7-2022.jpg",
-   "sourceTitle": "File:2013 Toyota Yaris LE in Super White, front right, 5-7-2022.jpg"
+   "latestFrom": 2020,
+   "credit": "Vauxford · CC BY-SA 4.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:2020_Toyota_Yaris_Design_HEV_CVT_1.5_Front.jpg",
+   "sourceTitle": "File:2020 Toyota Yaris Design HEV CVT 1.5 Front.jpg"
   },
   "volkswagen|golf": {
    "image": "cars/volkswagen/golf/mk8-type-5h-2019.png",
@@ -2090,32 +2090,49 @@
    "model": "Model 3",
    "make": "Tesla",
    "gen": "Highland"
-  }
- },
- "missing": {
-  "toyota|yaris|XP210": {
-   "reason": "not_found",
-   "make": "Toyota",
-   "model": "Yaris",
-   "gen": "XP210",
-   "from": 2020,
-   "at": "2026-12-31T08:12:32.357Z"
   },
   "ford|fiesta|Mk II": {
-   "reason": "not_found",
-   "make": "Ford",
-   "model": "Fiesta",
-   "gen": "Mk II",
+   "image": "cars/ford/fiesta/mk-ii-1983.png",
    "from": 1983,
-   "at": "2026-12-31T08:13:04.228Z"
+   "to": 1989,
+   "credit": "Alexander-93 · CC BY-SA 4.0",
+   "license": "CC BY-SA 4.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:1985_Ford_Fiesta_MK2_1.0_Holiday_Classic-Gala_2025_DSC_0801.jpg",
+   "sourceTitle": "File:1985 Ford Fiesta MK2 1.0 Holiday Classic-Gala 2025 DSC 0801.jpg",
+   "via": "override",
+   "flipped": false,
+   "model": "Fiesta",
+   "make": "Ford",
+   "gen": "Mk II"
   },
   "ford|fiesta|Mk VIII": {
-   "reason": "not_found",
-   "make": "Ford",
-   "model": "Fiesta",
-   "gen": "Mk VIII",
+   "image": "cars/ford/fiesta/mk-viii-2017.png",
    "from": 2017,
-   "at": "2026-12-31T08:13:08.798Z"
+   "to": null,
+   "credit": "Vauxford · CC BY-SA 4.0",
+   "license": "CC BY-SA 4.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:2017_Ford_Fiesta_Titanium_Turbo_1.0_Front.jpg",
+   "sourceTitle": "File:2017 Ford Fiesta Titanium Turbo 1.0 Front.jpg",
+   "via": "override",
+   "flipped": false,
+   "model": "Fiesta",
+   "make": "Ford",
+   "gen": "Mk VIII"
+  },
+  "toyota|yaris|XP210": {
+   "image": "cars/toyota/yaris/xp210-2020.png",
+   "from": 2020,
+   "to": null,
+   "credit": "Vauxford · CC BY-SA 4.0",
+   "license": "CC BY-SA 4.0",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:2020_Toyota_Yaris_Design_HEV_CVT_1.5_Front.jpg",
+   "sourceTitle": "File:2020 Toyota Yaris Design HEV CVT 1.5 Front.jpg",
+   "via": "override",
+   "flipped": false,
+   "model": "Yaris",
+   "make": "Toyota",
+   "gen": "XP210"
   }
- }
+ },
+ "missing": {}
 }

@@ -278,14 +278,28 @@ function yearsList(make, model) {
 function overrideKey(make, model, year) { return alnum(make) + "|" + alnum(model) + "|" + String(year ?? ""); }
 function basePublicUrl(path) { return SB_URL + "/storage/v1/object/public/" + IMG_BUCKET + "/" + encPath(path); }
 
+async function fetchOverridesQuiet() {
+  const KEY = "abb_overrides_missing_at";
+  try {
+    const t = Number(localStorage.getItem(KEY) || 0);
+    if (t && Date.now() - t < 6 * 3600e3) return [];
+  } catch {}
+  try {
+    const r = await fetch(SB_URL + "/rest/v1/vehicle_image_overrides?select=image_key,storage_path,action,updated_at", {
+      headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY }, cache: "no-store",
+    });
+    if (r.status === 404) { try { localStorage.setItem(KEY, String(Date.now())); } catch {} return []; }
+    if (!r.ok) return [];
+    try { localStorage.removeItem(KEY); } catch {}
+    return await r.json();
+  } catch { return []; }
+}
 async function loadVehicleImageData() {
   try {
     const [man, gen, ov] = await Promise.all([
       fetch("data/vehicle-images.json").then(r => r.ok ? r.json() : {}).catch(() => ({})),
       fetch("data/generations.json").then(r => r.ok ? r.json() : {}).catch(() => ({})),
-      fetch(SB_URL + "/rest/v1/vehicle_image_overrides?select=image_key,storage_path,action,updated_at", {
-        headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY }, cache: "no-store",
-      }).then(r => r.ok ? r.json() : []).catch(() => []),
+      fetchOverridesQuiet(),
     ]);
     MANIFEST = man || {}; GENS = gen || {};
     OVERRIDES = new Map();
