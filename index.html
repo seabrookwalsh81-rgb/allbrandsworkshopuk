@@ -277,13 +277,16 @@
     .home-panel-sub { font-size: .8rem; color: #94a3b8; margin: .15rem 0 0; }
     .step-tag { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #94a3b8; display: flex; align-items: center; gap: .45rem; margin: 0 0 .55rem; }
     .step-dot { width: 1.25rem; height: 1.25rem; border-radius: 50%; background: #facc15; color: #09090b; display: inline-flex; align-items: center; justify-content: center; font-size: .68rem; font-weight: 900; }
-    .brand-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .75rem; }
-    @media (min-width: 640px) { .brand-grid { grid-template-columns: repeat(4, minmax(0,1fr)); } }
-    .brand-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .55rem; padding: .85rem; border-radius: 1rem; background: rgba(30,41,59,.8); border: 1px solid #334155; cursor: pointer; transition: transform .15s ease, border-color .15s ease; color: #fff; font: inherit; }
+    .brand-tools { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: .7rem; }
+    .brand-search { flex: 1; min-width: 12rem; padding: .5rem .7rem; border: 1px solid #334155; border-radius: .65rem; background: #0f172a; color: #f1f5f9; font-size: .85rem; }
+    .brand-count { font-size: .75rem; color: #94a3b8; }
+    .brand-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.1rem, 1fr)); gap: .65rem; max-height: 27rem; overflow-y: auto; padding: .15rem .3rem .15rem 0; scrollbar-width: thin; }
+    .brand-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4rem; padding: .65rem .5rem; border-radius: .85rem; background: rgba(30,41,59,.8); border: 1px solid #334155; cursor: pointer; transition: transform .15s ease, border-color .15s ease; color: #fff; font: inherit; min-width: 0; }
     .brand-card:hover { transform: translateY(-2px); border-color: rgba(250,204,21,.7); background: #1e293b; }
-    .brand-card-logo { width: 5rem; height: 3.2rem; display: flex; align-items: center; justify-content: center; }
+    .brand-card-logo { width: 4.2rem; height: 2.7rem; display: flex; align-items: center; justify-content: center; }
     .brand-card-logo img, .brand-card-logo svg { width: 100%; height: 100%; object-fit: contain; }
-    .brand-card-name { font-size: .85rem; font-weight: 700; }
+    .brand-card-name { font-size: .74rem; font-weight: 700; line-height: 1.15; text-align: center; }
+    .brand-card[hidden] { display: none !important; }
     .home-panel-foot { margin-top: .9rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: space-between; }
     .features-section { margin-bottom: 2rem; }
     .features-grid { display: grid; grid-template-columns: 1fr; gap: .9rem; }
@@ -350,14 +353,18 @@
         <div class="home-panel-head">
           <div>
             <h2 class="home-panel-title">Choose Your Vehicle Brand</h2>
-            <p class="home-panel-sub">Tap a brand badge below to pick your model and engine.</p>
+            <p class="home-panel-sub">Tap a brand badge to pick your model and engine. Search or scroll to reach every make in the library.</p>
           </div>
-          <span class="feature-tag">3-Step Quick Browse</span>
+          <span class="feature-tag">All makes · 3-Step Quick Browse</span>
         </div>
         <p class="step-tag"><span class="step-dot">1</span>Select Brand</p>
+        <div class="brand-tools">
+          <input id="brand-search" class="brand-search" type="search" placeholder="Search makes (e.g. Toyota, Ford, Mazda)…" aria-label="Search vehicle makes" autocomplete="off">
+          <span id="brand-count" class="brand-count">Loading makes…</span>
+        </div>
         <div id="brand-grid" class="brand-grid"></div>
         <div class="home-panel-foot">
-          <span class="muted" style="font-size:.78rem;">Brand logos load from the brand-logos bucket, then the repo brand folder, then an inline badge.</span>
+          <span class="muted" style="font-size:.78rem;">Every make loads its logo from the brand-logos bucket, then the repo brand folder, then an inline SVG badge.</span>
           <button type="button" class="action primary" onclick="location.hash='#select'">Open full vehicle selector →</button>
         </div>
       </section>
@@ -3051,55 +3058,75 @@
       if (detail.hidden) renderList();
     });
 
-    // --- Home page brand badge chooser (real logos with SVG fallback) ---
+    // --- Home page brand badge chooser (all real makes with logo fallbacks) ---
     // Supabase `brand-logos` bucket (project mgluitlhxwygauyseqeb) names from the
     // Import Brand Logos workflow: lower-case with the "-logo" suffix, mixed SVG/PNG.
-    // Fallback 1: repo folder data/images/brands/<slug>.png. Fallback 2: inline SVG below.
+    // Fallback 1: repo folder data/images/brands/<slug>.png. Fallback 2: inline SVG.
     const BRAND_LOGO_BUCKET = "https://mgluitlhxwygauyseqeb.supabase.co/storage/v1/object/public/brand-logos/";
     const BRAND_LOGO_REPO = "data/images/brands/";
-    const brandCatalog = {
-      BMW: {
-        logo: { bucket: "bmw-logo.svg", repo: "bmw.png" },
-        badgeSvg: `<svg viewBox="0 0 64 64" class="w-full h-full"><circle cx="32" cy="32" r="30" fill="#111827" stroke="#e2e8f0" stroke-width="3"/><circle cx="32" cy="32" r="20" fill="#fff"/><path d="M32 12 A20 20 0 0 1 52 32 L32 32 Z" fill="#1d4ed8"/><path d="M32 52 A20 20 0 0 1 12 32 L32 32 Z" fill="#1d4ed8"/><circle cx="32" cy="32" r="20" fill="none" stroke="#94a3b8" stroke-width="1.5"/></svg>`
-      },
-      Mazda: {
-        logo: { bucket: "mazda-logo.svg", repo: "mazda.png" },
-        badgeSvg: `<svg viewBox="0 0 64 64" class="w-full h-full"><ellipse cx="32" cy="32" rx="28" ry="22" fill="#0f172a" stroke="#e2e8f0" stroke-width="4"/><path d="M12 24 Q32 42 52 24" fill="none" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/><path d="M22 30 L32 42 L42 30" fill="none" stroke="#e2e8f0" stroke-width="3.5" stroke-linejoin="round"/></svg>`
-      },
-      Volkswagen: {
-        logo: { bucket: "volkswagen-logo.svg", repo: "volkswagen.png" },
-        badgeSvg: `<svg viewBox="0 0 64 64" class="w-full h-full"><circle cx="32" cy="32" r="28" fill="#1e3a8a" stroke="#e2e8f0" stroke-width="3.5"/><path d="M19 18 L27 36 L32 25 L37 36 L45 18" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 44 L32 26 L42 44" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/></svg>`
-      },
-      Audi: {
-        logo: { bucket: "audi-logo.svg", repo: "audi.png" },
-        badgeSvg: `<svg viewBox="0 0 80 40" class="w-full h-full"><circle cx="17" cy="20" r="11" fill="none" stroke="#e2e8f0" stroke-width="3"/><circle cx="32" cy="20" r="11" fill="none" stroke="#e2e8f0" stroke-width="3"/><circle cx="47" cy="20" r="11" fill="none" stroke="#e2e8f0" stroke-width="3"/><circle cx="62" cy="20" r="11" fill="none" stroke="#e2e8f0" stroke-width="3"/></svg>`
-      },
-      Ford: {
-        logo: { bucket: "ford-logo.png", repo: "ford.png" },
-        badgeSvg: `<svg viewBox="0 0 80 44" class="w-full h-full"><ellipse cx="40" cy="22" rx="36" ry="18" fill="#1d4ed8" stroke="#e2e8f0" stroke-width="3"/><text x="40" y="28" text-anchor="middle" fill="#fff" font-size="16" font-style="italic" font-weight="800" font-family="Georgia, serif">Ford</text></svg>`
-      },
-      Skoda: {
-        logo: { bucket: "skoda-logo.svg", repo: "skoda.png" },
-        badgeSvg: `<svg viewBox="0 0 64 64" class="w-full h-full"><circle cx="32" cy="32" r="28" fill="#064e3b" stroke="#e2e8f0" stroke-width="3"/><path d="M18 36 L44 20 L38 40 L26 32 Z" fill="#10b981"/></svg>`
-      },
-      Seat: {
-        logo: { bucket: "seat-logo.svg", repo: "seat.png" },
-        badgeSvg: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect x="10" y="10" width="44" height="44" rx="10" fill="#1e293b" stroke="#e2e8f0" stroke-width="2.5"/><path d="M22 20 L42 20 M22 32 L42 32 M22 44 L42 44" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/></svg>`
-      },
-      Vauxhall: {
-        logo: { bucket: "vauxhall-logo.png", repo: "vauxhall.png" },
-        badgeSvg: `<svg viewBox="0 0 64 64" class="w-full h-full"><circle cx="32" cy="32" r="28" fill="#7f1d1d" stroke="#e2e8f0" stroke-width="3"/><text x="32" y="38" text-anchor="middle" fill="#fff" font-size="22" font-weight="900">V</text></svg>`
-      }
+    const BUCKET_LOGO_FILES = ["abarth-logo.svg", "acura-logo.svg", "aion-logo.svg", "aito-logo.svg", "aiways-logo.svg", "aixam-logo.svg", "alfa-romeo-logo.svg", "alpina-logo.svg", "alpine-logo.svg", "ariel-logo.svg", "aro-logo.svg", "aston-martin-logo.svg", "audi-logo.svg", "austin-logo.svg", "autobianchi-logo.svg", "avatr-logo.svg", "bac-logo.svg", "baic-logo.svg", "baw-logo.svg", "bentley-logo.svg", "bertone-logo.svg", "bmw-logo.svg", "bollinger-logo.svg", "brabham-logo.svg", "brilliance-logo.png", "bugatti-logo.svg", "buick-logo.png", "byd-logo.svg", "cadillac-logo.png", "callaway-logo.svg", "caterham-logo.svg", "changan-logo.png", "chery-logo.png", "chevrolet-logo.png", "chrysler-logo.svg", "citroen-logo.svg", "cupra-logo.svg", "dacia-logo.svg", "dadi-logo.svg", "daewoo-logo.png", "daihatsu-logo.svg", "daimler-logo.svg", "datsun-logo.png", "de-lorean-logo.svg", "de-tomaso-logo.png", "deepal-logo.svg", "denza-logo.svg", "desoto-logo.png", "dfsk-logo.svg", "dodge-logo.png", "dongfeng-logo.png", "ds-logo.svg", "ego-logo.svg", "emc-logo.svg", "evo-logo.svg", "faw-logo.svg", "ferrari-logo.svg", "fiat-logo.svg", "fisker-logo.png", "ford-logo.png", "gaz-logo.png", "geely-logo.svg", "genesis-logo.svg", "geo-logo.svg", "geometry-logo.svg", "ginetta-logo.svg", "gmc-logo.png", "great-wall-logo.png", "haval-logo.png", "hennessey-logo.svg", "hispano-suiza-logo.png", "holden-logo.svg", "honda-logo.png", "hongqi-logo.png", "hummer-logo.svg", "hyundai-logo.svg", "icar-logo.svg", "ich-x-logo.svg", "imsa-logo.svg", "ineos-logo.svg", "infiniti-logo.svg", "invicta-logo.svg", "isdera-logo.svg", "isuzu-logo.svg", "jac-logo.png", "jaecoo-logo.svg", "jaguar-logo.svg", "jeep-logo.svg", "jetour-logo.svg", "karma-logo.png", "kgm-logo.svg", "kia-logo.svg", "koenigsegg-logo.svg", "lada-logo.svg", "lamborghini-logo.png", "lancia-logo.png", "land-rover-logo.svg", "leapmotor-logo.png", "lexus-logo.png", "ligier-logo.png", "lincoln-logo.svg", "lister-logo.png", "lotus-logo.svg", "lucid-logo.png", "mahindra-logo.png", "maruti-logo.svg", "maserati-logo.png", "maxus-logo.png", "maybach-logo.png", "mazda-logo.svg", "mclaren-logo.svg", "mercedes-benz-logo.svg", "mercury-logo.png", "mg-logo.png", "mini-logo.svg", "mitsubishi-logo.svg", "mitsuoka-logo.png", "morgan-logo.png", "morris-logo.png", "nio-logo.png", "nissan-logo.svg", "noble-logo.png", "oldsmobile-logo.png", "omoda-logo.png", "opel-logo.svg", "ora-logo.png", "pagani-logo.png", "perodua-logo.png", "peugeot-logo.svg", "pininfarina-logo.png", "plymouth-logo.png", "polaris-logo.png", "polestar-logo.png", "pontiac-logo.png", "porsche-logo.svg", "praga-logo.png", "proton-logo.png", "puch-logo.svg", "puma-logo.png", "ram-logo.svg", "reliant-logo.png", "renault-logo.svg", "rimac-logo.png", "rivian-logo.svg", "rolls-royce-logo.svg", "rover-logo.png", "ruf-logo.png", "saab-logo.png", "saleen-logo.png", "saturn-logo.png", "scg-logo.png", "scion-logo.png", "seat-logo.svg", "seres-logo.png", "skoda-logo.svg", "smart-logo.png", "ssangyong-logo.png", "subaru-logo.png", "suzuki-logo.svg", "swm-logo.png", "talbot-logo.png", "tata-logo.png", "tatra-logo.png", "tesla-logo.svg", "togg-logo.svg", "toyota-logo.svg", "trabant-logo.svg", "tvr-logo.png", "uaz-logo.png", "vauxhall-logo.png", "venturi-logo.png", "vinfast-logo.png", "volkswagen-logo.svg", "volvo-logo.svg", "w-motors-logo.png", "wartburg-logo.png", "westfield-logo.png", "xiaomi-logo.svg", "xpeng-logo.png", "yangwang-logo.svg", "zaz-logo.png", "zeekr-logo.png", "zenvo-logo.png", "zotye-logo.png"];
+    const REPO_LOGO_FILES = ["abarth.png", "ac.png", "acura.png", "aito.png", "aiways.png", "aixam.png", "alfa-romeo.png", "alpina.png", "alpine.png", "arcfox.png", "ariel.png", "aro.png", "artega.png", "aston-martin.png", "audi.png", "aurus.png", "austin.png", "avatr.png", "baic.png", "belgee.png", "bentley.png", "bertone.png", "bestune.png", "bmw.png", "borgward.png", "bristol.png", "bufori.png", "bugatti.png", "buick.png", "byd.png", "cadillac.png", "caterham.png", "changan.png", "chery.png", "chevrolet.png", "chrysler.png", "citroen.png", "cupra.png", "dacia.png", "daewoo.png", "daf.png", "daihatsu.png", "daimler.png", "datsun.png", "de-tomaso.png", "deepal.png", "denza.png", "dfsk.png", "dmc.png", "dodge.png", "dongfeng.png", "donkervoort.png", "dr.png", "ds.png", "e-go.png", "eagle.png", "eicher.png", "emc.png", "evolute.png", "exeed.png", "exlantix.png", "faw.png", "ferrari.png", "fiat.png", "fisker.png", "ford.png", "forthing.png", "fso.png", "gac.png", "geely.png", "genesis.png", "geo.png", "gmc.png", "gordon-murray-automotive.png", "great-wall.png", "gta.png", "hanomag.png", "haval.png", "hindustan.png", "holden.png", "honda.png", "hongqi.png", "hummer.png", "hyundai.png", "ineos.png", "infiniti.png", "isuzu.png", "iveco.png", "jac.png", "jaecoo.png", "jaguar.png", "jeep.png", "jetour.png", "jetta.png", "john-deere.png", "kaiyi.png", "karma.png", "kgm.png", "kia.png", "koenigsegg.png", "kogel.png", "komatsu.png", "krone.png", "ktm.png", "lada.png", "lamborghini.png", "lancia.png", "land-rover.png", "ldv.png", "leapmotor.png", "lexus.png", "li-auto.png", "lifan.png", "lightyear.png", "ligier.png", "lincoln.png", "livan.png", "lotus.png", "lucid.png", "lynk-and-co.png", "mahindra.png", "man.png", "marussia.png", "maruti-suzuki.png", "maserati.png", "maxus.png", "maybach.png", "mazda.png", "mclaren.png", "mercedes-amg.png", "mercedes-benz.png", "mercury.png", "mg.png", "microlino.png", "mini.png", "mitsubishi.png", "morgan.png", "morris.png", "neta.png", "nio.png", "nissan.png", "noble.png", "oldsmobile.png", "omoda.png", "opel.png", "ora.png", "pagani.png", "panoz.png", "perodua.png", "peugeot.png", "pininfarina.png", "plymouth.png", "polaris.png", "polestar.png", "pontiac.png", "porsche.png", "proton.png", "qoros.png", "ram.png", "ravon.png", "reliant.png", "renault.png", "rimac.png", "rivian.png", "rolls-royce.png", "rover.png", "ruf.png", "saab.png", "saleen.png", "samsung.png", "santana.png", "saturn.png", "scania.png", "schmitz.png", "scion.png", "seat.png", "seres.png", "setra.png", "skoda.png", "skywell.png", "smart.png", "solaris.png", "sollers.png", "soueast.png", "spyker.png", "ssangyong.png", "subaru.png", "suzuki.png", "swm.png", "talbot.png", "tank.png", "tata.png", "tatra.png", "tenet.png", "tesla.png", "togg.png", "toyota.png", "triumph.png", "tvr.png", "vauxhall.png", "vinfast.png", "volkswagen.png", "volvo.png", "voyah.png", "wartburg.png", "westfield.png", "wiesmann.png", "xcite.png", "xiaomi.png", "xpeng.png", "zeekr.png", "zenvo.png"];
+    const BRAND_LOGO_KEY_ALIAS = { dsautomobiles: "ds", marutisuzuki: "maruti", lynkco: "lynkandco" };
+    const bucketLogoMap = new Map();
+    const repoLogoMap = new Map();
+    BUCKET_LOGO_FILES.forEach(f => bucketLogoMap.set(imgAlnum(f.replace(/-logo\.(svg|png)$/i, "")), f));
+    REPO_LOGO_FILES.forEach(f => repoLogoMap.set(imgAlnum(f.replace(/\.png$/i, "")), f));
+    function findBrandLogoFile(brand, map) {
+      const k = imgAlnum(brand);
+      const keys = [k, BRAND_LOGO_KEY_ALIAS[k]].filter(Boolean);
+      for (const key of keys) if (map.has(key)) return map.get(key);
+      return null;
+    }
+    const BRAND_CUSTOM_BADGE = {
+      "BMW": `<svg viewBox="0 0 64 64" class="w-full h-full"><circle cx="32" cy="32" r="30" fill="#111827" stroke="#e2e8f0" stroke-width="3"/><circle cx="32" cy="32" r="20" fill="#fff"/><path d="M32 12 A20 20 0 0 1 52 32 L32 32 Z" fill="#1d4ed8"/><path d="M32 52 A20 20 0 0 1 12 32 L32 32 Z" fill="#1d4ed8"/><circle cx="32" cy="32" r="20" fill="none" stroke="#94a3b8" stroke-width="1.5"/></svg>`,
+      "Mazda": `<svg viewBox="0 0 64 64" class="w-full h-full"><ellipse cx="32" cy="32" rx="28" ry="22" fill="#0f172a" stroke="#e2e8f0" stroke-width="4"/><path d="M12 24 Q32 42 52 24" fill="none" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/><path d="M22 30 L32 42 L42 30" fill="none" stroke="#e2e8f0" stroke-width="3.5" stroke-linejoin="round"/></svg>`,
+      "Volkswagen": `<svg viewBox="0 0 64 64" class="w-full h-full"><circle cx="32" cy="32" r="28" fill="#1e3a8a" stroke="#e2e8f0" stroke-width="3.5"/><path d="M19 18 L27 36 L32 25 L37 36 L45 18" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 44 L32 26 L42 44" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/></svg>`,
+      "Audi": `<svg viewBox="0 0 80 40" class="w-full h-full"><circle cx="17" cy="20" r="11" fill="none" stroke="#e2e8f0" stroke-width="3"/><circle cx="32" cy="20" r="11" fill="none" stroke="#e2e8f0" stroke-width="3"/><circle cx="47" cy="20" r="11" fill="none" stroke="#e2e8f0" stroke-width="3"/><circle cx="62" cy="20" r="11" fill="none" stroke="#e2e8f0" stroke-width="3"/></svg>`,
+      "Ford": `<svg viewBox="0 0 80 44" class="w-full h-full"><ellipse cx="40" cy="22" rx="36" ry="18" fill="#1d4ed8" stroke="#e2e8f0" stroke-width="3"/><text x="40" y="28" text-anchor="middle" fill="#fff" font-size="16" font-style="italic" font-weight="800" font-family="Georgia, serif">Ford</text></svg>`,
+      "Skoda": `<svg viewBox="0 0 64 64" class="w-full h-full"><circle cx="32" cy="32" r="28" fill="#064e3b" stroke="#e2e8f0" stroke-width="3"/><path d="M18 36 L44 20 L38 40 L26 32 Z" fill="#10b981"/></svg>`,
+      "Seat": `<svg viewBox="0 0 64 64" class="w-full h-full"><rect x="10" y="10" width="44" height="44" rx="10" fill="#1e293b" stroke="#e2e8f0" stroke-width="2.5"/><path d="M22 20 L42 20 M22 32 L42 32 M22 44 L42 44" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/></svg>`,
+      "Vauxhall": `<svg viewBox="0 0 64 64" class="w-full h-full"><circle cx="32" cy="32" r="28" fill="#7f1d1d" stroke="#e2e8f0" stroke-width="3"/><text x="32" y="38" text-anchor="middle" fill="#fff" font-size="22" font-weight="900">V</text></svg>`
     };
-
+    function escapeSvgText(v) {
+      return String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+    function brandMonogramSvg(brand) {
+      const words = String(brand ?? "").split(/[^A-Za-z0-9]+/).filter(Boolean);
+      const initials = (words.map(w => w[0]).join("").slice(0, 3) || "?").toUpperCase();
+      const fs = initials.length > 2 ? 12 : 15;
+      const label = escapeSvgText(brand);
+      return `<svg viewBox="0 0 80 44" role="img" aria-label="${label} badge"><rect x="2" y="2" width="76" height="40" rx="9" fill="#1e293b" stroke="#475569" stroke-width="2"/><text x="40" y="${initials.length > 2 ? 26 : 27}" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="${fs}" font-weight="800" fill="#e2e8f0">${escapeSvgText(initials)}</text></svg>`;
+    }
+    function brandLogoEntry(brand) {
+      return {
+        logo: { bucket: findBrandLogoFile(brand, bucketLogoMap), repo: findBrandLogoFile(brand, repoLogoMap) },
+        badgeSvg: BRAND_CUSTOM_BADGE[brand] || brandMonogramSvg(brand)
+      };
+    }
+    const brandCatalog = {};
+    function registerBrand(brand) {
+      if (!brand || /^unknown/i.test(String(brand).trim()) || brandCatalog[brand]) return;
+      brandCatalog[brand] = brandLogoEntry(brand);
+    }
     function brandLogoUrl(entry) {
-      return BRAND_LOGO_BUCKET + encodeURIComponent(entry.logo.bucket);
+      if (entry.logo.bucket) return BRAND_LOGO_BUCKET + encodeURIComponent(entry.logo.bucket);
+      if (entry.logo.repo) return BRAND_LOGO_REPO + encodeURIComponent(entry.logo.repo);
+      return "";
     }
     function brandLogoImg(brand) {
-      const entry = brandCatalog[brand];
-      return `<img src="${brandLogoUrl(entry)}" data-repo-src="${BRAND_LOGO_REPO + encodeURIComponent(entry.logo.repo)}" alt="${brand} logo" loading="lazy" onerror="window.brandLogoFallback && window.brandLogoFallback(this, '${brand}')">`;
+      if (!brandCatalog[brand]) registerBrand(brand);
+      const entry = brandCatalog[brand] || brandLogoEntry(brand);
+      const src = brandLogoUrl(entry);
+      if (!src) return entry.badgeSvg;
+      const repoAttr = entry.logo.bucket && entry.logo.repo
+        ? ` data-repo-src="${BRAND_LOGO_REPO + encodeURIComponent(entry.logo.repo)}"`
+        : "";
+      const label = escapeSvgText(brand);
+      return `<img src="${src}"${repoAttr} data-brand="${label}" alt="${label} logo" loading="lazy" decoding="async" onerror="window.brandLogoFallback && window.brandLogoFallback(this)">`;
     }
     function brandLogoFallback(img, brand) {
+      const name = brand || img.dataset.brand || "";
+      const entry = brandCatalog[name] || brandLogoEntry(name);
       const repo = img.getAttribute("data-repo-src");
       if (repo && img.dataset.repoTried !== "1") {
         img.dataset.repoTried = "1";
@@ -3107,26 +3134,48 @@
         return;
       }
       const holder = img.parentElement;
-      const entry = brandCatalog[brand];
-      if (holder && entry) holder.innerHTML = entry.badgeSvg;
+      if (holder) holder.innerHTML = entry.badgeSvg || brandMonogramSvg(name);
     }
     window.brandLogoFallback = brandLogoFallback;
+    window.brandCatalog = brandCatalog;
 
-    function initHomeBrandGrid() {
+    async function initHomeBrandGrid() {
       const grid = document.getElementById("brand-grid");
       if (!grid) return;
+      const search = document.getElementById("brand-search");
+      const count = document.getElementById("brand-count");
+      const genData = await loadJsonOnce("generations.json").catch(() => null);
+      const makes = selectorMakes(genData)
+        .filter(m => m && !/^unknown/i.test(String(m).trim()))
+        .sort((a, b) => sorter.compare(a, b));
+      makes.forEach(registerBrand);
       grid.replaceChildren();
-      Object.keys(brandCatalog).forEach(brand => {
+      const cards = [];
+      makes.forEach(brand => {
         const card = document.createElement("button");
         card.type = "button";
         card.className = "brand-card";
         card.dataset.brand = brand;
-        card.innerHTML = `<span class="brand-card-logo">${brandLogoImg(brand)}</span><span class="brand-card-name">${brand}</span>`;
+        card.innerHTML = `<span class="brand-card-logo">${brandLogoImg(brand)}</span><span class="brand-card-name">${escapeSvgText(brand)}</span>`;
         card.addEventListener("click", () => { location.hash = "#select&make=" + encodeURIComponent(brand); });
         grid.appendChild(card);
+        cards.push({ el: card, text: brand.toLowerCase() });
       });
+      function applyFilter() {
+        const q = (search?.value || "").trim().toLowerCase();
+        let shown = 0;
+        for (const c of cards) {
+          const hit = !q || c.text.includes(q);
+          c.el.hidden = !hit;
+          if (hit) shown++;
+        }
+        if (grid) grid.hidden = shown === 0;
+        if (count) count.textContent = q ? `${shown} of ${makes.length} makes match` : `${makes.length} makes — scroll or search`;
+      }
+      if (search) search.addEventListener("input", applyFilter);
+      applyFilter();
     }
-    initHomeBrandGrid();
+    void initHomeBrandGrid();
   </script>
 
   <script id="uk-spec-converter-js">
