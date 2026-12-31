@@ -1,0 +1,63 @@
+name: Seed Charm.li Repair Guides
+
+on:
+  workflow_dispatch:
+    inputs:
+      year_start:
+        description: "First model year to seed"
+        required: true
+        default: "2000"
+      year_end:
+        description: "Last model year to seed (charm.li covers 1982-2013)"
+        required: true
+        default: "2013"
+      models:
+        description: "Comma list of Make:Model targets"
+        required: true
+        default: "Ford:Focus,Ford:Fiesta,Volkswagen:Golf,BMW:3 Series,Honda:Civic,Toyota:Yaris"
+      sections_per_vehicle:
+        description: "Leaf pages to cache per vehicle (wiring diagrams + core repair sections)"
+        required: true
+        default: "2"
+      max_vehicles:
+        description: "Cap vehicles this run (0 = all)"
+        required: true
+        default: "0"
+      dry_run:
+        description: "Print the plan without fetching"
+        required: true
+        type: choice
+        default: "false"
+        options:
+          - "false"
+          - "true"
+      force:
+        description: "Ignore existing cache and re-fetch pages"
+        required: true
+        type: choice
+        default: "false"
+        options:
+          - "false"
+          - "true"
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Seed charm.li guide cache
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SEED_YEAR_START: ${{ inputs.year_start }}
+          SEED_YEAR_END: ${{ inputs.year_end }}
+          SEED_MODELS: ${{ inputs.models }}
+          SEED_SECTIONS_PER_VEHICLE: ${{ inputs.sections_per_vehicle }}
+          SEED_MAX_VEHICLES: ${{ inputs.max_vehicles }}
+          SEED_DRY_RUN: ${{ inputs.dry_run }}
+          SEED_FORCE: ${{ inputs.force }}
+        run: node scripts/seed-charm-guides.mjs

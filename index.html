@@ -118,6 +118,22 @@
     .part-table th, .part-table td { text-align: left; padding: .45rem .5rem; border-top: 1px solid #334155; vertical-align: top; }
     .part-table thead th { border-top: 0; color: #94a3b8; font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; }
     .part-no { color: #6ee7b7; font-weight: 600; }
+    .charm-tools { display: flex; flex-wrap: wrap; gap: .4rem; margin: .35rem 0 .55rem; }
+    .charm-tools .action { font-size: .8rem; padding: .3rem .5rem; }
+    .charm-crumb { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; margin: .35rem 0 .5rem; font-size: .82rem; }
+    .charm-crumb button { background: #1e293b; border: 1px solid #334155; border-radius: .4rem; color: #93c5fd; padding: .22rem .45rem; cursor: pointer; font-size: .8rem; }
+    .charm-crumb button:hover { background: #27364f; }
+    .charm-html { line-height: 1.55; font-size: .9rem; overflow-wrap: anywhere; }
+    .charm-html h1 { font-size: 1.05rem; margin: .35rem 0 .5rem; }
+    .charm-html h3 { font-size: .95rem; margin: .6rem 0 .3rem; }
+    .charm-html img { display: block; max-width: 100%; height: auto; margin: .55rem 0; border: 1px solid #334155; border-radius: .5rem; background: #fff; }
+    .charm-html a[data-charm-path] { color: #93c5fd; cursor: pointer; text-decoration: underline; }
+    .charm-html ul { padding-left: 1.1rem; margin: .3rem 0; }
+    .charm-html li { margin: .14rem 0; }
+    .charm-html .charm-folder { color: #fbbf24; font-weight: 600; }
+    .charm-html table { border-collapse: collapse; width: 100%; }
+    .charm-html td, .charm-html th { border: 1px solid #334155; padding: .3rem .4rem; vertical-align: top; }
+    .charm-note { color: #b1bed0; font-size: .78rem; margin-top: .6rem; }
     .diagram { display: block; padding: 0; border: 1px solid #475569; border-radius: .5rem; margin-top: .5rem; overflow: hidden; background: #020617; }
     .diagram img { display: block; max-width: 100%; max-height: 18rem; }
     dialog { padding: .65rem; max-width: 95vw; max-height: 92vh; border: 1px solid #475569; border-radius: .75rem; background: #0f172a; color: #f1f5f9; }
@@ -981,6 +997,151 @@
       return body;
     }
 
+    // --- charm.li repair guide + wiring diagram cache (edge function) ---
+    function charmVehicleQuery(guide, match) {
+      const make = displayMake(guide) || String(guide.brand || "").trim();
+      let model = String((match && match.model) || guide.model || "").trim();
+      model = model.replace(/\([^)]*\)/g, " ").replace(/\b(19|20)\d{2}\b/g, " ").replace(/\s+/g, " ").trim();
+      if (!model) model = String(guide.model || "").trim();
+      let year = "";
+      const text = [guide.model, guide.title].join(" ");
+      const ym = text.match(/\b(19[89]\d|20[0-3]\d)\b/);
+      if (ym) year = ym[1];
+      if (!year && match && match.spec) year = String(match.spec[1] || match.spec[2] || "");
+      if (!year && match && match.modelObj) year = String(match.modelObj.ys || match.modelObj.ye || "");
+      return {make, model, year};
+    }
+    function sanitizeCharmHtml(html) {
+      const doc = new DOMParser().parseFromString("<div id='charm-root'>" + String(html || "") + "</div>", "text/html");
+      const root = doc.getElementById("charm-root");
+      const holder = el("div");
+      if (!root) return holder;
+      root.querySelectorAll("script,style,iframe,object,embed,link,meta,form").forEach(n => n.remove());
+      root.querySelectorAll("*").forEach(n => {
+        for (const a of [...n.attributes]) {
+          const name = a.name.toLowerCase();
+          if (name.startsWith("on")) n.removeAttribute(a.name);
+          else if ((name === "href" || name === "src") && /^\s*javascript:/i.test(a.value)) n.removeAttribute(a.name);
+        }
+      });
+      holder.append(document.importNode(root, true));
+      return holder;
+    }
+    function charmManualBody(guide, match) {
+      const q = charmVehicleQuery(guide, match);
+      const body = el("div");
+      const status = el("p", "muted", "");
+      status.setAttribute("role", "status");
+      const nav = el("div", "charm-crumb");
+      const sectionsBox = el("div");
+      const view = el("div", "charm-html");
+      body.append(status, nav, sectionsBox, view);
+      let started = false, busy = false;
+      const cache = new Map();
+
+      function addTable(container, title, headers, rows) {
+        if (!rows.length) return;
+        const block = el("div", "fluid-block");
+        block.append(el("h4", "", title));
+        const table = el("table", "part-table");
+        const thead = table.createTHead().insertRow();
+        for (const h of headers) { const th = el("th", "", h); th.scope = "col"; thead.append(th); }
+        const tb = table.createTBody();
+        for (const r of rows) {
+          const row = tb.insertRow();
+          r.forEach((cell, idx) => row.append(el("td", idx === r.length - 1 ? "fluid-meta" : "", cell == null ? "" : String(cell))));
+        }
+        block.append(table);
+        container.append(block);
+      }
+      function renderFallback(container, data) {
+        container.append(el("div", "notice", data.message || "charm.li has no manual for this vehicle. Showing service data from AutoTools."));
+        const payload = data.data || {};
+        const oil = Array.isArray(payload.oil) ? payload.oil : [];
+        const torque = Array.isArray(payload.torque) ? payload.torque : [];
+        const parts = Array.isArray(payload.parts) ? payload.parts : [];
+        addTable(container, "Oil Capacities", ["Engine", "Capacity (L)", "Viscosity", "Oil filter", "Model", "Note"],
+          oil.map(r => [r.engine || "", r.oilCapacityL, r.viscosity, r.oilFilter, r.model, r.note]));
+        addTable(container, "Torque Specs", ["Component", "Torque (Nm)", "Torque (lb-ft)", "Model", "Note"],
+          torque.map(r => [r.component, r.torqueNm, r.torqueLbFt, r.model, r.note]));
+        addTable(container, "Consumable Part Numbers", ["Part", "Part number", "Note"],
+          parts.map(r => [r.category || r.name, r.partNumber, r.notes]));
+        if (!oil.length && !torque.length && !parts.length) {
+          container.append(el("p", "muted", "No fallback data is available for this vehicle yet."));
+        } else if ([...oil, ...torque].some(r => r.modelMatch === false)) {
+          container.append(el("p", "muted", "Some rows are brand-level data: this exact model is not listed by AutoTools. Check the engine and model year before use."));
+        }
+        container.append(el("p", "charm-note", "Fallback data: free AutoTools public API (autotools.brightcoding.dev). Check the engine code and model year before use."));
+      }
+      function renderSections(data) {
+        sectionsBox.replaceChildren();
+        const secs = Array.isArray(data.sections) ? data.sections : [];
+        const pages = secs.filter(s => s.kind !== "folder").slice(0, 60);
+        if (!pages.length) return;
+        sectionsBox.append(el("p", "fluid-meta", "Sections on this page (" + secs.length + " total):"));
+        const wrap = el("div", "charm-tools");
+        for (const s of pages) {
+          const b = el("button", "action", s.title || s.path || "Section");
+          b.type = "button";
+          b.addEventListener("click", () => load(s.path || ""));
+          wrap.append(b);
+        }
+        sectionsBox.append(wrap);
+      }
+      function render(data, currentPath) {
+        nav.replaceChildren(); sectionsBox.replaceChildren(); view.replaceChildren();
+        if (data.available === false || data.fallback) {
+          status.textContent = "Service manual fallback";
+          renderFallback(view, data);
+          return;
+        }
+        const bits = [data.make, data.model, data.year].filter(Boolean).join(" ");
+        const top = el("button", "", bits || "Manual");
+        top.type = "button"; top.addEventListener("click", () => load(""));
+        nav.append(top);
+        if (data.path) {
+          let acc = "";
+          for (const seg of String(data.path).split("/").filter(Boolean)) {
+            acc += seg + "/";
+            const p = acc;
+            const b = el("button", "", seg);
+            b.type = "button"; b.addEventListener("click", () => load(p));
+            nav.append(el("span", "fluid-meta", "\u203a"), b);
+          }
+        }
+        if (data.resolved && data.resolved.charmModelLabel) nav.append(el("span", "fluid-meta", "\u00b7 charm.li: " + data.resolved.charmModelLabel));
+        if (data.title) view.append(el("h4", "", data.title));
+        view.append(sanitizeCharmHtml(data.html || ""));
+        view.querySelectorAll("a[data-charm-path]").forEach(a => {
+          a.addEventListener("click", e => { e.preventDefault(); load(a.getAttribute("data-charm-path") || ""); });
+        });
+        view.querySelectorAll("img").forEach(img => { img.loading = "lazy"; });
+        renderSections(data);
+        status.textContent = (data.cached ? "Loaded from cache" : "Fetched from charm.li and cached") + (data.path ? " \u00b7 “" + data.path + "”" : "");
+      }
+      async function load(path) {
+        if (busy) return;
+        if (!q.make || !q.model || !q.year) { status.textContent = "Year or model is not known for this guide."; return; }
+        const key = String(path || "");
+        if (cache.has(key)) { render(cache.get(key), key); return; }
+        busy = true;
+        status.textContent = "Loading cached service manual\u2026";
+        try {
+          const params = new URLSearchParams({make: q.make, model: q.model, year: q.year});
+          if (key) params.set("path", key);
+          const res = await fetch(`${U}/functions/v1/charm-guide?` + params.toString(), {headers: {"apikey": K, "Authorization": "Bearer " + K}});
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || data.ok === false) throw new Error(data.message || data.error || `HTTP ${res.status}`);
+          cache.set(key, data);
+          render(data, key);
+        } catch (err) {
+          nav.replaceChildren(); sectionsBox.replaceChildren(); view.replaceChildren();
+          status.textContent = "Online service manual is not available right now. " + (err && err.message ? err.message : "");
+        } finally { busy = false; }
+      }
+      return {body, ensureLoaded() { if (!started) { started = true; load(""); } }};
+    }
+
     // --- App setup ---
     const U = "https://mgluitlhxwygauyseqeb.supabase.co";
     const K = "sb_publishable_I2Ty2iMHdGfuGpVzmrvV8A_mzLNtogI";
@@ -1435,6 +1596,15 @@
 
       // Repair guides
       stack.append(accordionSection("repair", "Repair Guides", "Engine, gearbox, drivetrain and more", repairGuidesBody(guide, ev), false));
+
+      // Service manual and wiring diagrams (charm.li cache via edge function, AutoTools fallback)
+      const charm = charmManualBody(guide, match);
+      const charmAcc = accordionSection("charm", "Service Manual & Wiring Diagrams", "charm.li manuals \u00b7 AutoTools fallback", charm.body, false);
+      charmAcc.querySelector(".acc-btn").addEventListener("click", () => {
+        const panel = charmAcc.querySelector(".acc-panel");
+        if (panel && !panel.hidden) charm.ensureLoaded();
+      });
+      stack.append(charmAcc);
 
       // Cross-reference
       const refBody = el("div");
