@@ -2707,6 +2707,14 @@
           if (!mockDvla && /Missing DVLA_API_KEY/i.test(data.error || "")) {
             throw new Error("Real DVLA lookup is not switched on yet. Add the DVLA key to Supabase, or tick Demo lookup.");
           }
+          if (data.error === "DVLA lookup failed") {
+            const st = Number(data.status || res.status);
+            if (st === 404) throw new Error("DVLA has no record for that registration. Check the number and try again.");
+            if (st === 403 || st === 401) throw new Error("The DVLA key is not authorised for vehicle lookups yet. Check the DVLA key in Supabase, or tick Demo lookup.");
+            if (st === 400) throw new Error("DVLA rejected that registration. Check the number and try again.");
+            if (st === 429) throw new Error("DVLA is busy right now. Wait a minute and try again.");
+            throw new Error("DVLA lookup failed (HTTP " + st + "). Try again later.");
+          }
           throw new Error(data.error || `HTTP ${res.status}`);
         }
         // The function returns DVLA fields inside data.dvla. Fall back to the top level.
