@@ -40,7 +40,7 @@ jobs:
 
       - name: Deploy edge functions
         run: |
-          for fn in vrm-resolve charm-guide; do
+          for fn in vrm-resolve charm-guide oem-lookup; do
             echo "Deploying $fn…"
             npx --yes supabase@latest functions deploy "$fn" --remote="$SUPABASE_PROJECT_ID" --yes 2>&1 | tee "/tmp/deploy-$fn.log"
             code=${PIPESTATUS[0]}
