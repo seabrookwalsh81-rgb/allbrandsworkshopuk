@@ -1753,6 +1753,40 @@
       }).catch(() => {});
       return box;
     }
+    // Cross-brand OEM numbers (data/oem-crossrefs.json): one OEM number used by many makes.
+    function apiCrossRefsBlock(ctx, signal) {
+      const box = el("div");
+      loadJsonOnce("oem-crossrefs.json").then(list => {
+        if (signal?.aborted) return;
+        const rows = (Array.isArray(list) ? list : []).filter(r => r.vehicleMakes && r.vehicleMakes.length);
+        if (!rows.length) return;
+        const make = vehicleName(findCatalogMake(ctx.make) || ctx.make);
+        rows.sort((a, b) => (b.vehicleMakes.includes(make) ? 1 : 0) - (a.vehicleMakes.includes(make) ? 1 : 0));
+        box.append(el("h3", "vd-h", "OEM Numbers Shared Across Brands"));
+        box.append(el("p", "fluid-meta", "One OEM number can fit many makes and models. These numbers are used by several vehicle brands. Counts show aftermarket parts that list the same OEM number. Check your VIN or engine code before you buy."));
+        const table = el("table", "part-table");
+        const head = table.createTHead().insertRow();
+        for (const h of ["OEM Number", "Part", "Vehicle brands", "Aftermarket cross-references"]) head.append(el("th", "", h));
+        const tb = table.createTBody();
+        for (const r of rows) {
+          const tr = tb.insertRow();
+          const brands = r.vehicleMakes.includes(make) ? r.vehicleMakes : r.vehicleMakes;
+          tr.append(el("td", "", r.oemNumber), el("td", "", r.name || "Part"));
+          const tdM = el("td", "");
+          for (const b of brands) {
+            const chip = el("span", "part-pill" + (b === make ? " active" : ""), b);
+            chip.style.margin = "0 .25rem .25rem 0";
+            tdM.append(chip);
+          }
+          const tdR = el("td", "");
+          tdR.append(el("div", "", `${Number(r.totalAftermarket || 0).toLocaleString("en-GB")} aftermarket parts`));
+          if (r.aftermarket && r.aftermarket.length) tdR.append(el("div", "fluid-meta", "Examples: " + r.aftermarket.map(a => `${a.supplier} ${a.articleNo}`).join("; ")));
+          tr.append(tdM, tdR);
+        }
+        box.append(table);
+      }).catch(() => {});
+      return box;
+    }
     function fillVehicleSpecs(panel, ctx, signal) {
       panel.append(el("h3", "vd-h", "Specifications"));
       if (ctx.spec || ctx.modelObj) {
@@ -1989,6 +2023,7 @@
       };
       renderOemBox();
       panel.append(intro, oemBox);
+      panel.append(apiCrossRefsBlock(ctx, signal));
       panel.append(apiPhotosBlock(ctx, signal));
       loadJsonOnce("oem-parts.json").then(list => {
         if (signal?.aborted) return;
