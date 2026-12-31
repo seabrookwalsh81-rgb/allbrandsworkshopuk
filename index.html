@@ -2412,7 +2412,7 @@
       const a = imgAlnum(raw), n = normModelName(raw), s = selModelNorm(make, raw);
       [a, n, s].forEach(v => { if (v) out.add(v); });
       const mk = imgAlnum(make);
-      if (mk && a.startsWith(mk) && a.length > mk.length + 1) out.add(a.slice(mk.length));
+      if (mk && a.startsWith(mk) && a.length > mk.length) out.add(a.slice(mk.length));
       return out;
     }
     function vehicleModelInfo(make, modelName) {
