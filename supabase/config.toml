@@ -1,0 +1,10 @@
+# Supabase CLI project settings for function deployment.
+# The frontend sends the publishable key in apikey/Authorization headers and the
+# functions handle their own checks, so JWT verification stays off.
+project_id = "mgluitlhxwygauyseqeb"
+
+[functions.vrm-resolve]
+verify_jwt = false
+
+[functions.charm-guide]
+verify_jwt = false

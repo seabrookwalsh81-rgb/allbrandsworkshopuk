@@ -38,21 +38,24 @@ jobs:
       - name: Apply SQL migrations
         run: node scripts/apply-supabase-migrations.mjs
 
-      - uses: supabase/setup-cli@v3
-        with:
-          version: latest
-
       - name: Deploy edge functions
         run: |
-          supabase functions deploy vrm-resolve --project-ref "$SUPABASE_PROJECT_ID"
-          supabase functions deploy charm-guide --project-ref "$SUPABASE_PROJECT_ID"
+          for fn in vrm-resolve charm-guide; do
+            echo "Deploying $fn…"
+            npx --yes supabase@latest functions deploy "$fn" --project-ref "$SUPABASE_PROJECT_ID" 2>&1 | tee "/tmp/deploy-$fn.log"
+            code=${PIPESTATUS[0]}
+            if [ "$code" -ne 0 ]; then
+              echo "::error::Deploy of $fn failed with exit code $code"
+              exit "$code"
+            fi
+          done
 
-      - name: Set DVLA key on the vrm-resolve function (if the GitHub secret exists)
+      - name: Set DVLA key on the edge functions (if the GitHub secret exists)
         env:
           DVLA_API_KEY: ${{ secrets.DVLA_API_KEY }}
         run: |
           if [ -n "$DVLA_API_KEY" ]; then
-            supabase secrets set DVLA_API_KEY="$DVLA_API_KEY" --project-ref "$SUPABASE_PROJECT_ID"
+            node -e 'fetch(`https://api.supabase.com/v1/projects/${process.env.SUPABASE_PROJECT_ID}/secrets`, {method:"POST", headers:{Authorization:`Bearer ${process.env.SUPABASE_ACCESS_TOKEN}`,"Content-Type":"application/json"}, body:JSON.stringify([{name:"DVLA_API_KEY", value:process.env.DVLA_API_KEY}])}).then(async r => { console.log("Secrets API HTTP " + r.status); if (!r.ok) { console.error((await r.text()).slice(0, 300)); process.exit(1); } })'
             echo "DVLA_API_KEY set."
           else
             echo "GitHub secret DVLA_API_KEY is not set; real DVLA lookup stays off."
