@@ -1804,10 +1804,7 @@
         });
         for (const [k, v] of [...lookupParams.entries()]) if (!v) lookupParams.delete(k);
         try {
-          const res = await fetch(`${U}/functions/v1/oem-lookup?` + lookupParams.toString(), {
-            headers: {"apikey": K, "Authorization": "Bearer " + K},
-            signal,
-          });
+          const res = await fetch("/api/oem?" + lookupParams.toString(), { signal });
           const data = await res.json().catch(() => null);
           if (signal?.aborted) return;
           if (!data || !data.ok) {
