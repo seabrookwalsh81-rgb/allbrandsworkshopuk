@@ -320,6 +320,12 @@
     .footer-mail { display: inline-flex; align-items: center; gap: .4rem; padding: .55rem .8rem; border-radius: .75rem; background: #1e293b; border: 1px solid #334155; color: #fde047; font-size: .75rem; font-weight: 600; }
     @media (max-width: 40rem) { .topnav { gap: .55rem; font-size: .78rem; } .topbar-row { height: auto; padding-top: .6rem; padding-bottom: .6rem; } .hero { margin-top: 1.2rem; } }
     .garage-card { border: 1px solid #1e293b; border-radius: .8rem; padding: .85rem; margin: .8rem 0; }
+    .api-photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .6rem; margin: .6rem 0; }
+    .api-part-card { border: 1px solid #1e293b; border-radius: .6rem; padding: .45rem; background: #0f172a; }
+    .api-part-card img { width: 100%; height: 92px; object-fit: contain; background: #fff; border-radius: .4rem; }
+    .api-part-card .cap-name { font-size: .78rem; font-weight: 600; color: #e2e8f0; margin-top: .35rem; line-height: 1.2; }
+    .api-part-card .cap-meta { font-size: .72rem; color: #94a3b8; margin-top: .15rem; }
+    .api-pills { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
     .garage-canvas { width: 100%; height: 320px; display: block; border-radius: .6rem; background: #f1f5f9; cursor: grab; touch-action: none; }
     .garage-job { border-top: 1px solid #1e293b; padding: .45rem 0; }
     .garage-job summary { cursor: pointer; font-weight: 600; }
@@ -1655,6 +1661,98 @@
       if (row.note) meta.append(row.note);
       if (meta.childNodes.length) li.append(meta);
     }
+    // Shared engine data and timing drive (AutoPartsAPI / TecDoc) from data/api-engines.json.
+    function apiEnginesBlock(ctx, signal) {
+      const box = el("div", "fluid-block");
+      loadJsonOnce("api-engines.json").then(list => {
+        if (signal?.aborted) return;
+        const make = vehicleName(findCatalogMake(ctx.make) || ctx.make);
+        const model = normModelName(ctx.vehicleModelName || ctx.model);
+        const hits = (Array.isArray(list) ? list : []).filter(e => {
+          if (vehicleName(e.make) !== make) return false;
+          const em = normModelName(e.model);
+          return Boolean(em && model && (em === model || (Math.min(em.length, model.length) >= 3 && (em.startsWith(model) || model.startsWith(em)))));
+        });
+        if (!hits.length) return;
+        box.append(el("h4", "", "Engine Data & Timing"));
+        const num = (v, div) => { const n = Number(v); return Number.isFinite(n) && n ? (div ? (n / div).toFixed(1) : String(Math.round(n))) : ""; };
+        for (const e of hits) {
+          const table = el("table", "part-table");
+          const tb = table.createTBody();
+          const add = (k, v) => { if (!v) return; const row = tb.insertRow(); row.append(el("th", "", k), el("td", "", v)); };
+          add("Engine code", e.engineCodes);
+          add("Timing drive", e.engineManagement);
+          add("Power", [num(e.engPowerPsStart), num(e.engPowerPsUpto)].filter(Boolean).join("\u2013") ? `${num(e.engPowerPsStart)}${e.engPowerPsUpto ? "\u2013" + num(e.engPowerPsUpto) : ""} PS (${num(e.engPowerKwStart)}${e.engPowerKwUpto ? "\u2013" + num(e.engPowerKwUpto) : ""} kW)` : "");
+          const nm = [num(e.engTorqueNmStart), num(e.engTorqueNmUpto)].filter(Boolean);
+          add("Torque", nm.length ? nm.join("\u2013") + " Nm" : "");
+          add("Displacement", num(e.engCapacityCcmStart) ? num(e.engCapacityCcmStart) + " cc" : "");
+          const bore = num(e.engBore, 1000), stroke = num(e.engStroke, 1000);
+          add("Bore \u00d7 stroke", bore && stroke ? `${bore} \u00d7 ${stroke} mm` : "");
+          add("Compression", num(e.engCompressionStart, 100) ? num(e.engCompressionStart, 100) + ":1" : "");
+          add("Cylinders / valves", [e.engNumberOfCylinders, e.engNumberOfValves].filter(Boolean).join(" / "));
+          add("Fuel system", [e.fuelType, e.fuelMixture].filter(Boolean).join(" \u00b7 "));
+          add("Charge type", e.chargeType);
+          add("Emission standard", e.emissionNorm);
+          add("Engine layout", [e.engineConstruction, e.cylinderConstruction, e.valveManagement].filter(Boolean).join(" \u00b7 "));
+          add("Engine label", e.engineLabel);
+          box.append(table);
+        }
+        box.append(el("p", "charm-note", "Engine data covers every vehicle that uses the same engine code. Check the engine code on your car before you rely on it."));
+      }).catch(() => {});
+      return box;
+    }
+    // Aftermarket parts with photos and captions (data/api-part-photos.json).
+    function apiPhotosBlock(ctx, signal) {
+      const box = el("div");
+      loadJsonOnce("api-part-photos.json").then(list => {
+        if (signal?.aborted) return;
+        const make = vehicleName(findCatalogMake(ctx.make) || ctx.make);
+        const model = normModelName(ctx.vehicleModelName || ctx.model);
+        const rows = (Array.isArray(list) ? list : []).filter(r => {
+          if (vehicleName(r.make) !== make) return false;
+          const rm = normModelName(r.model);
+          return Boolean(rm && model && (rm === model || (Math.min(rm.length, model.length) >= 2 && (rm.startsWith(model) || model.startsWith(rm)))));
+        });
+        if (!rows.length) return;
+        box.append(el("h3", "vd-h", "Aftermarket Parts with Photos"));
+        box.append(el("p", "fluid-meta", `${rows.length} aftermarket part listing(s) with a photo for this vehicle. Always check the part number and engine code with your supplier.`));
+        const pills = el("div", "api-pills");
+        const grid = el("div", "api-photo-grid");
+        const more = el("button", "action", "");
+        more.type = "button";
+        let cat = "", shown = 0;
+        const filtered = () => rows.filter(r => !cat || r.category === cat);
+        const render = () => {
+          const all = filtered();
+          grid.replaceChildren();
+          for (const r of all.slice(0, shown)) {
+            const card = el("div", "api-part-card");
+            const img = el("img");
+            img.loading = "lazy";
+            img.alt = r.name || "Part photo";
+            img.src = r.image;
+            card.append(img, el("div", "cap-name", r.name || "Part"), el("div", "cap-meta", [r.supplier, r.articleNo].filter(Boolean).join(" \u00b7 ")));
+            grid.append(card);
+          }
+          more.hidden = shown >= all.length;
+          more.textContent = `Show more (${all.length - shown} left)`;
+        };
+        const cats = [...new Set(rows.map(r => r.category).filter(Boolean))];
+        const addPill = (label, value) => {
+          const b = el("button", "part-pill" + (cat === value ? " active" : ""), label);
+          b.type = "button";
+          b.addEventListener("click", () => { cat = value; shown = 24; pills.querySelectorAll(".part-pill").forEach(x => x.classList.remove("active")); b.classList.add("active"); render(); });
+          pills.append(b);
+        };
+        addPill("All", "");
+        cats.forEach(c => addPill(c, c));
+        more.addEventListener("click", () => { shown += 24; render(); });
+        shown = 24;
+        box.append(pills, grid, more);
+        render();
+      }).catch(() => {});
+      return box;
+    }
     function fillVehicleSpecs(panel, ctx, signal) {
       panel.append(el("h3", "vd-h", "Specifications"));
       if (ctx.spec || ctx.modelObj) {
@@ -1709,6 +1807,7 @@
           return head + " \u2014 " + torqueValueText(row);
         });
         panel.append(svcBox);
+        panel.append(apiEnginesBlock(ctx, signal));
       }
       const genBox = el("div", "fluid-block");
       genBox.append(el("h4", "", "Chassis Generations"), el("p", "muted", "Loading generations…"));
@@ -1890,6 +1989,7 @@
       };
       renderOemBox();
       panel.append(intro, oemBox);
+      panel.append(apiPhotosBlock(ctx, signal));
       loadJsonOnce("oem-parts.json").then(list => {
         if (signal?.aborted) return;
         const rows = Array.isArray(list) ? list : [];
