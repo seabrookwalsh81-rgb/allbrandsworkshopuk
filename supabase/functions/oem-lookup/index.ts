@@ -104,7 +104,7 @@ serve(async (req) => {
 
     // Cache settled answers (including "no catalogue match"), but not temporary
     // network errors, so a later visit can retry the online source.
-    const settled = result.reason !== "source_error";
+    const settled = !String(result.reason || "").startsWith("source_error");
     let stored = false;
     if (settled) {
       const { error: saveErr } = await supabase

@@ -166,15 +166,15 @@ function inYear(span: { start: number; end: number }, year: number): boolean {
   return (!span.start || year >= span.start) && (!span.end || year <= span.end);
 }
 
-async function fetchPage(url: string, timeoutMs = 30000): Promise<{ ok: boolean; status: number; text: string }> {
+async function fetchPage(url: string, timeoutMs = 30000): Promise<{ ok: boolean; status: number; text: string; error?: string }> {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
     const res = await fetch(url, { headers: HEADERS, signal: ctrl.signal, redirect: "follow" });
     const text = await res.text().catch(() => "");
     return { ok: res.ok && text.length > 0, status: res.status, text };
-  } catch {
-    return { ok: false, status: 0, text: "" };
+  } catch (err) {
+    return { ok: false, status: 0, text: "", error: err instanceof Error ? err.message : String(err) };
   } finally {
     clearTimeout(timer);
   }
@@ -384,7 +384,7 @@ export async function lookupOemParts(
   let chosenModel: ModelEntry | null = null;
   for (const id of brandIds) {
     const modelsRes = await fetchPage(CATALOG + "?st=20&l=" + encodeURIComponent(b64(`brand_id==${id}`)) + "&lang=en");
-    if (!modelsRes.ok) return unavailable("source_error");
+    if (!modelsRes.ok) return unavailable(`source_error:${modelsRes.status}:${modelsRes.error || ""}`.slice(0, 180));
     models = parseModels(modelsRes.text);
     chosenModel = pickModel(models, model, year, engine);
     if (chosenModel) break;
@@ -392,7 +392,7 @@ export async function lookupOemParts(
   if (!chosenModel) return unavailable("model_not_found");
 
   const typesRes = await fetchPage(BASE + chosenModel.href);
-  if (!typesRes.ok) return unavailable("source_error");
+  if (!typesRes.ok) return unavailable(`source_error:${typesRes.status}:${typesRes.error || ""}`.slice(0, 180));
   const types = parseTypes(typesRes.text);
   const picked = pickType(types, year, engine, fuel);
   const chosenType = picked.type;
