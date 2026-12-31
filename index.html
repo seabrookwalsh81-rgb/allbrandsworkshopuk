@@ -7,7 +7,7 @@
   <meta name="description" content="Workshop UK manual library: find repair guides, torque specs, oil grades and vehicle specs for UK makes and models.">
   <meta name="theme-color" content="#0f172a">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f172a'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='18' font-weight='700' text-anchor='middle' fill='%23fbbf24'%3EW%3C/text%3E%3C/svg%3E">
-  <title>Workshop UK — Manual Library & Engine Cross-Reference</title>
+  <title>All Brands Workshop UK — Vehicle Data, Manuals & Repair Info</title>
   <style>
     :root { color-scheme: dark; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #020617; color: #f1f5f9; }
     * { box-sizing: border-box; }
@@ -242,17 +242,165 @@
       .comparison { min-width: 0; }
       .cmp-footer { color: #333 !important; }
     }
+
+    /* --- merged home page: clean hero, brand badge chooser, features --- */
+    body { background: #0b0f17; }
+    .topbar { position: sticky; top: 0; z-index: 5; background: rgba(11,15,23,.9); backdrop-filter: blur(8px); border-bottom: 1px solid #1e293b; }
+    .topbar-row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; height: 3.5rem; padding-top: 0; padding-bottom: 0; }
+    .brand-home { display: inline-flex; align-items: center; gap: .5rem; background: none; border: 0; color: #fff; padding: 0; font-weight: 700; cursor: pointer; }
+    .brand-mark { width: 2rem; height: 2rem; border-radius: .5rem; background: #facc15; color: #09090b; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; font-size: .85rem; }
+    .beta-pill { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; padding: .1rem .45rem; border-radius: 999px; color: #fcd34d; background: rgba(245,158,11,.15); border: 1px solid rgba(245,158,11,.3); }
+    .topnav { display: flex; align-items: center; gap: .9rem; font-size: .85rem; flex-wrap: wrap; justify-content: flex-end; }
+    .nav-link { background: none; border: 0; color: #cbd5e1; padding: 0; cursor: pointer; }
+    .nav-link:hover { color: #fff; }
+    .hero { text-align: center; max-width: 48rem; margin: 2rem auto 2.5rem; display: grid; gap: 1rem; justify-items: center; }
+    .live-pill { display: inline-flex; align-items: center; gap: .45rem; font-size: .75rem; color: #cbd5e1; background: rgba(30,41,59,.8); border: 1px solid #334155; border-radius: 999px; padding: .2rem .7rem; }
+    .live-dot { width: .45rem; height: .45rem; border-radius: 50%; background: #34d399; display: inline-block; }
+    .hero-title { font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.08; font-weight: 800; color: #fff; margin: 0; }
+    .hero-sub { color: #94a3b8; font-size: .95rem; max-width: 36rem; margin: 0; }
+    #vrmCard { width: 100%; max-width: 28rem; text-align: left; background: transparent; border: 0; padding: 0; margin: 0; display: grid; gap: .6rem; }
+    .uk-plate-wrap { display: flex; align-items: stretch; border-radius: .75rem; overflow: hidden; border: 2px solid #0f172a; box-shadow: 0 10px 25px -5px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.08); }
+    .uk-plate-band { background: #1d4ed8; color: #facc15; width: 2.75rem; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: .72rem; font-weight: 800; letter-spacing: .05em; flex-shrink: 0; }
+    .uk-plate-input { background: #facc15 !important; color: #09090b !important; border: none !important; outline: none; text-transform: uppercase; width: 100%; font-weight: 700; text-align: center; font-size: 1.9rem; padding: .65rem .9rem; letter-spacing: .08em; border-radius: 0; min-width: 0; flex: 1; }
+    .uk-plate-input::placeholder { color: rgba(9,9,11,.4); }
+    .plate-actions { display: flex; gap: .5rem; align-items: center; justify-content: center; }
+    .hero-btn { flex: 1; padding: .8rem 1.1rem; border-radius: .75rem; border: 0; background: #facc15; color: #09090b; font-weight: 700; font-size: .95rem; cursor: pointer; }
+    .hero-btn:hover { background: #fde047; }
+    .hero-clear { padding: .7rem .85rem; border-radius: .75rem; border: 1px solid #334155; background: #1e293b; color: #fcd34d; font-size: .8rem; cursor: pointer; }
+    #vrmResult { width: 100%; }
+    #vrmResult:empty { display: none; }
+    .hero-link { background: none; border: 0; color: #38bdf8; font-size: .85rem; cursor: pointer; padding: 0; }
+    .hero-link:hover { color: #7dd3fc; text-decoration: underline; }
+    .home-panel { background: rgba(15,23,42,.7); border: 1px solid #1e293b; border-radius: 1rem; padding: 1.25rem; margin: 0 0 2rem; }
+    .home-panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: 1rem; }
+    .home-panel-title { font-size: 1.15rem; font-weight: 700; color: #fff; margin: 0; }
+    .home-panel-sub { font-size: .8rem; color: #94a3b8; margin: .15rem 0 0; }
+    .step-tag { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #94a3b8; display: flex; align-items: center; gap: .45rem; margin: 0 0 .55rem; }
+    .step-dot { width: 1.25rem; height: 1.25rem; border-radius: 50%; background: #facc15; color: #09090b; display: inline-flex; align-items: center; justify-content: center; font-size: .68rem; font-weight: 900; }
+    .brand-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .75rem; }
+    @media (min-width: 640px) { .brand-grid { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+    .brand-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .55rem; padding: .85rem; border-radius: 1rem; background: rgba(30,41,59,.8); border: 1px solid #334155; cursor: pointer; transition: transform .15s ease, border-color .15s ease; color: #fff; font: inherit; }
+    .brand-card:hover { transform: translateY(-2px); border-color: rgba(250,204,21,.7); background: #1e293b; }
+    .brand-card-logo { width: 5rem; height: 3.2rem; display: flex; align-items: center; justify-content: center; }
+    .brand-card-logo img, .brand-card-logo svg { width: 100%; height: 100%; object-fit: contain; }
+    .brand-card-name { font-size: .85rem; font-weight: 700; }
+    .home-panel-foot { margin-top: .9rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: space-between; }
+    .features-section { margin-bottom: 2rem; }
+    .features-grid { display: grid; grid-template-columns: 1fr; gap: .9rem; }
+    @media (min-width: 640px) { .features-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    .feature-card { background: rgba(15,23,42,.7); border: 1px solid #1e293b; border-radius: 1rem; padding: 1.1rem; display: flex; flex-direction: column; gap: .6rem; }
+    .feature-top { display: flex; align-items: center; justify-content: space-between; }
+    .feature-icon { width: 2.4rem; height: 2.4rem; border-radius: .7rem; display: inline-flex; align-items: center; justify-content: center; font-size: 1.1rem; border: 1px solid #334155; background: rgba(30,41,59,.7); }
+    .feature-tag { font-size: .65rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; padding: .12rem .5rem; border-radius: 999px; border: 1px solid #334155; color: #cbd5e1; }
+    .feature-tag.live { color: #34d399; background: rgba(16,185,129,.12); border-color: rgba(16,185,129,.3); }
+    .feature-tag.updating { color: #fcd34d; background: rgba(245,158,11,.12); border-color: rgba(245,158,11,.3); }
+    .feature-card h3 { font-size: .95rem; color: #fff; margin: 0; }
+    .feature-card p { font-size: .82rem; color: #94a3b8; margin: 0; }
+    .library-panel { background: rgba(15,23,42,.7); border: 1px solid #1e293b; border-radius: 1rem; padding: 1.1rem; margin-bottom: 1rem; }
+    .library-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .6rem; }
+    .library-head h2 { font-size: 1.05rem; color: #fff; margin: 0; }
+    .library-head p { font-size: .8rem; color: #94a3b8; margin: .15rem 0 0; }
+    .topbar .action { font-size: .78rem; padding: .4rem .65rem; }
+    .site-footer-new { border-top: 1px solid #1e293b; background: rgba(2,6,23,.6); margin-top: 2rem; }
+    .footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1.4rem; padding-bottom: 1.2rem; }
+    .footer-beta-title { font-size: .85rem; font-weight: 700; color: #fff; }
+    .footer-beta-text { font-size: .75rem; color: #94a3b8; max-width: 34rem; margin: .2rem 0 0; }
+    .footer-mail { display: inline-flex; align-items: center; gap: .4rem; padding: .55rem .8rem; border-radius: .75rem; background: #1e293b; border: 1px solid #334155; color: #fde047; font-size: .75rem; font-weight: 600; }
+    @media (max-width: 40rem) { .topnav { gap: .55rem; font-size: .78rem; } .topbar-row { height: auto; padding-top: .6rem; padding-bottom: .6rem; } .hero { margin-top: 1.2rem; } }
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <div class="header-row">
-        <h1>Workshop UK — Manual Library</h1>
+  <header class="topbar">
+    <div class="wrap topbar-row">
+      <button type="button" class="brand-home" onclick="location.hash=''">
+        <span class="brand-mark">AB</span>
+        <span>All Brands Workshop</span>
+        <span class="beta-pill">Beta</span>
+      </button>
+      <nav class="topnav" aria-label="Main">
+        <button type="button" class="nav-link" onclick="document.getElementById('manual-selector').scrollIntoView({behavior:'smooth'})">Vehicles</button>
+        <button type="button" class="nav-link" onclick="document.getElementById('library').scrollIntoView({behavior:'smooth'})">Manuals</button>
+        <button type="button" class="nav-link" onclick="document.getElementById('contact-footer').scrollIntoView({behavior:'smooth'})">Contact</button>
+        <a class="action" href="admin.html">+ Upload PDF</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="homeTop">
+      <section class="hero" aria-label="Vehicle lookup">
+        <div class="live-pill"><span class="live-dot"></span>DVLA Registration Checker Live — New Vehicle Data Added Regularly</div>
+        <h1 class="hero-title">Reliable Vehicle Data,<br>All in One Place.</h1>
+        <p class="hero-sub">Built for mechanics, DIYers and enthusiasts. Look up your UK vehicle to get repair data, diagrams and OEM cross-references — using the site's live DVLA checker.</p>
+        <section id="vrmCard" aria-label="UK VRM Lookup">
+          <div class="uk-plate-wrap">
+            <div class="uk-plate-band"><span>UK</span></div>
+            <input id="vrmInput" class="uk-plate-input plate-font" type="text" placeholder="ENTER REG" aria-label="UK registration number" maxlength="8" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="plate-actions">
+            <button id="lookupVrmBtn" class="hero-btn" type="button">Check Vehicle</button>
+            <button id="clearVrmBtn" class="hero-clear" type="button">Clear</button>
+          </div>
+          <div id="vrmResult"></div>
+        </section>
+        <button type="button" class="hero-link" onclick="document.getElementById('manual-selector').scrollIntoView({behavior:'smooth'})">Or browse by brand badge →</button>
+      </section>
+
+      <section id="manual-selector" class="home-panel" aria-label="Choose vehicle brand">
+        <div class="home-panel-head">
+          <div>
+            <h2 class="home-panel-title">Choose Your Vehicle Brand</h2>
+            <p class="home-panel-sub">Tap a brand badge below to pick your model and engine.</p>
+          </div>
+          <span class="feature-tag">3-Step Quick Browse</span>
+        </div>
+        <p class="step-tag"><span class="step-dot">1</span>Select Brand</p>
+        <div id="brand-grid" class="brand-grid"></div>
+        <div class="home-panel-foot">
+          <span class="muted" style="font-size:.78rem;">Brand logos load from the brand-logos bucket, then the repo brand folder, then an inline badge.</span>
+          <button type="button" class="action primary" onclick="location.hash='#select'">Open full vehicle selector →</button>
+        </div>
+      </section>
+
+      <section class="features-section" aria-label="What's on the website">
+        <div style="text-align:center;max-width:36rem;margin:0 auto 1rem;">
+          <h2 class="home-panel-title" style="font-size:1.3rem;">What’s on the Website</h2>
+          <p class="home-panel-sub">Expanding vehicle by vehicle to give you accurate technical info in one place.</p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-top"><span class="feature-icon">🔎</span><span class="feature-tag live">Live</span></div>
+            <h3>DVLA Registration Checker</h3>
+            <p>Enter any UK registration plate to pull up vehicle details instantly and view all data currently available on file.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-top"><span class="feature-icon">🛠️</span><span class="feature-tag updating">Updating</span></div>
+            <h3>Repair &amp; Service Data</h3>
+            <p>Structured repair guides, torque specifications, fluid capacities and key servicing data organised per vehicle.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-top"><span class="feature-icon">📐</span><span class="feature-tag">Library live</span></div>
+            <h3>Repair Guides &amp; Diagrams</h3>
+            <p>Browse uploaded workshop guides by make, model and engine, with wiring diagrams, service data and torque values.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-top"><span class="feature-icon">🔗</span><span class="feature-tag">Library live</span></div>
+            <h3>OEM Part Cross-References</h3>
+            <p>Factory OEM part numbers matched across compatible engines and models, with a full fault code lookup per make.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section id="library" class="library-panel" aria-label="Manual library">
+      <div class="library-head">
+        <div>
+          <h2>Workshop Manual Library</h2>
+          <p>Search repair guides, torque specs, engine codes and service data — or filter by make, model and engine.</p>
+        </div>
         <div class="row">
           <button id="selectorModeBtn" class="action primary" type="button" aria-pressed="false">Select Vehicle</button>
           <button id="browseModeBtn" class="action" type="button" aria-pressed="false">Brand / Year Tree</button>
-          <a class="action" href="admin.html">+ Upload PDF</a>
         </div>
       </div>
       <div class="filters" role="group" aria-label="Vehicle filters">
@@ -265,17 +413,6 @@
         <button id="engineMode" class="action" type="button" aria-pressed="false">Cross-Ref All Brands</button>
         <button id="clearSearchBtn" class="action" type="button">Clear</button>
       </div>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <section id="vrmCard" class="card" aria-label="UK VRM Lookup">
-      <div class="row">
-        <input id="vrmInput" type="text" placeholder="Enter UK reg (e.g. WA04SEA)" aria-label="UK registration number" maxlength="8" autocomplete="off" spellcheck="false" style="max-width:16rem;text-transform:uppercase;">
-        <button id="lookupVrmBtn" class="action primary" type="button">Lookup VRM</button>
-        <button id="clearVrmBtn" class="action" type="button">Clear</button>
-      </div>
-      <div id="vrmResult" style="margin-top:.55rem;"></div>
     </section>
 
     <div id="vehicleSpecCard" class="card specs-banner" hidden></div>
@@ -294,9 +431,20 @@
     <div id="detail" hidden></div>
   </main>
 
-  <footer class="wrap site-footer">
-    <p><strong>For guidance only.</strong> Always check the manufacturer workshop manual before you torque, fit or adjust any part. Specs and guides may contain errors.</p>
-    <p class="cmp-footer" style="margin-top:.4rem;">Workshop UK · Manual Library</p>
+  <footer class="site-footer-new">
+    <div class="wrap">
+      <div class="footer-row" id="contact-footer">
+        <div>
+          <div class="footer-beta-title">Currently in Beta Testing</div>
+          <p class="footer-beta-text">Gathering and verifying vehicle data on this scale takes months of work, so new information is being added continuously. Thank you for your patience!</p>
+        </div>
+        <a class="footer-mail" href="mailto:wrservicingandtransport@outlook.com">✉ wrservicingandtransport@outlook.com</a>
+      </div>
+      <div class="site-footer" style="padding-top:0;">
+        <p><strong>For guidance only.</strong> Always check the manufacturer workshop manual before you torque, fit or adjust any part. Specs and guides may contain errors.</p>
+        <p class="cmp-footer" style="margin-top:.4rem;">All Brands Workshop UK · Workshop Manual Library</p>
+      </div>
+    </div>
   </footer>
 
   <dialog id="modal" aria-label="Workshop diagram">
@@ -2471,6 +2619,7 @@
     function renderList() {
       selectorView.hidden = true; selectorModeBtn.setAttribute("aria-pressed", "false");
       const vrmCardEl = document.getElementById("vrmCard"); if (vrmCardEl) vrmCardEl.hidden = false;
+      const homeTopEl = document.getElementById("homeTop"); if (homeTopEl) homeTopEl.hidden = treeMode;
       if (treeMode) {
         results.hidden = true; detail.hidden = true; treeView.hidden = false;
         renderTree();
@@ -2761,6 +2910,7 @@
         detailRequest = new AbortController();
         treeView.hidden = true; results.hidden = true; detail.hidden = true; vehicleSpecCard.hidden = true; crumbs.replaceChildren();
         const vrmCardEl = document.getElementById("vrmCard"); if (vrmCardEl) vrmCardEl.hidden = true;
+        const homeTopEl = document.getElementById("homeTop"); if (homeTopEl) homeTopEl.hidden = true;
         selectorView.hidden = false; selectorView.replaceChildren();
         msg.textContent = ""; window.scrollTo(0, 0);
         renderSelector(params, detailRequest.signal);
@@ -2771,6 +2921,7 @@
         detailRequest = new AbortController();
         treeView.hidden = true; results.hidden = true; detail.hidden = false; vehicleSpecCard.hidden = true; crumbs.replaceChildren();
         const vrmCardEl = document.getElementById("vrmCard"); if (vrmCardEl) vrmCardEl.hidden = true;
+        const homeTopEl = document.getElementById("homeTop"); if (homeTopEl) homeTopEl.hidden = true;
         detail.replaceChildren();
         msg.textContent = "Loading vehicle…";
         renderVehiclePage(params, detailRequest.signal);
@@ -2781,6 +2932,7 @@
       const {signal} = detailRequest;
       treeView.hidden = true; results.hidden = true; detail.hidden = false; vehicleSpecCard.hidden = true; crumbs.replaceChildren();
       const vrmCardEl = document.getElementById("vrmCard"); if (vrmCardEl) vrmCardEl.hidden = true;
+      const homeTopEl = document.getElementById("homeTop"); if (homeTopEl) homeTopEl.hidden = true;
       detail.replaceChildren();
       msg.textContent = "Loading guide…";
       try {
@@ -2898,6 +3050,83 @@
       catalogFailed = true;
       if (detail.hidden) renderList();
     });
+
+    // --- Home page brand badge chooser (real logos with SVG fallback) ---
+    // Supabase `brand-logos` bucket (project mgluitlhxwygauyseqeb) names from the
+    // Import Brand Logos workflow: lower-case with the "-logo" suffix, mixed SVG/PNG.
+    // Fallback 1: repo folder data/images/brands/<slug>.png. Fallback 2: inline SVG below.
+    const BRAND_LOGO_BUCKET = "https://mgluitlhxwygauyseqeb.supabase.co/storage/v1/object/public/brand-logos/";
+    const BRAND_LOGO_REPO = "data/images/brands/";
+    const brandCatalog = {
+      BMW: {
+        logo: { bucket: "bmw-logo.svg", repo: "bmw.png" },
+        badgeSvg: `<svg viewBox="0 0 64 64" class="w-full h-full"><circle cx="32" cy="32" r="30" fill="#111827" stroke="#e2e8f0" stroke-width="3"/><circle cx="32" cy="32" r="20" fill="#fff"/><path d="M32 12 A20 20 0 0 1 52 32 L32 32 Z" fill="#1d4ed8"/><path d="M32 52 A20 20 0 0 1 12 32 L32 32 Z" fill="#1d4ed8"/><circle cx="32" cy="32" r="20" fill="none" stroke="#94a3b8" stroke-width="1.5"/></svg>`
+      },
+      Mazda: {
+        logo: { bucket: "mazda-logo.svg", repo: "mazda.png" },
+        badgeSvg: `<svg viewBox="0 0 64 64" class="w-full h-full"><ellipse cx="32" cy="32" rx="28" ry="22" fill="#0f172a" stroke="#e2e8f0" stroke-width="4"/><path d="M12 24 Q32 42 52 24" fill="none" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/><path d="M22 30 L32 42 L42 30" fill="none" stroke="#e2e8f0" stroke-width="3.5" stroke-linejoin="round"/></svg>`
+      },
+      Volkswagen: {
+        logo: { bucket: "volkswagen-logo.svg", repo: "volkswagen.png" },
+        badgeSvg: `<svg viewBox="0 0 64 64" class="w-full h-full"><circle cx="32" cy="32" r="28" fill="#1e3a8a" stroke="#e2e8f0" stroke-width="3.5"/><path d="M19 18 L27 36 L32 25 L37 36 L45 18" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 44 L32 26 L42 44" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/></svg>`
+      },
+      Audi: {
+        logo: { bucket: "audi-logo.svg", repo: "audi.png" },
+        badgeSvg: `<svg viewBox="0 0 80 40" class="w-full h-full"><circle cx="17" cy="20" r="11" fill="none" stroke="#e2e8f0" stroke-width="3"/><circle cx="32" cy="20" r="11" fill="none" stroke="#e2e8f0" stroke-width="3"/><circle cx="47" cy="20" r="11" fill="none" stroke="#e2e8f0" stroke-width="3"/><circle cx="62" cy="20" r="11" fill="none" stroke="#e2e8f0" stroke-width="3"/></svg>`
+      },
+      Ford: {
+        logo: { bucket: "ford-logo.png", repo: "ford.png" },
+        badgeSvg: `<svg viewBox="0 0 80 44" class="w-full h-full"><ellipse cx="40" cy="22" rx="36" ry="18" fill="#1d4ed8" stroke="#e2e8f0" stroke-width="3"/><text x="40" y="28" text-anchor="middle" fill="#fff" font-size="16" font-style="italic" font-weight="800" font-family="Georgia, serif">Ford</text></svg>`
+      },
+      Skoda: {
+        logo: { bucket: "skoda-logo.svg", repo: "skoda.png" },
+        badgeSvg: `<svg viewBox="0 0 64 64" class="w-full h-full"><circle cx="32" cy="32" r="28" fill="#064e3b" stroke="#e2e8f0" stroke-width="3"/><path d="M18 36 L44 20 L38 40 L26 32 Z" fill="#10b981"/></svg>`
+      },
+      Seat: {
+        logo: { bucket: "seat-logo.svg", repo: "seat.png" },
+        badgeSvg: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect x="10" y="10" width="44" height="44" rx="10" fill="#1e293b" stroke="#e2e8f0" stroke-width="2.5"/><path d="M22 20 L42 20 M22 32 L42 32 M22 44 L42 44" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/></svg>`
+      },
+      Vauxhall: {
+        logo: { bucket: "vauxhall-logo.png", repo: "vauxhall.png" },
+        badgeSvg: `<svg viewBox="0 0 64 64" class="w-full h-full"><circle cx="32" cy="32" r="28" fill="#7f1d1d" stroke="#e2e8f0" stroke-width="3"/><text x="32" y="38" text-anchor="middle" fill="#fff" font-size="22" font-weight="900">V</text></svg>`
+      }
+    };
+
+    function brandLogoUrl(entry) {
+      return BRAND_LOGO_BUCKET + encodeURIComponent(entry.logo.bucket);
+    }
+    function brandLogoImg(brand) {
+      const entry = brandCatalog[brand];
+      return `<img src="${brandLogoUrl(entry)}" data-repo-src="${BRAND_LOGO_REPO + encodeURIComponent(entry.logo.repo)}" alt="${brand} logo" loading="lazy" onerror="window.brandLogoFallback && window.brandLogoFallback(this, '${brand}')">`;
+    }
+    function brandLogoFallback(img, brand) {
+      const repo = img.getAttribute("data-repo-src");
+      if (repo && img.dataset.repoTried !== "1") {
+        img.dataset.repoTried = "1";
+        img.src = repo;
+        return;
+      }
+      const holder = img.parentElement;
+      const entry = brandCatalog[brand];
+      if (holder && entry) holder.innerHTML = entry.badgeSvg;
+    }
+    window.brandLogoFallback = brandLogoFallback;
+
+    function initHomeBrandGrid() {
+      const grid = document.getElementById("brand-grid");
+      if (!grid) return;
+      grid.replaceChildren();
+      Object.keys(brandCatalog).forEach(brand => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "brand-card";
+        card.dataset.brand = brand;
+        card.innerHTML = `<span class="brand-card-logo">${brandLogoImg(brand)}</span><span class="brand-card-name">${brand}</span>`;
+        card.addEventListener("click", () => { location.hash = "#select&make=" + encodeURIComponent(brand); });
+        grid.appendChild(card);
+      });
+    }
+    initHomeBrandGrid();
   </script>
 
   <script id="uk-spec-converter-js">
