@@ -75,7 +75,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No new images to commit."
           else
-            git commit -m "Update vehicle selector images [skip ci]"
+            git commit -m "Update vehicle selector images"
             git pull --rebase origin main
             git push
           fi
