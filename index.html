@@ -156,6 +156,10 @@
     .part-cat:hover { border-color: #fbbf24; background: #131f35; }
     .part-cat strong { color: #fbbf24; }
     .part-cat .fluid-meta { display: block; margin-top: .15rem; }
+    .part-chip .oem-num { display: block; color: #fbbf24; font-size: .7em; margin-top: .1rem; }
+    .diagram-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: .5rem; }
+    .diagram-grid .diagram { margin-top: .35rem; }
+    .diagram-grid .diagram img { max-height: 10rem; width: 100%; object-fit: contain; }
     .gen-list { list-style: none; padding: 0; margin: .3rem 0; display: grid; gap: .25rem; font-size: .875rem; }
     .gen-list li { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
     .obd-list { display: grid; gap: .35rem; }
@@ -1739,9 +1743,51 @@
         if (!signal?.aborted) schedBox.replaceChildren(el("h4", "", "Service Schedule (UK Miles)"), el("p", "muted", "Service schedule data is not available right now."));
       });
     }
+    function vehicleCatalogGuides(ctx) {
+      return (catalog || []).filter(g => {
+        if (atNorm(g.brand) !== atNorm(ctx.make)) return false;
+        const gm = atNorm(g.model), vm = atNorm(ctx.model);
+        return gm === vm || (Math.min(gm.length, vm.length) >= 3 && (gm.startsWith(vm) || vm.startsWith(gm)));
+      });
+    }
     function fillPartsTab(panel, ctx, signal) {
       const state = {cat: null, q: ""};
-      const intro = el("p", "muted", `Parts catalogue for ${ctx.make} ${ctx.model}. Standardised parts tree from lifeofcapo/car-api; check fitment for your vehicle by registration or VIN before you buy.`);
+      const serviceGuide = {brand: ctx.make, model: ctx.vehicleModelName || ctx.model, engine: ctx.engine, fuel: ctx.spec?.[4] || "", year: ctx.year};
+      const oemRows = partsRowsFor(serviceGuide);
+      const oemForPart = name => {
+        const pn = normalizeText(name);
+        if (!pn) return [];
+        return oemRows.filter(r => {
+          const rn = normalizeText(r.name || r.category || "");
+          return rn && (rn === pn || pn.includes(rn) || rn.includes(pn));
+        });
+      };
+      const intro = el("p", "muted", `Parts and diagrams for ${ctx.make} ${ctx.model}. OEM numbers come from the saved service data. The parts tree below is a standardised catalogue from lifeofcapo/car-api; check fitment for your vehicle by registration or VIN before you buy.`);
+      const oemBox = el("div", "fluid-block");
+      oemBox.append(el("h3", "vd-h", "OEM Part Numbers"));
+      if (oemRows.length) {
+        oemBox.append(el("p", "fluid-meta", "OEM part numbers recorded for this vehicle. Confirm the exact number with your parts supplier or by VIN."));
+        const table = el("table", "part-table");
+        const thead = table.createTHead().insertRow();
+        for (const label of ["Part", "OEM Part Number", "Note"]) {
+          const th = el("th", "", label); th.scope = "col"; thead.append(th);
+        }
+        const tbody = table.createTBody();
+        for (const r of oemRows) {
+          const row = tbody.insertRow();
+          row.append(el("td", "", [r.name || r.category, r.engine, r.year].filter(Boolean).join(" · ")));
+          row.append(el("td", "part-no", r.partNumber));
+          row.append(el("td", "fluid-meta", r.note || ""));
+        }
+        oemBox.append(table);
+      } else {
+        oemBox.append(el("p", "muted", "No OEM part numbers are recorded for this vehicle yet. Check with your dealer or parts supplier by registration or VIN."));
+      }
+      panel.append(intro, oemBox);
+      const diagramBox = el("div", "fluid-block");
+      diagramBox.append(el("h3", "vd-h", "Diagrams for this vehicle"), el("p", "muted", "Loading workshop diagrams…"));
+      panel.append(diagramBox);
+      panel.append(el("h3", "vd-h", "Parts Categories"));
       const searchRow = el("div", "vd-tools");
       const input = el("input"); input.type = "search"; input.placeholder = "Search parts (e.g. brake pad, filter, shock absorber)…"; input.setAttribute("aria-label", "Search parts");
       const clear = el("button", "action", "Clear"); clear.type = "button";
@@ -1749,8 +1795,13 @@
       const pills = el("div", "part-pills"); pills.hidden = true;
       const status = el("p", "muted", "Loading parts catalogue…");
       const content = el("div");
-      panel.append(intro, searchRow, pills, status, content);
+      panel.append(searchRow, pills, status, content);
       let data = null;
+      function oemLabel(name) {
+        const hits = oemForPart(name);
+        const nums = [...new Set(hits.map(r => r.partNumber).filter(Boolean))];
+        return nums.length ? " · OEM: " + nums.join(" / ") : "";
+      }
       function renderParts() {
         if (!data) return;
         pills.replaceChildren();
@@ -1776,7 +1827,7 @@
           content.append(el("p", "fluid-meta", `${hits.length}${hits.length >= 300 ? "+" : ""} part(s) matching “${state.q}”.`));
           if (!hits.length) { content.append(el("p", "muted", "No parts match that search. Try a different word.")); return; }
           const ul = el("ul", "fluid-items");
-          for (const h of hits.slice(0, 300)) ul.append(el("li", "", `${h.p.name} — ${h.c.name} / ${h.s.name}`));
+          for (const h of hits.slice(0, 300)) ul.append(el("li", "", `${h.p.name}${oemLabel(h.p.name)} — ${h.c.name} / ${h.s.name}`));
           content.append(ul);
           return;
         }
@@ -1787,7 +1838,16 @@
             const g = el("div", "part-group");
             g.append(el("h4", "", `${s.name} (${s.parts.length})`));
             const wrap = el("div", "part-list");
-            for (const p of s.parts) wrap.append(el("span", "part-chip", p.name));
+            for (const p of s.parts) {
+              const hits = oemForPart(p.name).map(r => r.partNumber).filter(Boolean);
+              if (hits.length) {
+                const chip = el("span", "part-chip");
+                chip.append(p.name, el("span", "oem-num", "OEM: " + [...new Set(hits)].join(" / ")));
+                wrap.append(chip);
+              } else {
+                wrap.append(el("span", "part-chip", p.name));
+              }
+            }
             g.append(wrap);
             content.append(g);
           }
@@ -1813,28 +1873,85 @@
       }).catch(() => {
         if (!signal?.aborted) status.textContent = "Could not load the parts catalogue right now.";
       });
+      (async () => {
+        try {
+          if (!catalog) await catalogReady;
+          if (signal?.aborted) return;
+          const guides = vehicleCatalogGuides(ctx);
+          const seenTitle = new Set();
+          const unique = [];
+          for (const g of guides) {
+            const t = guideTitle(g);
+            if (seenTitle.has(t)) continue;
+            seenTitle.add(t);
+            unique.push(g);
+          }
+          diagramBox.replaceChildren(el("h3", "vd-h", "Diagrams for this vehicle"));
+          if (!unique.length) {
+            diagramBox.append(el("p", "muted", "No uploaded diagrams for this vehicle yet. Open the Repair Guides & Diagrams tab to check the charm.li manual."));
+            return;
+          }
+          const chosen = unique.slice(0, 8);
+          const ids = chosen.map(g => '"' + String(g.id).replace(/"/g, "") + '"').join(",");
+          const rows = await fetchRows({select: "id,title,category,engine,steps", id: "in.(" + ids + ")"}, signal);
+          if (signal?.aborted) return;
+          const byId = new Map(rows.map(r => [r.id, r]));
+          let shown = 0;
+          for (const g of chosen) {
+            const r = byId.get(g.id);
+            const imgs = r && Array.isArray(r.steps) ? r.steps.map(s => s && typeof s === "object" ? s.diagram : null).filter(Boolean) : [];
+            if (!imgs.length) continue;
+            const block = el("div", "part-group");
+            const head = el("div", "row");
+            head.append(el("strong", "", guideTitle(g)), guideLink(g, "action", "Open guide"));
+            block.append(head);
+            const wrap = el("div", "diagram-grid");
+            const seen = new Set();
+            for (const d of imgs) {
+              const key = String(d).split("/").pop();
+              if (seen.has(key)) continue;
+              seen.add(key);
+              if (seen.size > 3) break;
+              wrap.append(diagramButton(d, guideTitle(g)));
+            }
+            block.append(wrap);
+            if (imgs.length > 3) block.append(el("p", "fluid-meta", `+${imgs.length - 3} more diagram(s) in this guide. Open the guide to see all of them.`));
+            diagramBox.append(block);
+            shown++;
+          }
+          if (shown) diagramBox.append(el("p", "fluid-meta", "Diagrams come from the uploaded workshop guides for this vehicle. Click a diagram to enlarge it."));
+          else diagramBox.append(el("p", "muted", "No uploaded diagrams for this vehicle yet. Open the Repair Guides & Diagrams tab to check the charm.li manual."));
+        } catch {
+          if (!signal?.aborted) diagramBox.replaceChildren(el("h3", "vd-h", "Diagrams for this vehicle"), el("p", "muted", "Could not load diagrams for this vehicle right now."));
+        }
+      })();
     }
     function fillVehicleRepairTab(panel, ctx, signal) {
       panel.append(el("h3", "vd-h", "Repair Guides"));
-      const guides = (catalog || []).filter(g => {
-        if (atNorm(g.brand) !== atNorm(ctx.make)) return false;
-        const gm = atNorm(g.model), vm = atNorm(ctx.model);
-        return gm === vm || (Math.min(gm.length, vm.length) >= 3 && (gm.startsWith(vm) || vm.startsWith(gm)));
-      });
-      if (!catalog) {
-        panel.append(el("p", "muted", "Guides are still loading. Open this tab again in a moment."));
-      } else if (!guides.length) {
-        panel.append(el("p", "muted", `No uploaded guides for ${ctx.make} ${ctx.model} yet.`));
-      } else {
-        panel.append(el("p", "fluid-meta", `${guides.length} uploaded guide(s) for this vehicle.`));
+      const guideBox = el("div");
+      panel.append(guideBox);
+      const renderGuides = () => {
+        if (signal?.aborted) return;
+        const guides = vehicleCatalogGuides(ctx);
+        guideBox.replaceChildren();
+        if (!guides.length) {
+          guideBox.append(el("p", "muted", `No uploaded guides for ${ctx.make} ${ctx.model} yet.`));
+          return;
+        }
+        guideBox.append(el("p", "fluid-meta", `${guides.length} uploaded guide(s) for this vehicle.`));
         const ul = el("ul", "fluid-items");
         for (const g of guides.slice(0, 80)) {
           const li = el("li");
           li.append(guideLink(g, "", guideTitle(g)), el("span", "fluid-meta", " · " + [g.engine, g.category].filter(Boolean).join(" · ")));
           ul.append(li);
         }
-        panel.append(ul);
-        if (guides.length > 80) panel.append(el("p", "muted", `Showing 80 of ${guides.length}. Use the search filters on the main list to narrow it.`));
+        guideBox.append(ul);
+        if (guides.length > 80) guideBox.append(el("p", "muted", `Showing 80 of ${guides.length}. Use the search filters on the main list to narrow it.`));
+      };
+      if (catalog) renderGuides();
+      else {
+        guideBox.append(el("p", "muted", "Loading guides…"));
+        catalogReady.then(renderGuides);
       }
       panel.append(el("h3", "vd-h", "Service Manual & Wiring Diagrams (charm.li)"));
       const pseudo = {brand: ctx.make, model: ctx.match.model || ctx.model, engine: ctx.engine, year: ctx.year, title: "", steps: []};
@@ -2451,6 +2568,8 @@
     const mImg = document.getElementById("mImg");
 
     let catalog = null;
+    let catalogResolve;
+    const catalogReady = new Promise(resolve => { catalogResolve = resolve; });
     const searchIndex = new Map();
     let catalogFailed = false;
     let crossReference = false;
@@ -3168,9 +3287,11 @@
       updateOptions(makeSel, "All Makes", getAllMakes());
       updateFilters();
       if (detail.hidden) renderList();
+      catalogResolve();
     }).catch(() => {
       catalogFailed = true;
       if (detail.hidden) renderList();
+      catalogResolve();
     });
 
     // --- Home page brand badge chooser (all real makes with logo fallbacks) ---
