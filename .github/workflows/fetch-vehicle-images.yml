@@ -55,7 +55,9 @@ jobs:
           IMAGE_MAKES: ${{ inputs.makes }}
           IMAGE_LIMIT: ${{ inputs.limit }}
           IMAGE_FORCE: ${{ inputs.force == 'true' && '1' || '0' }}
-        run: node scripts/fetch-vehicle-images.mjs --workers 2
+        run: |
+          ln -sfn scripts/node_modules node_modules
+          node scripts/fetch-vehicle-images.mjs --workers 2
 
       - name: Upload committed images to vehicle-images bucket (push run)
         if: github.event_name == 'push'
@@ -74,5 +76,6 @@ jobs:
             echo "No new images to commit."
           else
             git commit -m "Update vehicle selector images [skip ci]"
+            git pull --rebase origin main
             git push
           fi

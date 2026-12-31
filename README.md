@@ -48,7 +48,7 @@ Open the page from the **Vehicle Detail** button on the vehicle spec card, the *
 Built by `node scripts/build-external-data.mjs` from cloned copies of the source repos (`REPOS_DIR`, default `/tmp/repos`):
 
 - `data/parts-catalog.json` - 1,521 unique parts in 16 categories / 62 groups (lifeofcapo/car-api `car-parts.json`, English tree built from the part slugs).
-- `data/generations.json` - 137 makes, 2,291 models, 4,538 generation ranges (lifeofcapo/car-api `car-brands.json`).
+- `data/generations.json` - 250 makes, 4,373 models, 8,273 generation ranges (lifeofcapo/car-api `car-brands.json`, merged with gor3a/vehicle-makes-models, ODbL).
 - `data/service-schedules.json` - 16 UK service items in miles/months (daimik/Car-Log starter catalog, km converted to miles, plus the Vehicle Databases `ServiceItem` / `MaintenanceInterval` structure).
 - `data/obd/manufacturers.json` - 9,314 manufacturer-specific codes in 32 groups (Wal33D/dtc-database).
 - `data/obd/generic-index.json` + `data/obd/generic/<prefix>.json` - 9,625 generic codes (9,533 enriched with OBDex descriptions, symptoms, causes, repair data and flags; details lazy-loaded by 3-character code prefix).
@@ -79,6 +79,7 @@ Set `IMPORT_ONLY=parts,generations,schedules,obd` to import some tables, or `DRY
 ### Sources
 
 - lifeofcapo/car-api (MIT) - `car-parts.json`, `car-brands.json`
+- gor3a/vehicle-makes-models (ODbL) - additional makes, models, generations and engine specs
 - Wal33D/dtc-database - `data/dtc_codes.db`
 - foerbsnavi/OBDex (data CC0) - `data/generic/*.yaml`
 - daimik/Car-Log - `app/db.py` starter maintenance catalog
