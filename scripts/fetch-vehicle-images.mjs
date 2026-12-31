@@ -701,22 +701,22 @@ async function uploadToStorage(manifest) {
     return;
   }
   const headersBase = { Authorization: `Bearer ${SUPABASE_KEY}`, apikey: SUPABASE_KEY };
-  // Ensure the public bucket exists.
+  // Ensure the public bucket exists. Supabase returns 400 ("Bucket not found") as well as 404
+  // for a missing bucket, so create it on any non-OK check response.
   const head = await fetch(`${SUPABASE_URL}/storage/v1/bucket/${BUCKET}`, { headers: headersBase });
-  if (head.status === 404) {
+  if (!head.ok) {
     const create = await fetch(`${SUPABASE_URL}/storage/v1/bucket`, {
       method: "POST",
       headers: { ...headersBase, "Content-Type": "application/json" },
       body: JSON.stringify({ id: BUCKET, name: BUCKET, public: true, file_size_limit: 5242880, allowed_mime_types: ["image/png", "image/svg+xml", "image/jpeg", "image/webp"] }),
     });
-    if (!create.ok && create.status !== 409) {
-      console.error("Could not create bucket:", create.status, (await create.text()).slice(0, 200));
+    const createText = await create.text().catch(() => "");
+    if (!create.ok && create.status !== 409 && !/already exists|duplicate/i.test(createText)) {
+      console.error(`Could not create bucket ${BUCKET} (check returned HTTP ${head.status}):`, create.status, createText.slice(0, 300));
       process.exitCode = 1;
       return;
     }
     console.log(`Created public bucket ${BUCKET}.`);
-  } else if (!head.ok) {
-    console.warn(`Bucket check returned HTTP ${head.status}; trying upload anyway.`);
   }
   const files = [];
   const walk = (dir, rel = "") => {
@@ -728,10 +728,11 @@ async function uploadToStorage(manifest) {
   };
   if (fs.existsSync(IMG_DIR)) walk(IMG_DIR);
   console.log(`Uploading ${files.length} image file(s) to bucket ${BUCKET}…`);
-  let ok = 0, bad = 0, cursor = 0;
+  let ok = 0, bad = 0, cursor = 0, failStreak = 0;
   const worker = async () => {
-    while (cursor < files.length) {
+    while (cursor < files.length && failStreak < 8) {
       const rel = files[cursor++];
+      const before = ok;
       const encoded = rel.split("/").map(encodeURIComponent).join("/");
       const body = fs.readFileSync(path.join(IMG_DIR, rel));
       const ctype = rel.endsWith(".svg") ? "image/svg+xml" : rel.endsWith(".jpg") || rel.endsWith(".jpeg") ? "image/jpeg" : rel.endsWith(".webp") ? "image/webp" : "image/png";
@@ -744,9 +745,10 @@ async function uploadToStorage(manifest) {
             body,
           });
           if (res.ok) { done = true; ok++; }
-          else { if (attempt === 3) { bad++; console.warn(`Upload failed ${rel}: HTTP ${res.status}`); } await sleep(1000 * (attempt + 1)); }
-        } catch (err) { if (attempt === 3) { bad++; console.warn(`Upload failed ${rel}: ${err?.message || err}`); } await sleep(1200 * (attempt + 1)); }
+          else { if (attempt === 3) { bad++; console.warn(`Upload failed ${rel}: HTTP ${res.status} ${(await res.text().catch(() => "")).slice(0, 120)}`); } await sleep(800 * (attempt + 1)); }
+        } catch (err) { if (attempt === 3) { bad++; console.warn(`Upload failed ${rel}: ${err?.message || err}`); } await sleep(900 * (attempt + 1)); }
       }
+      if (ok > before) failStreak = 0; else { failStreak++; if (failStreak >= 8) console.error("Stopping upload after 8 failures in a row."); }
     }
   };
   await Promise.all([worker(), worker(), worker()]);

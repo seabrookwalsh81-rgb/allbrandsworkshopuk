@@ -2,7 +2,7 @@
   "name": "allbrandsworkshopuk-data-tools",
   "private": true,
   "type": "module",
-  "description": "Build, import and image-processing scripts for external automotive datasets (car-api, dtc-database, OBDex, Car-Log, Vehicle Databases schema, car-logos-dataset, Wikimedia Commons).",
+  "description": "Build and import scripts for external automotive datasets (car-api, dtc-database, OBDex, Car-Log, Vehicle Databases schema, car-logos-dataset, Wikimedia Commons).",
   "scripts": {
     "build:data": "node scripts/build-external-data.mjs",
     "import:supabase": "node scripts/import-vehicle-datasets.mjs",
@@ -10,8 +10,6 @@
     "images:upload": "node scripts/fetch-vehicle-images.mjs --upload-only"
   },
   "dependencies": {
-    "@imgly/background-removal-node": "^1.4.5",
-    "sharp": "^0.32.6",
     "yaml": "^2.5.0"
   }
 }

@@ -1,0 +1,10 @@
+{
+  "name": "abb-vehicle-image-tools",
+  "private": true,
+  "type": "module",
+  "description": "Image-pipeline dependencies for scripts/fetch-vehicle-images.mjs (kept out of the root package.json so the Cloudflare static build stays light).",
+  "dependencies": {
+    "@imgly/background-removal-node": "^1.4.5",
+    "sharp": "^0.32.6"
+  }
+}

@@ -104,6 +104,8 @@ Vauxhall uses the Opel generation records and photos, because car-api stores the
 - **Fallback**: when no year photo is found, the frontend shows a left-facing generic car silhouette (`data/images/silhouette-car-left.svg`, also inlined in `index.html`).
 - **Seed run**: the committed data covers 14 UK models (A1, A3, 3 Series, Focus, Fiesta, Golf, Polo, Yaris, Model 3, Octavia, 208, Qashqai, Corsa, A-Class): 64 generation photos and 3 silhouette fallbacks (Fiesta Mk II, Fiesta Mk VIII, Yaris XP210).
 
+The image script dependencies (`@imgly/background-removal-node`, `sharp`) live in `scripts/package.json`, not in the root `package.json`, so the Cloudflare static build stays light. Install them once with `npm ci --prefix scripts`. The GitHub workflow does this automatically.
+
 Commands:
 
 ```

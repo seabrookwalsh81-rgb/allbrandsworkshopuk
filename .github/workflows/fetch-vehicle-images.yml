@@ -42,8 +42,8 @@ jobs:
         with:
           node-version: "24"
           cache: npm
-      - name: Install script dependencies
-        run: npm ci --no-audit --no-fund
+      - name: Install image script dependencies
+        run: npm ci --prefix scripts --no-audit --no-fund
 
       - name: Fetch photos and logos (manual run)
         if: github.event_name == 'workflow_dispatch'
