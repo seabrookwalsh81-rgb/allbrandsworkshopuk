@@ -5419,5 +5419,478 @@
     "source": "RockAuto product information (OEM / Interchange Numbers)",
     "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=7191296&cc=0&pt=1684",
     "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "000 421 2512",
+    "name": "Brake Disc",
+    "category": "Brake Disc",
+    "vehicleMakes": [
+      "Mercedes-Benz"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "FEBI",
+        "articleNo": "175190"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=19151673&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "03N 115 562",
+    "name": "Oil Filter",
+    "category": "Oil Filter",
+    "vehicleMakes": [
+      "Audi",
+      "SEAT",
+      "Volkswagen",
+      "Škoda"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "PUROLATOR",
+        "articleNo": "L28176"
+      },
+      {
+        "supplier": "CHAMP / LUBER-FINER",
+        "articleNo": "P1028"
+      },
+      {
+        "supplier": "PRO-TEC",
+        "articleNo": "PXL10056"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11041436&cc=0&pt=5340",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "03N115466",
+    "name": "Filter Set",
+    "category": "Filters",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "PRO-TEC",
+        "articleNo": "PXL10056"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=12214937&cc=0&pt=5340",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "04L903315A",
+    "name": "Belt Tensioner, V-ribbed belt",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 6,
+    "aftermarket": [
+      {
+        "supplier": "CONTINENTAL",
+        "articleNo": "49836"
+      },
+      {
+        "supplier": "FEBI",
+        "articleNo": "43677"
+      },
+      {
+        "supplier": "GATES",
+        "articleNo": "39292"
+      },
+      {
+        "supplier": "INA",
+        "articleNo": "FT05521"
+      },
+      {
+        "supplier": "LITENS",
+        "articleNo": "999839A"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V103703"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11190409&cc=0&pt=11659",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "04L903315B",
+    "name": "Belt Tensioner, V-ribbed belt",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "CONTINENTAL",
+        "articleNo": "49836"
+      },
+      {
+        "supplier": "FEBI",
+        "articleNo": "43677"
+      },
+      {
+        "supplier": "INA",
+        "articleNo": "FT05521"
+      },
+      {
+        "supplier": "LITENS",
+        "articleNo": "999839A"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V103703"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11190409&cc=0&pt=11659",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "04L903315C",
+    "name": "Belt Tensioner, V-ribbed belt",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "FEBI",
+        "articleNo": "43677"
+      },
+      {
+        "supplier": "INA",
+        "articleNo": "FT05521"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V103703"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11190409&cc=0&pt=11659",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "04L903315D",
+    "name": "Belt Tensioner, V-ribbed belt",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 4,
+    "aftermarket": [
+      {
+        "supplier": "CONTINENTAL",
+        "articleNo": "49836"
+      },
+      {
+        "supplier": "FEBI",
+        "articleNo": "43677"
+      },
+      {
+        "supplier": "INA",
+        "articleNo": "FT05521"
+      },
+      {
+        "supplier": "LITENS",
+        "articleNo": "999839A"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11190409&cc=0&pt=11659",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "04L903315F",
+    "name": "Belt Tensioner, V-ribbed belt",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "CONTINENTAL",
+        "articleNo": "49836"
+      },
+      {
+        "supplier": "FEBI",
+        "articleNo": "43677"
+      },
+      {
+        "supplier": "INA",
+        "articleNo": "FT05521"
+      },
+      {
+        "supplier": "LITENS",
+        "articleNo": "999839A"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V103703"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11190409&cc=0&pt=11659",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "04L903315G",
+    "name": "Belt Tensioner, V-ribbed belt",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "CONTINENTAL",
+        "articleNo": "49836"
+      },
+      {
+        "supplier": "FEBI",
+        "articleNo": "43677"
+      },
+      {
+        "supplier": "INA",
+        "articleNo": "FT05521"
+      },
+      {
+        "supplier": "LITENS",
+        "articleNo": "999839A"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V103703"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11190409&cc=0&pt=11659",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "04L903315J",
+    "name": "Belt Tensioner, V-ribbed belt",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "FEBI",
+        "articleNo": "43677"
+      },
+      {
+        "supplier": "INA",
+        "articleNo": "FT05521"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V103703"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11190409&cc=0&pt=11659",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "04L903315K",
+    "name": "Belt Tensioner, V-ribbed belt",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "CONTINENTAL",
+        "articleNo": "49836"
+      },
+      {
+        "supplier": "FEBI",
+        "articleNo": "43677"
+      },
+      {
+        "supplier": "INA",
+        "articleNo": "FT05521"
+      },
+      {
+        "supplier": "LITENS",
+        "articleNo": "999839A"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V103703"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11190409&cc=0&pt=11659",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "04L903315N",
+    "name": "Belt Tensioner, V-ribbed belt",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "FEBI",
+        "articleNo": "43677"
+      },
+      {
+        "supplier": "INA",
+        "articleNo": "FT05521"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V103703"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11190409&cc=0&pt=11659",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "270 180 0109",
+    "name": "Oil Filter",
+    "category": "Oil Filter",
+    "vehicleMakes": [
+      "Mercedes-Benz"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "PUROLATOR",
+        "articleNo": "TL18182"
+      },
+      {
+        "supplier": "CHAMP / LUBER-FINER",
+        "articleNo": "P1016"
+      },
+      {
+        "supplier": "PRO-TEC",
+        "articleNo": "PXL7515"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=14907849&cc=0&pt=5340",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "3N115562",
+    "name": "Oil Filter",
+    "category": "Filters",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "PUROLATOR",
+        "articleNo": "L28176"
+      },
+      {
+        "supplier": "PRO-TEC",
+        "articleNo": "PXL10056"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=12214937&cc=0&pt=5340",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "3N115562B",
+    "name": "Oil Filter",
+    "category": "Filters",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "PUROLATOR",
+        "articleNo": "L28176"
+      },
+      {
+        "supplier": "PRO-TEC",
+        "articleNo": "PXL10056"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=12214937&cc=0&pt=5340",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "4254A8",
+    "name": "Brake Pad",
+    "category": "Brake Pad",
+    "vehicleMakes": [
+      "Citroën",
+      "Ford",
+      "Peugeot"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "ZIMMERMANN",
+        "articleNo": "234821652"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=16721193&cc=0&pt=1684",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "4L903315A",
+    "name": "Belt Tensioner, V-ribbed belt",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "VAICO",
+        "articleNo": "V103703"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11272608&cc=0&pt=11659",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "4L903315B",
+    "name": "Belt Tensioner, V-ribbed belt",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "VAICO",
+        "articleNo": "V103703"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11272608&cc=0&pt=11659",
+    "checked": "2027-01-01"
   }
 ]

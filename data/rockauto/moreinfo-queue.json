@@ -2671,5 +2671,170 @@
     "note": "Category: Rotor",
     "info": "https://www.rockauto.com/en/moreinfo.php?pk=19076701&cc=0&pt=1896",
     "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=1K0615301T"
+  },
+  {
+    "key": "FEBI|175190",
+    "searchId": 64,
+    "searchedPn": "0004212512",
+    "brand": "FEBI",
+    "part": "175190",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=19151673&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=0004212512"
+  },
+  {
+    "key": "PRO-TEC|PXL7515",
+    "searchId": 65,
+    "searchedPn": "2701800109",
+    "brand": "PRO-TEC",
+    "part": "PXL7515",
+    "category": "Oil Filter",
+    "note": "Category: Oil Filter",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=14907849&cc=0&pt=5340",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=2701800109"
+  },
+  {
+    "key": "PUROLATOR|TL18182",
+    "searchId": 65,
+    "searchedPn": "2701800109",
+    "brand": "PUROLATOR",
+    "part": "TL18182",
+    "category": "Oil Filter",
+    "note": "Category: Oil Filter",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=18053321&cc=0&pt=5340",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=2701800109"
+  },
+  {
+    "key": "CHAMP / LUBER-FINER|P1016",
+    "searchId": 65,
+    "searchedPn": "2701800109",
+    "brand": "CHAMP / LUBER-FINER",
+    "part": "P1016",
+    "category": "Oil Filter",
+    "note": "Category: Oil Filter",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=11041416&cc=0&pt=5340",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=2701800109"
+  },
+  {
+    "key": "FEBI|16718",
+    "searchId": 66,
+    "searchedPn": "4254A8",
+    "brand": "FEBI",
+    "part": "16718",
+    "category": "Brake Pad",
+    "note": "Category: Brake Pad",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=6462141&cc=0&pt=1684",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=4254A8"
+  },
+  {
+    "key": "ZIMMERMANN|234821652",
+    "searchId": 66,
+    "searchedPn": "4254A8",
+    "brand": "ZIMMERMANN",
+    "part": "234821652",
+    "category": "Brake Pad",
+    "note": "Category: Brake Pad",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=16721193&cc=0&pt=1684",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=4254A8"
+  },
+  {
+    "key": "CHAMP / LUBER-FINER|P1028",
+    "searchId": 67,
+    "searchedPn": "03N115562",
+    "brand": "CHAMP / LUBER-FINER",
+    "part": "P1028",
+    "category": "Oil Filter (Only 4 Remaining)",
+    "note": "Category: Oil Filter (Only 4 Remaining)",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=11041436&cc=0&pt=5340",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=03N115562"
+  },
+  {
+    "key": "PRO-TEC|PXL10056",
+    "searchId": 67,
+    "searchedPn": "03N115562",
+    "brand": "PRO-TEC",
+    "part": "PXL10056",
+    "category": "Oil Filter",
+    "note": "Category: Oil Filter",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=12214937&cc=0&pt=5340",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=03N115562"
+  },
+  {
+    "key": "PUROLATOR|L28176",
+    "searchId": 67,
+    "searchedPn": "03N115562",
+    "brand": "PUROLATOR",
+    "part": "L28176",
+    "category": "Oil Filter [Wholesaler Closeout -- 30 Day Warranty]",
+    "note": "Category: Oil Filter [Wholesaler Closeout -- 30 Day Warranty]",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=14778389&cc=0&pt=5340",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=03N115562"
+  },
+  {
+    "key": "INA|FT05521",
+    "searchId": 68,
+    "searchedPn": "04L903315A",
+    "brand": "INA",
+    "part": "FT05521",
+    "category": "Belt Tensioner",
+    "note": "Category: Belt Tensioner",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=11190409&cc=0&pt=11659",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=04L903315A"
+  },
+  {
+    "key": "LITENS|999839A",
+    "searchId": 68,
+    "searchedPn": "04L903315A",
+    "brand": "LITENS",
+    "part": "999839A",
+    "category": "Belt Tensioner",
+    "note": "Category: Belt Tensioner",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=16455369&cc=0&pt=11659",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=04L903315A"
+  },
+  {
+    "key": "GATES|39292",
+    "searchId": 68,
+    "searchedPn": "04L903315A",
+    "brand": "GATES",
+    "part": "39292",
+    "category": "Belt Tensioner",
+    "note": "Category: Belt Tensioner",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=8502808&cc=0&pt=11659",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=04L903315A"
+  },
+  {
+    "key": "CONTINENTAL|49836",
+    "searchId": 69,
+    "searchedPn": "04L903315F",
+    "brand": "CONTINENTAL",
+    "part": "49836",
+    "category": "Belt Tensioner",
+    "note": "Category: Belt Tensioner",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=9099604&cc=0&pt=11659",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=04L903315F"
+  },
+  {
+    "key": "VAICO|V103703",
+    "searchId": 69,
+    "searchedPn": "04L903315F",
+    "brand": "VAICO",
+    "part": "V103703",
+    "category": "Belt Tensioner",
+    "note": "Category: Belt Tensioner",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=11272608&cc=0&pt=11659",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=04L903315F"
+  },
+  {
+    "key": "FEBI|43677",
+    "searchId": 69,
+    "searchedPn": "04L903315F",
+    "brand": "FEBI",
+    "part": "43677",
+    "category": "Belt Tensioner",
+    "note": "Category: Belt Tensioner",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=19192229&cc=0&pt=11659",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=04L903315F"
   }
 ]
