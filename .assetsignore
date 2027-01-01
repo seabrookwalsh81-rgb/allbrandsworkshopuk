@@ -7,3 +7,4 @@ scripts
 supabase
 manuals
 *.pdf
+data/oem-diagrams.json
