@@ -3192,7 +3192,11 @@
         if (atNorm(displayMake(g)) !== mkNorm) return false;
         for (const gm of guideModelKeys(g)) {
           for (const v of vmAlts) {
-            if (gm === v || (Math.min(gm.length, v.length) >= 3 && (gm.startsWith(v) || v.startsWith(gm)))) return true;
+            if (!gm || !v) continue;
+            if (gm === v) return true;
+            const short = gm.length <= v.length ? gm : v;
+            const long = gm.length <= v.length ? v : gm;
+            if (short.length >= 3 && long.startsWith(short) && !/[0-9]/.test(long.charAt(short.length))) return true;
           }
         }
         return false;
