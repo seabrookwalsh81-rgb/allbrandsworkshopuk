@@ -3647,5 +3647,584 @@
     "source": "RockAuto product information (OEM / Interchange Numbers)",
     "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3868164&cc=0&pt=1896",
     "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "1K0615301AD",
+    "name": "Brake Disc",
+    "category": "Brake Disc",
+    "vehicleMakes": [
+      "Audi",
+      "SEAT",
+      "Volkswagen",
+      "Škoda"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR901686"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90168605"
+      },
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "60074034"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=10322940&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "3C0615301C",
+    "name": "Brake Disc",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR901686"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90168605"
+      },
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "60074034"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=10322940&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "3C0615301D",
+    "name": "Brake Disc",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR901686"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90168605"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=10322940&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "5Q0615301G",
+    "name": "Brake Disc",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "SEAT",
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR901686"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90168605"
+      },
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "60074034"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=10322940&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "5QN615301A",
+    "name": "Brake Disc",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR901686"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90168605"
+      },
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "60074034"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=10322940&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "8S0615301",
+    "name": "Brake Disc",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Audi",
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "60074034"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11591697&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "8S0615301D",
+    "name": "Brake Disc",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "60074034"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11591697&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "1K0615601AB",
+    "name": "Brake Disc",
+    "category": "Brake Disc",
+    "vehicleMakes": [
+      "SEAT",
+      "Volkswagen",
+      "Škoda"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR901124"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90112405"
+      },
+      {
+        "supplier": "RAYBESTOS",
+        "articleNo": "980874FZN"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=8826668&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "5C0615601",
+    "name": "Brake Disc",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR901124"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90112405"
+      },
+      {
+        "supplier": "RAYBESTOS",
+        "articleNo": "980874FZN"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=8826668&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "5C0615601A",
+    "name": "Brake Disc",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR901124"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90112405"
+      },
+      {
+        "supplier": "RAYBESTOS",
+        "articleNo": "980874FZN"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=8826668&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "1K0615601K",
+    "name": "Brake Disc",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR901124"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90112405"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=4393473&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "5Q0615601F",
+    "name": "Brake Disc",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR901124"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90112405"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=4393473&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "1K0615601N",
+    "name": "Brake Disc",
+    "category": "Brake Disc",
+    "vehicleMakes": [
+      "Audi",
+      "SEAT",
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR900820"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90082005"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR90082001"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3870945&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "3QF615601A",
+    "name": "Brake Disc",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR900820"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90082005"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR90082001"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3870945&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "5Q0615601E",
+    "name": "Brake Disc",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Audi",
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR900820"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90082005"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR90082001"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3870945&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "5QM615601A",
+    "name": "Brake Disc",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR900820"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90082005"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR90082001"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3870945&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "5Q0615301A",
+    "name": "Brake Disc",
+    "category": "Brake Disc",
+    "vehicleMakes": [
+      "SEAT",
+      "Volkswagen",
+      "Škoda"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "60092131"
+      },
+      {
+        "supplier": "FEBI",
+        "articleNo": "104507"
+      },
+      {
+        "supplier": "VNE",
+        "articleNo": "1008808"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11593401&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "5Q0615301E",
+    "name": "Brake Disc",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "60092131"
+      },
+      {
+        "supplier": "FEBI",
+        "articleNo": "104507"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11593401&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "1J0698151J",
+    "name": "Brake Pad",
+    "category": "Brake Pad",
+    "vehicleMakes": [
+      "Audi",
+      "SEAT",
+      "Volkswagen",
+      "Škoda"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "BECK/ARNLEY",
+        "articleNo": "0821549"
+      },
+      {
+        "supplier": "WAGNER",
+        "articleNo": "OEX768B"
+      },
+      {
+        "supplier": "WAGNER",
+        "articleNo": "ZX768"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=490118&cc=0&pt=1684",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "1K0 698 151 A",
+    "name": "Brake Pad",
+    "category": "Brake Pad",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "WAGNER",
+        "articleNo": "OEX768B"
+      },
+      {
+        "supplier": "WAGNER",
+        "articleNo": "ZX768"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=139765&cc=0&pt=1684",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "5Z0698151B",
+    "name": "1 set of brake pads fordisk brake D - 01.01.2008>>",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "WAGNER",
+        "articleNo": "OEX768B"
+      },
+      {
+        "supplier": "WAGNER",
+        "articleNo": "ZX768"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=139765&cc=0&pt=1684",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "6C0698151",
+    "name": "1 set of brake pads fordisk brake D - 25.05.2015>>",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Škoda"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "WAGNER",
+        "articleNo": "OEX768B"
+      },
+      {
+        "supplier": "WAGNER",
+        "articleNo": "ZX768"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=139765&cc=0&pt=1684",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "1S0698151B",
+    "name": "1 set of brake pads fordisk brake D - 10.11.2016>>",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "WAGNER",
+        "articleNo": "OEX768B"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11095309&cc=0&pt=1684",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "5C0698151",
+    "name": "1 set of brake pads fordisk brake D >> - 09.11.2016",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "WAGNER",
+        "articleNo": "OEX768B"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11095309&cc=0&pt=1684",
+    "checked": "2027-01-01"
   }
 ]
