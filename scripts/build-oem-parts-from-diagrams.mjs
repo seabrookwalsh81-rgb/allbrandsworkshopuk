@@ -85,6 +85,38 @@ if (fs.existsSync("data/catcar-extra-parts.json")) {
   }
   console.log("Catcar truck aftermarket rows added:", truckAdded);
 }
+// Merge Mercedes-Benz truck OEM rows built by scripts/fetch-catcar-truck-oem.py.
+if (fs.existsSync("data/truck-oem-parts.json")) {
+  const tk = JSON.parse(fs.readFileSync("data/truck-oem-parts.json", "utf8"));
+  let tkAdded = 0;
+  for (const r of (tk.rows || [])) {
+    if (!r || !r.make || !r.model || !r.partNumber) continue;
+    const mk = slug(r.make);
+    const key = [mk, String(r.model).toLowerCase(), String(r.partNumber).toUpperCase(), String(r.name || "").toLowerCase()].join("|");
+    if (seen.has(key)) continue;
+    seen.add(key);
+    if (!byMake.has(mk)) byMake.set(mk, { make: r.make, rows: [] });
+    byMake.get(mk).rows.push(r);
+    tkAdded++;
+  }
+  console.log("Mercedes truck OEM rows added:", tkAdded);
+}
+// Merge aircraft FAA PMA rows built by scripts/fetch-aircraft-pma.py (CC0 1.0 via OpenAirDocs).
+if (fs.existsSync("data/aircraft-pma.json")) {
+  const ac = JSON.parse(fs.readFileSync("data/aircraft-pma.json", "utf8"));
+  let acAdded = 0;
+  for (const r of (ac.rows || [])) {
+    if (!r || !r.make || !r.model || !r.partNumber) continue;
+    const mk = slug(r.make);
+    const key = [mk, String(r.model).toLowerCase(), String(r.partNumber).toUpperCase(), String(r.name || "").toLowerCase()].join("|");
+    if (seen.has(key)) continue;
+    seen.add(key);
+    if (!byMake.has(mk)) byMake.set(mk, { make: r.make, rows: [] });
+    byMake.get(mk).rows.push(r);
+    acAdded++;
+  }
+  console.log("Aircraft FAA PMA rows added:", acAdded);
+}
 const sizes = {};
 for (const [mk, group] of byMake) {
   const body = JSON.stringify({ make: group.make, count: group.rows.length, rows: group.rows });

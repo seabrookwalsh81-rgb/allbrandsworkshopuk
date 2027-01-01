@@ -26,6 +26,10 @@ if (fs.existsSync("data/catcar-extra-parts.json")) {
   const extra = JSON.parse(fs.readFileSync("data/catcar-extra-parts.json", "utf8"));
   for (const m of (extra.models || [])) addModel(m.make, m.model, m.body || "Truck", m.year || null);
 }
+if (fs.existsSync("data/aircraft-pma.json")) {
+  const ac = JSON.parse(fs.readFileSync("data/aircraft-pma.json", "utf8"));
+  for (const m of (ac.models || [])) addModel(m.make, m.model, m.body || "Aeroplane", null);
+}
 
 // Load vehicles.js
 const src = fs.readFileSync("vehicles.js", "utf8");

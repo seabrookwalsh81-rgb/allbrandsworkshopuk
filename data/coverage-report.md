@@ -2,11 +2,11 @@
 
 Counts from the data files: vehicles.js (models and engine rows), data/specs (extra cardata.wiki spec rows), data/oem-diagrams.json (OEM diagrams with part numbers), data/oem-parts-extra (OEM part numbers taken from diagrams) and data/oem-parts.json (base parts).
 
-- Makes in the vehicle database: 195
+- Makes in the vehicle database: 234
 - Makes with extra spec rows: 142 (32,580 rows)
 - Makes with OEM diagrams: 48 (10,910 diagrams)
-- Makes with OEM part numbers from diagrams: 82 (137,552 rows)
-- Total models: 3,203, engine rows: 37,608
+- Makes with OEM part numbers from diagrams: 121 (142,826 rows)
+- Total models: 3,995, engine rows: 38,440
 
 Missing values count only the rows in vehicles.js. Body type is not in most cardata.wiki files, so it stays empty for many rows.
 
@@ -178,28 +178,67 @@ Missing values count only the rows in vehicles.js. Body type is not in most card
 | DFSK | 36 | 75 | 0 | 0 | 0 | 0 | nm: 75, trans: 75, drive: 75, z100: 75, ts: 75, fe: 75, wt: 75, len: 75, wid: 75, ht: 75, wb: 75, fuel: 12, hp: 11, cc: 10 |
 | Polaris | 58 | 69 | 0 | 0 | 0 | 0 | fuel: 69, hp: 69, nm: 69, trans: 69, drive: 69, z100: 69, ts: 69, fe: 69, wt: 69, len: 69, wid: 69, ht: 69, wb: 69 |
 | Daimler | 26 | 60 | 0 | 0 | 0 | 0 | fuel: 60, hp: 60, nm: 60, trans: 60, drive: 60, z100: 60, ts: 60, fe: 60, wt: 60, len: 60, wid: 60, ht: 60, wb: 60 |
+| Haval | 31 | 58 | 0 | 0 | 26 | 0 | fuel: 58, cc: 58, hp: 58, nm: 58, trans: 58, drive: 58, z100: 58, ts: 58, fe: 58, wt: 58, len: 58, wid: 58, ht: 58, wb: 58 |
 | Westfield | 12 | 57 | 0 | 0 | 0 | 0 | fuel: 56, hp: 56, nm: 57, trans: 57, drive: 57, z100: 57, ts: 57, fe: 57, wt: 57, len: 57, wid: 57, ht: 57, wb: 57 |
+| Changan | 43 | 49 | 0 | 0 | 20 | 0 | fuel: 49, cc: 49, hp: 49, nm: 49, trans: 49, drive: 49, z100: 49, ts: 49, fe: 49, wt: 49, len: 49, wid: 49, ht: 49, wb: 49 |
 | Ligier | 25 | 44 | 0 | 0 | 0 | 0 | fuel: 44, hp: 44, nm: 44, trans: 44, drive: 44, z100: 44, ts: 44, fe: 44, wt: 44, len: 44, wid: 44, ht: 44, wb: 44, cc: 2 |
 | Aixam | 25 | 34 | 0 | 0 | 0 | 0 | fuel: 34, hp: 34, nm: 34, trans: 34, drive: 34, z100: 34, ts: 34, fe: 34, wt: 34, len: 34, wid: 34, ht: 34, wb: 34, cc: 1 |
+| Great Wall | 26 | 33 | 0 | 0 | 7 | 0 | fuel: 33, cc: 33, hp: 33, nm: 33, trans: 33, drive: 33, z100: 33, ts: 33, fe: 33, wt: 33, len: 33, wid: 33, ht: 33, wb: 33 |
 | Reliant | 14 | 29 | 0 | 0 | 0 | 0 | nm: 29, trans: 29, drive: 29, z100: 29, ts: 29, fe: 29, wt: 29, len: 29, wid: 29, ht: 29, wb: 29, fuel: 27, hp: 27 |
+| Aeronca | 25 | 25 | 0 | 0 | 46 | 0 | fuel: 25, cc: 25, hp: 25, nm: 25, trans: 25, drive: 25, z100: 25, ts: 25, fe: 25, wt: 25, len: 25, wid: 25, ht: 25, wb: 25 |
+| Airbus | 25 | 25 | 0 | 0 | 200 | 0 | fuel: 25, cc: 25, hp: 25, nm: 25, trans: 25, drive: 25, z100: 25, ts: 25, fe: 25, wt: 25, len: 25, wid: 25, ht: 25, wb: 25 |
+| Beechcraft | 25 | 25 | 0 | 0 | 272 | 0 | fuel: 25, cc: 25, hp: 25, nm: 25, trans: 25, drive: 25, z100: 25, ts: 25, fe: 25, wt: 25, len: 25, wid: 25, ht: 25, wb: 25 |
+| Bell | 25 | 25 | 0 | 0 | 288 | 0 | fuel: 25, cc: 25, hp: 25, nm: 25, trans: 25, drive: 25, z100: 25, ts: 25, fe: 25, wt: 25, len: 25, wid: 25, ht: 25, wb: 25 |
+| Boeing | 25 | 25 | 0 | 0 | 198 | 0 | fuel: 25, cc: 25, hp: 25, nm: 25, trans: 25, drive: 25, z100: 25, ts: 25, fe: 25, wt: 25, len: 25, wid: 25, ht: 25, wb: 25 |
+| Bombardier | 25 | 25 | 0 | 0 | 116 | 0 | fuel: 25, cc: 25, hp: 25, nm: 25, trans: 25, drive: 25, z100: 25, ts: 25, fe: 25, wt: 25, len: 25, wid: 25, ht: 25, wb: 25 |
+| Cessna | 25 | 25 | 0 | 0 | 286 | 0 | fuel: 25, cc: 25, hp: 25, nm: 25, trans: 25, drive: 25, z100: 25, ts: 25, fe: 25, wt: 25, len: 25, wid: 25, ht: 25, wb: 25 |
+| Continental | 25 | 25 | 0 | 0 | 250 | 0 | fuel: 25, cc: 25, hp: 25, nm: 25, trans: 25, drive: 25, z100: 25, ts: 25, fe: 25, wt: 25, len: 25, wid: 25, ht: 25, wb: 25 |
+| Embraer | 25 | 25 | 0 | 0 | 117 | 0 | fuel: 25, cc: 25, hp: 25, nm: 25, trans: 25, drive: 25, z100: 25, ts: 25, fe: 25, wt: 25, len: 25, wid: 25, ht: 25, wb: 25 |
+| Enstrom | 25 | 25 | 0 | 0 | 56 | 0 | fuel: 25, cc: 25, hp: 25, nm: 25, trans: 25, drive: 25, z100: 25, ts: 25, fe: 25, wt: 25, len: 25, wid: 25, ht: 25, wb: 25 |
+| Grumman | 25 | 25 | 0 | 0 | 128 | 0 | fuel: 25, cc: 25, hp: 25, nm: 25, trans: 25, drive: 25, z100: 25, ts: 25, fe: 25, wt: 25, len: 25, wid: 25, ht: 25, wb: 25 |
+| Gulfstream | 25 | 25 | 0 | 0 | 144 | 0 | fuel: 25, cc: 25, hp: 25, nm: 25, trans: 25, drive: 25, z100: 25, ts: 25, fe: 25, wt: 25, len: 25, wid: 25, ht: 25, wb: 25 |
+| Hughes | 25 | 25 | 0 | 0 | 125 | 0 | fuel: 25, cc: 25, hp: 25, nm: 25, trans: 25, drive: 25, z100: 25, ts: 25, fe: 25, wt: 25, len: 25, wid: 25, ht: 25, wb: 25 |
+| Learjet | 25 | 25 | 0 | 0 | 118 | 0 | fuel: 25, cc: 25, hp: 25, nm: 25, trans: 25, drive: 25, z100: 25, ts: 25, fe: 25, wt: 25, len: 25, wid: 25, ht: 25, wb: 25 |
+| Luscombe | 25 | 25 | 0 | 0 | 57 | 0 | fuel: 25, cc: 25, hp: 25, nm: 25, trans: 25, drive: 25, z100: 25, ts: 25, fe: 25, wt: 25, len: 25, wid: 25, ht: 25, wb: 25 |
+| Lycoming | 25 | 25 | 0 | 0 | 289 | 0 | fuel: 25, cc: 25, hp: 25, nm: 25, trans: 25, drive: 25, z100: 25, ts: 25, fe: 25, wt: 25, len: 25, wid: 25, ht: 25, wb: 25 |
+| Maule | 25 | 25 | 0 | 0 | 95 | 0 | fuel: 25, cc: 25, hp: 25, nm: 25, trans: 25, drive: 25, z100: 25, ts: 25, fe: 25, wt: 25, len: 25, wid: 25, ht: 25, wb: 25 |
+| Mooney | 25 | 25 | 0 | 0 | 46 | 0 | fuel: 25, cc: 25, hp: 25, nm: 25, trans: 25, drive: 25, z100: 25, ts: 25, fe: 25, wt: 25, len: 25, wid: 25, ht: 25, wb: 25 |
+| Piper | 25 | 25 | 0 | 0 | 270 | 0 | fuel: 25, cc: 25, hp: 25, nm: 25, trans: 25, drive: 25, z100: 25, ts: 25, fe: 25, wt: 25, len: 25, wid: 25, ht: 25, wb: 25 |
+| Schweizer | 25 | 25 | 0 | 0 | 141 | 0 | fuel: 25, cc: 25, hp: 25, nm: 25, trans: 25, drive: 25, z100: 25, ts: 25, fe: 25, wt: 25, len: 25, wid: 25, ht: 25, wb: 25 |
+| Stinson | 25 | 25 | 0 | 0 | 11 | 0 | fuel: 25, cc: 25, hp: 25, nm: 25, trans: 25, drive: 25, z100: 25, ts: 25, fe: 25, wt: 25, len: 25, wid: 25, ht: 25, wb: 25 |
+| Taylorcraft | 25 | 25 | 0 | 0 | 135 | 0 | fuel: 25, cc: 25, hp: 25, nm: 25, trans: 25, drive: 25, z100: 25, ts: 25, fe: 25, wt: 25, len: 25, wid: 25, ht: 25, wb: 25 |
 | Geo | 15 | 19 | 0 | 0 | 0 | 0 | hp: 19, nm: 19, trans: 19, drive: 19, z100: 19, ts: 19, fe: 19, wt: 19, len: 19, wid: 19, ht: 19, wb: 19 |
 | De Tomaso | 4 | 18 | 0 | 0 | 0 | 0 | fuel: 18, hp: 18, nm: 18, trans: 18, drive: 18, z100: 18, ts: 18, fe: 18, wt: 18, len: 18, wid: 18, ht: 18, wb: 18 |
+| Hawker | 18 | 18 | 0 | 0 | 85 | 0 | fuel: 18, cc: 18, hp: 18, nm: 18, trans: 18, drive: 18, z100: 18, ts: 18, fe: 18, wt: 18, len: 18, wid: 18, ht: 18, wb: 18 |
+| JAC | 17 | 17 | 0 | 0 | 9 | 0 | fuel: 17, cc: 17, hp: 17, nm: 17, trans: 17, drive: 17, z100: 17, ts: 17, fe: 17, wt: 17, len: 17, wid: 17, ht: 17, wb: 17 |
 | Talbot | 9 | 17 | 0 | 0 | 0 | 0 | fuel: 17, hp: 17, nm: 17, trans: 17, drive: 17, z100: 17, ts: 17, fe: 17, wt: 17, len: 17, wid: 17, ht: 17, wb: 17 |
+| GAC | 14 | 14 | 0 | 0 | 12 | 0 | fuel: 14, cc: 14, hp: 14, nm: 14, trans: 14, drive: 14, z100: 14, ts: 14, fe: 14, wt: 14, len: 14, wid: 14, ht: 14, wb: 14 |
+| Dongfeng | 13 | 13 | 0 | 0 | 5 | 0 | fuel: 13, cc: 13, hp: 13, nm: 13, trans: 13, drive: 13, z100: 13, ts: 13, fe: 13, wt: 13, len: 13, wid: 13, ht: 13, wb: 13 |
+| Jetour | 12 | 12 | 0 | 0 | 3 | 0 | fuel: 12, cc: 12, hp: 12, nm: 12, trans: 12, drive: 12, z100: 12, ts: 12, fe: 12, wt: 12, len: 12, wid: 12, ht: 12, wb: 12 |
 | SWM | 10 | 12 | 0 | 0 | 0 | 0 | nm: 12, trans: 12, drive: 12, z100: 12, ts: 12, fe: 12, wt: 12, len: 12, wid: 12, ht: 12, wb: 12, fuel: 8, hp: 8 |
 | Zeekr | 4 | 12 | 0 | 0 | 0 | 0 | cc: 12, nm: 12, fe: 12, wt: 1 |
+| Dassault | 11 | 11 | 0 | 0 | 120 | 0 | fuel: 11, cc: 11, hp: 11, nm: 11, trans: 11, drive: 11, z100: 11, ts: 11, fe: 11, wt: 11, len: 11, wid: 11, ht: 11, wb: 11 |
 | FAW | 4 | 10 | 0 | 0 | 0 | 0 | nm: 10, trans: 10, drive: 10, z100: 10, ts: 10, fe: 10, wt: 10, len: 10, wid: 10, ht: 10, wb: 10, cc: 7 |
+| MD Helicopters | 10 | 10 | 0 | 0 | 71 | 0 | fuel: 10, cc: 10, hp: 10, nm: 10, trans: 10, drive: 10, z100: 10, ts: 10, fe: 10, wt: 10, len: 10, wid: 10, ht: 10, wb: 10 |
+| Robinson Helicopter | 10 | 10 | 0 | 0 | 59 | 0 | fuel: 10, cc: 10, hp: 10, nm: 10, trans: 10, drive: 10, z100: 10, ts: 10, fe: 10, wt: 10, len: 10, wid: 10, ht: 10, wb: 10 |
+| De Havilland | 9 | 9 | 0 | 0 | 20 | 0 | fuel: 9, cc: 9, hp: 9, nm: 9, trans: 9, drive: 9, z100: 9, ts: 9, fe: 9, wt: 9, len: 9, wid: 9, ht: 9, wb: 9 |
+| Tank | 8 | 8 | 0 | 0 | 2 | 0 | fuel: 8, cc: 8, hp: 8, nm: 8, trans: 8, drive: 8, z100: 8, ts: 8, fe: 8, wt: 8, len: 8, wid: 8, ht: 8, wb: 8 |
 | Tatra | 6 | 8 | 0 | 0 | 0 | 0 | fuel: 8, hp: 8, nm: 8, trans: 8, drive: 8, z100: 8, ts: 8, fe: 8, wt: 8, len: 8, wid: 8, ht: 8, wb: 8 |
 | Aiways | 2 | 7 | 0 | 0 | 0 | 0 | cc: 7, nm: 7, trans: 7, drive: 7, z100: 7, ts: 7, fe: 7, wt: 7, len: 7, wid: 7, ht: 7, wb: 7 |
+| Lynk & Co | 7 | 7 | 0 | 0 | 9 | 0 | fuel: 7, cc: 7, hp: 7, nm: 7, trans: 7, drive: 7, z100: 7, ts: 7, fe: 7, wt: 7, len: 7, wid: 7, ht: 7, wb: 7 |
+| Ora | 7 | 7 | 0 | 0 | 2 | 0 | fuel: 7, cc: 7, hp: 7, nm: 7, trans: 7, drive: 7, z100: 7, ts: 7, fe: 7, wt: 7, len: 7, wid: 7, ht: 7, wb: 7 |
 | Arcfox | 2 | 6 | 0 | 0 | 0 | 0 | cc: 6, nm: 6, ts: 6, fe: 6, wt: 6 |
 | Bertone | 5 | 6 | 0 | 0 | 0 | 0 | nm: 6, trans: 6, drive: 6, z100: 6, ts: 6, fe: 6, wt: 6, len: 6, wid: 6, ht: 6, wb: 6, fuel: 5, hp: 5 |
 | e.GO | 3 | 6 | 0 | 0 | 0 | 0 | cc: 6, nm: 6, trans: 6, drive: 6, z100: 6, ts: 6, fe: 6, wt: 6, len: 6, wid: 6, ht: 6, wb: 6, hp: 1 |
 | RUF | 5 | 6 | 0 | 0 | 0 | 0 | nm: 6, trans: 6, drive: 6, z100: 6, ts: 6, fe: 6, wt: 6, len: 6, wid: 6, ht: 6, wb: 6 |
 | Togg | 2 | 6 | 0 | 0 | 0 | 0 | cc: 6, nm: 6, fe: 6 |
 | Seres | 3 | 5 | 0 | 0 | 0 | 0 | cc: 4, nm: 5, trans: 5, drive: 5, z100: 5, ts: 5, fe: 5, wt: 5, len: 5, wid: 5, ht: 5, wb: 5, fuel: 1, hp: 1 |
+| Exeed | 4 | 4 | 0 | 0 | 2 | 0 | fuel: 4, cc: 4, hp: 4, nm: 4, trans: 4, drive: 4, z100: 4, ts: 4, fe: 4, wt: 4, len: 4, wid: 4, ht: 4, wb: 4 |
 | DAF | 3 | 3 | 0 | 0 | 124 | 0 | fuel: 3, cc: 3, hp: 3, nm: 3, trans: 3, drive: 3, z100: 3, ts: 3, fe: 3, wt: 3, len: 3, wid: 3, ht: 3, wb: 3 |
 | Iveco | 3 | 3 | 0 | 0 | 230 | 0 | fuel: 3, cc: 3, hp: 3, nm: 3, trans: 3, drive: 3, z100: 3, ts: 3, fe: 3, wt: 3, len: 3, wid: 3, ht: 3, wb: 3 |
 | MAN | 3 | 3 | 0 | 0 | 126 | 0 | fuel: 3, cc: 3, hp: 3, nm: 3, trans: 3, drive: 3, z100: 3, ts: 3, fe: 3, wt: 3, len: 3, wid: 3, ht: 3, wb: 3 |
-| Mercedes-Benz Trucks | 3 | 3 | 0 | 0 | 279 | 0 | fuel: 3, cc: 3, hp: 3, nm: 3, trans: 3, drive: 3, z100: 3, ts: 3, fe: 3, wt: 3, len: 3, wid: 3, ht: 3, wb: 3 |
+| Mercedes-Benz Trucks | 3 | 3 | 0 | 0 | 1679 | 0 | fuel: 3, cc: 3, hp: 3, nm: 3, trans: 3, drive: 3, z100: 3, ts: 3, fe: 3, wt: 3, len: 3, wid: 3, ht: 3, wb: 3 |
+| Cirrus | 2 | 2 | 0 | 0 | 34 | 0 | fuel: 2, cc: 2, hp: 2, nm: 2, trans: 2, drive: 2, z100: 2, ts: 2, fe: 2, wt: 2, len: 2, wid: 2, ht: 2, wb: 2 |
 | EMC | 1 | 2 | 0 | 0 | 0 | 0 | nm: 2, trans: 2, drive: 2, z100: 2, ts: 2, fe: 2, wt: 2, len: 2, wid: 2, ht: 2, wb: 2 |
 | Renault Trucks | 2 | 2 | 0 | 0 | 73 | 0 | fuel: 2, cc: 2, hp: 2, nm: 2, trans: 2, drive: 2, z100: 2, ts: 2, fe: 2, wt: 2, len: 2, wid: 2, ht: 2, wb: 2 |
 | Scania | 2 | 2 | 0 | 0 | 82 | 0 | fuel: 2, cc: 2, hp: 2, nm: 2, trans: 2, drive: 2, z100: 2, ts: 2, fe: 2, wt: 2, len: 2, wid: 2, ht: 2, wb: 2 |

@@ -243,6 +243,16 @@
     dialog::backdrop { background: rgb(2 6 23 / .9); }
     dialog img { display: block; max-width: 90vw; max-height: 78vh; }
     dialog button { margin-top: .5rem; }
+    #modal { width: min(96vw, 1180px); padding: .7rem; }
+    #modal .diagram-tools { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin-bottom: .5rem; }
+    #modal .diagram-tools button { margin-top: 0; cursor: pointer; background: #1e293b; color: #f1f5f9; border: 1px solid #475569; border-radius: .45rem; padding: .38rem .65rem; font: inherit; font-size: .82rem; }
+    #modal .diagram-tools button:hover, #modal .diagram-tools button[aria-pressed="true"] { border-color: #fbbf24; color: #fde68a; }
+    #modal .diagram-tools form { margin: 0 0 0 auto; }
+    #modal .diagram-view { position: relative; overflow: hidden; width: 100%; height: min(70vh, 760px); background: #fff; border-radius: .5rem; touch-action: none; cursor: grab; }
+    #modal .diagram-view.dragging { cursor: grabbing; }
+    #modal .diagram-view img#mImg { position: absolute; left: 50%; top: 50%; max-width: none; max-height: none; transform-origin: center center; user-select: none; -webkit-user-drag: none; pointer-events: none; will-change: transform; }
+    #modal .diagram-hint { margin: .4rem 0 0; font-size: .78rem; color: #94a3b8; }
+    .part-filter { width: 100%; box-sizing: border-box; margin: .45rem 0; padding: .4rem .55rem; border: 1px solid #334155; border-radius: .45rem; background: #0f172a; color: #f1f5f9; font: inherit; font-size: .84rem; }
     .references { border-top: 2px solid #b98a2b; margin-top: 1rem; }
     .comparison-scroll { overflow-x: auto; border: 1px solid #334155; border-radius: .6rem; margin-top: .65rem; }
     .comparison { border-collapse: collapse; width: 100%; min-width: 34rem; font-size: .875rem; }
@@ -597,9 +607,16 @@
     </div>
   </footer>
 
-  <dialog id="modal" aria-label="Workshop diagram">
-    <img id="mImg" alt="Enlarged workshop diagram">
-    <form method="dialog"><button type="submit" class="action">Close diagram</button></form>
+  <dialog id="modal" aria-label="Workshop diagram viewer">
+    <div class="diagram-tools">
+      <button type="button" id="diagramZoomOut" aria-label="Zoom out">Zoom \u2212</button>
+      <button type="button" id="diagramZoomIn" aria-label="Zoom in">Zoom +</button>
+      <button type="button" id="diagramReset">Reset view</button>
+      <button type="button" id="diagramTilt" aria-pressed="false">3D tilt</button>
+      <form method="dialog"><button type="submit" class="action">Close diagram</button></form>
+    </div>
+    <div class="diagram-view" id="diagramView"><img id="mImg" alt="Enlarged workshop diagram" draggable="false"></div>
+    <p class="diagram-hint">Drag to pan. Use the mouse wheel or the Zoom buttons to zoom. Click 3D tilt, then drag to turn the diagram. Double-click to reset.</p>
   </dialog>
 
   <dialog id="authDialog" class="auth-dialog" aria-labelledby="authTitle">
@@ -1469,7 +1486,7 @@
       img.src = /^https?:\/\//i.test(diagram) ? diagram : D + "/" + String(diagram).replace(/^diagrams\//i, "").split("/").map(encodeURIComponent).join("/");
       img.addEventListener("error", () => btn.remove());
       btn.append(img);
-      btn.addEventListener("click", () => { mImg.src = img.src; modal.showModal(); });
+      btn.addEventListener("click", () => openDiagramView(img.src));
       return btn;
     }
     function accordionSection(key, title, meta, body, open, nested) {
@@ -3252,7 +3269,15 @@
                 row.append(el("td", "", p.name || ""));
                 row.append(el("td", "fluid-meta", p.comment || p.qty || ""));
               }
-              det.append(table);
+              const partFilter = el("input", "part-filter");
+              partFilter.type = "search";
+              partFilter.placeholder = "Find a part number or name in this diagram";
+              partFilter.setAttribute("aria-label", "Find a part in this diagram");
+              partFilter.addEventListener("input", () => {
+                const q = partFilter.value.trim().toLowerCase();
+                for (const tr of [...tbody.rows]) tr.hidden = Boolean(q) && !tr.textContent.toLowerCase().includes(q);
+              });
+              det.append(partFilter, table);
             }
             catBox.append(det);
           }
@@ -4676,6 +4701,73 @@
     const msg = document.getElementById("msg");
     const modal = document.getElementById("modal");
     const mImg = document.getElementById("mImg");
+    // Interactive diagram viewer: zoom, pan and 3D tilt for workshop and OEM diagrams.
+    const diagramView = document.getElementById("diagramView");
+    const diagramZoomIn = document.getElementById("diagramZoomIn");
+    const diagramZoomOut = document.getElementById("diagramZoomOut");
+    const diagramReset = document.getElementById("diagramReset");
+    const diagramTilt = document.getElementById("diagramTilt");
+    const diagramState = { zoom: 1, panX: 0, panY: 0, tiltX: 0, tiltY: 0, tiltMode: false, fit: 1 };
+    function clampNum(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+    function applyDiagramTransform() {
+      if (!mImg) return;
+      const s = diagramState.zoom * diagramState.fit;
+      mImg.style.transform = `translate(-50%, -50%) translate(${diagramState.panX}px, ${diagramState.panY}px) scale(${s}) perspective(1200px) rotateX(${diagramState.tiltX}deg) rotateY(${diagramState.tiltY}deg)`;
+    }
+    function fitDiagramView() {
+      if (!diagramView || !mImg || !mImg.naturalWidth) return;
+      const cw = diagramView.clientWidth || 800, ch = diagramView.clientHeight || 600;
+      diagramState.fit = Math.min(cw / mImg.naturalWidth, ch / mImg.naturalHeight, 1.6) || 1;
+    }
+    function resetDiagramView() {
+      diagramState.zoom = 1; diagramState.panX = 0; diagramState.panY = 0; diagramState.tiltX = 0; diagramState.tiltY = 0; diagramState.tiltMode = false;
+      if (diagramTilt) diagramTilt.setAttribute("aria-pressed", "false");
+      applyDiagramTransform();
+    }
+    function openDiagramView(src) {
+      mImg.src = src;
+      resetDiagramView();
+      modal.showModal();
+      if (mImg.complete && mImg.naturalWidth) { fitDiagramView(); applyDiagramTransform(); }
+    }
+    if (mImg) mImg.addEventListener("load", () => { fitDiagramView(); applyDiagramTransform(); });
+    if (diagramZoomIn) diagramZoomIn.addEventListener("click", () => { diagramState.zoom = clampNum(diagramState.zoom * 1.25, 0.4, 8); applyDiagramTransform(); });
+    if (diagramZoomOut) diagramZoomOut.addEventListener("click", () => { diagramState.zoom = clampNum(diagramState.zoom / 1.25, 0.4, 8); applyDiagramTransform(); });
+    if (diagramReset) diagramReset.addEventListener("click", resetDiagramView);
+    if (diagramTilt) diagramTilt.addEventListener("click", () => {
+      diagramState.tiltMode = !diagramState.tiltMode;
+      diagramTilt.setAttribute("aria-pressed", String(diagramState.tiltMode));
+    });
+    if (diagramView) {
+      let diagramDrag = null;
+      diagramView.addEventListener("pointerdown", e => {
+        diagramDrag = { x: e.clientX, y: e.clientY, panX: diagramState.panX, panY: diagramState.panY, tiltX: diagramState.tiltX, tiltY: diagramState.tiltY };
+        if (diagramView.setPointerCapture) { try { diagramView.setPointerCapture(e.pointerId); } catch (_) {} }
+        diagramView.classList.add("dragging");
+      });
+      diagramView.addEventListener("pointermove", e => {
+        if (!diagramDrag) return;
+        const dx = e.clientX - diagramDrag.x, dy = e.clientY - diagramDrag.y;
+        if (diagramState.tiltMode) {
+          diagramState.tiltY = clampNum(diagramDrag.tiltY + dx * 0.25, -75, 75);
+          diagramState.tiltX = clampNum(diagramDrag.tiltX - dy * 0.25, -70, 70);
+        } else {
+          diagramState.panX = diagramDrag.panX + dx;
+          diagramState.panY = diagramDrag.panY + dy;
+        }
+        applyDiagramTransform();
+      });
+      const endDiagramDrag = () => { diagramDrag = null; diagramView.classList.remove("dragging"); };
+      diagramView.addEventListener("pointerup", endDiagramDrag);
+      diagramView.addEventListener("pointercancel", endDiagramDrag);
+      diagramView.addEventListener("wheel", e => {
+        e.preventDefault();
+        diagramState.zoom = clampNum(diagramState.zoom * (e.deltaY < 0 ? 1.15 : 1 / 1.15), 0.4, 8);
+        applyDiagramTransform();
+      }, { passive: false });
+      diagramView.addEventListener("dblclick", resetDiagramView);
+    }
+    if (modal) modal.addEventListener("close", () => { resetDiagramView(); });
 
     let catalog = null;
     let catalogResolve;
