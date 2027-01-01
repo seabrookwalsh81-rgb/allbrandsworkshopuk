@@ -6582,5 +6582,113 @@
     "source": "RockAuto product information (OEM / Interchange Numbers)",
     "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=4292154&cc=0&pt=1684",
     "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "07580397777",
+    "name": "Gasket, timing case",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "ELRING",
+        "articleNo": "510030"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=10405388&cc=0&pt=5436",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "07589056979",
+    "name": "Gasket, timing case",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "VICTOR REINZ",
+        "articleNo": "703141410"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11499773&cc=0&pt=5436",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "087180001",
+    "name": "Gasket, automatic transmission oil sump",
+    "category": "Lubricants & Fluids",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "ELRING",
+        "articleNo": "510030"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=10405388&cc=0&pt=5436",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "087180004",
+    "name": "Gasket, automatic transmission oil sump",
+    "category": "Lubricants & Fluids",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "ELRING",
+        "articleNo": "510030"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=10405388&cc=0&pt=5436",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "11121262571",
+    "name": "Gasket, timing case",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "AJUSA",
+        "articleNo": "14075600"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11072000&cc=0&pt=5436",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "1312756",
+    "name": "Gasket, timing case",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "PROFESSIONAL PARTS SWEDEN",
+        "articleNo": "34430064"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=15004697&cc=0&pt=801",
+    "checked": "2027-01-01"
   }
 ]

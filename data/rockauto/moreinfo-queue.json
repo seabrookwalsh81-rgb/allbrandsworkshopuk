@@ -3342,5 +3342,60 @@
     "note": "Category: Timing Belt & Component Kit",
     "info": "https://www.rockauto.com/en/moreinfo.php?pk=12556989&cc=0&pt=5759",
     "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=03L109244D"
+  },
+  {
+    "key": "ELRING|510031",
+    "searchId": 88,
+    "searchedPn": "07580397777",
+    "brand": "ELRING",
+    "part": "510031",
+    "category": "Intake Manifold Gasket",
+    "note": "Category: Intake Manifold Gasket",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=14952917&cc=0&pt=5424",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=07580397777"
+  },
+  {
+    "key": "ELRING|510030",
+    "searchId": 88,
+    "searchedPn": "07580397777",
+    "brand": "ELRING",
+    "part": "510030",
+    "category": "Oil Pan Gasket",
+    "note": "Category: Oil Pan Gasket",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=10405388&cc=0&pt=5436",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=07580397777"
+  },
+  {
+    "key": "VICTOR REINZ|703141410",
+    "searchId": 89,
+    "searchedPn": "07589056979",
+    "brand": "VICTOR REINZ",
+    "part": "703141410",
+    "category": "Oil Pan Gasket",
+    "note": "Category: Oil Pan Gasket",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=11499773&cc=0&pt=5436",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=07589056979"
+  },
+  {
+    "key": "AJUSA|14075600",
+    "searchId": 91,
+    "searchedPn": "11121262571",
+    "brand": "AJUSA",
+    "part": "14075600",
+    "category": "Oil Pan Gasket",
+    "note": "Category: Oil Pan Gasket",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=11072000&cc=0&pt=5436",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=11121262571"
+  },
+  {
+    "key": "PROFESSIONAL PARTS SWEDEN|34430064",
+    "searchId": 93,
+    "searchedPn": "1312756",
+    "brand": "PROFESSIONAL PARTS SWEDEN",
+    "part": "34430064",
+    "category": "Cornering Lamp Assembly",
+    "note": "Category: Cornering Lamp Assembly",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=15004697&cc=0&pt=801",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=1312756"
   }
 ]
