@@ -4,8 +4,8 @@ Counts from the data files: vehicles.js (models and engine rows), data/specs (ex
 
 - Makes in the vehicle database: 160
 - Makes with extra spec rows: 126 (32,181 rows)
-- Makes with OEM diagrams: 24 (8,714 diagrams)
-- Makes with OEM part numbers from diagrams: 24 (103,198 rows)
+- Makes with OEM diagrams: 24 (8,792 diagrams)
+- Makes with OEM part numbers from diagrams: 24 (103,500 rows)
 - Total models: 2,985, engine rows: 37,356
 
 Missing values count only the rows in vehicles.js. Body type is not in most cardata.wiki files, so it stays empty for many rows.
@@ -30,12 +30,12 @@ Missing values count only the rows in vehicles.js. Body type is not in most card
 | Volkswagen | 81 | 2285 | 1763 | 266 | 5211 | 2606 | z100: 163, ts: 117, fe: 212, wt: 24, cc: 83, len: 62, wid: 60, ht: 60, nm: 47, drive: 139, trans: 22, fuel: 37, hp: 15, wb: 11 |
 | BMW | 65 | 2585 | 2507 | 248 | 1784 | 1720 | wt: 19, fuel: 14, drive: 49, fe: 55, ts: 14, z100: 13, ht: 15, nm: 34, wb: 8, len: 12, wid: 12, cc: 45, trans: 6, hp: 8 |
 | Opel | 50 | 1420 | 1164 | 216 | 2194 | 16 | cc: 36, fe: 64, nm: 26, trans: 10, drive: 27, z100: 81, ht: 41, ts: 78, len: 22, wid: 21, wt: 4, wb: 5, hp: 3, fuel: 1 |
+| Lexus | 22 | 225 | 403 | 176 | 949 | 4 | fuel: 3, nm: 27, ts: 44, z100: 28, fe: 39, wt: 28, len: 17, wid: 17, ht: 17, wb: 12, cc: 22, trans: 2, drive: 12, hp: 1 |
 | Nissan | 58 | 772 | 708 | 169 | 2583 | 13 | z100: 194, ts: 178, fe: 106, wt: 37, cc: 43, trans: 15, hp: 7, drive: 26, nm: 11, len: 17, wid: 17, ht: 17, wb: 12, fuel: 3 |
 | Peugeot | 55 | 1054 | 961 | 167 | 1906 | 27 | fe: 59, cc: 26, nm: 30, wt: 10, z100: 53, ts: 50, wb: 5, trans: 2, fuel: 2, drive: 2, len: 2, wid: 2, ht: 2 |
 | Vauxhall | 33 | 449 | 465 | 163 | 1558 | 4 | wt: 28, nm: 4, drive: 5, z100: 26, ts: 16, len: 3, wid: 3, ht: 3, wb: 5, cc: 6, fe: 13, fuel: 1 |
 | Citroën | 52 | 880 | 816 | 161 | 1914 | 25 | z100: 32, hp: 1, nm: 30, trans: 2, drive: 5, fe: 28, wb: 8, cc: 10, wt: 33, ts: 20, wid: 6, ht: 11, len: 5 |
 | Dacia | 28 | 283 | 363 | 148 | 1431 | 21 | wt: 8, nm: 24, wb: 5, cc: 18, z100: 71, ts: 38, fe: 37, len: 12, wid: 13, ht: 12, fuel: 4, trans: 3, drive: 3, hp: 6 |
-| Lexus | 22 | 225 | 403 | 98 | 647 | 4 | fuel: 3, nm: 27, ts: 44, z100: 28, fe: 39, wt: 28, len: 17, wid: 17, ht: 17, wb: 12, cc: 22, trans: 2, drive: 12, hp: 1 |
 | Mercedes-Benz | 88 | 2499 | 2430 | 0 | 0 | 115 | z100: 162, ts: 87, len: 160, wid: 162, ht: 183, trans: 67, wt: 176, wb: 110, cc: 68, nm: 114, fuel: 35, drive: 62, hp: 8, fe: 184 |
 | Chevrolet | 56 | 902 | 781 | 0 | 0 | 0 | z100: 525, ts: 520, fe: 236, cc: 62, drive: 40, hp: 9, trans: 14, wt: 52, len: 21, wid: 15, ht: 15, nm: 7, wb: 11, fuel: 4 |
 | Fiat | 72 | 920 | 741 | 0 | 0 | 20 | cc: 32, nm: 29, drive: 26, fe: 98, len: 34, wid: 35, ht: 36, trans: 14, z100: 72, ts: 33, wt: 29, wb: 22, fuel: 1, hp: 1 |

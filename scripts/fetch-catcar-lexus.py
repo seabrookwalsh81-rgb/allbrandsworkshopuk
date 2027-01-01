@@ -45,7 +45,7 @@ def site_model(cat):
     c = cat.upper()
     if c.startswith("LEXUS CT200H"): return "CT"
     if c.startswith("LEXUS ES"): return "ES"
-    if c.startswith("LEXUS GS F"): return "GS"
+    if c.startswith("LEXUS GS F"): return "GS F"
     if c.startswith("LEXUS GS"): return "GS"
     if c.startswith("LEXUS GX460"): return "GX"
     if c.startswith("LEXUS IS F"): return "IS"
@@ -54,7 +54,7 @@ def site_model(cat):
     if c.startswith("LEXUS LS"): return "LS"
     if c.startswith("LEXUS LX"): return "LX"
     if c.startswith("LEXUS NX"): return "NX"
-    if c.startswith("LEXUS RC F"): return "RC"
+    if c.startswith("LEXUS RC F"): return "RC F"
     if c.startswith("LEXUS RC"): return "RC"
     if c.startswith("LEXUS RX"): return "RX"
     if c.startswith("LEXUS SC430"): return "SC"
@@ -71,7 +71,7 @@ def parse_diagram(h, site, series, variant, title, source_url):
         code = mm.group(1); tok = mm.group(2)
         if not code or code in seen_codes: continue
         seen_codes.add(code)
-        if len(parts) >= 8: break
+        if len(parts) >= 10: break
         tr = h[mm.start():mm.start() + 3000]
         tds = re.findall(r'<td[^>]*>([\s\S]*?)</td>', tr)
         if len(tds) < 2: continue
@@ -94,14 +94,14 @@ def crawl_model(cat, site, mu, euro_url):
         base = re.sub(r"[LR]$", "", var)
         if not var or base in seen_code: continue
         seen_code.add(base); picked.append((var, vu))
-        if len(picked) >= 1: break
+        if len(picked) >= 2: break
     series = re.sub(r"\s+\d{5,}$", "", cat).strip()
     rows = []
     for var, vu in picked:
         hv = curl(vu, mu)
         diags = [(sts(d).get("70") or "", u) for d, u in links(hv) if stage(d) == "70"]
-        want = [(t, u) for t, u in diags if t and DIAG_WANT.search(t)][:4]
-        if not want: want = diags[:3]
+        want = [(t, u) for t, u in diags if t and DIAG_WANT.search(t)][:6]
+        if not want: want = diags[:4]
         for title, du in want:
             hp = curl(du, vu)
             row = parse_diagram(hp, site, series, var, title, du)
@@ -125,7 +125,7 @@ def main():
     TMP = "/tmp/lexus_rows.json"; DONE = "/tmp/lexus_done.json"
     out = json.load(open(TMP)) if os.path.exists(TMP) else []
     done = set(json.load(open(DONE))) if os.path.exists(DONE) else set()
-    with ThreadPoolExecutor(max_workers=7) as ex:
+    with ThreadPoolExecutor(max_workers=12) as ex:
         futs = {ex.submit(crawl_model, j[0], j[1], j[2], euro_url): j[0] for j in jobs if j[0] not in done}
         for f in as_completed(futs):
             key = futs[f]
