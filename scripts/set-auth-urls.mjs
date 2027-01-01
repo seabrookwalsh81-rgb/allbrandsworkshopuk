@@ -41,6 +41,9 @@ const checkRes = await fetch(base, { headers });
 const check = checkRes.ok ? await checkRes.json() : {};
 console.log("site_url:", check.site_url || SITE_URL);
 console.log("uri_allow_list:", check.uri_allow_list || check.URI_ALLOW_LIST || allowList);
+console.log("custom_smtp:", check.smtp_host ? "yes" : "no");
+console.log("email_confirmations:", check.mailer_autoconfirm ? "off" : "on");
+console.log("email_rate_limit:", check.rate_limit_email_sent || "default");
 if ((check.site_url || "") !== SITE_URL) {
   console.error("site_url did not update as expected.");
   process.exit(1);
