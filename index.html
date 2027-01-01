@@ -432,6 +432,9 @@
     .auth-form .action { cursor: pointer; background: #1e293b; color: #f1f5f9; border: 1px solid #475569; border-radius: .5rem; padding: .5rem .75rem; font: inherit; }
     .auth-form .action.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
     .auth-form .action:disabled { opacity: .55; cursor: default; }
+    .auth-form [hidden] { display: none !important; }
+    .auth-link { align-self: flex-start; background: none; border: 0; padding: 0; color: #93c5fd; font: inherit; font-size: .84rem; text-decoration: underline; cursor: pointer; }
+    .auth-link:hover { color: #bfdbfe; }
     .garage-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; margin-bottom: .5rem; }
     .garage-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: .75rem; margin-top: 1rem; }
     .garage-save-card { border: 1px solid #1e293b; border-radius: .8rem; padding: .9rem; background: rgba(15,23,42,.7); display: flex; flex-direction: column; gap: .45rem; }
@@ -603,8 +606,9 @@
     <form id="authForm" class="auth-form">
       <h3 id="authTitle">Sign in to your garage</h3>
       <p id="authIntro" class="muted">Sign in to save vehicles and see them in My Garage.</p>
-      <label>Email<input id="authEmail" type="email" autocomplete="email" required></label>
-      <label>Password<input id="authPass" type="password" autocomplete="current-password" minlength="6" required></label>
+      <label id="authEmailLabel">Email<input id="authEmail" type="email" autocomplete="email" required></label>
+      <label id="authPassLabel"><span id="authPassText">Password</span><input id="authPass" type="password" autocomplete="current-password" minlength="6" required></label>
+      <button type="button" class="auth-link" id="authForgot">Forgot password?</button>
       <p id="authMsg" class="muted" role="status"></p>
       <div class="auth-actions">
         <button type="submit" class="action primary" id="authSubmit">Sign in</button>
@@ -5878,9 +5882,13 @@
     const authIntro = document.getElementById("authIntro");
     const authEmail = document.getElementById("authEmail");
     const authPass = document.getElementById("authPass");
+    const authEmailLabel = document.getElementById("authEmailLabel");
+    const authPassLabel = document.getElementById("authPassLabel");
+    const authPassText = document.getElementById("authPassText");
     const authMsg = document.getElementById("authMsg");
     const authSubmit = document.getElementById("authSubmit");
     const authSwitch = document.getElementById("authSwitch");
+    const authForgot = document.getElementById("authForgot");
     const authCancel = document.getElementById("authCancel");
     const authNavBtn = document.getElementById("authNavBtn");
     const garageNavBtn = document.getElementById("garageNavBtn");
@@ -5960,6 +5968,7 @@
       const code = String(d && (d.error_code || d.code) || "");
       const all = raw + " " + code;
       if (/invalid login credentials|invalid_credentials/i.test(all)) return "Email or password is not correct.";
+      if (/otp_expired|expired|invalid.*link/i.test(all)) return "This link has expired or was already used. Request a new one.";
       if (/email not confirmed|email_not_confirmed/i.test(all)) return "Confirm your email first. Check your inbox for the link.";
       if (/already registered|already exists|user_already_exists/i.test(all)) return "That email already has an account. Sign in instead.";
       if (/password should be|password.*at least|weak_password/i.test(all)) return "Use a password of at least 6 characters.";
@@ -5968,15 +5977,30 @@
       return raw || "Sign in failed (HTTP " + status + "). Try again.";
     }
     function setAuthMode(mode) {
-      authMode = mode === "signup" ? "signup" : "signin";
+      authMode = ["signup", "reset", "newpass", "done"].includes(mode) ? mode : "signin";
       if (!authTitle) return;
-      authTitle.textContent = authMode === "signup" ? "Create an account" : "Sign in to your garage";
-      authIntro.textContent = authMode === "signup"
-        ? "Use your email and a password of at least 6 characters. We will send a link to confirm your email."
-        : "Sign in to save vehicles and see them in My Garage.";
-      authSubmit.textContent = authMode === "signup" ? "Create account" : "Sign in";
-      authSwitch.textContent = authMode === "signup" ? "I already have an account" : "Create an account";
-      authPass.autocomplete = authMode === "signup" ? "new-password" : "current-password";
+      const titles = { signin: "Sign in to your garage", signup: "Create an account", reset: "Reset your password", newpass: "Set a new password", done: "Password updated" };
+      const intros = {
+        signin: "Sign in to save vehicles and see them in My Garage.",
+        signup: "Use your email and a password of at least 6 characters. We will send a link to confirm your email.",
+        reset: "Enter your email. We will send a reset link to your inbox.",
+        newpass: "Enter a new password of at least 6 characters.",
+        done: "Your new password is saved. You are signed in.",
+      };
+      authTitle.textContent = titles[authMode];
+      authIntro.textContent = intros[authMode];
+      const showEmail = authMode === "signin" || authMode === "signup" || authMode === "reset";
+      const showPass = authMode === "signin" || authMode === "signup" || authMode === "newpass";
+      authEmailLabel.hidden = !showEmail;
+      authPassLabel.hidden = !showPass;
+      authEmail.required = showEmail;
+      authPass.required = showPass;
+      authPassText.textContent = authMode === "signup" || authMode === "newpass" ? "New password" : "Password";
+      authPass.autocomplete = authMode === "signup" || authMode === "newpass" ? "new-password" : "current-password";
+      authSubmit.textContent = { signin: "Sign in", signup: "Create account", reset: "Send reset link", newpass: "Set new password", done: "Close" }[authMode];
+      authSwitch.hidden = authMode === "newpass" || authMode === "done";
+      authSwitch.textContent = authMode === "reset" ? "Back to sign in" : (authMode === "signup" ? "I already have an account" : "Create an account");
+      authForgot.hidden = authMode !== "signin";
       authMsg.textContent = "";
     }
     function openAuthDialog(mode, pending) {
@@ -5984,7 +6008,8 @@
       setAuthMode(mode || "signin");
       if (typeof authDialog.showModal === "function") { if (!authDialog.open) authDialog.showModal(); }
       else authDialog.setAttribute("open", "");
-      setTimeout(() => { try { authEmail.focus(); } catch {} }, 40);
+      const focusEl = authMode === "newpass" ? authPass : authEmail;
+      setTimeout(() => { try { focusEl.focus(); } catch {} }, 40);
     }
     function finishAuth(d) {
       const session = { access_token: d.access_token, refresh_token: d.refresh_token, expires_at: d.expires_at || (Math.floor(Date.now() / 1000) + (Number(d.expires_in) || 3600)), user: d.user || {} };
@@ -5996,14 +6021,48 @@
     }
     async function submitAuth(ev) {
       ev.preventDefault();
+      if (authMode === "done") { if (authDialog.open) authDialog.close(); return; }
       const email = authEmail.value.trim();
       const password = authPass.value;
-      if (!email || !email.includes("@")) { authMsg.textContent = "Enter your email address."; return; }
-      if (!password || password.length < 6) { authMsg.textContent = "Enter a password of at least 6 characters."; return; }
+      if (authMode !== "newpass" && (!email || !email.includes("@"))) { authMsg.textContent = "Enter your email address."; return; }
+      if (authMode !== "reset" && (!password || password.length < 6)) { authMsg.textContent = "Enter a password of at least 6 characters."; return; }
       authSubmit.disabled = true;
-      authMsg.textContent = authMode === "signup" ? "Creating your account…" : "Signing in…";
+      authMsg.textContent = { signup: "Creating your account…", reset: "Sending reset link…", newpass: "Saving new password…", signin: "Signing in…" }[authMode] || "Please wait…";
       try {
-        if (authMode === "signup") {
+        if (authMode === "reset") {
+          const redirectTo = location.origin + location.pathname;
+          const r = await fetch(U + "/auth/v1/recover?redirect_to=" + encodeURIComponent(redirectTo), {
+            method: "POST",
+            headers: { apikey: K, "Content-Type": "application/json" },
+            body: JSON.stringify({ email }),
+          });
+          const d = await r.json().catch(() => ({}));
+          if (!r.ok) throw new Error(authErrorText(d, r.status));
+          authMsg.textContent = "If that email has an account, a reset link is on its way. Check your inbox and spam.";
+        } else if (authMode === "newpass") {
+          const s = await ensureFreshSession();
+          if (!s || !s.access_token) throw new Error("This reset link is not valid. Enter your email to get a new link.");
+          const r = await fetch(U + "/auth/v1/user", {
+            method: "PUT",
+            headers: authHeaders(s.access_token),
+            body: JSON.stringify({ password }),
+          });
+          const d = await r.json().catch(() => ({}));
+          if (!r.ok) {
+            if (r.status === 401) {
+              setSession(null);
+              setAuthMode("reset");
+              authEmail.value = email;
+              authMsg.textContent = "This reset link has expired. Enter your email to get a new link.";
+              return;
+            }
+            throw new Error(authErrorText(d, r.status));
+          }
+          authPass.value = "";
+          if (d && d.id) { s.user = d; setSession(s); } else updateAuthUi();
+          setAuthMode("done");
+          authMsg.textContent = "Password updated ✓";
+        } else if (authMode === "signup") {
           const r = await fetch(U + "/auth/v1/signup", {
             method: "POST",
             headers: { apikey: K, "Content-Type": "application/json" },
@@ -6141,13 +6200,43 @@
       }
       window.scrollTo(0, 0);
     }
+    function startRecoveryFromHash() {
+      const raw = location.hash.startsWith("#") ? location.hash.slice(1) : "";
+      if (!raw || !raw.includes("=")) return false;
+      const p = new URLSearchParams(raw);
+      const type = p.get("type") || "";
+      const err = p.get("error") || "";
+      const errCode = p.get("error_code") || "";
+      if (type !== "recovery" && !/otp_expired/i.test(errCode) && !(/recovery/i.test(raw) && err)) return false;
+      history.replaceState(null, "", location.pathname + location.search);
+      const access = p.get("access_token") || "";
+      const fail = () => {
+        openAuthDialog("reset");
+        authMsg.textContent = "That reset link has expired or was already used. Enter your email to get a new link.";
+      };
+      if (err || errCode || !access) { fail(); return true; }
+      const refresh = p.get("refresh_token") || "";
+      const expiresAt = Math.floor(Date.now() / 1000) + (Number(p.get("expires_in")) || 3600);
+      void (async () => {
+        try {
+          const r = await fetch(U + "/auth/v1/user", { headers: authHeaders(access) });
+          const user = await r.json().catch(() => null);
+          if (!r.ok || !user || !user.id) { fail(); return; }
+          setSession({ access_token: access, refresh_token: refresh, expires_at: expiresAt, user });
+          openAuthDialog("newpass");
+        } catch { fail(); }
+      })();
+      return true;
+    }
     function initAuth() {
       if (authNavBtn) authNavBtn.addEventListener("click", () => { if (authSession) void signOut(); else openAuthDialog("signin"); });
       if (garageNavBtn) garageNavBtn.addEventListener("click", () => { location.hash = "garage"; });
       if (authForm) authForm.addEventListener("submit", submitAuth);
       if (authSwitch) authSwitch.addEventListener("click", () => setAuthMode(authMode === "signin" ? "signup" : "signin"));
+      if (authForgot) authForgot.addEventListener("click", () => { setAuthMode("reset"); setTimeout(() => { try { authEmail.focus(); } catch {} }, 30); });
       if (authCancel) authCancel.addEventListener("click", () => { pendingGarageAction = null; if (authDialog.open) authDialog.close(); });
       window.addEventListener("abb-auth-changed", updateSaveButton);
+      if (startRecoveryFromHash()) return;
       const stored = loadStoredSession();
       if (!stored) { updateAuthUi(); return; }
       authSession = stored;
