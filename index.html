@@ -112,6 +112,14 @@
     .fluid-meta { color: #b1bed0; font-size: .8rem; }
     .procedure-list { margin: .2rem 0 0; padding-left: 1.35rem; display: grid; gap: .35rem; font-size: .9rem; }
     .procedure-item p { margin: 0; }
+    .repair-guide { border: 1px solid #334155; border-radius: .55rem; padding: .65rem .75rem; margin-top: .55rem; background: #0b1322; }
+    .repair-guide-title { margin: 0 0 .25rem; color: #fbbf24; font-size: .95rem; line-height: 1.3; }
+    .repair-guide-desc { margin: .45rem 0 0; color: #cbd5e1; font-size: .86rem; }
+    .repair-guide-link { margin: .4rem 0 0; font-size: .82rem; }
+    .repair-guide .diagram { background: #fff; }
+    .repair-guide .diagram img { width: 100%; max-height: 24rem; object-fit: contain; }
+    .repair-more { margin-top: .85rem; }
+    .repair-more-title { margin: 0 0 .2rem; color: #e2e8f0; font-size: .92rem; }
     .sub-acc { border: 1px solid #334155; border-radius: .55rem; margin-top: .5rem; overflow: hidden; }
     .sub-acc .acc-btn { padding: .65rem .75rem; background: #111c31; }
     .sub-acc .acc-title { font-size: .9rem; color: #e2e8f0; }
@@ -957,7 +965,7 @@
     }
 
     // --- Guide text helpers, fluid parsing and system grouping ---
-    const STEP_BOILER = /^(technical diagram|december \d{1,2}, \d{4}|all trademarks?.*|all trademark names.*|companies\.|this publication contains.*|no further reproduction.*|warnings and recommendations|data provided by.*|data re-edited.*|version-.*|back to overview|print|enlarge|contents|repair manuals|general information|zzzz|go to lubricants page|powered by.*|plug location.*|d|x)$/i;
+    const STEP_BOILER = /^(technical diagrams?|technical drawings?|(?:january|february|march|april|may|june|july|august|september|october|november|december) \d{1,2}, \d{4}|all trademarks?.*|all trademark names.*|companies\.|this publication contains.*|no further reproduction.*|warnings and recommendations|data provided by.*|data re-edited.*|version-.*|back to overview|print|enlarge|contents|repair manuals|general information|zzzz|go to lubricants page|powered by.*|plug location.*|d|x)$/i;
     function stepText(step) {
       return String((step && typeof step === "object" ? (step.instruction ?? step.text ?? "") : step) ?? "").trim();
     }
@@ -1153,11 +1161,30 @@
       wrap.append(btn, panel);
       return wrap;
     }
-    function guideTitle(g) {
-      const raw = String(g.title || "").trim();
-      if (!raw || /^show[\s_-]*$/i.test(raw) || /^untitled guide$/i.test(raw)) {
-        return (SECTION_LABEL[sectionForCategory(g.category)] || "Repair guide") + " guide";
+    function niceGuideTitle(raw) {
+      let t = String(raw || "").trim();
+      if (!t) return "";
+      if (/^[A-Z0-9][A-Z0-9 ,&/():-]{3,}$/.test(t) && !/[a-z]/.test(t)) {
+        const small = /^(a|an|the|and|or|of|for|to|in|on|with|at|by)$/i;
+        t = t.toLowerCase().split(/\s+/).map((w, i) => i > 0 && small.test(w) ? w : w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+        t = t.replace(/\b(abs|ecu|ac|a\/c|4wd|awd|rwd|dpf|egr|vvt|pcv|maf|map|o2|hv|led|usb)\b/gi, m => m.toUpperCase());
       }
+      return t;
+    }
+    function firstGuideCaption(g) {
+      for (const step of (Array.isArray(g.steps) ? g.steps : [])) {
+        const t = stepText(step);
+        if (t && !STEP_BOILER.test(t)) return t;
+      }
+      return "";
+    }
+    function guideTitle(g) {
+      let raw = niceGuideTitle(g.title || "");
+      if (!raw || /^show[\s_-]*$/i.test(raw) || /^untitled guide$/i.test(raw) || /^(technical drawings?|general|repair guide)$/i.test(raw)) {
+        const cap = niceGuideTitle(firstGuideCaption(g));
+        if (cap) raw = cap;
+      }
+      if (!raw) raw = (SECTION_LABEL[sectionForCategory(g.category)] || "Repair guide") + " guide";
       return raw;
     }
     function overviewCard(guide, match, ev) {
@@ -1270,16 +1297,6 @@
       for (const [key, label] of others) if (has(key)) result.push({key, label, items: groups[key].items});
       return result.filter(g => g.items.length);
     }
-    function procedureList(items) {
-      const list = el("ol", "procedure-list");
-      for (const item of items) {
-        const li = el("li", "procedure-item");
-        if (item.text) li.append(el("p", "", item.text));
-        if (item.diagram) li.append(diagramButton(item.diagram, ""));
-        list.append(li);
-      }
-      return list;
-    }
     function relatedVehicleGuides(guide) {
       const out = {};
       for (const g of (catalog || [])) {
@@ -1295,33 +1312,106 @@
       }
       return out;
     }
+    function relatedGuideList(guide) {
+      const related = relatedVehicleGuides(guide);
+      const out = [], seen = new Set();
+      for (const key of SECTION_ORDER) {
+        for (const g of (related[key] || [])) {
+          const k = normalizeText(guideTitle(g));
+          if (seen.has(k)) continue;
+          seen.add(k);
+          out.push(g);
+        }
+      }
+      return out;
+    }
+    function guideDescription(g, drawingOnly) {
+      const make = displayMake(g) || String(g.brand || "").trim();
+      const car = [make, g.model].filter(Boolean).join(" ") || "this vehicle";
+      const cat = String(g.category || "").trim();
+      if (drawingOnly) {
+        return "Technical drawing" + (cat ? " for the " + cat.toLowerCase() + " system" : "") + " on " + car + ". It shows where the parts fit and the torque values marked on the drawing. Check the vehicle manual before you start.";
+      }
+      return "Repair process for " + guideTitle(g).toLowerCase() + " on " + car + ". Follow the steps in order. Check the torque values and the engine code before you start.";
+    }
+    function repairGuideArticle(guide, opts) {
+      const compact = Boolean(opts && opts.compact);
+      const art = el("article", compact ? "repair-guide compact" : "repair-guide");
+      const title = guideTitle(guide);
+      const items = [];
+      if (!isLubricantSheet(guide)) {
+        const procedure = buildProcedureSections(guide);
+        for (const key of SECTION_ORDER) for (const it of (procedure[key] || [])) items.push(it);
+      }
+      let hero = null;
+      if (items.length && items[0].diagram && normalizeText(items[0].text) === normalizeText(title)) hero = items.shift();
+      const rest = items.filter(it => it.text || it.diagram);
+      const drawingOnly = rest.length === 0;
+      art.append(el("h4", "repair-guide-title", title));
+      if (hero) art.append(diagramButton(hero.diagram, title));
+      if (compact && !hero) {
+        const first = rest.find(it => it.diagram);
+        if (first) art.append(diagramButton(first.diagram, title));
+      }
+      art.append(el("p", "repair-guide-desc", guideDescription(guide, drawingOnly)));
+      if (!compact && rest.length) {
+        const list = el("ol", "procedure-list");
+        for (const it of rest) {
+          const li = el("li", "procedure-item");
+          if (it.text) li.append(el("p", "", it.text));
+          if (it.diagram) li.append(diagramButton(it.diagram, it.text || title));
+          list.append(li);
+        }
+        art.append(list);
+      }
+      if (compact) {
+        const p = el("p", "repair-guide-link");
+        p.append(guideLink(guide, "", "Open full guide \u2192"));
+        art.append(p);
+      }
+      return art;
+    }
     function repairGuidesBody(guide, ev) {
       const body = el("div");
       if (isLubricantSheet(guide)) {
         body.append(el("p", "muted", "This sheet lists lubricants and fluids. See the Lubricants section above."));
+      } else {
+        body.append(repairGuideArticle(guide));
       }
-      const procedure = isLubricantSheet(guide) ? {} : buildProcedureSections(guide);
-      const related = relatedVehicleGuides(guide);
-      for (const key of SECTION_ORDER) {
-        const items = procedure[key] || [];
-        const guides = related[key] || [];
-        const isCore = key === "engine" || key === "gearbox" || key === "drivetrain";
-        if (!items.length && !guides.length && !isCore) continue;
-        const subBody = el("div");
-        if (items.length) subBody.append(procedureList(items));
-        if (guides.length) {
-          subBody.append(el("p", "fluid-meta", "More guides for this vehicle:"));
-          const ul = el("ul", "fluid-items");
-          for (const g of guides) {
+      const related = relatedGuideList(guide);
+      if (related.length) {
+        const wrap = el("div", "repair-more");
+        wrap.append(el("h4", "repair-more-title", "More repair guides and diagrams for this vehicle"));
+        const status = el("p", "fluid-meta", "Loading diagrams\u2026");
+        const box = el("div", "repair-more-list");
+        wrap.append(status, box);
+        body.append(wrap);
+        const showLinks = () => {
+          status.textContent = "";
+          box.replaceChildren();
+          const links = el("ul", "fluid-items");
+          for (const g of related) {
             const li = el("li");
             li.append(guideLink(g, "", guideTitle(g)));
-            ul.append(li);
+            links.append(li);
           }
-          subBody.append(ul);
-        }
-        if (!items.length && !guides.length) subBody.append(el("p", "muted", `No ${SECTION_LABEL[key].toLowerCase()} data recorded for this vehicle yet.`));
-        const count = [items.length ? items.length + " item(s)" : "", guides.length ? guides.length + " guide(s)" : ""].filter(Boolean).join(" \u00b7 ");
-        body.append(accordionSection("repair-" + key, SECTION_LABEL[key], count, subBody, items.length > 0, true));
+          box.append(links);
+        };
+        const targets = related.slice(0, 16);
+        fetchRows({select: "id,brand,model,engine,category,title,steps", id: "in.(" + targets.map(g => g.id).join(",") + ")"}).then(rows => {
+          const byId = new Map((rows || []).map(r => [r.id, r]));
+          let shown = 0;
+          const built = [];
+          for (const g of targets) {
+            const full = byId.get(g.id);
+            if (!full) continue;
+            built.push(repairGuideArticle(full, {compact: true}));
+            shown++;
+          }
+          if (!shown) { showLinks(); return; }
+          box.replaceChildren(...built);
+          status.textContent = "Scroll down to see all diagrams for this vehicle in this one section." + (related.length > targets.length ? " Showing " + targets.length + " of " + related.length + "." : "");
+        }).catch(showLinks);
       }
       return body;
     }
