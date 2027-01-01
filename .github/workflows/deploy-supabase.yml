@@ -8,6 +8,7 @@ on:
       - "supabase/**"
       - "scripts/apply-supabase-migrations.mjs"
       - "scripts/set-auth-urls.mjs"
+      - "scripts/set-auth-smtp.mjs"
       - ".github/workflows/deploy-supabase.yml"
   workflow_dispatch:
 
@@ -38,6 +39,21 @@ jobs:
 
       - name: Set auth site URL and redirect URLs
         run: node scripts/set-auth-urls.mjs
+
+      - name: Set custom SMTP for auth emails (if secrets exist)
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          SMTP_SENDER_EMAIL: ${{ secrets.SMTP_SENDER_EMAIL }}
+          SMTP_SENDER_NAME: ${{ secrets.SMTP_SENDER_NAME }}
+        run: |
+          if [ -n "$SMTP_HOST" ] && [ -n "$SMTP_PORT" ] && [ -n "$SMTP_USER" ] && [ -n "$SMTP_PASS" ] && [ -n "$SMTP_SENDER_EMAIL" ]; then
+            node scripts/set-auth-smtp.mjs
+          else
+            echo "SMTP secrets are not set; keeping the current SMTP config."
+          fi
 
       - name: Apply SQL migrations
         run: node scripts/apply-supabase-migrations.mjs
