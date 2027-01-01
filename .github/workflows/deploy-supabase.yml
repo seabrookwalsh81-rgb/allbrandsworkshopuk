@@ -35,6 +35,9 @@ jobs:
         with:
           node-version: "24"
 
+      - name: Set auth site URL and redirect URLs
+        run: node scripts/set-auth-urls.mjs
+
       - name: Apply SQL migrations
         run: node scripts/apply-supabase-migrations.mjs
 
