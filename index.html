@@ -3402,6 +3402,7 @@
       ]).then(([catalogData, oemParts, oemPartsExtra, apiPhotos, diagrams, tqExtra, oilExtra, garage]) => {
         if (signal?.aborted) return;
         const extraRows = (oemPartsExtra && Array.isArray(oemPartsExtra.rows)) ? oemPartsExtra.rows : [];
+        if (location.search.includes("dbgx")) console.log("DBGX", {file: oemExtraFile, has: !!oemPartsExtra, rows: extraRows.length, first: extraRows[0], ctxMake: ctx.make, makeName, modelName, vm: ctx.vehicleModelName, model: ctx.model, match: extraRows[0] ? oemRowMatchesVehicle(extraRows[0], ctx, makeName) : null});
         const oemAll = [], oemSeen = new Set();
         const addOemRow = r => {
           const k = oemPartRowKey(r);
