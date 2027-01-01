@@ -3116,6 +3116,15 @@
         (Math.min(rm.length, model.length) >= 2 && (rm.startsWith(model) || model.startsWith(rm))) ||
         (Math.min(rm.length, model.length) >= 4 && (rm.includes(model) || model.includes(rm)))));
     }
+    function oemDiagramYearOk(r, year) {
+      const y = Number(year) || 0;
+      if (!y) return true;
+      const ys = Number(r && r.ys) || 0, ye = Number(r && r.ye) || 0;
+      if (!ys && !ye) return true;
+      if (ys && y < ys) return false;
+      if (ye && y > ye) return false;
+      return true;
+    }
     function oemDiagramBlock(ctx, signal) {
       const box = el("div", "fluid-block");
       box.append(el("h3", "vd-h", "OEM Parts Diagrams with Part Numbers"), el("p", "muted", "Loading OEM diagrams…"));
@@ -3126,13 +3135,19 @@
         const rows = Array.isArray(list) ? list : [];
         const make = vehicleName(findCatalogMake(ctx.make) || ctx.make);
         const model = normModelName(ctx.vehicleModelName || ctx.model);
-        const hits = rows.filter(r => oemDiagramMatchesVehicle(r, make, model));
+        const allModelHits = rows.filter(r => oemDiagramMatchesVehicle(r, make, model));
+        const yearHits = ctx.year ? allModelHits.filter(r => oemDiagramYearOk(r, ctx.year)) : allModelHits;
+        const yearFallback = Boolean(ctx.year && allModelHits.length && !yearHits.length);
+        const hits = yearHits.length ? yearHits : allModelHits;
         if (!hits.length) {
           box.append(el("p", "muted", "No OEM parts diagrams are saved for this vehicle yet. Check the manufacturer catalogue or ask your parts supplier by VIN."));
           return;
         }
-        box.append(el("p", "fluid-meta", `${hits.length} OEM diagram(s) with part numbers. Click a diagram to enlarge it. The diagram fits the listed series and variant, so check the engine code, model year and VIN before you buy or fit a part.`));
-        const catOrder = ["Brakes", "Service & Filters", "Engine & Timing", "Suspension & Steering", "Transmission & Driveline", "Electrical", "Cooling & HVAC", "Fuel & Exhaust", "Mounts", "Repair"];
+        const yearNote = yearFallback
+          ? ` No diagrams in the saved data match model year ${ctx.year}, so the list shows other years of this model.`
+          : (ctx.year ? ` Filtered to model year ${ctx.year} where the catalogue gives a year range.` : "");
+        box.append(el("p", "fluid-meta", `${hits.length} OEM diagram(s) with part numbers.${yearNote} Click a diagram to enlarge it. The diagram fits the listed series and variant, so check the engine code, model year and VIN before you buy or fit a part.`));
+        const catOrder = ["Brakes", "Service & Filters", "Engine & Timing", "Suspension & Steering", "Transmission & Driveline", "Electrical", "Cooling & HVAC", "Fuel & Exhaust", "Mounts", "Body & Interior", "Repair"];
         const cats = [...new Set(hits.map(r => r.category || "Repair"))].sort((a, b) => {
           const ai = catOrder.indexOf(a), bi = catOrder.indexOf(b);
           return (ai < 0 ? 99 : ai) - (bi < 0 ? 99 : bi) || a.localeCompare(b);
@@ -3429,8 +3444,10 @@
         }
         const photoAll = (Array.isArray(apiPhotos) ? apiPhotos : []).filter(r =>
           vehicleName(findCatalogMake(r.make) || r.make) === makeV && sameModelName(r.model, modelName, makeName));
-        const diagramsAll = (Array.isArray(diagrams) ? diagrams : []).filter(r =>
+        const modelDiagrams = (Array.isArray(diagrams) ? diagrams : []).filter(r =>
           oemDiagramMatchesVehicle(r, makeV, normModelName(modelName)));
+        const yearDiagrams = ctx.year ? modelDiagrams.filter(r => oemDiagramYearOk(r, ctx.year)) : modelDiagrams;
+        const diagramsAll = yearDiagrams.length ? yearDiagrams : modelDiagrams;
         const oilSvc = oilRowsFor(serviceGuide).filter(row => serviceRowMatchesYear(row, ctx.year));
         const oilExtraRows = ((oilExtra && oilExtra.items) || []).filter(r =>
           vehicleName(findCatalogMake(r.brand) || r.brand) === makeV && sameModelName(r.model, modelName, makeName));
