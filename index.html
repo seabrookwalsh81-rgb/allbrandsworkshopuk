@@ -1330,7 +1330,7 @@
       const car = [make, g.model].filter(Boolean).join(" ") || "this vehicle";
       const cat = String(g.category || "").trim();
       if (drawingOnly) {
-        return "Technical drawing" + (cat ? " for the " + cat.toLowerCase() + " system" : "") + " on " + car + ". It shows where the parts fit and the torque values marked on the drawing. Check the vehicle manual before you start.";
+        return "Technical drawing" + (cat ? " of the " + cat.toLowerCase() : "") + " on " + car + ". It shows where the parts fit and the torque values marked on the drawing. Check the vehicle manual before you start.";
       }
       return "Repair process for " + guideTitle(g).toLowerCase() + " on " + car + ". Follow the steps in order. Check the torque values and the engine code before you start.";
     }
@@ -1378,8 +1378,10 @@
       } else {
         body.append(repairGuideArticle(guide));
       }
-      const related = relatedGuideList(guide);
-      if (related.length) {
+      const addRelated = () => {
+        if (!body.isConnected) return;
+        const related = relatedGuideList(guide);
+        if (!related.length) return;
         const wrap = el("div", "repair-more");
         wrap.append(el("h4", "repair-more-title", "More repair guides and diagrams for this vehicle"));
         const status = el("p", "fluid-meta", "Loading diagrams\u2026");
@@ -1412,7 +1414,9 @@
           box.replaceChildren(...built);
           status.textContent = "Scroll down to see all diagrams for this vehicle in this one section." + (related.length > targets.length ? " Showing " + targets.length + " of " + related.length + "." : "");
         }).catch(showLinks);
-      }
+      };
+      if (catalog) addRelated();
+      else catalogReady.then(addRelated);
       return body;
     }
 
