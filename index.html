@@ -164,6 +164,19 @@
     .part-cat strong { color: #fbbf24; }
     .part-cat .fluid-meta { display: block; margin-top: .15rem; }
     .part-chip .oem-num { display: block; color: #fbbf24; font-size: .7em; margin-top: .1rem; }
+    .part-sys { border: 1px solid #334155; border-radius: .55rem; background: #0f172a; margin: .45rem 0; }
+    .part-sys > summary { cursor: pointer; padding: .55rem .7rem; font-weight: 700; color: #fbbf24; }
+    .part-sys[open] > summary { border-bottom: 1px solid #1e293b; }
+    .part-sys-body { padding: .35rem .6rem .55rem .85rem; min-width: 0; }
+    .part-comp { border-left: 2px solid #334155; margin: .22rem 0; }
+    .part-comp > summary { cursor: pointer; padding: .36rem .45rem; color: #e2e8f0; font-size: .9rem; }
+    .part-comp[open] > summary { color: #6ee7b7; }
+    .part-comp-body { padding: .2rem .35rem .6rem .5rem; min-width: 0; }
+    .part-sec-title { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: #93c5fd; margin: .6rem 0 .25rem; }
+    .part-note { margin: .2rem 0; font-size: .85rem; color: #cbd5e1; overflow-wrap: anywhere; }
+    .part-more { margin: .25rem 0; font-size: .85rem; }
+    .part-more summary { cursor: pointer; color: #93c5fd; }
+    .link-btn { background: none; border: 0; color: #fbbf24; cursor: pointer; padding: 0; font: inherit; text-decoration: underline; text-align: left; }
     .diagram-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: .5rem; }
     .diagram-grid .diagram { margin-top: .35rem; }
     .diagram-grid .diagram img { max-height: 10rem; width: 100%; object-fit: contain; }
@@ -2333,222 +2346,625 @@
       });
       return box;
     }
+    // --- Parts tab: system and component dropdowns with vehicle-specific data ---
+    const PART_JUNK_RE = /\b(cab tilt|cab mount|cab floor|cab shock|cab curtain|cab lock|cab molding|cab grab|cab wind|box body truck|truck|\bcab\b|tailboard|tarpaulin|drop side|chassis frame|spring brake|brake chamber|air brake|air dryer|ebs|fifth wheel|tail lift|crane manipulator|cargo partition|sleeper bunk|tandem vacuum|receiver tank|air tank|central lubrication|hydraulic tank|gear retarder|pto|trailer|tipper|lorry|\bbus\b|coach|forklift|excavator|tractor|agri|industrial|winch|autonomous pressure washer|complete car parts set|bicycle carrier rack)\b/;
+    const PART_TOP = [
+      ["engine", "Engine"],
+      ["braking", "Brakes"],
+      ["filtration", "Filters"],
+      ["electrical", "Electrical & Wiring"],
+      ["cooling", "Cooling & Heating"],
+      ["transmission", "Transmission & Drivetrain"],
+      ["suspension", "Suspension & Steering"],
+      ["fuel", "Fuel System"],
+      ["exhaust", "Exhaust & Emissions"],
+      ["climate", "Air Conditioning"],
+      ["body", "Body & Exterior"],
+      ["interior", "Interior"],
+      ["wheels", "Wheels & Tyres"],
+      ["fluids", "Fluids & Chemicals"],
+      ["hardware", "Hardware & Fasteners"],
+      ["accessories", "Tools & Accessories"]
+    ];
+    const PART_TOP_NAMES = Object.fromEntries(PART_TOP);
+    const PART_LIGHT_RE = /\b(headlight|headlamp|tail light|tail lamp|fog light|fog lamp|turn signal|indicator|clearance light|dome light|bulb|license plate light|licence plate light|daytime running|reverse light|brake light|light control module|light switch|light sensor|leveling motor|projector lens|mirror turn|trunk light|door handle light|glove box light|rear light|number plate light|headlight washer|headlight wiper|grille light|interior light|wiper blade|rear wiper|\blight\b)/;
+    const PART_RULES = [
+      // Lighting first so brake lights and engine bay lights do not land in Brakes or Engine.
+      { cat: "electrical", name: "Lighting", re: PART_LIGHT_RE, data: /\b(light|lamp|bulb|headlight|headlamp|tail light|indicator|wiper|license plate|licence plate|fog light|turn signal)\b/ },
+      // Engine
+      { cat: "engine", name: "Engine Wiring Harness", re: /\b(engine wiring harness|engine harness|injector harness|glow plug harness|wiring loom|engine wiring)\b/, data: /\b(engine wiring|engine harness|injector harness|glow plug harness|wiring harness|wiring loom)\b/, wiring: true },
+      { cat: "engine", name: "Turbocharger & Supercharger", re: /\b(turbocharg|turbo\b|supercharg|intercooler|boost|wastegate|blow off|charge pipe|oil pipe charger)/, data: /\b(turbocharg|turbo\b|charger|supercharg|intercooler|boost|wastegate|actuator turbo)/, turbo: true },
+      { cat: "engine", name: "Crankcase Breather & PCV", re: /\b(crankcase|pcv|breather|vent hose|oil separator)\b/, data: /\b(crankcase|pcv|breather|oil separator|vent hose)\b/ },
+      { cat: "engine", name: "Engine Oil & Filter", re: /\b(engine oil|oil filter|oil filler|oil dipstick|oil drain|oil pan|engine sump|sump|oil pump|oil pickup|oil jet|oil pipe|oil level sensor)\b/, data: /\b(oil filter|engine oil|oil sump|oil pump|oil pressure|oil jet|oil filler|oil dipstick|oil seal oil|drain plate|oil pan|oil level|oil cooler engine|oil pipe|oil inlet|oil outlet|oil filter housing|oil filter module)\b/, oil: true, torque: /\b(oil|drain|sump)\b/ },
+      { cat: "engine", name: "Cylinder Head & Head Gasket", re: /\b(cylinder head|head gasket|head bolt|head set|valve cover|rocker arm|valve stem|pushrod|camshaft|valve lifter|tappet|valve keeper|valve kit|intake valve|exhaust valve|finger follower)\b/, data: /\b(cylinder head|head gasket|head set|head bolt|valve cover|rocker arm|valve stem|pushrod|camshaft|valve keeper|valve kit|intake valve|exhaust valve|tappet|finger follower|camshaft adjuster|central magnet camshaft|camshaft adjustment|shaft seal camshaft|seal cap camshaft)\b/, torque: /\b(cylinder head|head bolt|head|camshaft|valve cover|rocker)\b/ },
+      { cat: "engine", name: "Timing Belt & Chain Kit", re: /\b(timing|chain guide|chain tensioner|camshaft pulley|crankshaft pulley|camshaft gear|crankshaft gear|tensioner pulley, timing|tensioner, timing|deflection pulley.*timing|belt pulley crankshaft|belt pulley set crankshaft|camshaft sprocket|water pump.*timing)\b/, data: /\b(timing|belt pulley crankshaft|belt pulley set crankshaft|crankshaft pulley|camshaft pulley|gear sprocket camshaft|deflection pulley.*timing|deflection guide pulley timing|tensioner pulley, timing|tensioner, timing|chain guide|chain tensioner|timing chain|oil pump drive|water pump.*timing)\b/, torque: /\b(timing|pulley|tensioner|belt|crankshaft pulley|camshaft)\b/ },
+      { cat: "engine", name: "Balance Shaft", re: /\bbalance shaft\b/, data: /\bbalance shaft\b/ },
+      { cat: "engine", name: "Engine Mounts", re: /\b(engine mount|gearbox mount|body mount|engine mounting)\b/, data: /\b(engine mount|gearbox mount|mounting engine|engine mounting)\b/ },
+      { cat: "engine", name: "Belts & Pulleys", re: /\b(alternator belt|drive belt|serpentine|v ribbed|v-ribbed|belt tensioner|tensioner lever|deflection guide pulley, v|alternator pulley|power steering pulley|intermediate shaft pulley|alternator freewheel|idler pulley|pulley|tensioner)\b/, data: /\b(v ribbed|v-ribbed|alternator belt|drive belt|belt tensioner|tensioner lever|deflection guide pulley|alternator freewheel|alternator pulley)\b/ },
+      { cat: "engine", name: "Ignition & Glow Plugs", re: /\b(spark plug|ignition coil|ignition distributor|distributor cap|distributor rotor|glow plug|glow plug relay|glow plug timer|glow plug set)\b/, data: /\b(spark plug|ignition coil|ignition distributor|distributor cap|distributor rotor|glow plug)\b/, torque: /\b(spark plug|glow plug)\b/ },
+      { cat: "engine", name: "Intake & Throttle", re: /\b(intake manifold|throttle|accelerator pedal|carburetor|intake air|disa intake|idle control valve|air channel|air duct)\b/, data: /\b(intake manifold|throttle|accelerator pedal|carburetor|intake air|disa intake|idle control valve|air channel)\b/ },
+      { cat: "engine", name: "Engine Internals & Block", re: /\b(crankshaft|connecting rod|piston|ring set|main bearing|bearing shell|thrust bearing|flywheel|dual mass|engine block|cylinder block|engine assembly|petrol engine|diesel engine|engine for parts|^engine$|engine bay bulkhead|engine decorative cover|engine sound|engine skid plate|front engine cover|rear engine cover|eccentric shaft)\b/, data: /\b(crankshaft|connecting rod|piston|ring set|main bearing|bearing shell|thrust bearing|flywheel|dual mass|engine block|cylinder block|engine assembly|petrol engine|diesel engine|engine for parts|engine$)\b/, torque: /\b(flywheel|crankshaft|pulley|main bearing)\b/ },
+      { cat: "engine", name: "Gaskets & Seals", re: /\b(gasket|oil seal|rear hub oil seal|o ring seal|valve stem seal|head set)\b/, data: /\b(gasket|seal|o ring)\b/ },
+      // Brakes
+      { cat: "braking", name: "ABS & Stability Control", re: /\b(abs|dsc|ebs|stability control|traction control|brake control module)\b/, data: /\b(abs|dsc|stability|traction|wheel speed sensor|brake control)\b/ },
+      { cat: "braking", name: "Handbrake & Parking Brake", re: /\b(handbrake|parking brake|electric parking brake|brake ratchet|brake pedal|parking brake pedal|parking brake switch)\b/, data: /\b(parking brake|handbrake|brake pedal|control element parking|brake ratchet)\b/ },
+      { cat: "braking", name: "Brake Pads", re: /\b(brake pad|pad wear sensor|brake pad set|wear indicator)\b/, data: /\b(brake pad|pad wear|wear indicator|warning contact|disc brake pad)\b/, torque: /\b(caliper|brake|wheel)\b/ },
+      { cat: "braking", name: "Brake Discs", re: /\b(brake disc|brake rotor|disc shield|brake carrier plate)\b/, data: /\b(brake disc|brake kit disc|splash guard brake disc|screw set brake disc|bolt brake disc)\b/, torque: /\b(wheel|brake|disc|caliper)\b/ },
+      { cat: "braking", name: "Brake Calipers", re: /\b(brake caliper|caliper guide pin|caliper carrier)\b/, data: /\b(caliper|guide sleeve|guide bolt|piston brake|bellow brake caliper|bracket brake caliper|bleeder screw.*caliper)\b/, torque: /\b(caliper|brake|wheel)\b/ },
+      { cat: "braking", name: "Brake Hydraulics & Lines", re: /\b(brake master cylinder|brake pipe|brake hose|brake vacuum|brake booster|brake line|brake pressure|brake reservoir|brake fluid reservoir|brake fluid level|brake fluid pressure|hydraulic unit)\b/, data: /\b(brake master cylinder|brake hose|brake pipe|brake booster|brake fluid|brake pressure|brake line|brake reservoir|brake servo)\b/, torque: /\b(brake|caliper|wheel)\b/ },
+      { cat: "braking", name: "Brake Drums & Shoes", re: /\b(brake drum|drum brake|brake shoe|wheel cylinder|drum brake repair)\b/, data: /\b(brake drum|drum brake|brake shoe|wheel brake cylinder)\b/ },
+      { cat: "braking", name: "Brake System Parts", re: /\b(brake|parking brake|handbrake)\b/, data: /\bbrake\b/, torque: /\b(brake|caliper|wheel)\b/ },
+      // Filters
+      { cat: "filtration", name: "Fuel Filters", re: /\bfuel filter|water separator\b/, data: /\b(fuel filter|water separator)\b/ },
+      { cat: "filtration", name: "Cabin / Pollen Filters", re: /\b(cabin|pollen)\b/, data: /\b(cabin|pollen)\b/ },
+      { cat: "filtration", name: "Air Filters", re: /\bair filter|air cleaner|resonator\b/, data: /\b(air filter|air cleaner|air filter housing|air filter seal)\b/ },
+      { cat: "filtration", name: "Other Filters", re: /\bcrankcase filter\b/, data: /\bcrankcase filter\b/ },
+      // Cooling & heating
+      { cat: "cooling", name: "Water Pump & Thermostat", re: /\b(water pump|thermostat|coolant flange|coolant pump)\b/, data: /\b(water pump|thermostat|coolant flange)\b/, coolant: true },
+      { cat: "cooling", name: "Coolant Hoses, Pipes & Reservoir", re: /\b(coolant hose|coolant pipe|coolant expansion|expansion tank|coolant level|coolant temperature|radiator hose|radiator cap|degas|coolant)\b/, data: /\b(coolant|expansion tank|radiator hose|radiator cap|degas)\b/, coolant: true },
+      { cat: "cooling", name: "Heater & Blower", re: /\b(heater|blower|hvac|interior heating)\b/, data: /\b(heater|blower|hvac|interior heating|heat exchanger interior)\b/ },
+      { cat: "cooling", name: "Radiator, Fans & Coolers", re: /\b(radiator|fan|cooler|heat exchanger|condenser|intercooler)\b/, data: /\b(radiator|fan|cooler|heat exchanger|condenser)\b/, turbo: false },
+      // Transmission
+      { cat: "transmission", name: "Clutch & Flywheel", re: /\b(clutch|flywheel|dual mass|release bearing|concentric slave)\b/, data: /\b(clutch|flywheel|dual mass|release bearing|slave cylinder)\b/, torque: /\b(flywheel|clutch|pressure plate)\b/ },
+      { cat: "transmission", name: "Drivetrain, Axles & 4WD", re: /\b(differential|propell?er|drive ?shaft|half ?shaft|cv joint|boot kit|transfer box|haldex|4wd|awd|\baxle\b|output flange|intermediate shaft|center support|centre support|final drive|driveshaft)\b/, data: /\b(differential|propell?er|drive ?shaft|half ?shaft|cv joint|transfer box|haldex|4wd|awd|\baxle\b|output flange|intermediate shaft|center support|centre support|final drive)\b/ },
+      { cat: "transmission", name: "Gearbox & Transmission", re: /\b(gearbox|transmission|mechatronic|valve body|dsg|cvt|gear wheel|shift fork|gear selector|gear shift|gearshift|gear stick|oil pan, automatic|sump, automatic|atf|transmission oil|clutch|gear selection|paddle shift)\b/, data: /\b(gearbox|transmission|mechatronic|valve body|dsg|cvt|gear wheel|shift fork|gear selector|shift cable|gear linkage|automatic transmission oil|manual transmission oil|atf|hydraulic filter, automatic|filter, automatic)\b/ },
+      // Suspension & steering
+      { cat: "suspension", name: "Wheel Bearings & Hubs", re: /\b(wheel hub|hub bearing|wheel bearing|hub flange|hub knuckle|hub assembly)\b/, data: /\b(wheel hub|hub bearing|wheel bearing|hub flange|hub knuckle|hub assembly)\b/, torque: /\b(hub|axle|wheel)\b/ },
+      { cat: "suspension", name: "Shock Absorbers & Struts", re: /\b(shock absorber|strut|coilover|damper|bump stop|top mount)\b/, data: /\b(shock absorber|strut|coilover|damper|bump stop|top mount)\b/, torque: /\b(strut|damper|shock|top mount)\b/ },
+      { cat: "suspension", name: "Springs, Arms & Joints", re: /\b(spring|control arm|wishbone|ball joint|anti.?roll|sway bar|drop link|stabilizer|stabiliser|bush|bushing|subframe|trailing arm|radius arm|panhard|camber|sphere|hydraulic suspension|torsion bar|suspension bracket|air suspension)\b/, data: /\b(spring|control arm|wishbone|ball joint|anti roll|sway bar|drop link|stabilizer|stabiliser|bush|bushing|subframe|trailing arm|radius arm|panhard|camber)\b/, torque: /\b(control arm|ball joint|bush|subframe|arm)\b/ },
+      { cat: "suspension", name: "Steering", re: /\b(steering|tie rod|track rod|rack end|knuckle|servotronic)\b/, data: /\b(steering|tie rod|track rod|rack end|knuckle|servotronic)\b/, torque: /\b(steering|tie rod|track rod)\b/ },
+      // Fuel
+      { cat: "fuel", name: "Fuel Injectors & Rail", re: /\b(injector|fuel rail|injection|gas injector|gas reducer|fuel distributor)\b/, data: /\b(injector|fuel rail|injection pump|injector clamp|fuel distributor|gas injector|gas reducer)\b/, torque: /\b(injector)\b/ },
+      { cat: "fuel", name: "Fuel Pump & Tank", re: /\b(fuel pump|priming pump|fuel level|fuel pickup|fuel tank|fuel flap|fuel filler|fuel cap|fuel pressure|fuel pipe|fuel return|fuel bypass|fuel shutoff|fuel gauge|manual fuel)\b/, data: /\b(fuel pump|priming pump|fuel level|fuel pickup|fuel tank|fuel flap|fuel filler|fuel cap|fuel pressure|fuel pipe|fuel return|fuel bypass|fuel shutoff|fuel gauge)\b/ },
+      { cat: "fuel", name: "Fuel System", re: /\bfuel\b/, data: /\bfuel\b/ },
+      // Exhaust & emissions
+      { cat: "exhaust", name: "DPF, AdBlue & SCR", re: /\b(dp?f|particulate|soot|adblue|scr|eolys|secondary air|adsorber)\b/, data: /\b(dp?f|particulate|soot|adblue|scr|eolys|secondary air|adsorber)\b/, dieselOnly: true },
+      { cat: "exhaust", name: "EGR & Emissions", re: /\begr\b|\bemissions?\b/, data: /\b(egr|emissions?)\b/ },
+      { cat: "exhaust", name: "Exhaust Pipes, Manifold & Mufflers", re: /\b(exhaust|muffler|silencer|catalytic|lambda|oxygen sensor|tailpipe)\b/, data: /\b(exhaust|muffler|silencer|catalytic|lambda|oxygen sensor|tailpipe)\b/ },
+      // Electrical generic
+      { cat: "electrical", name: "Wiring Harness, Fuses & Relays", re: /\b(wiring|harness|loom|fuse|relay|connector plug|earth strap|ground strap|alternator|starter|battery|cable|power distribution)\b/, data: /\b(wiring|harness|loom|connector|fuse|relay|alternator|starter|battery|earth strap|ground strap|cable|power distribution)\b/, wiring: true },
+      { cat: "electrical", name: "Infotainment & Displays", re: /\b(radio|head unit|display|screen|navigation|infotainment|speedometer|instrument cluster|clock|speaker|amplifier)\b/, data: /\b(radio|head unit|display|screen|navigation|infotainment|speedometer|instrument cluster|clock|speaker|amplifier)\b/ },
+      { cat: "electrical", name: "Sensors, Switches & Diagnostics", re: /\b(sensor|switch|lambda|oxygen|air flow|mass air|knock|camera|radar|ultrasonic|parking sensor)\b/, data: /\b(sensor|switch|lambda|oxygen|air flow|mass air|knock|camera|radar|ultrasonic)\b/ },
+      { cat: "electrical", name: "Control Modules", re: /\b(control module|ecu|e c u|gateway|control unit|body control)\b/, data: /\b(control module|ecu|gateway|control unit|body control)\b/ },
+      { cat: "electrical", name: "Battery, Starting & Charging", re: /\b(battery|alternator|starter|starting|charging|ignition switch|glow plug relay)\b/, data: /\b(battery|alternator|starter|starting|charging|ignition switch|glow plug relay)\b/ },
+      { cat: "electrical", name: "Electrical Components", re: /\b(electric|motor|horn|cigarette|power outlet|socket|wiper|washer pump|washer nozzle)\b/, data: /\b(horn|cigarette|power outlet|socket|motor|washer pump|washer nozzle)\b/ },
+      // Air conditioning
+      { cat: "climate", name: "Air Conditioning", re: /\b(air con|aircon|a c |refrigerant|compressor|condenser|evaporator|climate control|expansion valve|receiver drier)\b/, data: /\b(air con|aircon|refrigerant|compressor|condenser|evaporator|climate control|expansion valve|receiver drier|magnetic clutch)\b/ },
+      // Body
+      { cat: "body", name: "Bumpers & Grilles", re: /\b(bumper|grille|grill|spoiler|deflector|mud flap|running board|side step)\b/, data: /\b(bumper|grille|grill|spoiler|deflector|mud flap|running board|side step)\b/ },
+      { cat: "body", name: "Glass, Mirrors, Wipers & Roof", re: /\b(glass|window|windscreen|windshield|mirror|wiper|sunroof|roof|antenna|moulding|molding|weatherstrip)\b/, data: /\b(glass|window|windscreen|windshield|mirror|wiper|sunroof|roof|antenna|moulding|molding|weatherstrip)\b/ },
+      { cat: "body", name: "Doors & Components", re: /\bdoor\b/, data: /\bdoor\b/ },
+      { cat: "body", name: "Locks, Latches & Handles", re: /\b(lock|latch|handle|hinge|striker|key|cylinder)\b/, data: /\b(lock|latch|handle|hinge|striker|key|cylinder)\b/ },
+      { cat: "body", name: "Body Panels & Frame", re: /\b(panel|fender|wing|quarter|hood|bonnet|frame|crossmember|sill|floor|underbody|bulkhead|body|emblem|badge|rail|beam|nose cut|rollover|gutter|tow bar|tow hook|tow ball|mesh)\b/, data: /\b(panel|fender|wing|quarter|hood|bonnet|frame|crossmember|sill|floor|underbody|bulkhead|body)\b/ },
+      // Interior
+      { cat: "interior", name: "Airbags & Seatbelts", re: /\b(airbag|seatbelt|seat belt|pretensioner|buckle)\b/, data: /\b(airbag|seatbelt|seat belt|pretensioner|buckle)\b/ },
+      { cat: "interior", name: "Seats & Upholstery", re: /\b(seat|headrest|upholstery|armrest|lumbar|parcel shelf|floor mat|mat|coat hook|fold out table|footrest|inflatable mattress|interior bracket)\b/, data: /\b(seat|headrest|upholstery|armrest|lumbar|parcel shelf|floor mat)\b/ },
+      { cat: "interior", name: "Steering Wheel & Controls", re: /\b(steering wheel|gear knob|gear lever|handbrake lever|pedal)\b/, data: /\b(steering wheel|gear knob|gear lever|handbrake lever|pedal)\b/ },
+      { cat: "interior", name: "Dashboard, Console & Trim", re: /\b(dashboard|console|trim|glove box|ashtray|cup holder|headliner|pillar|sun visor|interior mirror|rear view mirror)\b/, data: /\b(dashboard|console|trim|glove box|ashtray|cup holder|headliner|pillar|sun visor|interior mirror|rear view mirror)\b/ },
+      // Wheels & tyres
+      { cat: "wheels", name: "TPMS & Valves", re: /\b(tpms|tyre pressure|tire pressure|valve)\b/, data: /\b(tpms|tyre pressure|tire pressure|valve)\b/ },
+      { cat: "wheels", name: "Tyres", re: /\b(tyre|tire)\b/, data: /\b(tyre|tire)\b/ },
+      { cat: "wheels", name: "Wheel Hardware", re: /\b(wheel bolt|wheel nut|wheel stud|wheel spacer|wheel wrench|wheel chock|hub cap|center cap|wheel cap)\b/, data: /\b(wheel bolt|wheel nut|wheel stud|wheel spacer|wheel wrench|wheel chock|hub cap|center cap|wheel cap)\b/, torque: /\b(wheel)\b/ },
+      { cat: "wheels", name: "Wheels & Rims", re: /\b(wheel|rim|alloy|steel wheel|spare)\b/, data: /\b(wheel|rim|alloy|steel wheel|spare)\b/, torque: /\b(wheel)\b/ },
+      // Fluids & chemicals
+      { cat: "fluids", name: "Coolant & Antifreeze", re: /\b(coolant|antifreeze|antigel)\b/, data: /\b(coolant|antifreeze|antigel)\b/, coolant: true },
+      { cat: "fluids", name: "Brake Fluid", re: /\bbrake fluid\b/, data: /\bbrake fluid\b/ },
+      { cat: "fluids", name: "Transmission & Gear Oils", re: /\b(transmission fluid|gear oil|gearbox|differential oil|atf|axle oil|manual transmission oil)\b/, data: /\b(transmission fluid|gear oil|gearbox|differential oil|atf|axle oil|manual transmission oil)\b/ },
+      { cat: "fluids", name: "Screen Wash", re: /\b(washer fluid|screen wash|washer)\b/, data: /\b(washer fluid|screen wash)\b/ },
+      { cat: "fluids", name: "Chemicals & Additives", re: /\b(additive|cleaner|flush|sealant|conditioner|paint remover|quick start|hydraulic fluid|grease|lubricant)\b/, data: /\b(additive|cleaner|flush|sealant|conditioner|paint remover|quick start|hydraulic fluid|grease|lubricant)\b/ },
+      { cat: "fluids", name: "Engine Oil & Lubricants", re: /\b(engine oil|flushing oil|oil|grease|lubricant|additive|cleaner|flush|sealant|conditioner|paint remover|quick start)\b/, data: /\b(engine oil|oil|grease|lubricant|additive|cleaner|flush|sealant|conditioner|paint remover|quick start)\b/, oil: true, torque: /\b(oil|drain|sump)\b/ },
+      // Hardware & accessories
+      { cat: "hardware", name: "Bolts, Screws & Fasteners", re: /\b(bolt|screw|nut|stud|fastener|washer|rivet)\b/, data: /\b(bolt|screw|nut|stud|fastener|washer|rivet)\b/ },
+      { cat: "hardware", name: "Hoses, Clamps & Fittings", re: /\b(hose|clamp|nipple|fitting|connector|plug|clip|o ring|seal)\b/, data: /\b(hose|clamp|nipple|fitting|connector|plug|clip|o ring|seal)\b/ },
+      { cat: "accessories", name: "Tools & Equipment", re: /\b(tool|jack|wrench|pressure washer|vacuum pump|flashlight|fire extinguisher|first aid|emergency|other part|cover|jack pad|wheel wrench|tool box)\b/, data: /\b(tool|jack|wrench|pressure washer|vacuum pump|flashlight|fire extinguisher|first aid|emergency)\b/ }
+    ];
+
+    function partsEngineProfile(ctx) {
+      const eng = normalizeText([ctx.engine, ctx.spec?.[3], ctx.spec?.[4]].filter(Boolean).join(" "));
+      const fuelRaw = normalizeText(ctx.spec?.[4] || "");
+      const ev = /\b(electric|bev)\b/.test(fuelRaw) && !/hybrid|petrol|diesel/.test(fuelRaw);
+      const diesel = !ev && (/\bdiesel\b/.test(fuelRaw) || /\b(diesel|tdi|tdci|dci|cdti|hdi|bluehdi|crdi|jtd|multijet|d4d|sdi|gtd)\b/.test(eng));
+      const petrol = !ev && !diesel;
+      const hybrid = /\b(hybrid|phev|mhev)\b/.test(eng);
+      const forced = !ev && (diesel || /\b(turbo|supercharg|tsi|tfsi|ecoboost|tce|tb|t jet|turbocharger|biturbo|twin turbo|gtd|gte|gti|type r|cupra|amg|m\d|s\d|t5|t6|t8)\b/.test(eng));
+      const vvt = !ev && /\b(vvt|vtec|vti|vanos|valvetronic|vario ?cam|mivec|cam ?phaser|dual ?vvt|ti vct|variable valve)\b/.test(eng);
+      const modelBody = normalizeText([ctx.spec?.[18], ctx.vehicleModelName, ctx.model].filter(Boolean).join(" "));
+      const saloon = /\b(saloon|sedan|notchback)\b/.test(modelBody);
+      return { ev, diesel, petrol, hybrid, forced, vvt, saloon };
+    }
+    function partAllowedForVehicle(name, prof) {
+      const n = normalizeText(name || "");
+      if (!n || PART_JUNK_RE.test(n)) return false;
+      if (/\btrunk\b/.test(n) && !prof.saloon) return false;
+      if (prof.ev) {
+        if (/\b(engine oil|oil filter|spark plug|glow plug|ignition coil|fuel injector|fuel pump|fuel tank|timing|turbo|exhaust|egr|adblue|dpf|particulate|catalytic|muffler|radiator|coolant hose|drive belt|alternator|starter|piston|crankshaft|camshaft|cylinder head|clutch|gearbox|transmission fluid|differential)\b/.test(n)) return false;
+      } else {
+        if (/\b(turbo|turbocharg|supercharg|intercooler|boost|wastegate|blow off|charge pipe)/.test(n) && !prof.forced) return false;
+        if (/\b(vvt|vtec|vanos|valvetronic|mivec|cam phaser|vario cam)\b/.test(n) && !prof.vvt) return false;
+        if (/\b(glow plug|dpf|particulate filter|adblue|scr|eolys|diesel engine|diesel injector|diesel high pressure|injection pump)\b/.test(n) && !prof.diesel) return false;
+        if (/\b(spark plug|ignition coil|ignition distributor|distributor cap|distributor rotor|petrol engine|petrol injector|petrol high pressure|carburetor)\b/.test(n) && !prof.petrol) return false;
+      }
+      if (/\b(high voltage battery|traction battery|hybrid battery|inverter|charging cable)\b/.test(n) && !prof.ev && !prof.hybrid) return false;
+      return true;
+    }
+    function partNameRegex(name) {
+      const stop = /^(and|or|the|for|with|of|to|in|on|set|parts?|kit|new|front|rear|left|right|upper|lower|outer|inner)$/;
+      const toks = normalizeText(name || "").split(/\s+/).filter(t => t.length >= 3 && !stop.test(t));
+      if (!toks.length) return /$^/;
+      const uniq = [...new Set(toks)].slice(0, 3);
+      return new RegExp("\\b(" + uniq.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")\\b");
+    }
+    function buildPartsTree(catalogData, ctx, prof) {
+      const groups = new Map();
+      const addTo = (rule, partName, catId, subName) => {
+        const cat = PART_TOP_NAMES[rule.cat] ? rule.cat : (PART_TOP_NAMES[catId] ? catId : "accessories");
+        const key = cat + "|" + rule.name;
+        let g = groups.get(key);
+        if (!g) {
+          g = {
+            key, cat, name: rule.name,
+            re: rule.re || null,
+            data: rule.data || rule.re || partNameRegex(rule.name),
+            torque: rule.torque || null,
+            oil: Boolean(rule.oil), coolant: Boolean(rule.coolant), wiring: Boolean(rule.wiring), turbo: Boolean(rule.turbo), dieselOnly: Boolean(rule.dieselOnly),
+            parts: []
+          };
+          groups.set(key, g);
+        }
+        if (partName && !g.parts.includes(partName)) g.parts.push(partName);
+      };
+      const seen = new Set();
+      for (const c of (catalogData && catalogData.categories) || []) {
+        for (const s of c.subcategories || []) {
+          for (const p of s.parts || []) {
+            const name = String((p && p.name) || "").trim();
+            if (!name) continue;
+            const dk = c.id + "|" + name;
+            if (seen.has(dk)) continue;
+            seen.add(dk);
+            if (!partAllowedForVehicle(name, prof)) continue;
+            const n = normalizeText(name);
+            const rule = PART_RULES.find(r => r.re.test(n));
+            if (rule) {
+              if (rule.turbo && !prof.forced) continue;
+              if (rule.dieselOnly && !prof.diesel) continue;
+              if (prof.ev && ((rule.cat === "engine" && rule.name !== "Engine Mounts" && rule.name !== "Engine Wiring Harness") || rule.cat === "fuel" || rule.cat === "exhaust" || rule.name === "Fuel Filters")) continue;
+              addTo(rule, name, c.id, s.name);
+            } else {
+              const catId = PART_TOP_NAMES[c.id] ? c.id : "accessories";
+              const sub = String(s.name || "Other parts");
+              const fallbackRule = { cat: catId, name: sub, data: partNameRegex(sub) };
+              addTo(fallbackRule, name, catId, sub);
+            }
+          }
+        }
+      }
+      return PART_TOP.map(([cat, name]) => ({
+        id: cat, name,
+        groups: [...groups.values()].filter(g => g.cat === cat).sort((a, b) => { const ai = PART_RULES.findIndex(r => r.name === a.name), bi = PART_RULES.findIndex(r => r.name === b.name); return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi) || a.name.localeCompare(b.name); })
+      })).filter(c => c.groups.length);
+    }
     function fillPartsTab(panel, ctx, signal) {
-      const state = {cat: null, q: ""};
       const serviceGuide = {brand: ctx.make, model: ctx.vehicleModelName || ctx.model, engine: ctx.engine, fuel: ctx.spec?.[4] || "", year: ctx.year};
-      let oemRows = partsRowsFor(serviceGuide);
-      const partKey = value => normalizeText(value).replace(/\s+/g, " ").trim();
-      const singular = value => value.replace(/s$/, "");
-      const oemForPart = name => {
-        const pn = partKey(name);
-        if (!pn) return [];
-        return oemRows.filter(r => {
-          const rn = partKey(r.name || r.category || "");
-          return rn && (rn === pn || singular(rn) === singular(pn));
-        });
-      };
-      const intro = el("p", "muted", `Parts and diagrams for ${ctx.make} ${ctx.model}. OEM numbers come from saved service data and the OEM parts catalogue; check fitment for your vehicle by registration or VIN before you buy.`);
-      const oemBox = el("div", "fluid-block");
-      let oemLookupNote = "";
-      let oemShown = 40;
-      const renderOemBox = () => {
-        oemBox.replaceChildren();
-        oemBox.append(el("h3", "vd-h", "OEM Part Numbers"));
-        if (oemRows.length) {
-          const vehicleLabel = [ctx.make, ctx.model, ctx.engine].filter(Boolean).join(" \u00b7 ");
-          oemBox.append(el("p", "fluid-meta", `OEM part numbers recorded for ${vehicleLabel}. Confirm the exact number with your parts supplier or by VIN.`));
-          const table = el("table", "part-table");
-          const thead = table.createTHead().insertRow();
-          for (const label of ["Part", "OEM Part Number", "Note"]) {
-            const th = el("th", "", label); th.scope = "col"; thead.append(th);
-          }
-          const tbody = table.createTBody();
-          for (const r of oemRows.slice(0, oemShown)) {
-            const row = tbody.insertRow();
-            row.append(el("td", "", [r.name || r.category, r.engine, r.year].filter(Boolean).join(" · ")));
-            row.append(el("td", "part-no", r.partNumber));
-            row.append(el("td", "fluid-meta", r.note || ""));
-          }
-          oemBox.append(table);
-          if (oemRows.length > oemShown) {
-            const moreOem = el("button", "action", `Show more OEM parts (${oemRows.length - oemShown} left)`);
-            moreOem.type = "button";
-            moreOem.addEventListener("click", () => { oemShown += 40; renderOemBox(); });
-            oemBox.append(moreOem);
-          }
-          if (oemLookupNote) oemBox.append(el("p", "fluid-meta", oemLookupNote));
-        } else if (oemLookupNote) {
-          oemBox.append(el("p", "muted", oemLookupNote));
-        } else {
-          oemBox.append(el("p", "muted", "No OEM part numbers are recorded for this vehicle yet. Check with your dealer or parts supplier by VIN."));
-        }
-      };
-      renderOemBox();
-      panel.append(intro, oemBox);
-      panel.append(apiCrossRefsBlock(ctx, signal));
-      panel.append(apiPhotosBlock(ctx, signal));
-      loadJsonOnce("oem-parts.json").then(list => {
-        if (signal?.aborted) return;
-        const rows = Array.isArray(list) ? list : [];
-        const makeName = findCatalogMake(serviceGuide.brand) || serviceGuide.brand;
-        let added = 0;
-        const seen = new Set(oemRows.map(r => oemPartRowKey(r)));
-        for (const r of rows) {
-          if (!oemRowMatchesVehicle(r, ctx, makeName) || !oemRowMatchesEngine(r, ctx)) continue;
-          const key = oemPartRowKey(r);
-          if (seen.has(key)) continue;
-          seen.add(key);
-          oemRows = [...oemRows, r];
-          added++;
-        }
-        if (added) {
-          oemLookupNote = "OEM catalogue rows are filtered to the selected model, engine and year. Check the engine code and VIN before you buy.";
-          renderOemBox();
-          renderParts();
-        }
-      }).catch(() => {});
-      const diagramBox = el("div", "fluid-block");
-      diagramBox.append(el("h3", "vd-h", "Diagrams for this vehicle"), el("p", "muted", "Loading workshop diagrams…"));
-      panel.append(diagramBox);
-      panel.append(oemDiagramBlock(ctx, signal));
-      panel.append(el("h3", "vd-h", "Parts Categories"));
+      const prof = partsEngineProfile(ctx);
+      const makeName = findCatalogMake(ctx.make) || ctx.make;
+      const makeV = vehicleName(makeName);
+      const modelName = ctx.vehicleModelName || ctx.model;
+      const intro = el("p", "muted", `Parts for ${ctx.make} ${ctx.model}${ctx.engine ? " · " + ctx.engine : ""}. Open a system, then a component. Each component holds only data for this vehicle: fluid amounts, torque values, OEM and aftermarket numbers, diagrams and guides. Check the engine code and VIN before you buy.`);
+      const status = el("p", "muted", "Loading parts data…");
       const searchRow = el("div", "vd-tools");
-      const input = el("input"); input.type = "search"; input.placeholder = "Search parts (e.g. brake pad, filter, shock absorber)…"; input.setAttribute("aria-label", "Search parts");
+      const input = el("input"); input.type = "search"; input.placeholder = "Search parts (e.g. brake pad, oil filter, head gasket, wiring)…"; input.setAttribute("aria-label", "Search parts");
       const clear = el("button", "action", "Clear"); clear.type = "button";
       searchRow.append(input, clear); searchRow.hidden = true;
-      const pills = el("div", "part-pills"); pills.hidden = true;
-      const status = el("p", "muted", "Loading parts catalogue…");
-      const content = el("div");
-      panel.append(searchRow, pills, status, content);
-      let data = null;
-      function oemLabel(name) {
-        const hits = oemForPart(name);
-        const nums = [...new Set(hits.map(r => r.partNumber).filter(Boolean))];
-        return nums.length ? " · OEM: " + nums.join(" / ") : "";
-      }
-      function renderParts() {
-        if (!data) return;
-        pills.replaceChildren();
-        const cats = data.categories || [];
-        const pill = (id, label) => {
-          const b = el("button", "part-pill" + ((state.cat === id ? true : false) ? " active" : ""), label);
-          b.type = "button";
-          b.addEventListener("click", () => { state.cat = id; state.q = ""; input.value = ""; renderParts(); });
-          return b;
-        };
-        pills.append(pill(null, `All (${Number(data.count || 0).toLocaleString("en-GB")})`));
-        for (const c of cats) pills.append(pill(c.id, `${c.name} (${c.count})`));
-        content.replaceChildren();
-        const q = state.q.toLowerCase();
-        if (q) {
-          const tokens = q.split(/\s+/).filter(Boolean);
-          const hits = [];
-          for (const c of cats) for (const s of c.subcategories) for (const p of s.parts) {
-            const name = p.name.toLowerCase();
-            if (tokens.every(t => name.includes(t))) hits.push({p, c, s});
-            if (hits.length >= 300) break;
-          }
-          content.append(el("p", "fluid-meta", `${hits.length}${hits.length >= 300 ? "+" : ""} part(s) matching “${state.q}”.`));
-          if (!hits.length) { content.append(el("p", "muted", "No parts match that search. Try a different word.")); return; }
-          const ul = el("ul", "fluid-items");
-          for (const h of hits.slice(0, 300)) ul.append(el("li", "", `${h.p.name}${oemLabel(h.p.name)} — ${h.c.name} / ${h.s.name}`));
-          content.append(ul);
-          return;
-        }
-        if (state.cat) {
-          const c = cats.find(x => x.id === state.cat);
-          if (!c) return;
-          for (const s of c.subcategories) {
-            const g = el("div", "part-group");
-            g.append(el("h4", "", `${s.name} (${s.parts.length})`));
-            const wrap = el("div", "part-list");
-            for (const p of s.parts) {
-              const hits = oemForPart(p.name).map(r => r.partNumber).filter(Boolean);
-              if (hits.length) {
-                const chip = el("span", "part-chip");
-                chip.append(p.name, el("span", "oem-num", "OEM: " + [...new Set(hits)].join(" / ")));
-                wrap.append(chip);
-              } else {
-                wrap.append(el("span", "part-chip", p.name));
-              }
-            }
-            g.append(wrap);
-            content.append(g);
-          }
-          return;
-        }
-        const grid = el("div", "part-cat-grid");
-        for (const c of cats) {
-          const b = el("button", "part-cat"); b.type = "button";
-          b.append(el("strong", "", `${c.name} (${c.count})`), el("span", "fluid-meta", c.subcategories.slice(0, 4).map(s => s.name).join(" · ") + (c.subcategories.length > 4 ? " · …" : "")));
-          b.addEventListener("click", () => { state.cat = c.id; state.q = ""; input.value = ""; renderParts(); });
-          grid.append(b);
-        }
-        content.append(grid);
-      }
-      input.addEventListener("input", () => { state.q = input.value.trim(); state.cat = state.q ? null : state.cat; renderParts(); });
-      clear.addEventListener("click", () => { input.value = ""; state.q = ""; state.cat = null; renderParts(); });
-      loadJsonOnce("parts-catalog.json").then(d => {
+      const resultsBox = el("div");
+      const treeBox = el("div");
+      const extraBox = el("div");
+      panel.append(intro, status, searchRow, resultsBox, treeBox, extraBox);
+      extraBox.append(apiCrossRefsBlock(ctx, signal));
+
+      Promise.all([
+        loadJsonOnce("parts-catalog.json").catch(() => ({categories: []})),
+        loadJsonOnce("oem-parts.json").catch(() => []),
+        loadJsonOnce("api-part-photos.json").catch(() => []),
+        loadJsonOnce("oem-diagrams.json").catch(() => []),
+        loadJsonOnce("torque-specs.json").catch(() => ({specs: []})),
+        loadJsonOnce("oil-specs.json").catch(() => ({items: []})),
+        loadJsonOnce("garage-repair.json").catch(() => []),
+        catalog ? Promise.resolve(catalog) : catalogReady.then(() => catalog)
+      ]).then(([catalogData, oemParts, apiPhotos, diagrams, tqExtra, oilExtra, garage]) => {
         if (signal?.aborted) return;
-        data = d;
-        status.textContent = `${Number(d.count || 0).toLocaleString("en-GB")} parts in ${(d.categories || []).length} categories`;
-        searchRow.hidden = false; pills.hidden = false;
-        renderParts();
-      }).catch(() => {
-        if (!signal?.aborted) status.textContent = "Could not load the parts catalogue right now.";
-      });
-      (async () => {
-        try {
-          if (!catalog) await catalogReady;
-          if (signal?.aborted) return;
-          const guides = vehicleCatalogGuides(ctx);
-          const seenTitle = new Set();
-          const unique = [];
-          for (const g of guides) {
-            const t = guideTitle(g);
-            if (seenTitle.has(t)) continue;
-            seenTitle.add(t);
-            unique.push(g);
+        const oemAll = [], oemSeen = new Set();
+        for (const r of (Array.isArray(oemParts) ? oemParts : [])) {
+          if (!oemRowMatchesVehicle(r, ctx, makeName) || !oemRowMatchesEngine(r, ctx)) continue;
+          const k = oemPartRowKey(r);
+          if (oemSeen.has(k)) continue;
+          oemSeen.add(k);
+          oemAll.push(r);
+        }
+        const photoAll = (Array.isArray(apiPhotos) ? apiPhotos : []).filter(r =>
+          vehicleName(findCatalogMake(r.make) || r.make) === makeV && sameModelName(r.model, modelName, makeName));
+        const diagramsAll = (Array.isArray(diagrams) ? diagrams : []).filter(r =>
+          oemDiagramMatchesVehicle(r, makeV, normModelName(modelName)));
+        const oilSvc = oilRowsFor(serviceGuide).filter(row => serviceRowMatchesYear(row, ctx.year));
+        const oilExtraRows = ((oilExtra && oilExtra.items) || []).filter(r =>
+          vehicleName(findCatalogMake(r.brand) || r.brand) === makeV && sameModelName(r.model, modelName, makeName));
+        const coolantSvc = filterRowsForSelectedEngine(coolantRowsFor(serviceGuide).filter(row => serviceRowMatchesYear(row, ctx.year)), ctx.engine);
+        const torqueSvc = filterRowsForSelectedEngine(torqueRowsFor(serviceGuide).filter(row => serviceRowMatchesYear(row, ctx.year)), ctx.engine);
+        const torqueExtra = ((tqExtra && tqExtra.specs) || []).filter(r =>
+          vehicleName(findCatalogMake(r.brand) || r.brand) === makeV && sameModelName(r.model, modelName, makeName));
+        const guides = catalog ? vehicleCatalogGuides(ctx) : [];
+        const guideSeen = new Set(), guideList = [];
+        for (const g of guides) {
+          const t = guideTitle(g);
+          if (guideSeen.has(t)) continue;
+          guideSeen.add(t);
+          guideList.push(g);
+        }
+        const garageJobs = [];
+        for (const car of (Array.isArray(garage) ? garage : [])) {
+          if (vehicleName(findCatalogMake(car.make) || car.make) !== makeV || !sameModelName(car.model, modelName, makeName)) continue;
+          for (const job of (car.jobs || [])) garageJobs.push({job, car});
+        }
+        const tree = buildPartsTree(catalogData, ctx, prof);
+        const totalCats = tree.length;
+        const totalGroups = tree.reduce((n, c) => n + c.groups.length, 0);
+        status.textContent = `${totalCats} systems, ${totalGroups} components for this vehicle. Open a system to start.`;
+        searchRow.hidden = false;
+        const groupByKey = new Map();
+        for (const c of tree) for (const g of c.groups) groupByKey.set(g.key, {g, c});
+
+        const tableFor = (headers) => {
+          const t = el("table", "part-table");
+          if (headers && headers.length) {
+            const hr = t.createTHead().insertRow();
+            for (const h of headers) { const th = el("th", "", h); th.scope = "col"; hr.append(th); }
           }
-          diagramBox.replaceChildren(el("h3", "vd-h", "Diagrams for this vehicle"));
-          if (!unique.length) {
-            diagramBox.append(el("p", "muted", "No uploaded diagrams for this vehicle yet. Open the Repair Guides & Diagrams tab to check the online manual."));
+          return t;
+        };
+        const section = (parent, title) => {
+          const h = el("h5", "part-sec-title", title);
+          parent.append(h);
+          return parent;
+        };
+        const guideReFor = g => g.data;
+        function renderComponent(g, body) {
+          const test = text => { const t = normalizeText(text || ""); return Boolean(t && g.data.test(t)); };
+          const torqueRe = g.torque || g.data;
+          const testTorque = text => { const t = normalizeText(text || ""); return Boolean(t && torqueRe.test(t)); };
+          const oemRows = oemAll.filter(r => test([r.name, r.category, r.note].filter(Boolean).join(" ")));
+          const photoRows = photoAll.filter(r => test([r.name, r.category].filter(Boolean).join(" ")));
+          const diagRows = diagramsAll.filter(r => test([r.title, (r.parts || []).map(p => p.name).join(" ")].join(" ")));
+          const trSvc = torqueSvc.filter(r => testTorque([r.component, r.engine, r.note].filter(Boolean).join(" ")));
+          const trExtra = torqueExtra.filter(r => testTorque([r.component_label, r.component, r.engine, r.note].filter(Boolean).join(" ")));
+          const guideHits = guideList.filter(gr => test([guideTitle(gr), gr.category, gr.engine].filter(Boolean).join(" ")));
+          const jobHits = garageJobs.filter(({job}) => test([job.name, job.area, (job.parts || []).join(" ")].filter(Boolean).join(" ")));
+          const partsHere = g.parts || [];
+          let anything = false;
+          // Oil and fluid data
+          if (g.oil) {
+            const oilRows = [...oilSvc, ...oilExtraRows];
+            if (oilRows.length) {
+              anything = true;
+              section(body, "Oil & Filter");
+              const seenOil = new Set();
+              for (const r of oilRows.slice(0, 12)) {
+                const isExtra = r.oil_qty_l !== undefined || r.viscosity !== undefined && r.interval_km !== undefined;
+                const bits = [];
+                if (r.capacityL || r.oil_qty_l) bits.push((r.capacityL || r.oil_qty_l) + " L");
+                if (r.viscosity) bits.push(r.viscosity);
+                if (r.grade) bits.push(r.grade);
+                if (r.interval) bits.push(r.interval);
+                if (r.interval_km) bits.push("every " + Number(r.interval_km).toLocaleString("en-GB") + " km");
+                if (r.oil_filter) bits.push("filter: " + r.oil_filter);
+                if (r.note) bits.push(r.note);
+                const line = [r.engine || "Engine", bits.join(" · ")].filter(Boolean).join(" — ");
+                if (!line || seenOil.has(line)) continue;
+                seenOil.add(line);
+                body.append(el("p", "part-note", line));
+              }
+              if (oilSvc.length && oilExtraRows.length) body.append(el("p", "fluid-meta", "Sourced from saved service data and the oil specification guide. Check the engine code before you buy."));
+            }
+          }
+          if (g.coolant && coolantSvc.length) {
+            anything = true;
+            section(body, "Coolant");
+            const seenC = new Set();
+            for (const r of coolantSvc.slice(0, 8)) {
+              const line = [r.engine, r.circuit, r.spec, r.capacityL ? r.capacityL + " L" : "", r.note].filter(Boolean).join(" · ");
+              if (!line || seenC.has(line)) continue;
+              seenC.add(line);
+              body.append(el("p", "part-note", line));
+            }
+          }
+          if (g.cat === "cooling" && coolantSvc.length && !g.coolant) {
+            anything = true;
+            section(body, "Coolant Spec");
+            for (const r of coolantSvc.slice(0, 4)) {
+              const line = [r.engine, r.circuit, r.spec, r.capacityL ? r.capacityL + " L" : ""].filter(Boolean).join(" · ");
+              if (line) body.append(el("p", "part-note", line));
+            }
+          }
+          // Torque values
+          if (trSvc.length || trExtra.length) {
+            anything = true;
+            section(body, "Torque Values");
+            const t = tableFor(["Component", "Torque", "Note"]);
+            const tb = t.createTBody();
+            const seen = new Set();
+            for (const r of trSvc.slice(0, 14)) {
+              const comp = [r.component, r.engine].filter(Boolean).join(" · ");
+              const val = torqueValueText(r);
+              const k = comp + "|" + val;
+              if (seen.has(k)) continue;
+              seen.add(k);
+              const tr = tb.insertRow();
+              tr.append(el("td", "", comp), el("td", "", val), el("td", "fluid-meta", r.note || ""));
+            }
+            for (const r of trExtra.slice(0, 14)) {
+              const comp = [r.component_label || r.component, r.model, r.engine].filter(Boolean).join(" · ");
+              const val = [r.torque_nm ? r.torque_nm + " Nm" : "", r.torque_lbft ? r.torque_lbft + " lb-ft" : ""].filter(Boolean).join(" / ");
+              const k = comp + "|" + val;
+              if (!val || seen.has(k)) continue;
+              seen.add(k);
+              const tr = tb.insertRow();
+              tr.append(el("td", "", comp), el("td", "", val), el("td", "fluid-meta", r.note || ""));
+            }
+            body.append(t);
+          }
+          // OEM part numbers for this component
+          if (oemRows.length || partsHere.length) {
+            anything = true;
+            section(body, "OEM Part Numbers");
+            if (oemRows.length) {
+              const t = tableFor(["Part", "OEM Number", "Engine / Year"]);
+              const tb = t.createTBody();
+              for (const r of oemRows.slice(0, 30)) {
+                const tr = tb.insertRow();
+                tr.append(el("td", "", r.name || r.category || "Part"), el("td", "part-no", r.partNumber), el("td", "fluid-meta", [r.engine, r.year].filter(Boolean).join(" · ")));
+              }
+              body.append(t);
+              if (oemRows.length > 30) body.append(el("p", "muted", `Showing 30 of ${oemRows.length} OEM part row(s) for this component.`));
+            } else {
+              body.append(el("p", "fluid-meta", "No OEM numbers are recorded for this component yet. Check with your dealer or parts supplier by VIN."));
+            }
+            if (partsHere.length) {
+              const det = el("details", "part-more");
+              det.append(el("summary", "", `Common part names in this component (${partsHere.length})`));
+              const wrap = el("div", "part-list");
+              for (const name of partsHere) {
+                const hits = oemRows.filter(r => normalizeText(r.name || r.category || "") === normalizeText(name)).map(r => r.partNumber).filter(Boolean);
+                if (hits.length) {
+                  const chip = el("span", "part-chip");
+                  chip.append(name, el("span", "oem-num", "OEM: " + [...new Set(hits)].join(" / ")));
+                  wrap.append(chip);
+                } else {
+                  wrap.append(el("span", "part-chip", name));
+                }
+              }
+              det.append(wrap);
+              body.append(det);
+            }
+          }
+          // Aftermarket parts with photos/numbers
+          if (photoRows.length) {
+            anything = true;
+            section(body, "Aftermarket Parts");
+            body.append(el("p", "fluid-meta", `${photoRows.length} aftermarket listing(s) for this component. Check the part number and engine code with your supplier.`));
+            const grid = el("div", "api-photo-grid");
+            let shown = 12;
+            const more = el("button", "action", ""); more.type = "button";
+            const paint = () => {
+              grid.replaceChildren();
+              for (const r of photoRows.slice(0, shown)) {
+                const card = el("div", "api-part-card");
+                const img = el("img"); img.loading = "lazy"; img.alt = r.name || "Part photo"; img.src = r.image;
+                card.append(img, el("div", "cap-name", r.name || "Part"), el("div", "cap-meta", [r.supplier, r.articleNo].filter(Boolean).join(" · ")));
+                grid.append(card);
+              }
+              more.hidden = shown >= photoRows.length;
+              more.textContent = `Show more aftermarket parts (${photoRows.length - shown} left)`;
+            };
+            more.addEventListener("click", () => { shown += 12; paint(); });
+            body.append(grid, more);
+            paint();
+          }
+          // OEM diagrams with part numbers
+          if (diagRows.length) {
+            anything = true;
+            section(body, "Diagrams & Part Numbers");
+            for (const r of diagRows.slice(0, 8)) {
+              const det = el("details", "oem-diagram");
+              det.append(el("summary", "", [r.title || "OEM diagram", r.series, r.variant].filter(Boolean).join(" · ")));
+              if (r.diagramUrl) det.append(diagramButton(r.diagramUrl, r.title || ""));
+              const parts = (Array.isArray(r.parts) ? r.parts : []).filter(p => test(p.name) || test(r.title));
+              const use = parts.length ? parts : [];
+              if (use.length) {
+                const t = tableFor(["Code", "OEM Part Number", "Part Name", "Note"]);
+                const tb = t.createTBody();
+                for (const p of use.slice(0, 60)) {
+                  const tr = tb.insertRow();
+                  tr.append(el("td", "", p.code || ""), el("td", "part-no", p.partNumber || ""), el("td", "", p.name || ""), el("td", "fluid-meta", p.comment || p.qty || ""));
+                }
+                det.append(t);
+                if (use.length > 60) det.append(el("p", "fluid-meta", `Showing 60 of ${use.length} parts in this diagram.`));
+              }
+              body.append(det);
+            }
+            if (diagRows.length > 8) body.append(el("p", "muted", `Showing 8 of ${diagRows.length} diagrams for this component.`));
+          }
+          // Guides and how-to
+          if (guideHits.length || jobHits.length) {
+            anything = true;
+            section(body, "Guides & How-To");
+            if (guideHits.length) {
+              const ul = el("ul", "fluid-items");
+              for (const gr of guideHits.slice(0, 8)) {
+                const li = el("li");
+                li.append(guideLink(gr, "", guideTitle(gr)), el("span", "fluid-meta", " · " + [gr.engine, gr.category].filter(Boolean).join(" · ")));
+                ul.append(li);
+              }
+              body.append(ul);
+              if (guideHits.length > 8) body.append(el("p", "fluid-meta", `Showing 8 of ${guideHits.length} guides for this component.`));
+            }
+            for (const {job, car} of jobHits.slice(0, 2)) {
+              const det = el("details", "garage-job");
+              det.append(el("summary", "", `${job.name || "Job"} · ${car.name || "3D guide"}`));
+              const uniqParts = [...new Set((job.parts || []).filter(Boolean))];
+              if (uniqParts.length) det.append(el("p", "garage-parts", "Parts: " + uniqParts.join(", ")));
+              let stepsShown = 0;
+              for (const proc of (job.procedures || [])) {
+                const ol = el("ol", "garage-steps");
+                for (const st of (proc.steps || [])) {
+                  if (stepsShown >= 12) break;
+                  const li = el("li");
+                  if (st.do) li.append(el("div", "", st.do));
+                  if (st.specs && st.specs.length) for (const sp of st.specs) li.append(el("div", "garage-spec", Array.isArray(sp) ? sp.join(": ") : String(sp)));
+                  ol.append(li);
+                  stepsShown++;
+                }
+                if (ol.childElementCount) det.append(ol);
+                if (stepsShown >= 12) break;
+              }
+              body.append(det);
+            }
+          }
+          // Wiring troubleshooting
+          if (g.wiring) {
+            anything = true;
+            section(body, "Wiring Troubleshooting");
+            const tips = [];
+            const troubleRe = /\b(voltage|continuity|multimeter|resistance|earth|ground|short circuit|open circuit|fuse|relay|terminal|pin|connector|wiring|harness|loom)\b/;
+            for (const gr of guides) {
+              for (const st of (gr.steps || [])) {
+                const t = stepText(st);
+                if (!t || t.length > 220 || !troubleRe.test(normalizeText(t))) continue;
+                if (tips.some(x => x.t === t)) continue;
+                tips.push({t, gr});
+                if (tips.length >= 6) break;
+              }
+              if (tips.length >= 6) break;
+            }
+            if (tips.length) {
+              const ul = el("ul", "fluid-items");
+              for (const {t, gr} of tips) {
+                const li = el("li", "", t + " ");
+                li.append(guideLink(gr, "fluid-meta", "(" + guideTitle(gr) + ")"));
+                ul.append(li);
+              }
+              body.append(ul);
+            } else {
+              body.append(el("p", "fluid-meta", "No saved wiring troubleshooting steps for this model yet. Use the wiring diagrams above, then check fuses, relays, earth points and connector pins with a multimeter."));
+            }
+            const dtcHref = vehicleHash(ctx.make, ctx.model, ctx.engine, ctx.year, "faults");
+            const dtcLink = el("a", "action", "Open fault codes for this vehicle");
+            dtcLink.href = dtcHref;
+            body.append(dtcLink);
+          }
+          if (!anything) {
+            body.append(el("p", "muted", "No fluid data, torque values, OEM numbers, diagrams or guides are saved for this component on this vehicle yet."));
+          }
+          body.append(el("p", "charm-note", "Data is filtered to this model, engine and year. Check the engine code and VIN before you buy or fit a part."));
+        }
+
+        function openGroup(key) {
+          const hit = groupByKey.get(key);
+          if (!hit) return;
+          treeBox.querySelectorAll("details.part-sys").forEach(d => { if (d.dataset.cat === hit.c.id) d.open = true; });
+          const target = treeBox.querySelector('details.part-comp[data-key="' + (window.CSS && CSS.escape ? CSS.escape(key) : key.replace(/"/g, '\\"')) + '"]');
+          if (target) {
+            target.open = true;
+            target.scrollIntoView({block: "start", behavior: "smooth"});
+          }
+        }
+        function renderTree() {
+          treeBox.replaceChildren();
+          for (const c of tree) {
+            const catDet = el("details", "part-sys");
+            catDet.dataset.cat = c.id;
+            const count = c.groups.reduce((n, g) => n + g.parts.length, 0);
+            catDet.append(el("summary", "part-sys-sum", `${c.name} (${c.groups.length} component${c.groups.length === 1 ? "" : "s"} · ${count} part name${count === 1 ? "" : "s"})`));
+            const body = el("div", "part-sys-body");
+            for (const g of c.groups) {
+              const gDet = el("details", "part-comp");
+              gDet.dataset.key = g.key;
+              const sum = el("summary", "part-comp-sum", g.name);
+              const gBody = el("div", "part-comp-body");
+              let built = false;
+              gDet.addEventListener("toggle", () => {
+                if (!gDet.open || built) return;
+                built = true;
+                renderComponent(g, gBody);
+              });
+              gDet.append(sum, gBody);
+              body.append(gDet);
+            }
+            catDet.append(body);
+            treeBox.append(catDet);
+          }
+        }
+        function renderSearch() {
+          const q = input.value.trim();
+          resultsBox.replaceChildren();
+          if (!q) { renderTree(); return; }
+          const tokens = normalizeText(q).split(/\s+/).filter(Boolean);
+          if (!tokens.length) { renderTree(); return; }
+          treeBox.replaceChildren();
+          const hits = [];
+          for (const c of tree) for (const g of c.groups) {
+            for (const name of g.parts) {
+              const n = normalizeText(name + " " + g.name);
+              if (tokens.every(t => n.includes(t))) hits.push({name, g, c});
+              if (hits.length >= 200) break;
+            }
+          }
+          if (!hits.length) {
+            resultsBox.append(el("p", "muted", `No parts match "${q}" for this vehicle.`));
             return;
           }
-          const chosen = unique.slice(0, 8);
-          const ids = chosen.map(g => '"' + String(g.id).replace(/"/g, "") + '"').join(",");
-          const rows = await fetchRows({select: "id,title,category,engine,steps", id: "in.(" + ids + ")"}, signal);
-          if (signal?.aborted) return;
-          const byId = new Map(rows.map(r => [r.id, r]));
-          let shown = 0;
-          for (const g of chosen) {
-            const r = byId.get(g.id);
-            const imgs = r && Array.isArray(r.steps) ? r.steps.map(s => s && typeof s === "object" ? s.diagram : null).filter(Boolean) : [];
-            if (!imgs.length) continue;
-            const block = el("div", "part-group");
-            const head = el("div", "row");
-            head.append(el("strong", "", guideTitle(g)), guideLink(g, "action", "Open guide"));
-            block.append(head);
-            const wrap = el("div", "diagram-grid");
-            const seen = new Set();
-            for (const d of imgs) {
-              const key = String(d).split("/").pop();
-              if (seen.has(key)) continue;
-              seen.add(key);
-              if (seen.size > 3) break;
-              wrap.append(diagramButton(d, guideTitle(g)));
-            }
-            block.append(wrap);
-            if (imgs.length > 3) block.append(el("p", "fluid-meta", `+${imgs.length - 3} more diagram(s) in this guide. Open the guide to see all of them.`));
-            diagramBox.append(block);
-            shown++;
+          resultsBox.append(el("p", "fluid-meta", `${hits.length}${hits.length >= 200 ? "+" : ""} part name(s) match "${q}".`));
+          const ul = el("ul", "fluid-items");
+          for (const h of hits.slice(0, 200)) {
+            const li = el("li");
+            const b = el("button", "link-btn", h.name); b.type = "button";
+            b.addEventListener("click", () => { input.value = ""; resultsBox.replaceChildren(); renderTree(); openGroup(h.g.key); });
+            li.append(b, el("span", "fluid-meta", ` — ${h.c.name} / ${h.g.name}`));
+            ul.append(li);
           }
-          if (shown) diagramBox.append(el("p", "fluid-meta", "Diagrams come from the uploaded workshop guides for this vehicle. Click a diagram to enlarge it."));
-          else diagramBox.append(el("p", "muted", "No uploaded diagrams for this vehicle yet. Open the Repair Guides & Diagrams tab to check the online manual."));
-        } catch {
-          if (!signal?.aborted) diagramBox.replaceChildren(el("h3", "vd-h", "Diagrams for this vehicle"), el("p", "muted", "Could not load diagrams for this vehicle right now."));
+          resultsBox.append(ul);
         }
-      })();
+        input.addEventListener("input", renderSearch);
+        clear.addEventListener("click", () => { input.value = ""; resultsBox.replaceChildren(); renderTree(); });
+        renderTree();
+
+        // Full OEM part list in one collapsed dropdown.
+        if (oemAll.length) {
+          const det = el("details", "part-sys part-all-oem");
+          det.append(el("summary", "part-sys-sum", `All OEM Part Numbers (${oemAll.length})`));
+          const box = el("div", "part-sys-body");
+          const note = el("p", "fluid-meta", `OEM part numbers recorded for ${[ctx.make, ctx.model, ctx.engine].filter(Boolean).join(" · ")}. Confirm the exact number with your parts supplier or by VIN.`);
+          let shown = 40;
+          const paint = () => {
+            box.replaceChildren(note);
+            const t = tableFor(["Part", "OEM Part Number", "Note"]);
+            const tb = t.createTBody();
+            for (const r of oemAll.slice(0, shown)) {
+              const tr = tb.insertRow();
+              tr.append(el("td", "", [r.name || r.category, r.engine, r.year].filter(Boolean).join(" · ")), el("td", "part-no", r.partNumber), el("td", "fluid-meta", r.note || ""));
+            }
+            box.append(t);
+            if (oemAll.length > shown) {
+              const more = el("button", "action", `Show more OEM parts (${oemAll.length - shown} left)`); more.type = "button";
+              more.addEventListener("click", () => { shown += 40; paint(); });
+              box.append(more);
+            }
+          };
+          paint();
+          det.append(box);
+          extraBox.append(det);
+        }
+      }).catch(() => {
+        if (!signal?.aborted) status.textContent = "Could not load parts data right now. Try again in a moment.";
+      });
     }
     // 3D repair guides and step-by-step jobs from the Garage dataset (CC BY-SA 4.0).
     function garageRepairBlock(ctx, signal) {
