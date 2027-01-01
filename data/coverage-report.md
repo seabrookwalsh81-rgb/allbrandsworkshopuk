@@ -1,11 +1,11 @@
 # Data coverage report
 
-Counts from the live data files: vehicles.js (models and engine rows), data/specs (extra cardata.wiki spec rows), data/oem-diagrams.json (OEM diagrams with part numbers), data/oem-parts-extra (OEM part numbers taken from diagrams) and data/oem-parts.json (base parts).
+Counts from the data files: vehicles.js (models and engine rows), data/specs (extra cardata.wiki spec rows), data/oem-diagrams.json (OEM diagrams with part numbers), data/oem-parts-extra (OEM part numbers taken from diagrams) and data/oem-parts.json (base parts).
 
 - Makes in the vehicle database: 160
 - Makes with extra spec rows: 126 (32,181 rows)
-- Makes with OEM diagrams: 24 (7,196 diagrams)
-- Makes with OEM part numbers from diagrams: 24 (92,464 rows)
+- Makes with OEM diagrams: 24 (8,714 diagrams)
+- Makes with OEM part numbers from diagrams: 24 (103,198 rows)
 - Total models: 2,985, engine rows: 37,356
 
 Missing values count only the rows in vehicles.js. Body type is not in most cardata.wiki files, so it stays empty for many rows.
@@ -15,11 +15,15 @@ Missing values count only the rows in vehicles.js. Body type is not in most card
 | Mazda | 39 | 532 | 822 | 883 | 12498 | 6 | wt: 22, z100: 135, ts: 119, fe: 50, cc: 10, nm: 6, drive: 28, hp: 2, fuel: 4, trans: 5, len: 5, wid: 5, ht: 5, wb: 2 |
 | Subaru | 29 | 302 | 236 | 855 | 7150 | 2 | z100: 83, fe: 40, cc: 20, nm: 13, trans: 6, drive: 32, ts: 90, len: 15, wid: 15, ht: 15, wt: 20, wb: 6, hp: 1 |
 | Volvo | 51 | 1082 | 1055 | 696 | 5223 | 14 | fe: 79, z100: 63, ts: 64, cc: 31, nm: 81, drive: 102, wt: 60, len: 57, wid: 57, ht: 57, wb: 57, trans: 4, hp: 5, fuel: 11 |
+| MINI | 10 | 286 | 309 | 638 | 2778 | 8 | cc: 11, nm: 8, fe: 7, ts: 7, len: 11, wid: 11, ht: 11, wt: 8, wb: 6, hp: 1, trans: 3, drive: 2 |
 | Honda | 52 | 714 | 595 | 599 | 9626 | 12 | z100: 208, ts: 178, fe: 62, drive: 21, cc: 11, wt: 20, len: 18, wid: 19, ht: 20, wb: 16, hp: 3, nm: 18, trans: 3, fuel: 8 |
 | Suzuki | 25 | 302 | 273 | 456 | 7374 | 10 | z100: 61, fe: 13, ts: 35, wb: 6, wt: 7, fuel: 3, drive: 29, nm: 4, len: 2, wid: 2, ht: 2, hp: 1, trans: 1, cc: 4 |
+| Hyundai | 51 | 1091 | 1045 | 442 | 5617 | 25 | z100: 265, ts: 258, fe: 164, wt: 136, nm: 82, drive: 90, len: 83, wid: 83, ht: 83, wb: 66, fuel: 19, cc: 107, trans: 34, hp: 22 |
+| SEAT | 29 | 839 | 654 | 376 | 3864 | 28 | fe: 60, z100: 35, ts: 28, nm: 23, cc: 11, wt: 4, len: 5, wid: 6, ht: 5, trans: 16, drive: 2, fuel: 3, wb: 1 |
 | Audi | 78 | 2318 | 2015 | 337 | 6744 | 84 | drive: 161, cc: 95, hp: 31, nm: 42, trans: 27, z100: 26, ts: 42, fe: 107, wt: 22, len: 20, wid: 28, ht: 28, wb: 9, fuel: 2 |
 | Kia | 47 | 782 | 714 | 329 | 4491 | 24 | z100: 250, ts: 237, fe: 151, drive: 38, cc: 75, nm: 76, len: 60, wid: 66, ht: 61, wt: 89, wb: 35, trans: 10, hp: 2 |
 | Toyota | 69 | 1226 | 1121 | 321 | 3859 | 15 | cc: 41, trans: 15, drive: 45, z100: 363, ts: 377, fe: 105, len: 33, wid: 33, ht: 33, wb: 26, wt: 68, nm: 54, hp: 9, fuel: 20 |
+| Škoda | 36 | 859 | 723 | 320 | 3529 | 50 | cc: 64, fe: 94, wt: 35, wb: 12, nm: 36, hp: 7, trans: 4, z100: 57, ts: 52, drive: 27, len: 12, wid: 12, ht: 19, fuel: 7 |
 | Ford | 85 | 1947 | 1503 | 281 | 5151 | 26 | hp: 34, nm: 66, z100: 536, ts: 456, fe: 344, cc: 59, wt: 75, drive: 87, wb: 36, len: 21, wid: 21, ht: 55, fuel: 4, trans: 12 |
 | Renault | 65 | 1381 | 1308 | 275 | 2021 | 21 | z100: 95, fe: 128, ts: 88, cc: 67, wb: 6, hp: 14, trans: 21, wt: 19, len: 22, wid: 22, ht: 22, nm: 33, drive: 8, fuel: 1 |
 | Mitsubishi | 28 | 443 | 348 | 270 | 4045 | 11 | z100: 137, fe: 79, ts: 101, wt: 14, nm: 2, drive: 22, fuel: 1, cc: 8, hp: 3, trans: 1, len: 7, wid: 7, ht: 7, wb: 1 |
@@ -31,11 +35,7 @@ Missing values count only the rows in vehicles.js. Body type is not in most card
 | Vauxhall | 33 | 449 | 465 | 163 | 1558 | 4 | wt: 28, nm: 4, drive: 5, z100: 26, ts: 16, len: 3, wid: 3, ht: 3, wb: 5, cc: 6, fe: 13, fuel: 1 |
 | Citroën | 52 | 880 | 816 | 161 | 1914 | 25 | z100: 32, hp: 1, nm: 30, trans: 2, drive: 5, fe: 28, wb: 8, cc: 10, wt: 33, ts: 20, wid: 6, ht: 11, len: 5 |
 | Dacia | 28 | 283 | 363 | 148 | 1431 | 21 | wt: 8, nm: 24, wb: 5, cc: 18, z100: 71, ts: 38, fe: 37, len: 12, wid: 13, ht: 12, fuel: 4, trans: 3, drive: 3, hp: 6 |
-| Hyundai | 51 | 1091 | 1045 | 110 | 1737 | 25 | z100: 265, ts: 258, fe: 164, wt: 136, nm: 82, drive: 90, len: 83, wid: 83, ht: 83, wb: 66, fuel: 19, cc: 107, trans: 34, hp: 22 |
-| SEAT | 29 | 839 | 654 | 107 | 1979 | 28 | fe: 60, z100: 35, ts: 28, nm: 23, cc: 11, wt: 4, len: 5, wid: 6, ht: 5, trans: 16, drive: 2, fuel: 3, wb: 1 |
-| Škoda | 36 | 859 | 723 | 79 | 1441 | 50 | cc: 64, fe: 94, wt: 35, wb: 12, nm: 36, hp: 7, trans: 4, z100: 57, ts: 52, drive: 27, len: 12, wid: 12, ht: 19, fuel: 7 |
-| Lexus | 22 | 225 | 403 | 50 | 441 | 4 | fuel: 3, nm: 27, ts: 44, z100: 28, fe: 39, wt: 28, len: 17, wid: 17, ht: 17, wb: 12, cc: 22, trans: 2, drive: 12, hp: 1 |
-| MINI | 10 | 286 | 309 | 10 | 103 | 8 | cc: 11, nm: 8, fe: 7, ts: 7, len: 11, wid: 11, ht: 11, wt: 8, wb: 6, hp: 1, trans: 3, drive: 2 |
+| Lexus | 22 | 225 | 403 | 98 | 647 | 4 | fuel: 3, nm: 27, ts: 44, z100: 28, fe: 39, wt: 28, len: 17, wid: 17, ht: 17, wb: 12, cc: 22, trans: 2, drive: 12, hp: 1 |
 | Mercedes-Benz | 88 | 2499 | 2430 | 0 | 0 | 115 | z100: 162, ts: 87, len: 160, wid: 162, ht: 183, trans: 67, wt: 176, wb: 110, cc: 68, nm: 114, fuel: 35, drive: 62, hp: 8, fe: 184 |
 | Chevrolet | 56 | 902 | 781 | 0 | 0 | 0 | z100: 525, ts: 520, fe: 236, cc: 62, drive: 40, hp: 9, trans: 14, wt: 52, len: 21, wid: 15, ht: 15, nm: 7, wb: 11, fuel: 4 |
 | Fiat | 72 | 920 | 741 | 0 | 0 | 20 | cc: 32, nm: 29, drive: 26, fe: 98, len: 34, wid: 35, ht: 36, trans: 14, z100: 72, ts: 33, wt: 29, wb: 22, fuel: 1, hp: 1 |
