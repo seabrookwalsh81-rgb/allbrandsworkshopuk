@@ -351,6 +351,18 @@
     .hero-clear { padding: .7rem .85rem; border-radius: .75rem; border: 1px solid #334155; background: #1e293b; color: #fcd34d; font-size: .8rem; cursor: pointer; }
     #vrmResult { width: 100%; }
     #vrmResult:empty { display: none; }
+    .vrm-head { margin-bottom: .55rem; }
+    .vrm-panel { display: grid; gap: .6rem; }
+    .vrm-block { border: 1px solid #334155; border-radius: .75rem; padding: .7rem .75rem; background: #0b1322; text-align: left; min-width: 0; }
+    .vrm-block h4 { margin: 0 0 .35rem; color: #fbbf24; font-size: .92rem; }
+    .vrm-block h4.vrm-sub { margin-top: .7rem; font-size: .85rem; }
+    .vrm-match-row { display: grid; gap: .3rem; margin-top: .55rem; }
+    .vrm-match-row label { font-size: .78rem; color: #cbd5e1; font-weight: 600; }
+    .vrm-match-row select { width: 100%; }
+    .vrm-actions { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .55rem; }
+    .vrm-actions .action { font-size: .8rem; padding: .35rem .6rem; white-space: normal; }
+    .vrm-guide-list, .vrm-part-list { margin: .45rem 0 0; padding-left: 1.1rem; display: grid; gap: .35rem; font-size: .845rem; overflow-wrap: anywhere; }
+    .vrm-part-list .xref-nums { display: inline; font-size: .84rem; }
     .hero-link { background: none; border: 0; color: #38bdf8; font-size: .85rem; cursor: pointer; padding: 0; }
     .hero-link:hover { color: #7dd3fc; text-decoration: underline; }
     .home-panel { background: rgba(15,23,42,.7); border: 1px solid #1e293b; border-radius: 1rem; padding: 1.25rem; margin: 0 0 2rem; }
@@ -5287,6 +5299,233 @@
     const vrmInput = document.getElementById("vrmInput");
     const vrmOut = document.getElementById("vrmResult");
     function vrmErrorMessage(text) { vrmOut.replaceChildren(el("div", "err-box", text)); }
+    // VRM result helpers: specs, guides, OEM parts and cross-references for a registration.
+    function vrmFuelCompatible(want, actual) {
+      const w = vrmFuelKind(want), a = vrmFuelKind(actual);
+      if (!w || !a || w === a) return true;
+      if (w === "petrol" && a === "hybrid") return true;
+      if (w === "hybrid" && (a === "petrol" || a === "electric")) return true;
+      return false;
+    }
+    function vrmSpecMatches(vrm) {
+      const canon = findCatalogMake(vrm.make) || vrm.make;
+      const year = Number(vrm.year) || 0;
+      const cc = Number(vrm.cc) || 0;
+      const tol = cc ? Math.max(25, Math.round(cc * 0.03)) : 0;
+      const table = VEHICLE_DATA[canon] || {};
+      const out = [];
+      for (const [model, modelObj] of Object.entries(table)) {
+        for (const spec of modelObj?.eng || []) {
+          const ys = Number(spec[1]) || Number(modelObj.ys) || 0;
+          const ye = Number(spec[2]) || Number(modelObj.ye) || 0;
+          if (year) {
+            if (!ys && !ye) continue;
+            if (ys && year < ys) continue;
+            if (ye && year > ye) continue;
+          }
+          const rcc = Number(spec[5]) || 0;
+          if (cc && (!rcc || Math.abs(rcc - cc) > tol)) continue;
+          if (!vrmFuelCompatible(vrm.fuel, spec[4])) continue;
+          out.push({model, modelObj, spec});
+        }
+      }
+      const seen = new Set();
+      const list = out.filter(item => {
+        const key = item.model + "|" + item.spec[3];
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+      list.sort((a, b) => modelSorter(a.model, b.model) || ((Number(b.spec[6]) || 0) - (Number(a.spec[6]) || 0)) || String(a.spec[3] || "").localeCompare(String(b.spec[3] || "")));
+      return {canon, list, modelCount: new Set(list.map(item => item.model)).size};
+    }
+    function vrmRangeTiles(grid, list) {
+      const add = (lbl, val, accent) => {
+        if (!val) return;
+        const t = el("div", "spec-tile");
+        t.append(el("div", "lbl", lbl), el("div", "val" + (accent ? " accent" : ""), val));
+        grid.append(t);
+      };
+      const range = (idx, fmt, mapFn) => {
+        const vals = list.map(item => {
+          const v = Number(item.spec[idx]);
+          return mapFn ? mapFn(v) : v;
+        }).filter(v => Number.isFinite(v) && v > 0);
+        if (!vals.length) return "";
+        const min = Math.min(...vals), max = Math.max(...vals);
+        return min === max ? fmt(min) : fmt(min) + "\u2013" + fmt(max);
+      };
+      add("Power (BHP)", range(6, v => Math.round(v) + " bhp"), true);
+      add("Top speed", range(11, v => Math.round(v * 0.621371) + " mph"), true);
+      add("0\u2013100 km/h", range(10, v => v + " s"), false);
+      add("Torque", range(7, v => Math.round(v) + " Nm"), false);
+      add("Fuel economy", range(12, v => v.toFixed(1) + " mpg UK", v => 282.481453 / v), false);
+      add("Engine size", range(5, v => Math.round(v) + " cc"), false);
+    }
+    function vrmDvlaTiles(dvla) {
+      const grid = el("div", "specs-grid");
+      const add = (lbl, val) => {
+        if (val === null || val === undefined || val === "") return;
+        const t = el("div", "spec-tile");
+        t.append(el("div", "lbl", lbl), el("div", "val", String(val)));
+        grid.append(t);
+      };
+      add("First registered", dvlaMonthYear(dvla.monthOfFirstRegistration) || dvla.yearOfManufacture || "");
+      add("MOT status", dvla.motStatus || "");
+      add("MOT expiry", dvlaDate(dvla.motExpiryDate));
+      add("Tax status", dvla.taxStatus || "");
+      add("Tax due", dvlaDate(dvla.taxDueDate) || (/sorn/i.test(String(dvla.taxStatus || "")) ? "SORN" : ""));
+      add("Colour", dvla.colour || "");
+      add("CO2", dvla.co2Emissions ? dvla.co2Emissions + " g/km" : "");
+      add("Euro status", dvla.euroStatus || "");
+      return grid;
+    }
+    function vrmGuidesBlock(vrmData, canon) {
+      const box = el("div", "vrm-block");
+      box.append(el("h4", "", "Repair guides"), el("p", "muted", "Loading matching guides\u2026"));
+      (async () => {
+        if (!catalog) {
+          try { await Promise.race([catalogReady, new Promise(resolve => setTimeout(resolve, 5000))]); } catch {}
+        }
+        const vrm = {...vrmData, make: canon};
+        const guides = (catalog || []).filter(g => guideFitsVrm(g, vrm));
+        box.replaceChildren(el("h4", "", "Repair guides"));
+        if (!catalog) {
+          box.append(el("p", "muted", "The guide library is still loading. Try again in a moment."));
+          return;
+        }
+        if (!guides.length) {
+          box.append(el("p", "muted", `No ${canon} guides in the library match this make, year, engine size and fuel yet.`));
+          return;
+        }
+        box.append(el("p", "fluid-meta", `${guides.length} guide(s) match this make, year, engine size and fuel. DVLA has no model name, so guides for other ${canon} models with this engine size and year can appear. Check the model and engine code.`));
+        const ul = el("ul", "vrm-guide-list");
+        const seen = new Set();
+        for (const g of guides) {
+          const label = guideTitle(g) || "Repair guide";
+          const key = label + "|" + (g.model || "") + "|" + (g.engine || "");
+          if (seen.has(key)) continue;
+          seen.add(key);
+          if (ul.childElementCount >= 5) break;
+          const li = el("li");
+          const a = el("a", "", label); a.href = "#guide=" + encodeURIComponent(g.id);
+          li.append(a, el("span", "fluid-meta", " \u00b7 " + [g.model, g.engine, g.category].filter(Boolean).join(" \u00b7 ")));
+          ul.append(li);
+        }
+        box.append(ul);
+        if (guides.length > 5) box.append(el("p", "fluid-meta", `Showing 5 of ${guides.length}. Use Filter Manuals to see all matching guides.`));
+      })();
+      return box;
+    }
+    function vrmPartsPlaceholder(text) {
+      const box = el("div", "vrm-block");
+      box.append(el("h4", "", "OEM parts & cross-references"), el("p", "muted", text));
+      return box;
+    }
+    function vrmPartsBlock(match, vrmData, canon) {
+      const box = el("div", "vrm-block");
+      box.append(el("h4", "", "OEM parts & cross-references"), el("p", "muted", "Loading OEM parts and cross-references\u2026"));
+      (async () => {
+        const ctx = {make: canon, model: match.model, vehicleModelName: match.model, engine: match.spec[3] || "", year: vrmData.year, spec: match.spec, modelObj: match.modelObj};
+        const [partsList, crossList] = await Promise.all([
+          loadJsonOnce("oem-parts.json").catch(() => []),
+          loadJsonOnce("oem-crossrefs.json").catch(() => []),
+        ]);
+        const rows = (Array.isArray(partsList) ? partsList : []).filter(r => oemRowMatchesVehicle(r, ctx, canon) && oemRowMatchesEngine(r, ctx));
+        const crossMap = new Map();
+        for (const c of (Array.isArray(crossList) ? crossList : [])) if (c && c.oemNumber) crossMap.set(oemPartKey(c.oemNumber), c);
+        const items = [], seen = new Set();
+        for (const r of rows) {
+          const nums = oemPartNumbers(r);
+          if (!nums.length) continue;
+          const hits = nums.map(n => crossMap.get(oemPartKey(n))).filter(Boolean);
+          if (nums.length < 2 && !hits.length) continue;
+          const key = oemPartRowKey(r);
+          if (seen.has(key)) continue;
+          seen.add(key);
+          items.push({r, nums, hit: hits[0] || null});
+        }
+        const label = [canon, match.model, match.spec[3]].filter(Boolean).join(" \u00b7 ");
+        box.replaceChildren(el("h4", "", "OEM parts & cross-references"));
+        box.append(el("p", "fluid-meta", `Matched to ${label}. DVLA does not name the model, so check the engine code and VIN before you buy.`));
+        if (!rows.length && !items.length) {
+          box.append(el("p", "muted", "No OEM parts or cross-references are recorded for this match yet."));
+          return;
+        }
+        const grid = el("div", "specs-grid");
+        const addTile = (lbl, val) => {
+          const t = el("div", "spec-tile");
+          t.append(el("div", "lbl", lbl), el("div", "val", String(val)));
+          grid.append(t);
+        };
+        addTile("OEM part records", rows.length);
+        addTile("Cross-referenced groups", items.length);
+        box.append(grid);
+        if (items.length) {
+          const list = el("div", "xref-list");
+          const more = el("button", "action", ""); more.type = "button";
+          let shown = 3;
+          const draw = () => {
+            list.replaceChildren();
+            for (const it of items.slice(0, shown)) {
+              const r = it.r;
+              const card = el("div", "xref-item");
+              const titleParts = [r.name || r.category || "Part"];
+              if (r.category && r.name && normalizeText(r.name) !== normalizeText(r.category)) titleParts.push(r.category);
+              card.append(el("div", "xref-title", titleParts.join(" \u00b7 ")));
+              const meta = [r.engine, r.year].filter(Boolean).join(" \u00b7 ");
+              if (meta) card.append(el("div", "fluid-meta", meta));
+              card.append(el("div", "xref-nums", "OEM: " + it.nums.join(" \u00b7 ")));
+              if (it.hit) {
+                const brands = Array.isArray(it.hit.vehicleMakes) ? it.hit.vehicleMakes : [];
+                if (brands.length) card.append(el("div", "fluid-meta", "Shared with: " + brands.join(", ")));
+                const total = Number(it.hit.totalAftermarket || 0);
+                const aft = Array.isArray(it.hit.aftermarket) ? it.hit.aftermarket : [];
+                if (total || aft.length) {
+                  const det = el("details", "xref-more");
+                  det.append(el("summary", "", `${total.toLocaleString("en-GB")} linked aftermarket part(s)`));
+                  if (aft.length) {
+                    const aftUl = el("ul", "fluid-items");
+                    aft.slice(0, 12).forEach(a => aftUl.append(el("li", "", [a.supplier, a.articleNo].filter(Boolean).join(" \u00b7 "))));
+                    det.append(aftUl);
+                  }
+                  card.append(det);
+                }
+              }
+              list.append(card);
+            }
+            more.hidden = shown >= items.length;
+            more.textContent = `Show more cross-referenced parts (${items.length - shown} left)`;
+          };
+          draw();
+          more.addEventListener("click", () => { shown += 3; draw(); });
+          box.append(list, more);
+        }
+        const preview = [], rowSeen = new Set();
+        for (const r of rows) {
+          const k = oemPartRowKey(r);
+          if (rowSeen.has(k)) continue;
+          rowSeen.add(k);
+          preview.push(r);
+          if (preview.length >= 6) break;
+        }
+        if (preview.length) {
+          box.append(el("h4", "vrm-sub", "OEM part numbers"));
+          const ul = el("ul", "vrm-part-list");
+          for (const r of preview) {
+            const li = el("li");
+            li.append(el("strong", "", r.name || r.category || "Part"));
+            li.append(el("span", "xref-nums", " " + (r.partNumber || "")));
+            const meta = [r.engine, r.year].filter(Boolean).join(" \u00b7 ");
+            if (meta) li.append(el("span", "fluid-meta", " \u00b7 " + meta));
+            ul.append(li);
+          }
+          box.append(ul);
+          if (rows.length > preview.length) box.append(el("p", "fluid-meta", `Showing ${preview.length} of ${rows.length} OEM part records. Open the Parts tab for the full list.`));
+        }
+      })();
+      return box;
+    }
     async function lookupVrm() {
       const vrm = vrmInput.value.trim().toUpperCase();
       if (!vrm) { vrmOut.replaceChildren(); return; }
@@ -5330,16 +5569,19 @@
         if (year) bits.push(String(year));
         if (dvla.fuelType) bits.push(String(dvla.fuelType));
         if (dvla.engineCapacity) bits.push(String(dvla.engineCapacity) + " cc");
-        vrmOut.replaceChildren(
-          el("span", "badge live", "LIVE"),
-          " ",
-          el("strong", "", vrm),
-          " · " + bits.join(" · ") + " ",
-        );
+        const canon = findCatalogMake(make) || make;
+        const head = el("div", "vrm-head");
+        head.append(el("span", "badge live", "LIVE"), " ", el("strong", "", vrm), " \u00b7 " + bits.join(" \u00b7 "));
+        const panel = el("div", "vrm-panel");
+        vrmOut.replaceChildren(head, panel);
         const vrmData = {make, year: String(year || ""), fuel: dvla.fuelType || "", cc: dvla.engineCapacity ? String(dvla.engineCapacity) : ""};
+
+        const dvlaBlock = el("div", "vrm-block");
+        dvlaBlock.append(el("h4", "", "DVLA record"), vrmDvlaTiles(dvla));
+        panel.append(dvlaBlock);
+
         const btn = el("button", "action", "Filter Manuals: " + ([make || "All", year].filter(Boolean).join(" "))); btn.type = "button";
         btn.addEventListener("click", () => {
-          const canon = findCatalogMake(make) || make;
           vrmFilter = {...vrmData, make: canon};
           crossReference = false; toggle.setAttribute("aria-pressed", "false");
           treeMode = false; browseModeBtn.setAttribute("aria-pressed", "false");
@@ -5353,7 +5595,60 @@
           applySearch();
           results.scrollIntoView({block: "start"});
         });
-        vrmOut.append(btn);
+
+        const specBlock = el("div", "vrm-block");
+        specBlock.append(el("h4", "", "Specs for this car"));
+        const matchesInfo = vrmSpecMatches(vrmData);
+        const matches = matchesInfo.list;
+        const partsHost = el("div");
+        if (!matches.length) {
+          specBlock.append(el("p", "muted", `No engine specs for ${canon || "this make"} ${[year, dvla.fuelType, dvla.engineCapacity ? dvla.engineCapacity + " cc" : ""].filter(Boolean).join(" ")} are stored yet.`));
+          const actions = el("div", "vrm-actions"); actions.append(btn);
+          specBlock.append(actions);
+          partsHost.replaceChildren(vrmPartsPlaceholder("No model match was found, so OEM parts and cross-references cannot be matched yet."));
+        } else {
+          specBlock.append(el("p", "fluid-meta", `DVLA gives the make, year, fuel and engine size, but not the model. ${matches.length} engine variant(s) across ${matchesInfo.modelCount} model(s) match this car.`));
+          const summaryGrid = el("div", "specs-grid");
+          vrmRangeTiles(summaryGrid, matches);
+          specBlock.append(summaryGrid);
+          const row = el("div", "vrm-match-row");
+          const lbl = el("label", "", "Match your model and engine"); lbl.htmlFor = "vrmMatchSel";
+          const sel = el("select"); sel.id = "vrmMatchSel";
+          sel.append(new Option(`Choose a match (${matches.length} variants)\u2026`, ""));
+          let lastModel = null, group = null;
+          matches.forEach((m, idx) => {
+            if (m.model !== lastModel) {
+              group = document.createElement("optgroup"); group.label = m.model;
+              sel.append(group); lastModel = m.model;
+            }
+            const hp = m.spec[6] ? ` \u00b7 ${m.spec[6]} bhp` : "";
+            group.append(new Option(`${m.spec[3] || "Engine"}${hp}`, String(idx)));
+          });
+          row.append(lbl, sel);
+          specBlock.append(row);
+          const selectedBox = el("div", "vrm-selected");
+          specBlock.append(selectedBox);
+          const actions = el("div", "vrm-actions"); actions.append(btn);
+          specBlock.append(actions);
+          partsHost.replaceChildren(vrmPartsPlaceholder("Choose a match above to load OEM parts and cross-references."));
+          sel.addEventListener("change", () => {
+            selectedBox.replaceChildren();
+            if (sel.value === "") { partsHost.replaceChildren(vrmPartsPlaceholder("Choose a match above to load OEM parts and cross-references.")); return; }
+            const m = matches[Number(sel.value)];
+            if (!m) return;
+            selectedBox.append(el("p", "fluid-meta", `Showing ${canon} ${m.model} \u00b7 ${m.spec[3]}`));
+            selectedBox.append(overviewTiles(m.modelObj, m.spec));
+            const acts = el("div", "vrm-actions");
+            const addLink = (label, tab) => { const a = el("a", "action", label); a.href = vehicleHash(canon, m.model, m.spec[3] || "", vrmData.year, tab); acts.append(a); };
+            addLink("Open full vehicle data \u2192", "overview");
+            addLink("Specs & service \u2192", "specs");
+            addLink("Parts & OEM \u2192", "parts");
+            addLink("Repair guides \u2192", "repair");
+            selectedBox.append(acts);
+            partsHost.replaceChildren(vrmPartsBlock(m, vrmData, canon));
+          });
+        }
+        panel.append(specBlock, vrmGuidesBlock(vrmData, canon), partsHost);
       } catch (err) {
         vrmErrorMessage("Lookup error: " + (err && err.message ? err.message : String(err)));
       }
