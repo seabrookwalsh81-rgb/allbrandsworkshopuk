@@ -5972,6 +5972,9 @@
       if (/email not confirmed|email_not_confirmed/i.test(all)) return "Confirm your email first. Check your inbox for the link.";
       if (/already registered|already exists|user_already_exists/i.test(all)) return "That email already has an account. Sign in instead.";
       if (/password should be|password.*at least|weak_password/i.test(all)) return "Use a password of at least 6 characters.";
+      if (/email address .* is invalid|invalid.*email/i.test(all)) return "Enter a valid email address.";
+      if (/over_email_send_rate_limit|email rate limit exceeded/i.test(all)) return "Too many email requests. Wait an hour and try again.";
+      if (/email_address_not_authorized|email address not authorized/i.test(all)) return "Could not send email to that address right now. Try again later.";
       if (/rate limit|too many|over_email/i.test(all)) return "Too many tries. Wait a minute and try again.";
       if (/failed to fetch|network/i.test(all)) return "Cannot reach the login service. Check your connection and try again.";
       return raw || "Sign in failed (HTTP " + status + "). Try again.";
