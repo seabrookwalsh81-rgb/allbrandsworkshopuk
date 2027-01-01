@@ -20,6 +20,7 @@ alter table public.garage_vehicles enable row level security;
 
 revoke all on public.garage_vehicles from anon;
 grant select, insert, update, delete on public.garage_vehicles to authenticated;
+grant all on public.garage_vehicles to service_role;
 
 drop policy if exists "garage_vehicles owner all" on public.garage_vehicles;
 create policy "garage_vehicles owner all"
