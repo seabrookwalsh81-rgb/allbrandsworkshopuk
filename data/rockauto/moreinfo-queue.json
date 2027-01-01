@@ -2836,5 +2836,137 @@
     "note": "Category: Belt Tensioner",
     "info": "https://www.rockauto.com/en/moreinfo.php?pk=19192229&cc=0&pt=11659",
     "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=04L903315F"
+  },
+  {
+    "key": "FEBI|32369",
+    "searchId": 70,
+    "searchedPn": "1808012",
+    "brand": "FEBI",
+    "part": "32369",
+    "category": "Cabin Air Filter",
+    "note": "Category: Cabin Air Filter",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=6480498&cc=0&pt=6832",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=1808012"
+  },
+  {
+    "key": "VALEO|10D",
+    "searchId": 71,
+    "searchedPn": "2048200345",
+    "brand": "VALEO",
+    "part": "10D",
+    "category": "Wiper Blade",
+    "note": "Category: Wiper Blade",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=6645324&cc=0&pt=8852",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=2048200345"
+  },
+  {
+    "key": "DURAGO|BR901600",
+    "searchId": 72,
+    "searchedPn": "34216799367",
+    "brand": "DURAGO",
+    "part": "BR901600",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=8840352&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=34216799367"
+  },
+  {
+    "key": "DURAGO|BR90160001",
+    "searchId": 72,
+    "searchedPn": "34216799367",
+    "brand": "DURAGO",
+    "part": "BR90160001",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=13836101&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=34216799367"
+  },
+  {
+    "key": "FVP|BR90160001",
+    "searchId": 72,
+    "searchedPn": "34216799367",
+    "brand": "FVP",
+    "part": "BR90160001",
+    "category": "Rotor (Only 1 Remaining)",
+    "note": "Category: Rotor (Only 1 Remaining)",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=18763461&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=34216799367"
+  },
+  {
+    "key": "DURAGO|BR901402",
+    "searchId": 73,
+    "searchedPn": "4G0615301",
+    "brand": "DURAGO",
+    "part": "BR901402",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=7977440&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=4G0615301"
+  },
+  {
+    "key": "FVP|BR90140201",
+    "searchId": 73,
+    "searchedPn": "4G0615301",
+    "brand": "FVP",
+    "part": "BR90140201",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=18561033&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=4G0615301"
+  },
+  {
+    "key": "DURAGO|BR90140201",
+    "searchId": 73,
+    "searchedPn": "4G0615301",
+    "brand": "DURAGO",
+    "part": "BR90140201",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=12885525&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=4G0615301"
+  },
+  {
+    "key": "DURAGO|BR901398",
+    "searchId": 74,
+    "searchedPn": "4H0615601D",
+    "brand": "DURAGO",
+    "part": "BR901398",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=7977432&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=4H0615601D"
+  },
+  {
+    "key": "FVP|BR901398",
+    "searchId": 74,
+    "searchedPn": "4H0615601D",
+    "brand": "FVP",
+    "part": "BR901398",
+    "category": "Rotor (Only 1 Remaining)",
+    "note": "Category: Rotor (Only 1 Remaining)",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=18763153&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=4H0615601D"
+  },
+  {
+    "key": "DURAGO|BR90139801",
+    "searchId": 74,
+    "searchedPn": "4H0615601D",
+    "brand": "DURAGO",
+    "part": "BR90139801",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=11331065&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=4H0615601D"
+  },
+  {
+    "key": "FEBI|27868",
+    "searchId": 75,
+    "searchedPn": "6808622",
+    "brand": "FEBI",
+    "part": "27868",
+    "category": "Cabin Air Filter",
+    "note": "Category: Cabin Air Filter",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=6474426&cc=0&pt=6832",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=6808622"
   }
 ]

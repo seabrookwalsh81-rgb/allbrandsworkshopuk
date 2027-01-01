@@ -388,7 +388,7 @@
       "Lancia",
       "Peugeot"
     ],
-    "totalAftermarket": 14511,
+    "totalAftermarket": 14512,
     "aftermarket": [
       {
         "supplier": "1A FIRST AUTOMOTIVE",
@@ -413,11 +413,15 @@
       {
         "supplier": "A.Z. Meisterteile",
         "articleNo": "AZMT-41-010-1704"
+      },
+      {
+        "supplier": "FEBI",
+        "articleNo": "32369"
       }
     ],
     "source": "AutoPartsAPI (TecDoc 2025)",
     "sourceUrl": "https://auto-parts-catalog.apiprofile.com/",
-    "checked": "2026-12-31"
+    "checked": "2027-01-01"
   },
   {
     "oemNumber": "06K121605C",
@@ -5891,6 +5895,200 @@
     ],
     "source": "RockAuto product information (OEM / Interchange Numbers)",
     "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11272608&cc=0&pt=11659",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "1808012",
+    "name": "Cabin Air Filter",
+    "category": "Cabin Air Filter",
+    "vehicleMakes": [
+      "Alfa Romeo",
+      "Opel",
+      "Vauxhall"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "FEBI",
+        "articleNo": "32369"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=6480498&cc=0&pt=6832",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "204 820 0345",
+    "name": "Wiper Blade",
+    "category": "Wiper Blade",
+    "vehicleMakes": [
+      "Citroën",
+      "Dacia",
+      "Fiat",
+      "Mercedes-Benz",
+      "Renault"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "VALEO",
+        "articleNo": "10D"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=6645324&cc=0&pt=8852",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "34216799367",
+    "name": "Brake Disc",
+    "category": "Brake Disc",
+    "vehicleMakes": [
+      "BMW",
+      "MINI"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR901600"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90160001"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR90160001"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=8840352&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "4G0615301",
+    "name": "Brake Disc",
+    "category": "Brake Disc",
+    "vehicleMakes": [
+      "Audi"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR901402"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90140201"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR90140201"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=7977440&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "4H0 615 601 D",
+    "name": "Brake Disc",
+    "category": "Brake Disc",
+    "vehicleMakes": [
+      "Audi",
+      "Porsche"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR901398"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90139801"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR901398"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=7977432&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "4H0615601H",
+    "name": "Brake Disc",
+    "category": "Brake Disc",
+    "vehicleMakes": [
+      "Audi"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR901398"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90139801"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR901398"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=7977432&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "6808622",
+    "name": "Cabin Air Filter",
+    "category": "Cabin Air Filter",
+    "vehicleMakes": [
+      "Alfa Romeo",
+      "Opel",
+      "Vauxhall"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "FEBI",
+        "articleNo": "27868"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=6474426&cc=0&pt=6832",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "8W0615601E",
+    "name": "brake disc (vented)",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Audi"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR901398"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90139801"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR901398"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=7977432&cc=0&pt=1896",
     "checked": "2027-01-01"
   }
 ]
