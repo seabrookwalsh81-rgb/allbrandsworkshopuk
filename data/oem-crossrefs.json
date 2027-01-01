@@ -10,7 +10,7 @@
       "Škoda",
       "Volkswagen"
     ],
-    "totalAftermarket": 23572,
+    "totalAftermarket": 23577,
     "aftermarket": [
       {
         "supplier": "1A FIRST AUTOMOTIVE",
@@ -35,6 +35,26 @@
       {
         "supplier": "AKRON-MALÒ",
         "articleNo": "1510086"
+      },
+      {
+        "supplier": "BECK/ARNLEY",
+        "articleNo": "0410871"
+      },
+      {
+        "supplier": "DENSO",
+        "articleNo": "1502084"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "R7503"
+      },
+      {
+        "supplier": "MANN",
+        "articleNo": "W71295"
+      },
+      {
+        "supplier": "VARIOUS MFR",
+        "articleNo": "PG241"
       }
     ],
     "source": "AutoPartsAPI (TecDoc 2025)",
@@ -419,6 +439,3523 @@
     ],
     "source": "Volkswagen Group parts listings; Bosch aftermarket catalogue",
     "sourceUrl": "https://parts.vw.com/p/Volkswagen__Atlas/Engine-Timing-Belt/73357697/06K121605C.html",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "030115561AB",
+    "name": "oil filter",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "FEBI",
+        "articleNo": "22532"
+      },
+      {
+        "supplier": "MAHLE / CLEVITE",
+        "articleNo": "OC295"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V100319"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V100950"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V103152"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=18300213&cc=0&pt=5340",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "030115561AN",
+    "name": "oil filter",
+    "category": "Filters",
+    "vehicleMakes": [
+      "Audi",
+      "SEAT",
+      "Volkswagen",
+      "Škoda"
+    ],
+    "totalAftermarket": 4,
+    "aftermarket": [
+      {
+        "supplier": "FEBI",
+        "articleNo": "22532"
+      },
+      {
+        "supplier": "MAHLE / CLEVITE",
+        "articleNo": "OC295"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V100319"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V103152"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=18300213&cc=0&pt=5340",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "030115561C",
+    "name": "oil filter",
+    "category": "Filters",
+    "vehicleMakes": [
+      "SEAT",
+      "Volkswagen",
+      "Škoda"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "VAICO",
+        "articleNo": "V100950"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11269028&cc=0&pt=5340",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "030115561T",
+    "name": "oil filter optional: 030 115 561 AH",
+    "category": "Filters",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "VAICO",
+        "articleNo": "V103152"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=15688029&cc=0&pt=5340",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "035115561",
+    "name": "oil filter",
+    "category": "Filters",
+    "vehicleMakes": [
+      "Audi"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "MOBIL",
+        "articleNo": "M1205A"
+      },
+      {
+        "supplier": "CHAMP / LUBER-FINER",
+        "articleNo": "PH561"
+      },
+      {
+        "supplier": "VARIOUS MFR",
+        "articleNo": "PG252"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=4493010&cc=0&pt=5340",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "037115561",
+    "name": "oil filter",
+    "category": "Filters",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "MOBIL",
+        "articleNo": "M1205A"
+      },
+      {
+        "supplier": "CHAMP / LUBER-FINER",
+        "articleNo": "PH561"
+      },
+      {
+        "supplier": "VARIOUS MFR",
+        "articleNo": "PG252"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=4493010&cc=0&pt=5340",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "03C 115 561 H",
+    "name": "Oil Filter",
+    "category": "Oil Filter",
+    "vehicleMakes": [
+      "SEAT",
+      "Volkswagen",
+      "Škoda"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "FEBI",
+        "articleNo": "178364"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V102102"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V107438"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V107439"
+      },
+      {
+        "supplier": "WIX",
+        "articleNo": "WL7494"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11270648&cc=0&pt=5340",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "03C115561D",
+    "name": "oil filter",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen",
+      "Škoda"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "VAICO",
+        "articleNo": "V102102"
+      },
+      {
+        "supplier": "WIX",
+        "articleNo": "WL7494"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11270648&cc=0&pt=5340",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "04152WAA01",
+    "name": "Oil Filter",
+    "category": "Filters",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "VEMO",
+        "articleNo": "V20601568"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=15021101&cc=0&pt=12429",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "04154PR3E00",
+    "name": "Oil Filter",
+    "category": "Oil Filter",
+    "vehicleMakes": [
+      "Honda",
+      "Mitsubishi"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "ACKOJA",
+        "articleNo": "A520502"
+      },
+      {
+        "supplier": "FEBI",
+        "articleNo": "193871"
+      },
+      {
+        "supplier": "HENGST",
+        "articleNo": "H90W25"
+      },
+      {
+        "supplier": "MANN",
+        "articleNo": "W67"
+      },
+      {
+        "supplier": "WIX",
+        "articleNo": "51083"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11123053&cc=0&pt=5340",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "04E115561B",
+    "name": "oil filter",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Škoda"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "BECK/ARNLEY",
+        "articleNo": "0410871"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "R7503"
+      },
+      {
+        "supplier": "MANN",
+        "articleNo": "W71295"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=6409719&cc=0&pt=5340",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "056115561G",
+    "name": "oil filter",
+    "category": "Filters",
+    "vehicleMakes": [
+      "Audi"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "VARIOUS MFR",
+        "articleNo": "PG252"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=4365423&cc=0&pt=5340",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "0649006",
+    "name": "Oil Filter",
+    "category": "Oil Filter",
+    "vehicleMakes": [
+      "Mitsubishi"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "FEBI",
+        "articleNo": "32100"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=6480207&cc=0&pt=5340",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "06A115561B",
+    "name": "oil filter",
+    "category": "Filters",
+    "vehicleMakes": [
+      "Audi",
+      "SEAT",
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "FVP",
+        "articleNo": "R1393"
+      },
+      {
+        "supplier": "CHAMP / LUBER-FINER",
+        "articleNo": "PH561XL"
+      },
+      {
+        "supplier": "PRO-TEC",
+        "articleNo": "PXL51393"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=13771909&cc=0&pt=5340",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "06E 115 562 E",
+    "name": "Oil Filter",
+    "category": "Oil Filter",
+    "vehicleMakes": [
+      "Audi"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "HENGST",
+        "articleNo": "E237HD331"
+      },
+      {
+        "supplier": "PUROLATOR",
+        "articleNo": "TL29169"
+      },
+      {
+        "supplier": "CHAMP / LUBER-FINER",
+        "articleNo": "P1037"
+      },
+      {
+        "supplier": "PRO-TEC",
+        "articleNo": "PXL10345"
+      },
+      {
+        "supplier": "VARIOUS MFR",
+        "articleNo": "PG9169EX"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=16548833&cc=0&pt=5340",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "06E115405L",
+    "name": "oil filter element D - 08.08.2016>>",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Audi"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "HENGST",
+        "articleNo": "E237HD331"
+      },
+      {
+        "supplier": "CHAMP / LUBER-FINER",
+        "articleNo": "P1037"
+      },
+      {
+        "supplier": "VARIOUS MFR",
+        "articleNo": "PG9169EX"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11041444&cc=0&pt=5340",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "06E115562H",
+    "name": "filter element with gasket D - 25.07.2016>>",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Audi"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "HENGST",
+        "articleNo": "E237HD331"
+      },
+      {
+        "supplier": "PUROLATOR",
+        "articleNo": "TL29169"
+      },
+      {
+        "supplier": "CHAMP / LUBER-FINER",
+        "articleNo": "P1037"
+      },
+      {
+        "supplier": "PRO-TEC",
+        "articleNo": "PXL10345"
+      },
+      {
+        "supplier": "VARIOUS MFR",
+        "articleNo": "PG9169EX"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=16548833&cc=0&pt=5340",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "06J 115 403 C",
+    "name": "Oil Filter",
+    "category": "Oil Filter",
+    "vehicleMakes": [
+      "Audi",
+      "Volkswagen"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "FVP",
+        "articleNo": "R7561"
+      },
+      {
+        "supplier": "WIX",
+        "articleNo": "57561"
+      },
+      {
+        "supplier": "CHAMP / LUBER-FINER",
+        "articleNo": "PH610"
+      },
+      {
+        "supplier": "PRO-TEC",
+        "articleNo": "PXL57561"
+      },
+      {
+        "supplier": "VARIOUS MFR",
+        "articleNo": "PG5895"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11117421&cc=0&pt=5340",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "06J115403J",
+    "name": "oil filter D - 12.09.2011>>",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Audi",
+      "SEAT"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "FVP",
+        "articleNo": "R7561"
+      },
+      {
+        "supplier": "WIX",
+        "articleNo": "57561"
+      },
+      {
+        "supplier": "CHAMP / LUBER-FINER",
+        "articleNo": "PH610"
+      },
+      {
+        "supplier": "PRO-TEC",
+        "articleNo": "PXL57561"
+      },
+      {
+        "supplier": "VARIOUS MFR",
+        "articleNo": "PG5895"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11117421&cc=0&pt=5340",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "06J115403M",
+    "name": "oil filter D - 12.09.2011>>",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Audi"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "FVP",
+        "articleNo": "R7561"
+      },
+      {
+        "supplier": "WIX",
+        "articleNo": "57561"
+      },
+      {
+        "supplier": "CHAMP / LUBER-FINER",
+        "articleNo": "PH610"
+      },
+      {
+        "supplier": "PRO-TEC",
+        "articleNo": "PXL57561"
+      },
+      {
+        "supplier": "VARIOUS MFR",
+        "articleNo": "PG5895"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11117421&cc=0&pt=5340",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "06J115403Q",
+    "name": "oil filter",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "SEAT",
+      "Volkswagen"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "FVP",
+        "articleNo": "R7561"
+      },
+      {
+        "supplier": "WIX",
+        "articleNo": "57561"
+      },
+      {
+        "supplier": "CHAMP / LUBER-FINER",
+        "articleNo": "PH610"
+      },
+      {
+        "supplier": "PRO-TEC",
+        "articleNo": "PXL57561"
+      },
+      {
+        "supplier": "VARIOUS MFR",
+        "articleNo": "PG5895"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11117421&cc=0&pt=5340",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "07129905516",
+    "name": "Torx-bolt with washer",
+    "category": "Filters",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "VEMO",
+        "articleNo": "V20601568"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=15021101&cc=0&pt=12429",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "09482-00606",
+    "name": "SPARK PLUG (NGK,SILFR6A11)",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Suzuki"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "DENSO",
+        "articleNo": "4506"
+      },
+      {
+        "supplier": "SKP",
+        "articleNo": "SP1022"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11398189&cc=0&pt=7212",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "1 047 169",
+    "name": "Oil Filter",
+    "category": "Oil Filter",
+    "vehicleMakes": [
+      "Ford"
+    ],
+    "totalAftermarket": 4,
+    "aftermarket": [
+      {
+        "supplier": "FEBI",
+        "articleNo": "27136"
+      },
+      {
+        "supplier": "HELLA",
+        "articleNo": "366101251"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V250058"
+      },
+      {
+        "supplier": "WIX",
+        "articleNo": "51034"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=360545&cc=0&pt=5340",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "11428507685",
+    "name": "Cap, oil filter housing",
+    "category": "Filters",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "VEMO",
+        "articleNo": "V20600097"
+      },
+      {
+        "supplier": "VEMO",
+        "articleNo": "V20601568"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=15021101&cc=0&pt=12429",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "11428575211",
+    "name": "Cap, oil filter housing",
+    "category": "Filters",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "VEMO",
+        "articleNo": "V20601568"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=15021101&cc=0&pt=12429",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "11428575973",
+    "name": "Oil Cooler, engine oil",
+    "category": "Lubricants & Fluids",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "VEMO",
+        "articleNo": "V20601568"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=15021101&cc=0&pt=12429",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "11428576429",
+    "name": "Oil Cooler, engine oil",
+    "category": "Lubricants & Fluids",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 7,
+    "aftermarket": [
+      {
+        "supplier": "DORMAN",
+        "articleNo": "926434"
+      },
+      {
+        "supplier": "ELRING",
+        "articleNo": "B34630"
+      },
+      {
+        "supplier": "FEBI",
+        "articleNo": "1000401"
+      },
+      {
+        "supplier": "REIN",
+        "articleNo": "HEU0115"
+      },
+      {
+        "supplier": "SKP",
+        "articleNo": "SK926434"
+      },
+      {
+        "supplier": "ÜRO PARTS",
+        "articleNo": "11428596283"
+      },
+      {
+        "supplier": "VEMO",
+        "articleNo": "V20601568"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=12910525&cc=0&pt=12429",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "11428576432",
+    "name": "Oil Cooler, engine oil",
+    "category": "Lubricants & Fluids",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "VEMO",
+        "articleNo": "V20601568"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=15021101&cc=0&pt=12429",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "11428585625",
+    "name": "Oil Cooler, engine oil",
+    "category": "Lubricants & Fluids",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "NISSENS",
+        "articleNo": "91722"
+      },
+      {
+        "supplier": "VEMO",
+        "articleNo": "V20601568"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=15021101&cc=0&pt=12429",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "11428586673",
+    "name": "Oil Cooler, engine oil",
+    "category": "Lubricants & Fluids",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 8,
+    "aftermarket": [
+      {
+        "supplier": "DORMAN",
+        "articleNo": "926434"
+      },
+      {
+        "supplier": "ELRING",
+        "articleNo": "B34630"
+      },
+      {
+        "supplier": "FEBI",
+        "articleNo": "1000401"
+      },
+      {
+        "supplier": "NISSENS",
+        "articleNo": "91722"
+      },
+      {
+        "supplier": "REIN",
+        "articleNo": "HEU0115"
+      },
+      {
+        "supplier": "SKP",
+        "articleNo": "SK926434"
+      },
+      {
+        "supplier": "ÜRO PARTS",
+        "articleNo": "11428596283"
+      },
+      {
+        "supplier": "VEMO",
+        "articleNo": "V20600097"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=12910525&cc=0&pt=12429",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "11428591460",
+    "name": "Gasket, oil filter housing",
+    "category": "Filters",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "VEMO",
+        "articleNo": "V20600097"
+      },
+      {
+        "supplier": "VEMO",
+        "articleNo": "V20601568"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=15021101&cc=0&pt=12429",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "11428591462",
+    "name": "Gasket Set, oil cooler",
+    "category": "Lubricants & Fluids",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "VEMO",
+        "articleNo": "V20601568"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=15021101&cc=0&pt=12429",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "11428593771",
+    "name": "Oil Cooler, engine oil",
+    "category": "Lubricants & Fluids",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 8,
+    "aftermarket": [
+      {
+        "supplier": "DORMAN",
+        "articleNo": "926434"
+      },
+      {
+        "supplier": "ELRING",
+        "articleNo": "B34630"
+      },
+      {
+        "supplier": "FEBI",
+        "articleNo": "1000401"
+      },
+      {
+        "supplier": "NISSENS",
+        "articleNo": "91722"
+      },
+      {
+        "supplier": "REIN",
+        "articleNo": "HEU0115"
+      },
+      {
+        "supplier": "SKP",
+        "articleNo": "SK926434"
+      },
+      {
+        "supplier": "ÜRO PARTS",
+        "articleNo": "11428596283"
+      },
+      {
+        "supplier": "VEMO",
+        "articleNo": "V20600097"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=12910525&cc=0&pt=12429",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "11428596283",
+    "name": "Oil Filter",
+    "category": "Filters",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 8,
+    "aftermarket": [
+      {
+        "supplier": "DORMAN",
+        "articleNo": "926434"
+      },
+      {
+        "supplier": "ELRING",
+        "articleNo": "B34630"
+      },
+      {
+        "supplier": "FEBI",
+        "articleNo": "1000401"
+      },
+      {
+        "supplier": "MAHLE / CLEVITE",
+        "articleNo": "CLC296000S"
+      },
+      {
+        "supplier": "NISSENS",
+        "articleNo": "91722"
+      },
+      {
+        "supplier": "REIN",
+        "articleNo": "HEU0115"
+      },
+      {
+        "supplier": "SKP",
+        "articleNo": "SK926434"
+      },
+      {
+        "supplier": "VEMO",
+        "articleNo": "V20600097"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=18777405&cc=0&pt=12429",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "12120032137",
+    "name": "Spark plug, High Power",
+    "category": "Electrical",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "DENSO",
+        "articleNo": "4506"
+      },
+      {
+        "supplier": "SKP",
+        "articleNo": "SP1022"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11398189&cc=0&pt=7212",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "12120032138",
+    "name": "Spark plug, High Power",
+    "category": "Electrical",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "DENSO",
+        "articleNo": "4506"
+      },
+      {
+        "supplier": "SKP",
+        "articleNo": "SP1022"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11398189&cc=0&pt=7212",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "12120035915",
+    "name": "Spark plug, High Power",
+    "category": "Electrical",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "DENSO",
+        "articleNo": "4506"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=1607824&cc=0&pt=7212",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "12120037663",
+    "name": "Spark plug, High Power",
+    "category": "Electrical",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "DENSO",
+        "articleNo": "4506"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=1607824&cc=0&pt=7212",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "12122158253",
+    "name": "Spark plug, High Power",
+    "category": "Electrical",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "DENSO",
+        "articleNo": "4506"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=1607824&cc=0&pt=7212",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "12290-R40-A01",
+    "name": "PLUG, SPARK (ILZKR7B-11S) (NGK)",
+    "category": "Electrical",
+    "vehicleMakes": [
+      "Honda"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "AUTOLITE",
+        "articleNo": "XP5702"
+      },
+      {
+        "supplier": "SKP",
+        "articleNo": "SP1032"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11398229&cc=0&pt=7212",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "12290-R40-A02",
+    "name": "PLUG, SPARK(SXU22HCR11S) (DENSO)",
+    "category": "Electrical",
+    "vehicleMakes": [
+      "Honda"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "AUTOLITE",
+        "articleNo": "XP5702"
+      },
+      {
+        "supplier": "SKP",
+        "articleNo": "SP1032"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11398229&cc=0&pt=7212",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "12290-R70-A01",
+    "name": "PLUG, SPARK (ILZKR7B11) (NGK)",
+    "category": "Electrical",
+    "vehicleMakes": [
+      "Honda"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "AUTOLITE",
+        "articleNo": "XP5702"
+      },
+      {
+        "supplier": "SKP",
+        "articleNo": "SP1032"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11398229&cc=0&pt=7212",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "12290-RBJ-003",
+    "name": "PLUG, SPARK(DILFR6F11G)(NGK)",
+    "category": "Electrical",
+    "vehicleMakes": [
+      "Honda"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "DENSO",
+        "articleNo": "4506"
+      },
+      {
+        "supplier": "NGK",
+        "articleNo": "1483"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3442557&cc=0&pt=7212",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "13 32 7 811 227",
+    "name": "Fuel Filter",
+    "category": "Fuel Filter",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "VAICO",
+        "articleNo": "V200637"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11277196&cc=0&pt=6200",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "13 32 8 572 522",
+    "name": "Fuel Filter",
+    "category": "Fuel Filter",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "BECK/ARNLEY",
+        "articleNo": "0431089"
+      },
+      {
+        "supplier": "HENGST",
+        "articleNo": "H351WK"
+      },
+      {
+        "supplier": "MAHLE / CLEVITE",
+        "articleNo": "KL7361D"
+      },
+      {
+        "supplier": "MANN",
+        "articleNo": "WK50051"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V200637"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=8141872&cc=0&pt=6200",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "13 71 8 511 668",
+    "name": "Air Filter",
+    "category": "Air Filter",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "BECK/ARNLEY",
+        "articleNo": "0421868"
+      },
+      {
+        "supplier": "HENGST",
+        "articleNo": "E1082L"
+      },
+      {
+        "supplier": "MAHLE / CLEVITE",
+        "articleNo": "LX20774"
+      },
+      {
+        "supplier": "MANN",
+        "articleNo": "C24024"
+      },
+      {
+        "supplier": "VARIOUS MFR",
+        "articleNo": "PA99002"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=6837128&cc=0&pt=6192",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "1321517",
+    "name": "Brake Pad",
+    "category": "Brake Pad",
+    "vehicleMakes": [
+      "Ford"
+    ],
+    "totalAftermarket": 6,
+    "aftermarket": [
+      {
+        "supplier": "BREMBO",
+        "articleNo": "KT00598"
+      },
+      {
+        "supplier": "BREMBO",
+        "articleNo": "KT00875"
+      },
+      {
+        "supplier": "BREMBO",
+        "articleNo": "KT22279"
+      },
+      {
+        "supplier": "BREMBO",
+        "articleNo": "P24061N"
+      },
+      {
+        "supplier": "HELLA / PAGID",
+        "articleNo": "355011191"
+      },
+      {
+        "supplier": "HELLA / PAGID",
+        "articleNo": "355046791"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=19088249&cc=0&pt=13824",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "13327789220",
+    "name": "Clamping bracket",
+    "category": "Fuel & Exhaust",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "VAICO",
+        "articleNo": "V200637"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11277196&cc=0&pt=6200",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "13327793672",
+    "name": "Fuel Filter",
+    "category": "Filters",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "VAICO",
+        "articleNo": "V200637"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11277196&cc=0&pt=6200",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "13328512369",
+    "name": "FUEL STRAINER WITH HEATING",
+    "category": "Fuel & Exhaust",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "VAICO",
+        "articleNo": "V200637"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11277196&cc=0&pt=6200",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "1520831U0B",
+    "name": "Oil Filter",
+    "category": "Oil Filter",
+    "vehicleMakes": [
+      "Subaru"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "HENGST",
+        "articleNo": "H97W05"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11123077&cc=0&pt=5340",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "16510-82703",
+    "name": "FILTER ASSY, OIL (TOKYO ROKI)",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Suzuki"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "VARIOUS MFR",
+        "articleNo": "PG241"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=4365426&cc=0&pt=5340",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "16D615301",
+    "name": "Brake Disc",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "HELLA / PAGID",
+        "articleNo": "355109562"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=7193028&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "1704765",
+    "name": "Brake Disc",
+    "category": "Brake Disc",
+    "vehicleMakes": [
+      "Ford"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "BREMBO",
+        "articleNo": "08A72511"
+      },
+      {
+        "supplier": "BREMBO",
+        "articleNo": "KT22198"
+      },
+      {
+        "supplier": "BREMBO",
+        "articleNo": "KT22279"
+      },
+      {
+        "supplier": "BREMBO",
+        "articleNo": "KT22398"
+      },
+      {
+        "supplier": "BREMBO",
+        "articleNo": "KT22814"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=10198028&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "18846-11070",
+    "name": "01.05.2016 - ...",
+    "category": "Electrical",
+    "vehicleMakes": [
+      "Kia"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "AUTOLITE",
+        "articleNo": "XP5702"
+      },
+      {
+        "supplier": "SKP",
+        "articleNo": "SP1032"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11398229&cc=0&pt=7212",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "1K0 698 151 E",
+    "name": "Brake Pad",
+    "category": "Brake Pad",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "1552110700"
+      },
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "161107"
+      },
+      {
+        "supplier": "RAYBESTOS",
+        "articleNo": "EHT1107H"
+      },
+      {
+        "supplier": "WAGNER",
+        "articleNo": "EC1107"
+      },
+      {
+        "supplier": "WAGNER",
+        "articleNo": "ZD1107"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=18739293&cc=0&pt=1684",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "1K0 819 644",
+    "name": "Cabin Air Filter",
+    "category": "Cabin Air Filter",
+    "vehicleMakes": [
+      "Audi",
+      "Volkswagen"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "HENGST",
+        "articleNo": "E998LI"
+      },
+      {
+        "supplier": "MANN",
+        "articleNo": "CU2939"
+      },
+      {
+        "supplier": "UAC",
+        "articleNo": "FI1148C"
+      },
+      {
+        "supplier": "PRO-TEC",
+        "articleNo": "PXP24489"
+      },
+      {
+        "supplier": "ULTRA-POWER",
+        "articleNo": "24489"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=7571436&cc=0&pt=6832",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "1K0615301A",
+    "name": "Brake Disc",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 4,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR900468"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90046801"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90046805"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR90046801"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3871839&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "1K0615301AA",
+    "name": "Brake Disc",
+    "category": "Brake Disc",
+    "vehicleMakes": [
+      "Audi",
+      "SEAT",
+      "Volkswagen",
+      "Škoda"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR900468"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90046801"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90046805"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR90046801"
+      },
+      {
+        "supplier": "WAGNER",
+        "articleNo": "BD126476UC"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3871839&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "1K0615301AC",
+    "name": "Brake Disc",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "60074032"
+      },
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "60474032"
+      },
+      {
+        "supplier": "HELLA / PAGID",
+        "articleNo": "355109562"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11591689&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "1K0615301AK",
+    "name": "Brake Disc",
+    "category": "Brake Disc",
+    "vehicleMakes": [
+      "SEAT",
+      "Volkswagen",
+      "Škoda"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "60074032"
+      },
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "60474032"
+      },
+      {
+        "supplier": "HELLA / PAGID",
+        "articleNo": "355109562"
+      },
+      {
+        "supplier": "RAYBESTOS",
+        "articleNo": "980929FZN"
+      },
+      {
+        "supplier": "WAGNER",
+        "articleNo": "BD180426E"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=8846296&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "1K0615301AQ",
+    "name": "Brake Disc",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "HELLA / PAGID",
+        "articleNo": "355109562"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=7193028&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "1K0615301AS",
+    "name": "Brake Disc",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "HELLA / PAGID",
+        "articleNo": "355109562"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=7193028&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "1K0615301S",
+    "name": "Brake Disc",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "60074032"
+      },
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "60474032"
+      },
+      {
+        "supplier": "HELLA / PAGID",
+        "articleNo": "355109562"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11591689&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "1K0698151",
+    "name": "Brake Disc",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "1552110700"
+      },
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "161107"
+      },
+      {
+        "supplier": "RAYBESTOS",
+        "articleNo": "EHT1107H"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11577729&cc=0&pt=1684",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "1K0819644B",
+    "name": "Cabin Air Filter",
+    "category": "Cabin Air Filter",
+    "vehicleMakes": [
+      "Audi",
+      "Volkswagen"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "HENGST",
+        "articleNo": "E998LI"
+      },
+      {
+        "supplier": "MANN",
+        "articleNo": "CU2939"
+      },
+      {
+        "supplier": "UAC",
+        "articleNo": "FI1148C"
+      },
+      {
+        "supplier": "PRO-TEC",
+        "articleNo": "PXP24489"
+      },
+      {
+        "supplier": "ULTRA-POWER",
+        "articleNo": "24489"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=7571436&cc=0&pt=6832",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "1K1 819 653",
+    "name": "Cabin Air Filter",
+    "category": "Cabin Air Filter",
+    "vehicleMakes": [
+      "Audi",
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "VAICO",
+        "articleNo": "V103152"
+      },
+      {
+        "supplier": "PRO-TEC",
+        "articleNo": "PXP24489"
+      },
+      {
+        "supplier": "ULTRA-POWER",
+        "articleNo": "24489"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=15688029&cc=0&pt=5340",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "1K1819653B",
+    "name": "Cabin Air Filter",
+    "category": "Cabin Air Filter",
+    "vehicleMakes": [
+      "Audi",
+      "Volkswagen"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "MANN",
+        "articleNo": "CU2939"
+      },
+      {
+        "supplier": "UAC",
+        "articleNo": "FI1148C"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V103152"
+      },
+      {
+        "supplier": "PRO-TEC",
+        "articleNo": "PXP24489"
+      },
+      {
+        "supplier": "ULTRA-POWER",
+        "articleNo": "24489"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=15688029&cc=0&pt=5340",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "1KD615301C",
+    "name": "Brake Disc",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "HELLA / PAGID",
+        "articleNo": "355109562"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=7193028&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "22401AA630",
+    "name": "SPARK PLUG NGK:ILFR6B",
+    "category": "Electrical",
+    "vehicleMakes": [
+      "Subaru"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "NGK",
+        "articleNo": "1483"
+      },
+      {
+        "supplier": "NGK",
+        "articleNo": "93893"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3442557&cc=0&pt=7212",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "22401AA670",
+    "name": "SPARK PLUG NGK:SILFR6A",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Subaru"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "CHAMPION",
+        "articleNo": "7975"
+      },
+      {
+        "supplier": "NGK",
+        "articleNo": "1483"
+      },
+      {
+        "supplier": "NGK",
+        "articleNo": "93893"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=960075&cc=0&pt=7212",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "22401AA750",
+    "name": "SPARK PLUG SILFR6C11",
+    "category": "Electrical",
+    "vehicleMakes": [
+      "Subaru"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "NGK",
+        "articleNo": "1483"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3442557&cc=0&pt=7212",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "22401AA751",
+    "name": "SPARK PLUG SILFR6C11",
+    "category": "Electrical",
+    "vehicleMakes": [
+      "Subaru"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "NGK",
+        "articleNo": "1483"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3442557&cc=0&pt=7212",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "22401AA760",
+    "name": "SPARK PLUG SILFR6B8",
+    "category": "Electrical",
+    "vehicleMakes": [
+      "Subaru"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "NGK",
+        "articleNo": "1483"
+      },
+      {
+        "supplier": "NGK",
+        "articleNo": "93893"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3442557&cc=0&pt=7212",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "22401AA780",
+    "name": "SPARK PLUG SILZKAR7B11",
+    "category": "Electrical",
+    "vehicleMakes": [
+      "Subaru"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "AUTOLITE",
+        "articleNo": "XP5683"
+      },
+      {
+        "supplier": "NGK",
+        "articleNo": "92649"
+      },
+      {
+        "supplier": "SKP",
+        "articleNo": "SP1032"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11398229&cc=0&pt=7212",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "22401AA781",
+    "name": "SPARK PLUG SILZKAR7B11",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Subaru"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "AUTOLITE",
+        "articleNo": "XP5683"
+      },
+      {
+        "supplier": "NGK",
+        "articleNo": "92649"
+      },
+      {
+        "supplier": "SKP",
+        "articleNo": "SP1029"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11398217&cc=0&pt=7212",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "23300AA570",
+    "name": "STARTER MOTOR ASSEMBLY",
+    "category": "Electrical",
+    "vehicleMakes": [
+      "Subaru"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "TERREPOWER",
+        "articleNo": "19292"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=14830849&cc=0&pt=4152",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "23300AA572",
+    "name": "STARTER MOTOR ASSEMBLY",
+    "category": "Electrical",
+    "vehicleMakes": [
+      "Subaru"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "TERREPOWER",
+        "articleNo": "19292"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=14830849&cc=0&pt=4152",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "23300AA573",
+    "name": "STARTER MOTOR ASSEMBLY",
+    "category": "Electrical",
+    "vehicleMakes": [
+      "Subaru"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "TERREPOWER",
+        "articleNo": "19292"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=14830849&cc=0&pt=4152",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "23300AA710",
+    "name": "STARTER MOTOR ASSEMBLY",
+    "category": "Electrical",
+    "vehicleMakes": [
+      "Subaru"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "BOSCH",
+        "articleNo": "SR4316N"
+      },
+      {
+        "supplier": "PURE ENERGY",
+        "articleNo": "19515"
+      },
+      {
+        "supplier": "TERREPOWER",
+        "articleNo": "19292"
+      },
+      {
+        "supplier": "TYC",
+        "articleNo": "119268"
+      },
+      {
+        "supplier": "WAI GLOBAL",
+        "articleNo": "19268N"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=6085719&cc=0&pt=4152",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "27060-38120",
+    "name": "ALTERNATOR ASSY",
+    "category": "Electrical",
+    "vehicleMakes": [
+      "Lexus"
+    ],
+    "totalAftermarket": 4,
+    "aftermarket": [
+      {
+        "supplier": "FVP",
+        "articleNo": "10313"
+      },
+      {
+        "supplier": "PURE ENERGY",
+        "articleNo": "10313"
+      },
+      {
+        "supplier": "REMY",
+        "articleNo": "11238"
+      },
+      {
+        "supplier": "TERREPOWER",
+        "articleNo": "42148"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11503989&cc=0&pt=2412",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "28100-38091",
+    "name": "STARTER ASSY",
+    "category": "Electrical",
+    "vehicleMakes": [
+      "Lexus"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "DENSO",
+        "articleNo": "2800452"
+      },
+      {
+        "supplier": "PURE ENERGY",
+        "articleNo": "19567"
+      },
+      {
+        "supplier": "REMY",
+        "articleNo": "16234"
+      },
+      {
+        "supplier": "TERREPOWER",
+        "articleNo": "52011"
+      },
+      {
+        "supplier": "WAI GLOBAL",
+        "articleNo": "19314N"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=12165573&cc=0&pt=4152",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "281133X000",
+    "name": "Air Filter",
+    "category": "Air Filter",
+    "vehicleMakes": [
+      "Kia"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "BECK/ARNLEY",
+        "articleNo": "0421925"
+      },
+      {
+        "supplier": "CHAMP / LUBER-FINER",
+        "articleNo": "AF5251"
+      },
+      {
+        "supplier": "PRO-TEC",
+        "articleNo": "PXA49480"
+      },
+      {
+        "supplier": "ULTRA-POWER",
+        "articleNo": "49480"
+      },
+      {
+        "supplier": "VARIOUS MFR",
+        "articleNo": "PA6166"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=7518180&cc=0&pt=6192",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "2K5698151A",
+    "name": "Brake Kit, disc brake",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "161760"
+      },
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "171760"
+      },
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "Z231760"
+      },
+      {
+        "supplier": "WAGNER",
+        "articleNo": "EC1760"
+      },
+      {
+        "supplier": "WAGNER",
+        "articleNo": "ZD1760"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=18739825&cc=0&pt=1684",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "2Q0129620",
+    "name": "Air Filter",
+    "category": "Filters",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "HENGST",
+        "articleNo": "E1126L"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11119869&cc=0&pt=6192",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "30769057",
+    "name": "Brake Disc",
+    "category": "Brake Disc",
+    "vehicleMakes": [
+      "Volvo"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR900860"
+      },
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "60027036"
+      },
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "60427036"
+      },
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "90027036"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "12039044"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3873240&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "31100-RB0-004",
+    "name": "ALTERNATOR ASSY. (AHGA77) (MITSUBISHI)",
+    "category": "Electrical",
+    "vehicleMakes": [
+      "Honda"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "BOSCH",
+        "articleNo": "AL1332X"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "11410"
+      },
+      {
+        "supplier": "TERREPOWER",
+        "articleNo": "11410"
+      },
+      {
+        "supplier": "TYC",
+        "articleNo": "211410"
+      },
+      {
+        "supplier": "WAI GLOBAL",
+        "articleNo": "11410N"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=8713352&cc=0&pt=2412",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "31200-RB1-013",
+    "name": "MOTOR ASSY., STARTER (DSKEW) (DENSO)",
+    "category": "Electrical",
+    "vehicleMakes": [
+      "Honda"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "FVP",
+        "articleNo": "19013"
+      },
+      {
+        "supplier": "REMY",
+        "articleNo": "99147"
+      },
+      {
+        "supplier": "TERREPOWER",
+        "articleNo": "N19013"
+      },
+      {
+        "supplier": "TYC",
+        "articleNo": "119013"
+      },
+      {
+        "supplier": "WAI GLOBAL",
+        "articleNo": "19013N"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=7558284&cc=0&pt=4152",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "31368353",
+    "name": "Water pump",
+    "category": "Cooling & HVAC",
+    "vehicleMakes": [
+      "Volvo"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "PROFESSIONAL PARTS SWEDEN",
+        "articleNo": "26438353"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=17838973&cc=0&pt=2208",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "34 21 6 850 569",
+    "name": "Brake Pad",
+    "category": "Brake Pad",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "BECK/ARNLEY",
+        "articleNo": "0852022"
+      },
+      {
+        "supplier": "BENDIX",
+        "articleNo": "CFC1613"
+      },
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "1552161300"
+      },
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "161613"
+      },
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "171613"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=8142160&cc=0&pt=1684",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "34116774875",
+    "name": "Brake Disc",
+    "category": "Brake Disc",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 10,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR900780"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90078001"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90078002"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90078005"
+      },
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "60031089"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "6620880"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR900780"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR90078001"
+      },
+      {
+        "supplier": "RAYBESTOS",
+        "articleNo": "980654R2"
+      },
+      {
+        "supplier": "WAGNER",
+        "articleNo": "BD180127UC"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3870879&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "34116792219",
+    "name": "Brake Disc",
+    "category": "Brake Disc",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 9,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR900780"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90078001"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90078002"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90078005"
+      },
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "60031089"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR900780"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR90078001"
+      },
+      {
+        "supplier": "RAYBESTOS",
+        "articleNo": "980654R2"
+      },
+      {
+        "supplier": "WAGNER",
+        "articleNo": "BD180127UC"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3870879&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "34116855006",
+    "name": "Brake disc, ventilated",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 10,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR900780"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90078001"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90078002"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90078005"
+      },
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "60031089"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "6620880"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR900780"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR90078001"
+      },
+      {
+        "supplier": "RAYBESTOS",
+        "articleNo": "980654R2"
+      },
+      {
+        "supplier": "WAGNER",
+        "articleNo": "BD180127UC"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3870879&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "3C0698151B",
+    "name": "Brake Disc",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "1552110700"
+      },
+      {
+        "supplier": "RAYBESTOS",
+        "articleNo": "EHT1107H"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11577729&cc=0&pt=1684",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "3C0698151C",
+    "name": "Brake Pad",
+    "category": "Brake Pad",
+    "vehicleMakes": [
+      "Audi",
+      "SEAT",
+      "Volkswagen",
+      "Škoda"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "1552110700"
+      },
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "161107"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11577729&cc=0&pt=1684",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "3Q0615601",
+    "name": "Brake Disc",
+    "category": "Brake Disc",
+    "vehicleMakes": [
+      "Audi",
+      "SEAT",
+      "Volkswagen"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR901530"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90153001"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90153005"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR90153001"
+      },
+      {
+        "supplier": "WAGNER",
+        "articleNo": "BD180757UC"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=8505176&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "3Q0615601A",
+    "name": "Brake Disc",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR901530"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90153001"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90153005"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR90153001"
+      },
+      {
+        "supplier": "WAGNER",
+        "articleNo": "BD180757UC"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=8505176&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "4E0698151G",
+    "name": "1 set of brake pads fordisk brake also use: 8E0 615 437",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Audi"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "161107"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3800031&cc=0&pt=1684",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "561615301",
+    "name": "Brake Disc",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 4,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR900468"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90046801"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90046805"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR90046801"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3871839&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "561615301A",
+    "name": "Brake Disc",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR900468"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90046801"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90046805"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR90046801"
+      },
+      {
+        "supplier": "WAGNER",
+        "articleNo": "BD126476UC"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3871839&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "561615301B",
+    "name": "Brake Disc",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR900468"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90046801"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90046805"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR90046801"
+      },
+      {
+        "supplier": "WAGNER",
+        "articleNo": "BD126476UC"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3871839&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "5C0615301",
+    "name": "Brake Disc",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "60074032"
+      },
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "60474032"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11591689&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "5C0615301B",
+    "name": "Brake Disc",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Audi",
+      "Volkswagen"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR900468"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90046801"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90046805"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR90046801"
+      },
+      {
+        "supplier": "WAGNER",
+        "articleNo": "BD126476UC"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3871839&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "5C0615301C",
+    "name": "Brake Disc",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "60074032"
+      },
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "60474032"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11591689&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "5C0615301E",
+    "name": "Brake Disc",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR900468"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90046801"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90046805"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR90046801"
+      },
+      {
+        "supplier": "WAGNER",
+        "articleNo": "BD126476UC"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3871839&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "5K0 698 151",
+    "name": "Brake Pad",
+    "category": "Brake Pad",
+    "vehicleMakes": [
+      "Audi",
+      "SEAT",
+      "Volkswagen",
+      "Škoda"
+    ],
+    "totalAftermarket": 4,
+    "aftermarket": [
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "1552110700"
+      },
+      {
+        "supplier": "RAYBESTOS",
+        "articleNo": "EHT1107H"
+      },
+      {
+        "supplier": "WAGNER",
+        "articleNo": "EC1107"
+      },
+      {
+        "supplier": "WAGNER",
+        "articleNo": "ZD1107"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=18739293&cc=0&pt=1684",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "5Q0 129 620 C",
+    "name": "Air Filter",
+    "category": "Air Filter",
+    "vehicleMakes": [
+      "SEAT",
+      "Volkswagen",
+      "Škoda"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "DENSO",
+        "articleNo": "1433767"
+      },
+      {
+        "supplier": "HENGST",
+        "articleNo": "E1126L"
+      },
+      {
+        "supplier": "WIX",
+        "articleNo": "WA10268"
+      },
+      {
+        "supplier": "PRO-TEC",
+        "articleNo": "PXA10268"
+      },
+      {
+        "supplier": "VARIOUS MFR",
+        "articleNo": "PA99254"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=12214977&cc=0&pt=6192",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "5Q0 819 653",
+    "name": "Cabin Air Filter",
+    "category": "Cabin Air Filter",
+    "vehicleMakes": [
+      "Audi",
+      "SEAT",
+      "Volkswagen",
+      "Škoda"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "FVP",
+        "articleNo": "F0159"
+      },
+      {
+        "supplier": "HENGST",
+        "articleNo": "E2998LI"
+      },
+      {
+        "supplier": "TYC",
+        "articleNo": "800201P"
+      },
+      {
+        "supplier": "CHAMP / LUBER-FINER",
+        "articleNo": "CAF1945C"
+      },
+      {
+        "supplier": "PRO-TEC",
+        "articleNo": "PXP10159"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11121117&cc=0&pt=6832",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "5Q0129620B",
+    "name": "Air Filter",
+    "category": "Filters",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DENSO",
+        "articleNo": "1433767"
+      },
+      {
+        "supplier": "WIX",
+        "articleNo": "WA10268"
+      },
+      {
+        "supplier": "PRO-TEC",
+        "articleNo": "PXA10268"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=12214977&cc=0&pt=6192",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "5Q0129620D",
+    "name": "Air Filter",
+    "category": "Filters",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "WIX",
+        "articleNo": "WA10268"
+      },
+      {
+        "supplier": "PRO-TEC",
+        "articleNo": "PXA10268"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=12214977&cc=0&pt=6192",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "5Q0615301F",
+    "name": "Brake Disc",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Audi",
+      "Volkswagen"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR900468"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90046801"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90046805"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR90046801"
+      },
+      {
+        "supplier": "WAGNER",
+        "articleNo": "BD126476UC"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3871839&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "5Q0698151B",
+    "name": "Brake Caliper",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "161760"
+      },
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "171760"
+      },
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "Z231760"
+      },
+      {
+        "supplier": "WAGNER",
+        "articleNo": "EC1760"
+      },
+      {
+        "supplier": "WAGNER",
+        "articleNo": "ZD1760"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=18739825&cc=0&pt=1684",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "5Q0819644",
+    "name": "Filter Set",
+    "category": "Filters",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "FVP",
+        "articleNo": "F0159"
+      },
+      {
+        "supplier": "HENGST",
+        "articleNo": "E2998LI"
+      },
+      {
+        "supplier": "PRO-TEC",
+        "articleNo": "PXP10159"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11121117&cc=0&pt=6832",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "5Q0819644A",
+    "name": "Filter Set",
+    "category": "Filters",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 4,
+    "aftermarket": [
+      {
+        "supplier": "FVP",
+        "articleNo": "F0159"
+      },
+      {
+        "supplier": "HENGST",
+        "articleNo": "E2998LI"
+      },
+      {
+        "supplier": "TYC",
+        "articleNo": "800201P"
+      },
+      {
+        "supplier": "PRO-TEC",
+        "articleNo": "PXP10159"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11121117&cc=0&pt=6832",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "5Q0819669",
+    "name": "Filter Set",
+    "category": "Filters",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 4,
+    "aftermarket": [
+      {
+        "supplier": "FVP",
+        "articleNo": "F0159"
+      },
+      {
+        "supplier": "TYC",
+        "articleNo": "800201P"
+      },
+      {
+        "supplier": "CHAMP / LUBER-FINER",
+        "articleNo": "CAF1945C"
+      },
+      {
+        "supplier": "PRO-TEC",
+        "articleNo": "PXP10159"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=12215013&cc=0&pt=6832",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "5QD819644C",
+    "name": "Filter, cabin air",
+    "category": "Filters",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "HENGST",
+        "articleNo": "E2998LI"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11121117&cc=0&pt=6832",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "5QM129620",
+    "name": "Air Filter",
+    "category": "Filters",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "DENSO",
+        "articleNo": "1433767"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=8592676&cc=0&pt=6192",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "5QM129620A",
+    "name": "Air Filter",
+    "category": "Filters",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "HENGST",
+        "articleNo": "E1126L"
+      },
+      {
+        "supplier": "VARIOUS MFR",
+        "articleNo": "PA99254"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=9123944&cc=0&pt=6192",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "6Q0 201 051 J",
+    "name": "Fuel Filter",
+    "category": "Fuel Filter",
+    "vehicleMakes": [
+      "Volkswagen",
+      "Škoda"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "FEBI",
+        "articleNo": "178364"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=19271061&cc=0&pt=5340",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "8J0698151",
+    "name": "Brake Disc",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "1552110700"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11577729&cc=0&pt=1684",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "8V0 698 151",
+    "name": "Brake Pad",
+    "category": "Brake Pad",
+    "vehicleMakes": [
+      "Audi",
+      "SEAT",
+      "Volkswagen",
+      "Škoda"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "161760"
+      },
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "171760"
+      },
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "Z231760"
+      },
+      {
+        "supplier": "WAGNER",
+        "articleNo": "EC1760"
+      },
+      {
+        "supplier": "WAGNER",
+        "articleNo": "ZD1760"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=18739825&cc=0&pt=1684",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "8V0698151B",
+    "name": "1 set: brake pads withwear indicator for discbrake",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Audi",
+      "SEAT"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "161760"
+      },
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "171760"
+      },
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "Z231760"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=6094170&cc=0&pt=1684",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "8V0698151G",
+    "name": "Brake Caliper",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Audi",
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "161760"
+      },
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "171760"
+      },
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "Z231760"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=6094170&cc=0&pt=1684",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "8V0698151H",
+    "name": "1 set: brake pads withwear indicator for discbrake",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Audi"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "161760"
+      },
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "171760"
+      },
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "Z231760"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=6094170&cc=0&pt=1684",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "8V0698151M",
+    "name": "1 set: brake pads withwear indicator for discbrake",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Audi"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "161760"
+      },
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "171760"
+      },
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "Z231760"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=6094170&cc=0&pt=1684",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "97133-1E000",
+    "name": "Cabin Air Filter",
+    "category": "Cabin Air Filter",
+    "vehicleMakes": [
+      "Hyundai"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "FVP",
+        "articleNo": "F4484"
+      },
+      {
+        "supplier": "UAC",
+        "articleNo": "FI1180C"
+      },
+      {
+        "supplier": "PRO-TEC",
+        "articleNo": "PXP24484"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11767313&cc=0&pt=6832",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "97133-2H000",
+    "name": "Cabin Air Filter",
+    "category": "Cabin Air Filter",
+    "vehicleMakes": [
+      "Hyundai",
+      "Kia"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "FVP",
+        "articleNo": "F4484"
+      },
+      {
+        "supplier": "UAC",
+        "articleNo": "FI1180C"
+      },
+      {
+        "supplier": "UAC",
+        "articleNo": "FI1189C"
+      },
+      {
+        "supplier": "PRO-TEC",
+        "articleNo": "PXP24484"
+      },
+      {
+        "supplier": "ULTRA-POWER",
+        "articleNo": "49377"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=7318248&cc=0&pt=6832",
     "checked": "2027-01-01"
   }
 ]

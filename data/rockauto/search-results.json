@@ -1,0 +1,4397 @@
+{
+  "checked": "2027-01-01",
+  "source": "RockAuto part number search",
+  "sourceUrl": "https://www.rockauto.com/en/partsearch/",
+  "searches": [
+    {
+      "id": 1,
+      "pn": "04E115561H",
+      "search": "04E115561H",
+      "make": "Audi/Volkswagen",
+      "name": "Oil Filter",
+      "models": [
+        "A1",
+        "A3",
+        "A4",
+        "Golf",
+        "Passat"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=04E115561H",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 11,
+      "rows": [
+        {
+          "brand": "VARIOUS MFR",
+          "part": "PG241",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=4365426&cc=0&pt=5340",
+          "text": "VARIOUS MFR PG241 Spin-On Info Category: Oil Filter Choose ($1.83/Each) x1 $1.83 ($1.83/Each) x1 $1.83 Add to Cart"
+        },
+        {
+          "brand": "BECK/ARNLEY",
+          "part": "0410871",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6409719&cc=0&pt=5340",
+          "text": "BECK/ARNLEY 0410871 Info Category: Oil Filter ($5.46/Each) x1 $5.46 Add to Cart"
+        },
+        {
+          "brand": "DENSO",
+          "part": "1502084",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=12993837&cc=0&pt=5340",
+          "text": "DENSO 1502084 Info Category: Oil Filter ($5.71/Each) x1 $5.71 Add to Cart"
+        },
+        {
+          "brand": "FVP",
+          "part": "R7503",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15712689&cc=0&pt=5340",
+          "text": "FVP R7503 Info Category: Oil Filter ($6.59/Each) x1 $6.59 Add to Cart"
+        },
+        {
+          "brand": "MANN",
+          "part": "W71295",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7344876&cc=0&pt=5340",
+          "text": "MANN W71295 Thread Size: 3/4-16 UNF-1B In Info Category: Oil Filter ($7.08/Each) x1 $7.08 Add to Cart"
+        },
+        {
+          "brand": "WIX",
+          "part": "WL7503",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7400348&cc=0&pt=5340",
+          "text": "WIX WL7503 Info Category: Oil Filter ($7.15/Each) x1 $7.15 Add to Cart"
+        },
+        {
+          "brand": "HENGST",
+          "part": "H317W01",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11122813&cc=0&pt=5340",
+          "text": "HENGST H317W01 Spin-On Info Category: Oil Filter ($7.60/Each) x1 $7.60 Add to Cart"
+        },
+        {
+          "brand": "MAHLE / CLEVITE",
+          "part": "OC9771",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=4933176&cc=0&pt=5340",
+          "text": "MAHLE / CLEVITE OC9771 Spin-On Info Category: Oil Filter ($7.83/Each) x1 $7.83 Add to Cart"
+        },
+        {
+          "brand": "MOBIL",
+          "part": "M1102A",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=9662740&cc=0&pt=5340",
+          "text": "MOBIL M1102A Mobil 1 Extended Performance Info Category: Oil Filter ($8.45/Each) x1 $8.45 Add to Cart"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V102599",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11271248&cc=0&pt=5340",
+          "text": "VAICO V102599 Screw-on Filter Info Category: Oil Filter 3 Day Delay ($6.36/Each) x1 $6.36 Add to Cart"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V107437",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=19237097&cc=0&pt=5340",
+          "text": "VAICO V107437 Filter Service Kit Info Category: Oil Filter 3 Day Delay ($77.99/Each) x1 $77.99 Add to Cart"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "pn": "03C115561H",
+      "search": "03C115561H",
+      "make": "Volkswagen/Audi",
+      "name": "Oil Filter",
+      "models": [
+        "Golf",
+        "Jetta",
+        "Passat",
+        "A3"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=03C115561H",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 7,
+      "rows": [
+        {
+          "brand": "VAICO",
+          "part": "V102102",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11270648&cc=0&pt=5340",
+          "text": "VAICO V102102 Info Category: Oil Filter $12.49 Add to Cart"
+        },
+        {
+          "brand": "WIX",
+          "part": "WL7494",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7400344&cc=0&pt=5340",
+          "text": "WIX WL7494 Info Category: Oil Filter $23.89 Add to Cart"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V107438",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=19237101&cc=0&pt=5340",
+          "text": "VAICO V107438 Filter Service Kit Info Category: Oil Filter 3 Day Delay $122.99 Add to Cart"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V107439",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=19237105&cc=0&pt=5340",
+          "text": "VAICO V107439 Filter Service Kit Info Category: Oil Filter 3 Day Delay $145.79 Add to Cart"
+        },
+        {
+          "brand": "FEBI",
+          "part": "178364",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=19271061&cc=0&pt=5340",
+          "text": "FEBI 178364 Info Category: Oil Filter Out of Stock"
+        },
+        {
+          "brand": "FEBI",
+          "part": "49666",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=19199289&cc=0&pt=5340",
+          "text": "FEBI 49666 Spin-On Filter Info Category: Oil Filter Out of Stock"
+        },
+        {
+          "brand": "MANN",
+          "part": "W71294",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=14906237&cc=0&pt=5340",
+          "text": "MANN W71294 Style: Spin-On Lube Filter Info Category: Oil Filter Out of Stock"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "pn": "06A115561B",
+      "search": "06A115561B",
+      "make": "Volkswagen/Audi",
+      "name": "Oil Filter",
+      "models": [
+        "Polo",
+        "Corrado",
+        "A3"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=06A115561B",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 31,
+      "rows": [
+        {
+          "brand": "CHAMP / LUBER-FINER",
+          "part": "PH561",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=4493010&cc=0&pt=5340",
+          "text": "CHAMP / LUBER-FINER PH561 Inside Diameter: 3/4-16 UNS Thread Info Category: Oil Filter ($1.33/Each) x1 $1.33 Add to Cart"
+        },
+        {
+          "brand": "PRO-TEC",
+          "part": "PXL51393",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=13771909&cc=0&pt=5340",
+          "text": "PRO-TEC PXL51393 Info Category: Oil Filter Choose [Wholesaler Closeout - Private Label Pkg. - 30 Day Warranty] ($1.40/Each) x1 $1.40 ($1.40/Each) x1 $1.40 Add to Cart"
+        },
+        {
+          "brand": "PRO-TEC",
+          "part": "PXL51393",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/catalog/moreinfo.php?condition=REGULAR",
+          "text": "PRO-TEC PXL51393 Info Category: Oil Filter Choose [Wholesaler Closeout - Private Label Pkg. - 30 Day Warranty] ($1.40/Each) x1 $1.40 ($1.40/Each) x1 $1.40 Add to Cart"
+        },
+        {
+          "brand": "PRO-TEC",
+          "part": "PXL51393",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/catalog/moreinfo.php?condition=REGULAR",
+          "text": "PRO-TEC PXL51393 Info Category: Oil Filter Choose [Wholesaler Closeout - Private Label Pkg. - 30 Day Warranty] ($1.40/Each) x1 $1.40 ($1.40/Each) x1 $1.40 Add to Cart"
+        },
+        {
+          "info": "https://www.rockauto.com/catalog/moreinfo.php?condition=REGULAR",
+          "text": "[Wholesaler Closeout - Private Label Pkg. - 30 Day Warranty] ($1.40/Each) x1 $1.40"
+        },
+        {
+          "info": "https://www.rockauto.com/catalog/moreinfo.php?condition=REGULAR",
+          "text": "[Wholesaler Closeout - Private Label Pkg. - 30 Day Warranty] ($1.40/Each) x1 $1.40"
+        },
+        {
+          "brand": "VARIOUS MFR",
+          "part": "PG252",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=4365423&cc=0&pt=5340",
+          "text": "VARIOUS MFR PG252 Spin-On Info Category: Oil Filter ($2.03/Each) x1 $2.03 Add to Cart"
+        },
+        {
+          "brand": "FVP",
+          "part": "R1393",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=13609865&cc=0&pt=5340",
+          "text": "FVP R1393 Cellulose Media Info Category: Oil Filter ($2.68/Each) x1 $2.68 Add to Cart"
+        },
+        {
+          "brand": "CHAMP / LUBER-FINER",
+          "part": "PH561XL",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11192625&cc=0&pt=5340",
+          "text": "CHAMP / LUBER-FINER PH561XL XL Synthetic Info Category: Oil Filter ($3.21/Each) x1 $3.21 Add to Cart"
+        },
+        {
+          "brand": "PUROLATOR",
+          "part": "L20252",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=2183546&cc=0&pt=5340",
+          "text": "PUROLATOR L20252 Class: C; Height: 4.77 In; Media Material: Cellulose; Thread Size: 3/4-16 In Info Category: Oil Filter [Wholesaler Closeout -- 30 Day Warranty] ($3.29/Each) x1 $3.29 Add to Cart"
+        },
+        {
+          "brand": "FRAM",
+          "part": "PH2870A",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=56442&cc=0&pt=5340",
+          "text": "FRAM PH2870A Extra Guard; Spin-On; Includes Gasket Info Category: Oil Filter Choose [Wholesaler Closeout -- 30 Day Warranty] ($4.07) ($4.07/Each) x1 $4.07 Add to Cart"
+        },
+        {
+          "brand": "FRAM",
+          "part": "PH2870A",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/catalog/moreinfo.php?condition=REGULAR",
+          "text": "FRAM PH2870A Extra Guard; Spin-On; Includes Gasket Info Category: Oil Filter Choose [Wholesaler Closeout -- 30 Day Warranty] ($4.07) ($4.07/Each) x1 $4.07 Add to Cart"
+        },
+        {
+          "info": "https://www.rockauto.com/catalog/moreinfo.php?condition=REGULAR",
+          "text": "[Wholesaler Closeout -- 30 Day Warranty] ($4.07)"
+        },
+        {
+          "brand": "FRAM",
+          "part": "XG2870A",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=261226&cc=0&pt=5340",
+          "text": "FRAM XG2870A Ultra Synthetic; Spin-On Info Category: Oil Filter [Wholesaler Closeout -- 30 Day Warranty] ($4.29/Each) x1 $4.29 Add to Cart"
+        },
+        {
+          "brand": "DENSO",
+          "part": "1502013",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6391314&cc=0&pt=5340",
+          "text": "DENSO 1502013 Info Category: Oil Filter ($4.48/Each) x1 $4.48 Add to Cart"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V100320",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11268200&cc=0&pt=5340",
+          "text": "VAICO V100320 Screw-on Filter Info Category: Oil Filter ($4.49/Each) x1 $4.49 Add to Cart"
+        },
+        {
+          "brand": "FRAM",
+          "part": "TG2870A",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=56517&cc=0&pt=5340",
+          "text": "FRAM TG2870A Tough Guard; Spin-On Info Category: Oil Filter (Only 1 Remaining) ($5.24/Each) x1 $5.24 Add to Cart"
+        },
+        {
+          "brand": "WIX",
+          "part": "51393",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=488879&cc=0&pt=5340",
+          "text": "WIX 51393 Cellulose Media Info Category: Oil Filter ($5.33/Each) x1 $5.33 Add to Cart"
+        },
+        {
+          "brand": "BECK/ARNLEY",
+          "part": "0418170",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=478944&cc=0&pt=5340",
+          "text": "BECK/ARNLEY 0418170 Info Category: Oil Filter ($5.70/Each) x1 $5.70 Add to Cart"
+        },
+        {
+          "brand": "MAHLE / CLEVITE",
+          "part": "OC264",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=3066639&cc=0&pt=5340",
+          "text": "MAHLE / CLEVITE OC264 Spin-On; 118.00mm Height Info Category: Oil Filter ($6.11/Each) x1 $6.11 Add to Cart"
+        },
+        {
+          "brand": "MANN",
+          "part": "W71930",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=2264814&cc=0&pt=5340",
+          "text": "MANN W71930 Bypass Relief Valve Setting: 36 PSI; Class: A; Thread Size: 3/4-16 UNF In Info Category: Oil Filter ($6.21/Each) x1 $6.21 Add to Cart"
+        },
+        {
+          "brand": "HENGST",
+          "part": "H14W27",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11122605&cc=0&pt=5340",
+          "text": "HENGST H14W27 Spin-On Info Category: Oil Filter ($6.40/Each) x1 $6.40 Add to Cart"
+        },
+        {
+          "brand": "PUROLATOR",
+          "part": "PBL20252",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=12908545&cc=0&pt=5340",
+          "text": "PUROLATOR PBL20252 Media Material: Synthetic Info Category: Oil Filter [Wholesaler Closeout -- 30 Day Warranty] ($6.59/Each) x1 $6.59 Add to Cart"
+        },
+        {
+          "brand": "WIX",
+          "part": "51393XP",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7400152&cc=0&pt=5340",
+          "text": "WIX 51393XP XP Extreme Duty; Cellulose Media Info Category: Oil Filter ($7.85/Each) x1 $7.85 Add to Cart"
+        },
+        {
+          "brand": "MOBIL",
+          "part": "M1205A",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=9662780&cc=0&pt=5340",
+          "text": "MOBIL M1205A Mobil 1 Extended Performance; Style: Spin-On Lube Filter Info Category: Oil Filter ($8.45/Each) x1 $8.45 Add to Cart"
+        },
+        {
+          "brand": "HENGST",
+          "part": "H14W38",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11122625&cc=0&pt=5340",
+          "text": "HENGST H14W38 Spin-On Info Category: Oil Filter ($8.77/Each) x1 $8.77 Add to Cart"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V103149",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15688025&cc=0&pt=5340",
+          "text": "VAICO V103149 Expert Kits; Filter Kit Info Category: Oil Filter ($46.79/Each) x1 $46.79 Add to Cart"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V103154",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15688037&cc=0&pt=5340",
+          "text": "VAICO V103154 Description: Expert Kits +: w/ Oil filter, Air filter, Cabin Air filter (V10-31-1001-1), Fuel filter, Oil drain plug w/ seal ring; Expert Kits: Contains; Filter Kit Info Category: Oil Filter ($64.89/Each) x1 $64.89 Add to Cart"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V103157",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15688045&cc=0&pt=5340",
+          "text": "VAICO V103157 Description: Expert Kits +: w/ Oil filter, Air filter, Cabin Air filter (V10-30-1003-1), Fuel filter, Oil drain plug w/ seal ring Info Category: Oil Filter ($92.79/Each) x1 $92.79 Add to Cart"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V100950",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11269028&cc=0&pt=5340",
+          "text": "VAICO V100950 Screw-on Filter Info Category: Oil Filter 3 Day Delay ($6.12/Each) x1 $6.12 Add to Cart"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V103156",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15688041&cc=0&pt=5340",
+          "text": "VAICO V103156 Expert Kits + : Contains V10-30-1013; Filter Kit Info Category: Oil Filter 3 Day Delay ($62.89/Each) x1 $62.89 Add to Cart"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "pn": "030115561AB",
+      "search": "030115561AB",
+      "make": "Volkswagen",
+      "name": "Oil Filter",
+      "models": [
+        "Fox",
+        "Golf",
+        "Lupo",
+        "Polo"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=030115561AB",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 5,
+      "rows": [
+        {
+          "brand": "VAICO",
+          "part": "V100319",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18300213&cc=0&pt=5340",
+          "text": "VAICO V100319 Info Category: Oil Filter $6.29 Add to Cart"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V103152",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15688029&cc=0&pt=5340",
+          "text": "VAICO V103152 Description: Expert Kits +: w/ Oil filter, Air filter, Cabin Air filter, Fuel filter, Oil drain plug w/ seal ring; Expert Kits: Contains; Filter Kit Info Category: Oil Filter $59.79 Add to Cart"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V100950",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11269028&cc=0&pt=5340",
+          "text": "VAICO V100950 Screw-on Filter Info Category: Oil Filter 3 Day Delay $6.12 Add to Cart"
+        },
+        {
+          "brand": "FEBI",
+          "part": "22532",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6467595&cc=0&pt=5340",
+          "text": "FEBI 22532 Spin-On Filter Info Category: Oil Filter Out of Stock"
+        },
+        {
+          "brand": "MAHLE / CLEVITE",
+          "part": "OC295",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6502896&cc=0&pt=5340",
+          "text": "MAHLE / CLEVITE OC295 Spin-On Info Category: Oil Filter Out of Stock"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "pn": "06J115403Q",
+      "search": "06J115403Q",
+      "make": "Volkswagen/Audi",
+      "name": "Oil Filter",
+      "models": [
+        "Golf",
+        "Passat",
+        "Q3"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=06J115403Q",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 14,
+      "rows": [
+        {
+          "brand": "PRO-TEC",
+          "part": "PXL57561",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11117421&cc=0&pt=5340",
+          "text": "PRO-TEC PXL57561 Info Category: Oil Filter $4.90 Add to Cart"
+        },
+        {
+          "brand": "CHAMP / LUBER-FINER",
+          "part": "PH610",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6363324&cc=0&pt=5340",
+          "text": "CHAMP / LUBER-FINER PH610 Info Category: Oil Filter $6.19 Add to Cart"
+        },
+        {
+          "brand": "FVP",
+          "part": "R7561",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6885124&cc=0&pt=5340",
+          "text": "FVP R7561 Spin-On Filter Info Category: Oil Filter $6.80 Add to Cart"
+        },
+        {
+          "brand": "VARIOUS MFR",
+          "part": "PG5895",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6839392&cc=0&pt=5340",
+          "text": "VARIOUS MFR PG5895 Spin-On Info Category: Oil Filter $7.79 Add to Cart"
+        },
+        {
+          "brand": "WIX",
+          "part": "57561",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=1573076&cc=0&pt=5340",
+          "text": "WIX 57561 Info Category: Oil Filter $7.99 Add to Cart"
+        },
+        {
+          "brand": "MANN",
+          "part": "W71945",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=2264298&cc=0&pt=5340",
+          "text": "MANN W71945 Style: Spin-On Lube Filter; Thread Size: M27X1.5 In Info Category: Oil Filter $10.46 Add to Cart"
+        },
+        {
+          "brand": "HENGST",
+          "part": "H14W30",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11122609&cc=0&pt=5340",
+          "text": "HENGST H14W30 Spin-On Info Category: Oil Filter $10.52 Add to Cart"
+        },
+        {
+          "brand": "DENSO",
+          "part": "1502011",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6391308&cc=0&pt=5340",
+          "text": "DENSO 1502011 Info Category: Oil Filter $11.57 Add to Cart"
+        },
+        {
+          "brand": "BECK/ARNLEY",
+          "part": "0410834",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=2220246&cc=0&pt=5340",
+          "text": "BECK/ARNLEY 0410834 Info Category: Oil Filter $11.77 Add to Cart"
+        },
+        {
+          "brand": "WIX",
+          "part": "57561XP",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=13639217&cc=0&pt=5340",
+          "text": "WIX 57561XP XP Extreme Duty; Best for Synthetic Motor Oils Info Category: Oil Filter $11.79 Add to Cart"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V100897",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11268996&cc=0&pt=5340",
+          "text": "VAICO V100897 Info Category: Oil Filter $12.98 Add to Cart"
+        },
+        {
+          "brand": "MOBIL",
+          "part": "M1404A",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=9662820&cc=0&pt=5340",
+          "text": "MOBIL M1404A Mobil 1 Extended Performance; Style: Spin-On Lube Filter Info Category: Oil Filter $20.79 Add to Cart"
+        },
+        {
+          "brand": "FRAM",
+          "part": "XG10600",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=5802615&cc=0&pt=5340",
+          "text": "FRAM XG10600 Ultra Synthetic; Spin-on Filter Info Category: Oil Filter $29.79 Add to Cart"
+        },
+        {
+          "brand": "VOLKSWAGEN",
+          "part": "06J115403Q",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7448640&cc=0&pt=5340",
+          "text": "VOLKSWAGEN 06J115403Q Info Category: Oil Filter 1 Day Delay $18.34 Add to Cart"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "pn": "1K0615301AA",
+      "search": "1K0615301AA",
+      "make": "Audi/Volkswagen",
+      "name": "Brake Disc",
+      "models": [
+        "A3",
+        "Q2",
+        "Q3",
+        "TT",
+        "Golf"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=1K0615301AA",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 43,
+      "rows": [
+        {
+          "brand": "DURAGO",
+          "part": "BR900468",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=3871839&cc=0&pt=1896",
+          "text": "DURAGO BR900468 Info Category: Rotor ($29.79/Each) x1 $29.79 Add to Cart"
+        },
+        {
+          "brand": "DURAGO",
+          "part": "BR90046801",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11330141&cc=0&pt=1896",
+          "text": "DURAGO BR90046801 Coated Hat and Edge Info Category: Rotor ($29.79/Each) x1 $29.79 Add to Cart"
+        },
+        {
+          "brand": "DURAGO",
+          "part": "BR90046805",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=19076713&cc=0&pt=1896",
+          "text": "DURAGO BR90046805 Fully Coated Info Category: Rotor ($30.79/Each) x1 $30.79 Add to Cart"
+        },
+        {
+          "brand": "FVP",
+          "part": "BR90046801",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18559697&cc=0&pt=1896",
+          "text": "FVP BR90046801 Coated Hat and Edge Info Category: Rotor ($30.79/Each) x1 $30.79 Add to Cart"
+        },
+        {
+          "brand": "WAGNER",
+          "part": "BD126476UC",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18732609&cc=0&pt=1896",
+          "text": "WAGNER BD126476UC Essentials Info Category: Rotor ($34.79/Each) x1 $34.79 Add to Cart"
+        },
+        {
+          "brand": "FVP",
+          "part": "12133098",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=13427977&cc=0&pt=1896",
+          "text": "FVP 12133098 Info Category: Rotor (Only 3 Remaining) ($37.79/Each) x1 $37.79 Add to Cart"
+        },
+        {
+          "brand": "DYNAMIC FRICTION",
+          "part": "60074053",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11591773&cc=0&pt=1896",
+          "text": "DYNAMIC FRICTION 60074053 Info Category: Rotor ($38.79/Each) x1 $38.79 Add to Cart"
+        },
+        {
+          "brand": "DURAGO",
+          "part": "BR90046802",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6796920&cc=0&pt=1896",
+          "text": "DURAGO BR90046802 Electrophoretic Coated Info Category: Rotor ($39.79/Each) x1 $39.79 Add to Cart"
+        },
+        {
+          "brand": "RAYBESTOS",
+          "part": "980383R2",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15557525&cc=0&pt=1896",
+          "text": "RAYBESTOS 980383R2 R-Line+; Painted Hat & Edge; R-Line Info Category: Rotor ($41.79/Each) x1 $41.79 Add to Cart"
+        },
+        {
+          "brand": "WAGNER",
+          "part": "BD126476E",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6821748&cc=0&pt=1896",
+          "text": "WAGNER BD126476E Info Category: Rotor ($42.79/Each) x1 $42.79 Add to Cart"
+        },
+        {
+          "brand": "RAYBESTOS",
+          "part": "980383FZN",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7465580&cc=0&pt=1896",
+          "text": "RAYBESTOS 980383FZN Element 3 Info Category: Rotor ($43.79/Each) x1 $43.79 Add to Cart"
+        },
+        {
+          "brand": "DYNAMIC FRICTION",
+          "part": "60474053",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11598529&cc=0&pt=1896",
+          "text": "DYNAMIC FRICTION 60474053 Geospec Coated Rotor Info Category: Rotor ($44.79/Each) x1 $44.79 Add to Cart"
+        },
+        {
+          "brand": "WAGNER",
+          "part": "BD126476PR",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18162929&cc=0&pt=1896",
+          "text": "WAGNER BD126476PR Premium Info Category: Rotor ($45.79/Each) x1 $45.79 Add to Cart"
+        },
+        {
+          "brand": "DYNAMIC FRICTION",
+          "part": "90074053",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11643121&cc=0&pt=1896",
+          "text": "DYNAMIC FRICTION 90074053 Hi-Carbon Alloy GEOMET Coated Rotor Info Category: Rotor ($49.79/Each) x1 $49.79 Add to Cart"
+        },
+        {
+          "brand": "FVP",
+          "part": "12033098",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15692905&cc=0&pt=1896",
+          "text": "FVP 12033098 Painted; Outside Diameter (In): 12.283; Vane Style: Straight Info Category: Rotor ($49.79/Each) x1 $49.79 Add to Cart"
+        },
+        {
+          "brand": "BENDIX",
+          "part": "PRT5639",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=1806350&cc=0&pt=1896",
+          "text": "BENDIX PRT5639 Info Category: Rotor ($50.79/Each) x1 $50.79 Add to Cart"
+        },
+        {
+          "brand": "ZIMMERMANN",
+          "part": "100330020",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16717069&cc=0&pt=1896",
+          "text": "ZIMMERMANN 100330020 COAT Z Info Category: Rotor ($57.79/Each) x2 $115.58 Add to Cart"
+        },
+        {
+          "brand": "HELLA / PAGID",
+          "part": "355122592",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7194388&cc=0&pt=1896",
+          "text": "HELLA / PAGID 355122592 Coated; High Carbon - Fully Coated Info Category: Rotor ($57.89/Each) x1 $57.89 Add to Cart"
+        },
+        {
+          "brand": "BECK/ARNLEY",
+          "part": "0832993",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=1999610&cc=0&pt=1896",
+          "text": "BECK/ARNLEY 0832993 Info Category: Rotor ($74.99/Each) x1 $74.99 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "09977211",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=4359204&cc=0&pt=1896",
+          "text": "BREMBO 09977211 Prime OE Fully UV Coated; Vented Info Category: Rotor ($85.79/Each) x1 $85.79 Add to Cart"
+        },
+        {
+          "brand": "ZIMMERMANN",
+          "part": "100330052",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16717073&cc=0&pt=1896",
+          "text": "ZIMMERMANN 100330052 SPORT COAT Z Cross Drilled Info Category: Rotor ($94.89/Each) x2 $189.78 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "0997721X",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10481828&cc=0&pt=1896",
+          "text": "BREMBO 0997721X Xtra Performance Drilled; Premium Xtra Cross Drilled UV Coated Rotor; Vented Info Category: Rotor ($131.79/Each) x1 $131.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT21277",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18897473&cc=0&pt=13824",
+          "text": "BREMBO KT21277 Low-Metal Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info Category: Rotor & Brake Pad Kit ($204.79/Each) x1 $204.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT00001",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=17723181&cc=0&pt=13824",
+          "text": "BREMBO KT00001 Ceramic Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info Category: Rotor & Brake Pad Kit ($204.89/Each) x1 $204.89 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT00002",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=17723185&cc=0&pt=13824",
+          "text": "BREMBO KT00002 Ceramic Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info Category: Rotor & Brake Pad Kit ($207.79/Each) x1 $207.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT00944",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18895253&cc=0&pt=13824",
+          "text": "BREMBO KT00944 Ceramic Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info Category: Rotor & Brake Pad Kit ($210.89/Each) x1 $210.89 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT00727",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15598081&cc=0&pt=13824",
+          "text": "BREMBO KT00727 Prime w/ Ceramic Pads; Ultraviolet (UV) Coated Rotors With NAO Ceramic Pads Info Category: Rotor & Brake Pad Kit ($210.99/Each) x1 $210.99 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT00999",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15598785&cc=0&pt=13824",
+          "text": "BREMBO KT00999 Ceramic Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info Category: Rotor & Brake Pad Kit ($211.79/Each) x1 $211.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT21282",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18897489&cc=0&pt=13824",
+          "text": "BREMBO KT21282 Low-Metal Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info Category: Rotor & Brake Pad Kit ($213.79/Each) x1 $213.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT21338",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18897629&cc=0&pt=13824",
+          "text": "BREMBO KT21338 Low-Metal Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info Category: Rotor & Brake Pad Kit ($213.79/Each) x1 $213.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT04329",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18895529&cc=0&pt=13824",
+          "text": "BREMBO KT04329 Low-Metal Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info Category: Rotor & Brake Pad Kit ($216.79/Each) x1 $216.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT00175",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=17723829&cc=0&pt=13824",
+          "text": "BREMBO KT00175 Ceramic Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info Category: Rotor & Brake Pad Kit ($216.99/Each) x1 $216.99 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT20580",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18896493&cc=0&pt=13824",
+          "text": "BREMBO KT20580 Ceramic Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info Category: Rotor & Brake Pad Kit ($218.89/Each) x1 $218.89 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT20798",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18896773&cc=0&pt=13824",
+          "text": "BREMBO KT20798 Ceramic Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info Category: Rotor & Brake Pad Kit ($219.79/Each) x1 $219.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT04277",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15599425&cc=0&pt=13824",
+          "text": "BREMBO KT04277 Prime w/ Low-Metal Pads; Ultraviolet (UV) Coated Rotors Info Category: Rotor & Brake Pad Kit ($221.79/Each) x1 $221.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT21348",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18897645&cc=0&pt=13824",
+          "text": "BREMBO KT21348 Low-Metal Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info Category: Rotor & Brake Pad Kit ($221.79/Each) x1 $221.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT21496",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18897981&cc=0&pt=13824",
+          "text": "BREMBO KT21496 Low-Metal Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info Category: Rotor & Brake Pad Kit ($224.89/Each) x1 $224.89 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT21500",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18897997&cc=0&pt=13824",
+          "text": "BREMBO KT21500 Low-Metal Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info Category: Rotor & Brake Pad Kit ($228.79/Each) x1 $228.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KTX0146",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15600137&cc=0&pt=13824",
+          "text": "BREMBO KTX0146 Xtra Cross Drilled UV Coated Rotors Xtra Performance w/ Ceramic Pads Info Category: Rotor & Brake Pad Kit ($305.99/Each) x1 $305.99 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KTX0128",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15600089&cc=0&pt=13824",
+          "text": "BREMBO KTX0128 Xtra Cross Drilled UV Coated Rotors w/ Ceramic Pads; With NAO Ceramic Pads Info Category: Rotor & Brake Pad Kit ($306.79/Each) x1 $306.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KTX0151",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15600145&cc=0&pt=13824",
+          "text": "BREMBO KTX0151 Xtra Cross Drilled UV Coated Rotors Xtra Performance w/ Ceramic Pads Info Category: Rotor & Brake Pad Kit ($306.79/Each) x1 $306.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KTX4084",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15600293&cc=0&pt=13824",
+          "text": "BREMBO KTX4084 Xtra Cross Drilled UV Coated Rotors Xtra Performance w/ Low-Met Pads; Low-Metallic Pads Info Category: Rotor & Brake Pad Kit ($311.89/Each) x1 $311.89 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KTX4075",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15600261&cc=0&pt=13824",
+          "text": "BREMBO KTX4075 Xtra Cross Drilled UV Coated Rotors w/ Low-Metal Pads; With Low Metallic Pads Info Category: Rotor & Brake Pad Kit ($344.79/Each) x1 $344.79 Add to Cart"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "pn": "1K0615301AK",
+      "search": "1K0615301AK",
+      "make": "Volkswagen",
+      "name": "Brake Disc",
+      "models": [
+        "Golf",
+        "Beetle",
+        "Caddy"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=1K0615301AK",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 13,
+      "rows": [
+        {
+          "brand": "WAGNER",
+          "part": "BD180426E",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=8846296&cc=0&pt=1896",
+          "text": "WAGNER BD180426E Info Category: Rotor Choose [Wholesaler Closeout -- 30 Day Warranty] (Only 1 Remaining) ($26.79) ($26.79/Each) x1 $26.79 Add to Cart"
+        },
+        {
+          "brand": "WAGNER",
+          "part": "BD180426E",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/catalog/moreinfo.php?condition=REGULAR",
+          "text": "WAGNER BD180426E Info Category: Rotor Choose [Wholesaler Closeout -- 30 Day Warranty] (Only 1 Remaining) ($26.79) ($26.79/Each) x1 $26.79 Add to Cart"
+        },
+        {
+          "info": "https://www.rockauto.com/catalog/moreinfo.php?condition=REGULAR",
+          "text": "[Wholesaler Closeout -- 30 Day Warranty] (Only 1 Remaining) ($26.79)"
+        },
+        {
+          "brand": "DYNAMIC FRICTION",
+          "part": "60074032",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11591689&cc=0&pt=1896",
+          "text": "DYNAMIC FRICTION 60074032 Info Category: Rotor ($27.79/Each) x1 $27.79 Add to Cart"
+        },
+        {
+          "brand": "DYNAMIC FRICTION",
+          "part": "60474032",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11598493&cc=0&pt=1896",
+          "text": "DYNAMIC FRICTION 60474032 Geospec Coated Rotor Info Category: Rotor ($31.89/Each) x1 $31.89 Add to Cart"
+        },
+        {
+          "brand": "RAYBESTOS",
+          "part": "980929FZN",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7577876&cc=0&pt=1896",
+          "text": "RAYBESTOS 980929FZN Element 3 Info Category: Rotor (Only 1 Remaining) ($37.79/Each) x1 $37.79 Add to Cart"
+        },
+        {
+          "brand": "HELLA / PAGID",
+          "part": "355109562",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7193028&cc=0&pt=1896",
+          "text": "HELLA / PAGID 355109562 Coated; High Carbon - Fully Coated Info Category: Rotor ($42.79/Each) x1 $42.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "09916711",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=4359600&cc=0&pt=1896",
+          "text": "BREMBO 09916711 Prime OE Fully UV Coated; Vented Info Category: Rotor ($57.89/Each) x1 $57.89 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "0991671X",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10481796&cc=0&pt=1896",
+          "text": "BREMBO 0991671X Xtra Performance Drilled; Premium Xtra Cross Drilled UV Coated Rotor; Vented Info Category: Rotor ($82.79/Each) x1 $82.79 Add to Cart"
+        },
+        {
+          "brand": "ZIMMERMANN",
+          "part": "600323352",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16726625&cc=0&pt=1896",
+          "text": "ZIMMERMANN 600323352 Sport Coat Z Cross Drilled; Brake Disc Type: Perforated Info Category: Rotor ($89.79/Each) x2 $179.58 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KTX0109",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18900837&cc=0&pt=13824",
+          "text": "BREMBO KTX0109 Xtra Cross Drilled UV Coated Rotors w/ Ceramic Pads Info Category: Rotor & Brake Pad Kit ($208.79/Each) x1 $208.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KTX4068",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18900849&cc=0&pt=13824",
+          "text": "BREMBO KTX4068 Xtra Cross Drilled UV Coated Rotors Xtra w/ Low-Met Pads Info Category: Rotor & Brake Pad Kit ($216.89/Each) x1 $216.89 Add to Cart"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V1090003",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15682229&cc=0&pt=13824",
+          "text": "VAICO V1090003 Kit Info Category: Rotor & Brake Pad Kit 3 Day Delay ($243.89/Each) x1 $243.89 Add to Cart"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "pn": "5Q0129620C",
+      "search": "5Q0129620C",
+      "make": "Volkswagen/Audi",
+      "name": "Air Filter",
+      "models": [
+        "Golf",
+        "Passat",
+        "A3"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=5Q0129620C",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 11,
+      "rows": [
+        {
+          "brand": "PRO-TEC",
+          "part": "PXA10268",
+          "note": "Category: Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=12214977&cc=0&pt=6192",
+          "text": "PRO-TEC PXA10268 Info Category: Air Filter $8.07 Add to Cart"
+        },
+        {
+          "brand": "VARIOUS MFR",
+          "part": "PA99254",
+          "note": "Category: Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=9123944&cc=0&pt=6192",
+          "text": "VARIOUS MFR PA99254 Info Category: Air Filter $12.49 Add to Cart"
+        },
+        {
+          "brand": "WIX",
+          "part": "WA10268",
+          "note": "Category: Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7400240&cc=0&pt=6192",
+          "text": "WIX WA10268 Info Category: Air Filter $13.18 Add to Cart"
+        },
+        {
+          "brand": "DENSO",
+          "part": "1433767",
+          "note": "Category: Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=8592676&cc=0&pt=6192",
+          "text": "DENSO 1433767 Info Category: Air Filter $14.03 Add to Cart"
+        },
+        {
+          "brand": "HENGST",
+          "part": "E1126L",
+          "note": "Category: Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11119869&cc=0&pt=6192",
+          "text": "HENGST E1126L For Cold Climates; Flame Retardant Media Info Category: Air Filter $16.17 Add to Cart"
+        },
+        {
+          "brand": "MAHLE / CLEVITE",
+          "part": "LX3503",
+          "note": "Category: Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6502767&cc=0&pt=6192",
+          "text": "MAHLE / CLEVITE LX3503 Info Category: Air Filter $16.17 Add to Cart"
+        },
+        {
+          "brand": "MANN",
+          "part": "C30004",
+          "note": "Category: Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6592652&cc=0&pt=6192",
+          "text": "MANN C30004 Info Category: Air Filter $16.38 Add to Cart"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V109243",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18300997&cc=0&pt=5340",
+          "text": "VAICO V109243 Filter Kit; Includes: Oil Filter, Air Filter, Cabin Filter and Drain Plug Info Category: Oil Filter $33.79 Add to Cart"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V109242",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18300993&cc=0&pt=5340",
+          "text": "VAICO V109242 Filter Kit; Includes: Oil Filter, Air Filter, Cabin Filter and Drain Plug Info Category: Oil Filter $35.79 Add to Cart"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V103136",
+          "note": "Category: Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11272104&cc=0&pt=6192",
+          "text": "VAICO V103136 Info Category: Air Filter 3 Day Delay $20.79 Add to Cart"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V109239",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18300985&cc=0&pt=5340",
+          "text": "VAICO V109239 Filter Kit; Includes: Oil Filter, Air Filter, Cabin Filter and Drain Plug Info Category: Oil Filter 3 Day Delay $42.79 Add to Cart"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "pn": "1K0819644",
+      "search": "1K0819644",
+      "make": "Audi/Volkswagen",
+      "name": "Cabin Air Filter",
+      "models": [
+        "A3",
+        "Beetle",
+        "Jetta"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=1K0819644",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 11,
+      "rows": [
+        {
+          "brand": "ULTRA-POWER",
+          "part": "24489",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7571436&cc=0&pt=6832",
+          "text": "ULTRA-POWER 24489 Info Category: Cabin Air Filter $5.31 Add to Cart"
+        },
+        {
+          "brand": "HENGST",
+          "part": "E998LI",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11122481&cc=0&pt=6832",
+          "text": "HENGST E998LI Material: Particulate; Pollen Filter Info Category: Cabin Air Filter $6.70 Add to Cart"
+        },
+        {
+          "brand": "MANN",
+          "part": "CU2939",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=2264386&cc=0&pt=6832",
+          "text": "MANN CU2939 Particulate Filter Info Category: Cabin Air Filter $8.20 Add to Cart"
+        },
+        {
+          "brand": "UAC",
+          "part": "FI1148C",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11767225&cc=0&pt=6832",
+          "text": "UAC FI1148C Carbon Info Category: Cabin Air Filter $8.92 Add to Cart"
+        },
+        {
+          "brand": "PRO-TEC",
+          "part": "PXP24489",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11118069&cc=0&pt=6832",
+          "text": "PRO-TEC PXP24489 Activated Carbon Info Category: Cabin Air Filter $9.39 Add to Cart"
+        },
+        {
+          "brand": "MAHLE / CLEVITE",
+          "part": "LA181",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=3067362&cc=0&pt=6832",
+          "text": "MAHLE / CLEVITE LA181 Particulate Filter Info Category: Cabin Air Filter $10.06 Add to Cart"
+        },
+        {
+          "brand": "DENSO",
+          "part": "4534007",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=2140952&cc=0&pt=6832",
+          "text": "DENSO 4534007 Electrostatic Particulate Cabin Air Filter Info Category: Cabin Air Filter $10.57 Add to Cart"
+        },
+        {
+          "brand": "FVP",
+          "part": "F4489C",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=12988589&cc=0&pt=6832",
+          "text": "FVP F4489C FVP Filter; Carbon Info Category: Cabin Air Filter $10.85 Add to Cart"
+        },
+        {
+          "brand": "WIX",
+          "part": "24489",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=1272459&cc=0&pt=6832",
+          "text": "WIX 24489 Activated Carbon; w/ Microban Antimicrobial Coating Info Category: Cabin Air Filter $14.57 Add to Cart"
+        },
+        {
+          "brand": "WIX",
+          "part": "24489XP",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11094520&cc=0&pt=6832",
+          "text": "WIX 24489XP Multi-Layer Media; w/ Microban Antimicrobial Coating Info Category: Cabin Air Filter $18.44 Add to Cart"
+        },
+        {
+          "brand": "BECK/ARNLEY",
+          "part": "0422044",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=987964&cc=0&pt=6832",
+          "text": "BECK/ARNLEY 0422044 Charcoal Info Category: Cabin Air Filter $18.96 Add to Cart"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "pn": "8V0698151",
+      "search": "8V0698151",
+      "make": "Audi",
+      "name": "Brake Pad",
+      "models": [
+        "A3",
+        "TT",
+        "Golf"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=8V0698151",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 21,
+      "rows": [
+        {
+          "brand": "WAGNER",
+          "part": "EC1760",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18739825&cc=0&pt=1684",
+          "text": "WAGNER EC1760 Essentials Info Category: Brake Pad $17.76 Add to Cart"
+        },
+        {
+          "brand": "POWER STOP",
+          "part": "161760",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6094170&cc=0&pt=1684",
+          "text": "POWER STOP 161760 Z16 Evolution Clean Ride Ceramic Info Category: Brake Pad $29.79 Add to Cart"
+        },
+        {
+          "brand": "POWER STOP",
+          "part": "171760",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6094287&cc=0&pt=1684",
+          "text": "POWER STOP 171760 Z17 Low-Dust Ceramic w/ Hardware Kit Info Category: Brake Pad $29.79 Add to Cart"
+        },
+        {
+          "brand": "WAGNER",
+          "part": "ZD1760",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10519080&cc=0&pt=1684",
+          "text": "WAGNER ZD1760 Quickstop; Ceramic; Includes Pad Installation Hardware Info Category: Brake Pad $33.79 Add to Cart"
+        },
+        {
+          "brand": "POWER STOP",
+          "part": "Z231760",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7132920&cc=0&pt=1684",
+          "text": "POWER STOP Z231760 Evolution Pro Z23 Stop & Go Traffic Carbon-Fiber Ceramic w/ Hardware Kit Info Category: Brake Pad $42.79 Add to Cart"
+        },
+        {
+          "brand": "WAGNER",
+          "part": "OEX1760",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15534093&cc=0&pt=1684",
+          "text": "WAGNER OEX1760 OEX; Ceramic; Includes Pad Installation Hardware Info Category: Brake Pad $45.79 Add to Cart"
+        },
+        {
+          "brand": "HELLA / PAGID",
+          "part": "355020191",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7191752&cc=0&pt=1684",
+          "text": "HELLA / PAGID 355020191 Low-Metallic; Includes Wear Sensor Info Category: Brake Pad $49.79 Add to Cart"
+        },
+        {
+          "brand": "POWER STOP",
+          "part": "Z261760",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10189169&cc=0&pt=1684",
+          "text": "POWER STOP Z261760 Z26 Evolution Pro Muscle Performance Carbon-Fiber Ceramic w/ Hardware Kit Info Category: Brake Pad $49.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "P85126N",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11972429&cc=0&pt=1684",
+          "text": "BREMBO P85126N Prime OE+ Ceramic; Includes Hardware Info Category: Brake Pad $53.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "P85126",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11972425&cc=0&pt=1684",
+          "text": "BREMBO P85126 Prime OE+ Low-Met; Low-Metallic Info Category: Brake Pad $59.79 Add to Cart"
+        },
+        {
+          "brand": "POWER STOP",
+          "part": "PSA1760",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10463012&cc=0&pt=1684",
+          "text": "POWER STOP PSA1760 Track Day Spec; Metallic Info Category: Brake Pad $112.99 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT00945",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15598621&cc=0&pt=13824",
+          "text": "BREMBO KT00945 Ceramic Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info Category: Rotor & Brake Pad Kit $171.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT04330",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15599573&cc=0&pt=13824",
+          "text": "BREMBO KT04330 Low-Metal Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info Category: Rotor & Brake Pad Kit $174.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT00944",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18895253&cc=0&pt=13824",
+          "text": "BREMBO KT00944 Ceramic Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info Category: Rotor & Brake Pad Kit $210.89 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT04329",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18895529&cc=0&pt=13824",
+          "text": "BREMBO KT04329 Low-Metal Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info Category: Rotor & Brake Pad Kit $216.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KTX0145",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15600133&cc=0&pt=13824",
+          "text": "BREMBO KTX0145 Xtra Cross Drilled UV Coated Rotors w/ Ceramic Pads Info Category: Rotor & Brake Pad Kit $222.89 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KTX4083",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15600289&cc=0&pt=13824",
+          "text": "BREMBO KTX4083 Xtra Cross Drilled UV Coated Rotors Xtra w/ Low-Met Pads Info Category: Rotor & Brake Pad Kit $228.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT21501",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18898001&cc=0&pt=13824",
+          "text": "BREMBO KT21501 Low-Metal Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info Category: Rotor & Brake Pad Kit $234.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KTX0146",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15600137&cc=0&pt=13824",
+          "text": "BREMBO KTX0146 Xtra Cross Drilled UV Coated Rotors Xtra Performance w/ Ceramic Pads Info Category: Rotor & Brake Pad Kit $305.99 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KTX4084",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15600293&cc=0&pt=13824",
+          "text": "BREMBO KTX4084 Xtra Cross Drilled UV Coated Rotors Xtra Performance w/ Low-Met Pads; Low-Metallic Pads Info Category: Rotor & Brake Pad Kit $311.89 Add to Cart"
+        },
+        {
+          "brand": "PROFESSIONAL PARTS SWEDEN",
+          "part": "5102815110",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=17840197&cc=0&pt=1684",
+          "text": "PROFESSIONAL PARTS SWEDEN 5102815110 Info Category: Brake Pad 4 Day Delay $27.79 Add to Cart"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "pn": "3Q0615601",
+      "search": "3Q0615601",
+      "make": "Audi/Volkswagen",
+      "name": "Brake Disc",
+      "models": [
+        "Q3",
+        "TT",
+        "Golf"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=3Q0615601",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 25,
+      "rows": [
+        {
+          "brand": "DURAGO",
+          "part": "BR901530",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=8505176&cc=0&pt=1896",
+          "text": "DURAGO BR901530 Info Category: Rotor ($22.79/Each) x1 $22.79 Add to Cart"
+        },
+        {
+          "brand": "DURAGO",
+          "part": "BR90153001",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=13255925&cc=0&pt=1896",
+          "text": "DURAGO BR90153001 Coated Hat and Edge Info Category: Rotor ($22.79/Each) x1 $22.79 Add to Cart"
+        },
+        {
+          "brand": "FVP",
+          "part": "BR90153001",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18561197&cc=0&pt=1896",
+          "text": "FVP BR90153001 Coated Hat and Edge Info Category: Rotor ($22.79/Each) x1 $22.79 Add to Cart"
+        },
+        {
+          "brand": "WAGNER",
+          "part": "BD180757UC",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18734969&cc=0&pt=1896",
+          "text": "WAGNER BD180757UC Essentials Info Category: Rotor ($22.79/Each) x1 $22.79 Add to Cart"
+        },
+        {
+          "brand": "DURAGO",
+          "part": "BR90153005",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=19077277&cc=0&pt=1896",
+          "text": "DURAGO BR90153005 Fully Coated Info Category: Rotor ($23.79/Each) x1 $23.79 Add to Cart"
+        },
+        {
+          "brand": "DYNAMIC FRICTION",
+          "part": "60073082",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11591545&cc=0&pt=1896",
+          "text": "DYNAMIC FRICTION 60073082 Info Category: Rotor ($24.79/Each) x1 $24.79 Add to Cart"
+        },
+        {
+          "brand": "FVP",
+          "part": "6612035",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=13444121&cc=0&pt=1896",
+          "text": "FVP 6612035 Semi-Coated Info Category: Rotor ($26.99/Each) x1 $26.99 Add to Cart"
+        },
+        {
+          "brand": "RAYBESTOS",
+          "part": "981786R2",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15557961&cc=0&pt=1896",
+          "text": "RAYBESTOS 981786R2 R-Line+; Painted Hat & Edge; R-Line Info Category: Rotor ($27.79/Each) x1 $27.79 Add to Cart"
+        },
+        {
+          "brand": "DYNAMIC FRICTION",
+          "part": "60473082",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11598393&cc=0&pt=1896",
+          "text": "DYNAMIC FRICTION 60473082 Geospec Coated Rotor Info Category: Rotor ($28.79/Each) x1 $28.79 Add to Cart"
+        },
+        {
+          "brand": "FVP",
+          "part": "12133153",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=13428149&cc=0&pt=1896",
+          "text": "FVP 12133153 Hat ID mm: 144.100 Info Category: Rotor (Only 2 Remaining) ($28.79/Each) x1 $28.79 Add to Cart"
+        },
+        {
+          "brand": "DURAGO",
+          "part": "BR90153002",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=13255701&cc=0&pt=1896",
+          "text": "DURAGO BR90153002 Electrophoretic Coated Info Category: Rotor ($30.79/Each) x1 $30.79 Add to Cart"
+        },
+        {
+          "brand": "RAYBESTOS",
+          "part": "981786FZN",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10488880&cc=0&pt=1896",
+          "text": "RAYBESTOS 981786FZN Element 3 Info Category: Rotor ($30.79/Each) x1 $30.79 Add to Cart"
+        },
+        {
+          "brand": "FVP",
+          "part": "12033153",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15692925&cc=0&pt=1896",
+          "text": "FVP 12033153 Painted; Surface Type: Smooth Info Category: Rotor ($32.79/Each) x1 $32.79 Add to Cart"
+        },
+        {
+          "brand": "WAGNER",
+          "part": "BD180757E",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=9161684&cc=0&pt=1896",
+          "text": "WAGNER BD180757E Info Category: Rotor ($34.79/Each) x1 $34.79 Add to Cart"
+        },
+        {
+          "brand": "DYNAMIC FRICTION",
+          "part": "90073082",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11642985&cc=0&pt=1896",
+          "text": "DYNAMIC FRICTION 90073082 Hi-Carbon Alloy GEOMET Coated Rotor Info Category: Rotor ($35.79/Each) x1 $35.79 Add to Cart"
+        },
+        {
+          "brand": "WAGNER",
+          "part": "BD180757PR",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18734965&cc=0&pt=1896",
+          "text": "WAGNER BD180757PR Premium Info Category: Rotor ($36.79/Each) x1 $36.79 Add to Cart"
+        },
+        {
+          "brand": "BECK/ARNLEY",
+          "part": "0833714",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11157485&cc=0&pt=1896",
+          "text": "BECK/ARNLEY 0833714 Info Category: Rotor ($37.79/Each) x1 $37.79 Add to Cart"
+        },
+        {
+          "brand": "HELLA / PAGID",
+          "part": "355119481",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10078248&cc=0&pt=1896",
+          "text": "HELLA / PAGID 355119481 Coated; High Carbon - Fully Coated Info Category: Rotor ($50.79/Each) x2 $101.58 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "08C50111",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10198368&cc=0&pt=1896",
+          "text": "BREMBO 08C50111 Prime OE Fully UV Coated; Solid Info Category: Rotor ($50.99/Each) x1 $50.99 Add to Cart"
+        },
+        {
+          "brand": "ZIMMERMANN",
+          "part": "600325220",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16726749&cc=0&pt=1896",
+          "text": "ZIMMERMANN 600325220 COAT Z Info Category: Rotor ($53.79/Each) x2 $107.58 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT00826",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15598309&cc=0&pt=13824",
+          "text": "BREMBO KT00826 Ceramic Brake Pad and UV Coated Solid Smooth Full-Cast Disc Brake Kit Info Category: Rotor & Brake Pad Kit ($138.79/Each) x1 $138.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT22315",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18899301&cc=0&pt=13824",
+          "text": "BREMBO KT22315 Ceramic Brake Pad and UV Coated Solid Smooth Full-Cast Disc Brake Kit Info Category: Rotor & Brake Pad Kit ($138.79/Each) x1 $138.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT04307",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15599509&cc=0&pt=13824",
+          "text": "BREMBO KT04307 Low-Metal Brake Pad and UV Coated Solid Smooth Full-Cast Disc Brake Kit Info Category: Rotor & Brake Pad Kit ($141.79/Each) x1 $141.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT04341",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15599601&cc=0&pt=13824",
+          "text": "BREMBO KT04341 Low-Metal Brake Pad and UV Coated Solid Smooth Full-Cast Disc Brake Kit Info Category: Rotor & Brake Pad Kit ($145.79/Each) x1 $145.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT22881",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18900361&cc=0&pt=13824",
+          "text": "BREMBO KT22881 Low-Metal Brake Pad and UV Coated Solid Smooth Full-Cast Disc Brake Kit Info Category: Rotor & Brake Pad Kit ($148.79/Each) x1 $148.79 Add to Cart"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "pn": "5Q0819653",
+      "search": "5Q0819653",
+      "make": "Audi/Volkswagen",
+      "name": "Cabin Air Filter",
+      "models": [
+        "A3",
+        "Golf",
+        "TT"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=5Q0819653",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 19,
+      "rows": [
+        {
+          "brand": "HENGST",
+          "part": "E2998LI",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11121117&cc=0&pt=6832",
+          "text": "HENGST E2998LI Material: Particulate; Pollen Filter Info Category: Cabin Air Filter $6.72 Add to Cart"
+        },
+        {
+          "brand": "PRO-TEC",
+          "part": "PXP10159",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=12215013&cc=0&pt=6832",
+          "text": "PRO-TEC PXP10159 Activated Carbon Info Category: Cabin Air Filter $7.15 Add to Cart"
+        },
+        {
+          "brand": "FVP",
+          "part": "F0159",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=13609497&cc=0&pt=6832",
+          "text": "FVP F0159 FVP Filter; Carbon Info Category: Cabin Air Filter $7.83 Add to Cart"
+        },
+        {
+          "brand": "TYC",
+          "part": "800201P",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7793724&cc=0&pt=6832",
+          "text": "TYC 800201P Particulate Info Category: Cabin Air Filter $8.00 Add to Cart"
+        },
+        {
+          "brand": "CHAMP / LUBER-FINER",
+          "part": "CAF1945C",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11041228&cc=0&pt=6832",
+          "text": "CHAMP / LUBER-FINER CAF1945C Info Category: Cabin Air Filter $8.21 Add to Cart"
+        },
+        {
+          "brand": "UAC",
+          "part": "FI1271C",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11767581&cc=0&pt=6832",
+          "text": "UAC FI1271C Particulate Info Category: Cabin Air Filter $8.27 Add to Cart"
+        },
+        {
+          "brand": "VARIOUS MFR",
+          "part": "PC99204C",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=9542936&cc=0&pt=6832",
+          "text": "VARIOUS MFR PC99204C Charcoal Media Info Category: Cabin Air Filter $8.43 Add to Cart"
+        },
+        {
+          "brand": "MAHLE / CLEVITE",
+          "part": "LAK888",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6502518&cc=0&pt=6832",
+          "text": "MAHLE / CLEVITE LAK888 Activated Carbon Filter Info Category: Cabin Air Filter $10.22 Add to Cart"
+        },
+        {
+          "brand": "UAC",
+          "part": "FI1274C",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11767593&cc=0&pt=6832",
+          "text": "UAC FI1274C Carbon Info Category: Cabin Air Filter $10.67 Add to Cart"
+        },
+        {
+          "brand": "HENGST",
+          "part": "E2998LC",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11121113&cc=0&pt=6832",
+          "text": "HENGST E2998LC Material: Carbon; Odor and Harmful Substance Filter Info Category: Cabin Air Filter $11.36 Add to Cart"
+        },
+        {
+          "brand": "MANN",
+          "part": "CUK26009",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6592692&cc=0&pt=6832",
+          "text": "MANN CUK26009 Carbon Filter Charcoal Impregnated Info Category: Cabin Air Filter $11.97 Add to Cart"
+        },
+        {
+          "brand": "DENSO",
+          "part": "4545065",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=12803113&cc=0&pt=6832",
+          "text": "DENSO 4545065 Electrostatic Particulate Cabin Air Filter or Carbon Filter; Premium activated charcoal media Info Category: Cabin Air Filter $12.06 Add to Cart"
+        },
+        {
+          "brand": "BECK/ARNLEY",
+          "part": "0422253",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=12975113&cc=0&pt=6832",
+          "text": "BECK/ARNLEY 0422253 Charcoal Info Category: Cabin Air Filter $13.20 Add to Cart"
+        },
+        {
+          "brand": "WIX",
+          "part": "WP10159",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6450081&cc=0&pt=6832",
+          "text": "WIX WP10159 Activated Carbon; w/ Microban Antimicrobial Coating Info Category: Cabin Air Filter $15.79 Add to Cart"
+        },
+        {
+          "brand": "MAHLE / CLEVITE",
+          "part": "LAO888",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=9661072&cc=0&pt=6832",
+          "text": "MAHLE / CLEVITE LAO888 Caremetix Filter (Premium) Info Category: Cabin Air Filter $18.64 Add to Cart"
+        },
+        {
+          "brand": "HENGST",
+          "part": "E2998LB",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11121109&cc=0&pt=6832",
+          "text": "HENGST E2998LB Material: Biofunctional; Odor and Harmful Substance Filter Info Category: Cabin Air Filter $18.69 Add to Cart"
+        },
+        {
+          "brand": "ATP",
+          "part": "VA19",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7832140&cc=0&pt=6832",
+          "text": "ATP VA19 Media: Activated Carbon Info Category: Cabin Air Filter $18.76 Add to Cart"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V109242",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18300993&cc=0&pt=5340",
+          "text": "VAICO V109242 Filter Kit; Includes: Oil Filter, Air Filter, Cabin Filter and Drain Plug Info Category: Oil Filter $35.79 Add to Cart"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V109239",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18300985&cc=0&pt=5340",
+          "text": "VAICO V109239 Filter Kit; Includes: Oil Filter, Air Filter, Cabin Filter and Drain Plug Info Category: Oil Filter 3 Day Delay $42.79 Add to Cart"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "pn": "1K0698151E",
+      "search": "1K0698151E",
+      "make": "Volkswagen",
+      "name": "Brake Pad",
+      "models": [
+        "Golf",
+        "Jetta",
+        "Beetle"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=1K0698151E",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 27,
+      "rows": [
+        {
+          "brand": "WAGNER",
+          "part": "EC1107",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18739293&cc=0&pt=1684",
+          "text": "WAGNER EC1107 Essentials Info Category: Brake Pad $17.92 Add to Cart"
+        },
+        {
+          "brand": "DYNAMIC FRICTION",
+          "part": "1552110700",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11577729&cc=0&pt=1684",
+          "text": "DYNAMIC FRICTION 1552110700 5000 Advanced; Low Metallic Info Category: Brake Pad $30.79 Add to Cart"
+        },
+        {
+          "brand": "WAGNER",
+          "part": "ZD1107",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=1253954&cc=0&pt=1684",
+          "text": "WAGNER ZD1107 Quickstop; Ceramic; Includes Pad Installation Hardware Info Category: Brake Pad $31.79 Add to Cart"
+        },
+        {
+          "brand": "POWER STOP",
+          "part": "161107",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=3800031&cc=0&pt=1684",
+          "text": "POWER STOP 161107 Z16 Evolution Clean Ride Ceramic Info Category: Brake Pad $32.79 Add to Cart"
+        },
+        {
+          "brand": "RAYBESTOS",
+          "part": "EHT1107H",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=5416893&cc=0&pt=1684",
+          "text": "RAYBESTOS EHT1107H Element 3; Includes Hardware; Hybrid Info Category: Brake Pad $34.99 Add to Cart"
+        },
+        {
+          "brand": "POWER STOP",
+          "part": "171107",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=4292811&cc=0&pt=1684",
+          "text": "POWER STOP 171107 Z17 Low-Dust Ceramic w/ Hardware Kit Info Category: Brake Pad $35.79 Add to Cart"
+        },
+        {
+          "brand": "BECK/ARNLEY",
+          "part": "0851763",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=5230635&cc=0&pt=1684",
+          "text": "BECK/ARNLEY 0851763 True Friction; Ceramic; Does Not Include Hardware Info Category: Brake Pad $36.79 Add to Cart"
+        },
+        {
+          "brand": "BECK/ARNLEY",
+          "part": "0856763",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7309568&cc=0&pt=1684",
+          "text": "BECK/ARNLEY 0856763 True Friction; Ceramic; Includes Hardware Info Category: Brake Pad $36.79 Add to Cart"
+        },
+        {
+          "brand": "WAGNER",
+          "part": "OEX1107",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11094801&cc=0&pt=1684",
+          "text": "WAGNER OEX1107 OEX; Includes Pad Installation Hardware Info Category: Brake Pad $36.79 Add to Cart"
+        },
+        {
+          "brand": "DYNAMIC FRICTION",
+          "part": "1551110700",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11575081&cc=0&pt=1684",
+          "text": "DYNAMIC FRICTION 1551110700 5000 Advanced; Ceramic Info Category: Brake Pad $39.79 Add to Cart"
+        },
+        {
+          "brand": "HELLA / PAGID",
+          "part": "355010581",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7190836&cc=0&pt=1684",
+          "text": "HELLA / PAGID 355010581 Low-Metallic; Height 1 [mm]: 66.00; Includes Clips; Wear Warning Contact: w/ Integrated Wear Warning Contact Info Category: Brake Pad $40.79 Add to Cart"
+        },
+        {
+          "brand": "RAYBESTOS",
+          "part": "MGD1107CH",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7470140&cc=0&pt=1684",
+          "text": "RAYBESTOS MGD1107CH R-Line; Includes Hardware; Ceramic; Inner Pad Overall Thickness: 0.222 In Info Category: Brake Pad $41.79 Add to Cart"
+        },
+        {
+          "brand": "WAGNER",
+          "part": "QC1107",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=1796274&cc=0&pt=1684",
+          "text": "WAGNER QC1107 Thermoquiet; Ceramic; Includes Pad Installation Hardware Info Category: Brake Pad $44.79 Add to Cart"
+        },
+        {
+          "brand": "POWER STOP",
+          "part": "ESP1058",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7552916&cc=0&pt=1684",
+          "text": "POWER STOP ESP1058 Evolution Euro ECE-R90 Certified w/ Hardware Kit; Semi-metallic Info Category: Brake Pad (Only 1 Remaining) $45.89 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "P85075",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10482692&cc=0&pt=1684",
+          "text": "BREMBO P85075 Prime OE+ Low-Met; Low-Metallic Info Category: Brake Pad $46.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "P85075N",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10205528&cc=0&pt=1684",
+          "text": "BREMBO P85075N Prime OE+ Ceramic Info Category: Brake Pad $46.79 Add to Cart"
+        },
+        {
+          "brand": "ZIMMERMANN",
+          "part": "235872001",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16721297&cc=0&pt=1684",
+          "text": "ZIMMERMANN 235872001 Includes Wear Sensor; Brake System: ATE; Teves; Height 1 [mm]: 66,0; Thickness 1 [mm]: 20,0 Info Category: Brake Pad $48.79 Add to Cart"
+        },
+        {
+          "brand": "AKEBONO",
+          "part": "EUR1107",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=984683&cc=0&pt=1684",
+          "text": "AKEBONO EUR1107 Euro Ceramic Pad Info Category: Brake Pad $57.79 Add to Cart"
+        },
+        {
+          "brand": "POWER STOP",
+          "part": "Z231107",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6094569&cc=0&pt=1684",
+          "text": "POWER STOP Z231107 Evolution Pro Z23 Stop & Go Traffic Carbon-Fiber Ceramic w/ Hardware Kit Info Category: Brake Pad $64.89 Add to Cart"
+        },
+        {
+          "brand": "POWER STOP",
+          "part": "Z261107",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10189121&cc=0&pt=1684",
+          "text": "POWER STOP Z261107 Z26 Evolution Pro Muscle Performance Carbon-Fiber Ceramic w/ Hardware Kit Info Category: Brake Pad $75.79 Add to Cart"
+        },
+        {
+          "brand": "POWER STOP",
+          "part": "PSA1107",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10462964&cc=0&pt=1684",
+          "text": "POWER STOP PSA1107 Track Day Spec; Metallic Info Category: Brake Pad $124.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT00030",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=17723289&cc=0&pt=13824",
+          "text": "BREMBO KT00030 Ceramic Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info Category: Rotor & Brake Pad Kit $160.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT21255",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18897425&cc=0&pt=13824",
+          "text": "BREMBO KT21255 Low-Metal Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info Category: Rotor & Brake Pad Kit $166.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT21277",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18897473&cc=0&pt=13824",
+          "text": "BREMBO KT21277 Low-Metal Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info Category: Rotor & Brake Pad Kit $204.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT00001",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=17723181&cc=0&pt=13824",
+          "text": "BREMBO KT00001 Ceramic Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info Category: Rotor & Brake Pad Kit $204.89 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KTX0109",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18900837&cc=0&pt=13824",
+          "text": "BREMBO KTX0109 Xtra Cross Drilled UV Coated Rotors w/ Ceramic Pads Info Category: Rotor & Brake Pad Kit $208.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KTX4068",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18900849&cc=0&pt=13824",
+          "text": "BREMBO KTX4068 Xtra Cross Drilled UV Coated Rotors Xtra w/ Low-Met Pads Info Category: Rotor & Brake Pad Kit $216.89 Add to Cart"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "pn": "06E115562E",
+      "search": "06E115562E",
+      "make": "Audi/Volkswagen",
+      "name": "Oil Filter",
+      "models": [
+        "A6",
+        "A7",
+        "Q7"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=06E115562E",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 7,
+      "rows": [
+        {
+          "brand": "PUROLATOR",
+          "part": "TL29169",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16548833&cc=0&pt=5340",
+          "text": "PUROLATOR TL29169 Height: 4.13 In; Media Material: Cellulose Info Category: Oil Filter [Wholesaler Closeout -- 30 Day Warranty] $1.56 Add to Cart"
+        },
+        {
+          "brand": "CHAMP / LUBER-FINER",
+          "part": "P1037",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11041444&cc=0&pt=5340",
+          "text": "CHAMP / LUBER-FINER P1037 Info Category: Oil Filter $2.92 Add to Cart"
+        },
+        {
+          "brand": "PRO-TEC",
+          "part": "PXL10345",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=12215125&cc=0&pt=5340",
+          "text": "PRO-TEC PXL10345 Info Category: Oil Filter $3.78 Add to Cart"
+        },
+        {
+          "brand": "VARIOUS MFR",
+          "part": "PG9169EX",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=8749804&cc=0&pt=5340",
+          "text": "VARIOUS MFR PG9169EX Extended Life Info Category: Oil Filter $5.21 Add to Cart"
+        },
+        {
+          "brand": "HENGST",
+          "part": "E237HD331",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11120801&cc=0&pt=5340",
+          "text": "HENGST E237HD331 Includes Gasket Set; Cartridge Info Category: Oil Filter $6.10 Add to Cart"
+        },
+        {
+          "brand": "MANN",
+          "part": "HU7035Y",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=8723512&cc=0&pt=5340",
+          "text": "MANN HU7035Y Height: 4.13 In; Inner Diameter Bottom: 1.22 In Info Category: Oil Filter $7.11 Add to Cart"
+        },
+        {
+          "brand": "WIX",
+          "part": "WL10345",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10429444&cc=0&pt=5340",
+          "text": "WIX WL10345 Info Category: Oil Filter $8.04 Add to Cart"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "pn": "11428596283",
+      "search": "11428596283",
+      "make": "BMW",
+      "name": "Oil Filter",
+      "models": [
+        "1 Series",
+        "3 Series",
+        "5 Series"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=11428596283",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 6,
+      "rows": [
+        {
+          "brand": "MAHLE / CLEVITE",
+          "part": "CLC296000S",
+          "note": "Category: Oil Filter Housing / Adapter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18777405&cc=0&pt=12429",
+          "text": "MAHLE / CLEVITE CLC296000S Info Category: Oil Filter Housing / Adapter $130.79 Add to Cart"
+        },
+        {
+          "brand": "ÜRO PARTS",
+          "part": "11428596283",
+          "note": "Category: Oil Filter Housing / Adapter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=12910525&cc=0&pt=12429",
+          "text": "ÜRO PARTS 11428596283 Includes Cooler, Cover Cap, Filter, and Gaskets Info Category: Oil Filter Housing / Adapter $138.79 Add to Cart"
+        },
+        {
+          "brand": "REIN",
+          "part": "HEU0115",
+          "note": "Category: Oil Filter Housing / Adapter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15550709&cc=0&pt=12429",
+          "text": "REIN HEU0115 Includes Cooler Info Category: Oil Filter Housing / Adapter $240.79 Add to Cart"
+        },
+        {
+          "brand": "DORMAN",
+          "part": "926434",
+          "note": "Category: Oil Filter Housing / Adapter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16367617&cc=0&pt=12429",
+          "text": "DORMAN 926434 OE Fix; Complete Assembly; Includes Cover, Filter Kit Info Category: Oil Filter Housing / Adapter $253.79 Add to Cart"
+        },
+        {
+          "brand": "VEMO",
+          "part": "V20601568",
+          "note": "Category: Oil Filter Housing / Adapter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15021101&cc=0&pt=12429",
+          "text": "VEMO V20601568 Includes: Oil Cooler, Oil Filter, Oil Filter Housing, Oil Filter Housing Cap, Gasket-Set, Screws, Connector Flange Plug Info Category: Oil Filter Housing / Adapter $413.79 Add to Cart"
+        },
+        {
+          "brand": "VEMO",
+          "part": "V20600097",
+          "note": "Category: Oil Filter Housing / Adapter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=17872321&cc=0&pt=12429",
+          "text": "VEMO V20600097 Includes: Oil Filter, Oil Cooler Info Category: Oil Filter Housing / Adapter 3 Day Delay $289.99 Add to Cart"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "pn": "11428586673",
+      "search": "11428586673",
+      "make": "BMW",
+      "name": "Oil Filter",
+      "models": [
+        "1 Series",
+        "2 Series",
+        "3 Series"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=11428586673",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 8,
+      "rows": [
+        {
+          "brand": "ÜRO PARTS",
+          "part": "11428596283",
+          "note": "Category: Oil Filter Housing / Adapter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=12910525&cc=0&pt=12429",
+          "text": "ÜRO PARTS 11428596283 Includes Cooler, Cover Cap, Filter, and Gaskets Info Category: Oil Filter Housing / Adapter $138.79 Add to Cart"
+        },
+        {
+          "brand": "REIN",
+          "part": "HEU0115",
+          "note": "Category: Oil Filter Housing / Adapter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15550709&cc=0&pt=12429",
+          "text": "REIN HEU0115 Includes Cooler Info Category: Oil Filter Housing / Adapter $240.79 Add to Cart"
+        },
+        {
+          "brand": "DORMAN",
+          "part": "926434",
+          "note": "Category: Oil Filter Housing / Adapter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16367617&cc=0&pt=12429",
+          "text": "DORMAN 926434 OE Fix; Complete Assembly; Includes Cover, Filter Kit Info Category: Oil Filter Housing / Adapter $253.79 Add to Cart"
+        },
+        {
+          "brand": "VEMO",
+          "part": "V20600097",
+          "note": "Category: Oil Filter Housing / Adapter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=17872321&cc=0&pt=12429",
+          "text": "VEMO V20600097 Includes: Oil Filter, Oil Cooler Info Category: Oil Filter Housing / Adapter 3 Day Delay $289.99 Add to Cart"
+        },
+        {
+          "brand": "ELRING",
+          "part": "B34630",
+          "note": "Category: Oil Filter Housing / Adapter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18547669&cc=0&pt=12429",
+          "text": "ELRING B34630 w/ Oil Cooler Info Category: Oil Filter Housing / Adapter Out of Stock"
+        },
+        {
+          "brand": "FEBI",
+          "part": "1000401",
+          "note": "Category: Oil Filter Housing / Adapter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=19120681&cc=0&pt=12429",
+          "text": "FEBI 1000401 Febiplus; w/ Gasket; Oil Filter Housing w/ Oil Filter and Oil Cooler Info Category: Oil Filter Housing / Adapter Out of Stock"
+        },
+        {
+          "brand": "NISSENS",
+          "part": "91722",
+          "note": "Category: Oil Cooler",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18044341&cc=0&pt=2084",
+          "text": "NISSENS 91722 Info Category: Oil Cooler Out of Stock"
+        },
+        {
+          "brand": "SKP",
+          "part": "SK926434",
+          "note": "Category: Oil Filter Housing / Adapter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18894981&cc=0&pt=12429",
+          "text": "SKP SK926434 Includes Cover, Filter Kit Info Category: Oil Filter Housing / Adapter Out of Stock"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "pn": "34116792219",
+      "search": "34116792219",
+      "make": "BMW",
+      "name": "Brake Disc",
+      "models": [
+        "2 Series",
+        "3 Series",
+        "4 Series"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=34116792219",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 31,
+      "rows": [
+        {
+          "brand": "DURAGO",
+          "part": "BR900780",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=3870879&cc=0&pt=1896",
+          "text": "DURAGO BR900780 Info Category: Rotor ($30.89/Each) x1 $30.89 Add to Cart"
+        },
+        {
+          "brand": "FVP",
+          "part": "BR900780",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18762237&cc=0&pt=1896",
+          "text": "FVP BR900780 Info Category: Rotor (Only 1 Remaining) ($33.79/Each) x1 $33.79 Add to Cart"
+        },
+        {
+          "brand": "WAGNER",
+          "part": "BD180127UC",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18733349&cc=0&pt=1896",
+          "text": "WAGNER BD180127UC Essentials Info Category: Rotor ($33.79/Each) x1 $33.79 Add to Cart"
+        },
+        {
+          "brand": "DURAGO",
+          "part": "BR90078001",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11330461&cc=0&pt=1896",
+          "text": "DURAGO BR90078001 Coated Hat and Edge Info Category: Rotor ($34.99/Each) x1 $34.99 Add to Cart"
+        },
+        {
+          "brand": "FVP",
+          "part": "BR90078001",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18560129&cc=0&pt=1896",
+          "text": "FVP BR90078001 Coated Hat and Edge Info Category: Rotor ($35.89/Each) x1 $35.89 Add to Cart"
+        },
+        {
+          "brand": "DURAGO",
+          "part": "BR90078005",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=19076837&cc=0&pt=1896",
+          "text": "DURAGO BR90078005 Fully Coated Info Category: Rotor ($37.79/Each) x1 $37.79 Add to Cart"
+        },
+        {
+          "brand": "DYNAMIC FRICTION",
+          "part": "60031089",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11586189&cc=0&pt=1896",
+          "text": "DYNAMIC FRICTION 60031089 Info Category: Rotor ($39.79/Each) x1 $39.79 Add to Cart"
+        },
+        {
+          "brand": "RAYBESTOS",
+          "part": "980654R2",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15557709&cc=0&pt=1896",
+          "text": "RAYBESTOS 980654R2 R-Line+; Painted Hat & Edge; R-Line Info Category: Rotor ($40.99/Each) x1 $40.99 Add to Cart"
+        },
+        {
+          "brand": "DURAGO",
+          "part": "BR90078002",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7977156&cc=0&pt=1896",
+          "text": "DURAGO BR90078002 Electrophoretic Coated Info Category: Rotor ($44.79/Each) x1 $44.79 Add to Cart"
+        },
+        {
+          "brand": "RAYBESTOS",
+          "part": "980654R",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=8466096&cc=0&pt=1896",
+          "text": "RAYBESTOS 980654R R-Line Info Category: Rotor (Only 1 Remaining) ($46.79/Each) x1 $46.79 Add to Cart"
+        },
+        {
+          "brand": "DYNAMIC FRICTION",
+          "part": "60431089",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11594785&cc=0&pt=1896",
+          "text": "DYNAMIC FRICTION 60431089 Geospec Coated Rotor Info Category: Rotor ($48.79/Each) x1 $48.79 Add to Cart"
+        },
+        {
+          "brand": "RAYBESTOS",
+          "part": "980654FZN",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7577724&cc=0&pt=1896",
+          "text": "RAYBESTOS 980654FZN Element 3 Info Category: Rotor ($48.79/Each) x1 $48.79 Add to Cart"
+        },
+        {
+          "brand": "FVP",
+          "part": "12034108",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16618565&cc=0&pt=1896",
+          "text": "FVP 12034108 Painted; Outside Diameter (MM): 312.000 Info Category: Rotor (Only 3 Remaining) ($49.79/Each) x1 $49.79 Add to Cart"
+        },
+        {
+          "brand": "FVP",
+          "part": "6621555",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=13447549&cc=0&pt=1896",
+          "text": "FVP 6621555 Semi-Coated Info Category: Rotor ($51.79/Each) x1 $51.79 Add to Cart"
+        },
+        {
+          "brand": "DYNAMIC FRICTION",
+          "part": "90031089",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11639489&cc=0&pt=1896",
+          "text": "DYNAMIC FRICTION 90031089 Hi-Carbon Alloy GEOMET Coated Rotor Info Category: Rotor ($52.79/Each) x1 $52.79 Add to Cart"
+        },
+        {
+          "brand": "WAGNER",
+          "part": "BD180127E",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6907264&cc=0&pt=1896",
+          "text": "WAGNER BD180127E Info Category: Rotor ($52.79/Each) x1 $52.79 Add to Cart"
+        },
+        {
+          "brand": "BENDIX",
+          "part": "PRT6077",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=3180126&cc=0&pt=1896",
+          "text": "BENDIX PRT6077 Info Category: Rotor ($53.79/Each) x1 $53.79 Add to Cart"
+        },
+        {
+          "brand": "WAGNER",
+          "part": "BD180127PR",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18733345&cc=0&pt=1896",
+          "text": "WAGNER BD180127PR Premium Info Category: Rotor ($55.99/Each) x1 $55.99 Add to Cart"
+        },
+        {
+          "brand": "BECK/ARNLEY",
+          "part": "0833439",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=8141976&cc=0&pt=1896",
+          "text": "BECK/ARNLEY 0833439 Info Category: Rotor ($65.79/Each) x1 $65.79 Add to Cart"
+        },
+        {
+          "brand": "ZIMMERMANN",
+          "part": "150290020",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16718377&cc=0&pt=1896",
+          "text": "ZIMMERMANN 150290020 Coat Z; Height [mm]: 73 Info Category: Rotor ($65.79/Each) x2 $131.58 Add to Cart"
+        },
+        {
+          "brand": "HELLA / PAGID",
+          "part": "355123002",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7194552&cc=0&pt=1896",
+          "text": "HELLA / PAGID 355123002 Coated; High Carbon - Fully Coated Info Category: Rotor ($68.79/Each) x1 $68.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "09B33721",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10200260&cc=0&pt=1896",
+          "text": "BREMBO 09B33721 Prime OE Fully UV Coated; Vented Info Category: Rotor ($78.99/Each) x1 $78.99 Add to Cart"
+        },
+        {
+          "brand": "ZIMMERMANN",
+          "part": "150290052",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16718381&cc=0&pt=1896",
+          "text": "ZIMMERMANN 150290052 Sport Coat Z Cross Drilled; Height [mm]: 73 Info Category: Rotor (Only 2 Remaining) ($98.79/Each) x2 $197.58 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "09B3372X",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10481932&cc=0&pt=1896",
+          "text": "BREMBO 09B3372X Xtra Performance Drilled; Premium Xtra Cross Drilled UV Coated Rotor; Vented Info Category: Rotor ($114.79/Each) x1 $114.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT00005",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=17723197&cc=0&pt=13824",
+          "text": "BREMBO KT00005 Ceramic Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info Category: Rotor & Brake Pad Kit ($201.79/Each) x1 $201.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT00150",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=17723729&cc=0&pt=13824",
+          "text": "BREMBO KT00150 Ceramic Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info Category: Rotor & Brake Pad Kit ($202.79/Each) x1 $202.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT00A55",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15598925&cc=0&pt=13824",
+          "text": "BREMBO KT00A55 Ceramic Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info Category: Rotor & Brake Pad Kit ($206.79/Each) x1 $206.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT04375",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15599717&cc=0&pt=13824",
+          "text": "BREMBO KT04375 Low-Metal Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info Category: Rotor & Brake Pad Kit ($207.79/Each) x1 $207.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT00019",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=17723249&cc=0&pt=13824",
+          "text": "BREMBO KT00019 Prime w/ Ceramic Pads; Inner Pad Width: 184.20 mm Info Category: Rotor & Brake Pad Kit ($212.79/Each) x1 $212.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KTX0161",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15600177&cc=0&pt=13824",
+          "text": "BREMBO KTX0161 Xtra Cross Drilled UV Coated Rotors Xtra w/ Ceramic Pads; Vented Info Category: Rotor & Brake Pad Kit ($274.99/Each) x1 $274.99 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KTX4100",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15600345&cc=0&pt=13824",
+          "text": "BREMBO KTX4100 Xtra Cross Drilled UV Coated Rotors Xtra w/ Low-Met Pads; Vented Info Category: Rotor & Brake Pad Kit ($282.79/Each) x1 $282.79 Add to Cart"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "pn": "34116774875",
+      "search": "34116774875",
+      "make": "BMW",
+      "name": "Brake Disc",
+      "models": [
+        "2 Series",
+        "3 Series",
+        "4 Series"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=34116774875",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 30,
+      "rows": [
+        {
+          "brand": "DURAGO",
+          "part": "BR900780",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=3870879&cc=0&pt=1896",
+          "text": "DURAGO BR900780 Info Category: Rotor ($30.89/Each) x1 $30.89 Add to Cart"
+        },
+        {
+          "brand": "FVP",
+          "part": "BR900780",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18762237&cc=0&pt=1896",
+          "text": "FVP BR900780 Info Category: Rotor (Only 1 Remaining) ($33.79/Each) x1 $33.79 Add to Cart"
+        },
+        {
+          "brand": "WAGNER",
+          "part": "BD180127UC",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18733349&cc=0&pt=1896",
+          "text": "WAGNER BD180127UC Essentials Info Category: Rotor ($33.79/Each) x1 $33.79 Add to Cart"
+        },
+        {
+          "brand": "DURAGO",
+          "part": "BR90078001",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11330461&cc=0&pt=1896",
+          "text": "DURAGO BR90078001 Coated Hat and Edge Info Category: Rotor ($34.99/Each) x1 $34.99 Add to Cart"
+        },
+        {
+          "brand": "FVP",
+          "part": "BR90078001",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18560129&cc=0&pt=1896",
+          "text": "FVP BR90078001 Coated Hat and Edge Info Category: Rotor ($35.89/Each) x1 $35.89 Add to Cart"
+        },
+        {
+          "brand": "DURAGO",
+          "part": "BR90078005",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=19076837&cc=0&pt=1896",
+          "text": "DURAGO BR90078005 Fully Coated Info Category: Rotor ($37.79/Each) x1 $37.79 Add to Cart"
+        },
+        {
+          "brand": "DYNAMIC FRICTION",
+          "part": "60031089",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11586189&cc=0&pt=1896",
+          "text": "DYNAMIC FRICTION 60031089 Info Category: Rotor ($39.79/Each) x1 $39.79 Add to Cart"
+        },
+        {
+          "brand": "RAYBESTOS",
+          "part": "980654R2",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15557709&cc=0&pt=1896",
+          "text": "RAYBESTOS 980654R2 R-Line+; Painted Hat & Edge; R-Line Info Category: Rotor ($40.99/Each) x1 $40.99 Add to Cart"
+        },
+        {
+          "brand": "FVP",
+          "part": "6620880",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=13446433&cc=0&pt=1896",
+          "text": "FVP 6620880 Semi-Coated Info Category: Rotor ($42.89/Each) x1 $42.89 Add to Cart"
+        },
+        {
+          "brand": "DURAGO",
+          "part": "BR90078002",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7977156&cc=0&pt=1896",
+          "text": "DURAGO BR90078002 Electrophoretic Coated Info Category: Rotor ($44.79/Each) x1 $44.79 Add to Cart"
+        },
+        {
+          "brand": "RAYBESTOS",
+          "part": "980654R",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=8466096&cc=0&pt=1896",
+          "text": "RAYBESTOS 980654R R-Line Info Category: Rotor (Only 1 Remaining) ($46.79/Each) x1 $46.79 Add to Cart"
+        },
+        {
+          "brand": "DYNAMIC FRICTION",
+          "part": "60431089",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11594785&cc=0&pt=1896",
+          "text": "DYNAMIC FRICTION 60431089 Geospec Coated Rotor Info Category: Rotor ($48.79/Each) x1 $48.79 Add to Cart"
+        },
+        {
+          "brand": "RAYBESTOS",
+          "part": "980654FZN",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7577724&cc=0&pt=1896",
+          "text": "RAYBESTOS 980654FZN Element 3 Info Category: Rotor ($48.79/Each) x1 $48.79 Add to Cart"
+        },
+        {
+          "brand": "FVP",
+          "part": "12034108",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16618565&cc=0&pt=1896",
+          "text": "FVP 12034108 Painted; Outside Diameter (MM): 312.000 Info Category: Rotor (Only 3 Remaining) ($49.79/Each) x1 $49.79 Add to Cart"
+        },
+        {
+          "brand": "DYNAMIC FRICTION",
+          "part": "90031089",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11639489&cc=0&pt=1896",
+          "text": "DYNAMIC FRICTION 90031089 Hi-Carbon Alloy GEOMET Coated Rotor Info Category: Rotor ($52.79/Each) x1 $52.79 Add to Cart"
+        },
+        {
+          "brand": "WAGNER",
+          "part": "BD180127E",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6907264&cc=0&pt=1896",
+          "text": "WAGNER BD180127E Info Category: Rotor ($52.79/Each) x1 $52.79 Add to Cart"
+        },
+        {
+          "brand": "BENDIX",
+          "part": "PRT6077",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=3180126&cc=0&pt=1896",
+          "text": "BENDIX PRT6077 Info Category: Rotor ($53.79/Each) x1 $53.79 Add to Cart"
+        },
+        {
+          "brand": "WAGNER",
+          "part": "BD180127PR",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18733345&cc=0&pt=1896",
+          "text": "WAGNER BD180127PR Premium Info Category: Rotor ($55.99/Each) x1 $55.99 Add to Cart"
+        },
+        {
+          "brand": "BECK/ARNLEY",
+          "part": "0833439",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=8141976&cc=0&pt=1896",
+          "text": "BECK/ARNLEY 0833439 Info Category: Rotor ($65.79/Each) x1 $65.79 Add to Cart"
+        },
+        {
+          "brand": "ZIMMERMANN",
+          "part": "150346720",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16719429&cc=0&pt=1896",
+          "text": "ZIMMERMANN 150346720 Coat Z; Height [mm]: 73,6 Info Category: Rotor ($65.79/Each) x2 $131.58 Add to Cart"
+        },
+        {
+          "brand": "HELLA / PAGID",
+          "part": "355123002",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7194552&cc=0&pt=1896",
+          "text": "HELLA / PAGID 355123002 Coated; High Carbon - Fully Coated Info Category: Rotor ($68.79/Each) x1 $68.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "09B33721",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10200260&cc=0&pt=1896",
+          "text": "BREMBO 09B33721 Prime OE Fully UV Coated; Vented Info Category: Rotor ($78.99/Each) x1 $78.99 Add to Cart"
+        },
+        {
+          "brand": "ZIMMERMANN",
+          "part": "150346752",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16719433&cc=0&pt=1896",
+          "text": "ZIMMERMANN 150346752 Sport Coat Z Cross Drilled; Height [mm]: 73,6 Info Category: Rotor ($93.89/Each) x2 $187.78 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "09B3372X",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10481932&cc=0&pt=1896",
+          "text": "BREMBO 09B3372X Xtra Performance Drilled; Premium Xtra Cross Drilled UV Coated Rotor; Vented Info Category: Rotor ($114.79/Each) x1 $114.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT00005",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=17723197&cc=0&pt=13824",
+          "text": "BREMBO KT00005 Ceramic Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info Category: Rotor & Brake Pad Kit ($201.79/Each) x1 $201.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT00150",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=17723729&cc=0&pt=13824",
+          "text": "BREMBO KT00150 Ceramic Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info Category: Rotor & Brake Pad Kit ($202.79/Each) x1 $202.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT00A55",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15598925&cc=0&pt=13824",
+          "text": "BREMBO KT00A55 Ceramic Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info Category: Rotor & Brake Pad Kit ($206.79/Each) x1 $206.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT04375",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15599717&cc=0&pt=13824",
+          "text": "BREMBO KT04375 Low-Metal Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info Category: Rotor & Brake Pad Kit ($207.79/Each) x1 $207.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KTX0161",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15600177&cc=0&pt=13824",
+          "text": "BREMBO KTX0161 Xtra Cross Drilled UV Coated Rotors Xtra w/ Ceramic Pads; Vented Info Category: Rotor & Brake Pad Kit ($274.99/Each) x1 $274.99 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KTX4100",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15600345&cc=0&pt=13824",
+          "text": "BREMBO KTX4100 Xtra Cross Drilled UV Coated Rotors Xtra w/ Low-Met Pads; Vented Info Category: Rotor & Brake Pad Kit ($282.79/Each) x1 $282.79 Add to Cart"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "pn": "34216850569",
+      "search": "34216850569",
+      "make": "BMW",
+      "name": "Brake Pad",
+      "models": [
+        "1 Series",
+        "2 Series",
+        "3 Series"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=34216850569",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 18,
+      "rows": [
+        {
+          "brand": "BECK/ARNLEY",
+          "part": "0852022",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=8142160&cc=0&pt=1684",
+          "text": "BECK/ARNLEY 0852022 True Friction; Semi-Metallic; Does Not Include Hardware Info Category: Brake Pad $21.79 Add to Cart"
+        },
+        {
+          "brand": "DYNAMIC FRICTION",
+          "part": "1552161300",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11577985&cc=0&pt=1684",
+          "text": "DYNAMIC FRICTION 1552161300 5000 Advanced; Low Metallic Info Category: Brake Pad $25.99 Add to Cart"
+        },
+        {
+          "brand": "POWER STOP",
+          "part": "161613",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=4292751&cc=0&pt=1684",
+          "text": "POWER STOP 161613 Z16 Evolution Clean Ride Ceramic Info Category: Brake Pad $29.79 Add to Cart"
+        },
+        {
+          "brand": "POWER STOP",
+          "part": "171613",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=4503216&cc=0&pt=1684",
+          "text": "POWER STOP 171613 Z17 Low-Dust Ceramic w/ Hardware Kit Info Category: Brake Pad $33.79 Add to Cart"
+        },
+        {
+          "brand": "BENDIX",
+          "part": "CFC1613",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7474612&cc=0&pt=1684",
+          "text": "BENDIX CFC1613 Priority One Ceramic BPR; Includes Pad Installation Hardware Info Category: Brake Pad $36.79 Add to Cart"
+        },
+        {
+          "brand": "HELLA / PAGID",
+          "part": "355019971",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7191724&cc=0&pt=1684",
+          "text": "HELLA / PAGID 355019971 Low-Metallic Info Category: Brake Pad $38.79 Add to Cart"
+        },
+        {
+          "brand": "WAGNER",
+          "part": "OEX1613M",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15534057&cc=0&pt=1684",
+          "text": "WAGNER OEX1613M OEX; Semi-Metallic; Includes Pad Installation Hardware Info Category: Brake Pad $42.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "P06071N",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10203128&cc=0&pt=1684",
+          "text": "BREMBO P06071N Prime OE+ Ceramic Info Category: Brake Pad $45.79 Add to Cart"
+        },
+        {
+          "brand": "POWER STOP",
+          "part": "Z231613",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7132824&cc=0&pt=1684",
+          "text": "POWER STOP Z231613 Evolution Pro Z23 Stop & Go Traffic Carbon-Fiber Ceramic w/ Hardware Kit Info Category: Brake Pad $45.99 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "P06071",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10482188&cc=0&pt=1684",
+          "text": "BREMBO P06071 Prime OE+ Low-Met; Low-Metallic Info Category: Brake Pad $46.79 Add to Cart"
+        },
+        {
+          "brand": "WAGNER",
+          "part": "ZX1613",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10622484&cc=0&pt=1684",
+          "text": "WAGNER ZX1613 Quickstop; Includes Pad Installation Hardware; Semi-Metallic Info Category: Brake Pad $51.79 Add to Cart"
+        },
+        {
+          "brand": "POWER STOP",
+          "part": "Z261613",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10189241&cc=0&pt=1684",
+          "text": "POWER STOP Z261613 Z26 Evolution Pro Muscle Performance Carbon-Fiber Ceramic w/ Hardware Kit Info Category: Brake Pad $52.79 Add to Cart"
+        },
+        {
+          "brand": "AKEBONO",
+          "part": "EUR1613",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=5628060&cc=0&pt=1684",
+          "text": "AKEBONO EUR1613 Euro Ceramic Pad; Includes Electronic Wear Sensor Info Category: Brake Pad $52.89 Add to Cart"
+        },
+        {
+          "brand": "ZIMMERMANN",
+          "part": "253071751",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16722965&cc=0&pt=1684",
+          "text": "ZIMMERMANN 253071751 Width [mm]: 123,1 Info Category: Brake Pad $54.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT00B13",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15599049&cc=0&pt=13824",
+          "text": "BREMBO KT00B13 Ceramic Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit; Ultraviolet (UV) Coated Rotors With NAO Ceramic Pads Info Category: Rotor & Brake Pad Kit $165.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT04029",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15599245&cc=0&pt=13824",
+          "text": "BREMBO KT04029 Low-Metal Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit; Ultraviolet (UV) Coated Rotors Info Category: Rotor & Brake Pad Kit $170.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KTX0165",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15600189&cc=0&pt=13824",
+          "text": "BREMBO KTX0165 Xtra Cross Drilled UV Coated Rotors w/ Ceramic Pads; With NAO Ceramic Pads Info Category: Rotor & Brake Pad Kit $220.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KTX4096",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15600333&cc=0&pt=13824",
+          "text": "BREMBO KTX4096 Xtra Cross Drilled UV Coated Rotors Xtra w/ Low-Met Pads; With Low Metallic Pads Info Category: Rotor & Brake Pad Kit $229.79 Add to Cart"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "pn": "13718511668",
+      "search": "13718511668",
+      "make": "BMW",
+      "name": "Air Filter",
+      "models": [
+        "1 Series",
+        "2 Series",
+        "3 Series"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=13718511668",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 6,
+      "rows": [
+        {
+          "brand": "VARIOUS MFR",
+          "part": "PA99002",
+          "note": "Category: Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6837128&cc=0&pt=6192",
+          "text": "VARIOUS MFR PA99002 Info Category: Air Filter $10.55 Add to Cart"
+        },
+        {
+          "brand": "HENGST",
+          "part": "E1082L",
+          "note": "Category: Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11119821&cc=0&pt=6192",
+          "text": "HENGST E1082L Flame Retardant Media Info Category: Air Filter $18.80 Add to Cart"
+        },
+        {
+          "brand": "BECK/ARNLEY",
+          "part": "0421868",
+          "note": "Category: Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6271698&cc=0&pt=6192",
+          "text": "BECK/ARNLEY 0421868 Info Category: Air Filter (Only 1 Remaining) $24.79 Add to Cart"
+        },
+        {
+          "brand": "MANN",
+          "part": "C24024",
+          "note": "Category: Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6592636&cc=0&pt=6192",
+          "text": "MANN C24024 Info Category: Air Filter $24.79 Add to Cart"
+        },
+        {
+          "brand": "MAHLE / CLEVITE",
+          "part": "LX20774",
+          "note": "Category: Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6502611&cc=0&pt=6192",
+          "text": "MAHLE / CLEVITE LX20774 Info Category: Air Filter $24.99 Add to Cart"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V202065",
+          "note": "Category: Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11279832&cc=0&pt=6192",
+          "text": "VAICO V202065 Info Category: Air Filter 3 Day Delay $25.79 Add to Cart"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "pn": "13328572522",
+      "search": "13328572522",
+      "make": "BMW",
+      "name": "Fuel Filter",
+      "models": [
+        "1 Series",
+        "2 Series",
+        "3 Series"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=13328572522",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 6,
+      "rows": [
+        {
+          "brand": "BECK/ARNLEY",
+          "part": "0431089",
+          "note": "Category: Fuel Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=8141872&cc=0&pt=6200",
+          "text": "BECK/ARNLEY 0431089 Info Category: Fuel Filter $30.79 Add to Cart"
+        },
+        {
+          "brand": "HENGST",
+          "part": "H351WK",
+          "note": "Category: Fuel Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11378449&cc=0&pt=6200",
+          "text": "HENGST H351WK Spin-On; In-Line Info Category: Fuel Filter $33.79 Add to Cart"
+        },
+        {
+          "brand": "MAHLE / CLEVITE",
+          "part": "KL7361D",
+          "note": "Category: Fuel Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6502347&cc=0&pt=6200",
+          "text": "MAHLE / CLEVITE KL7361D Info Category: Fuel Filter $36.79 Add to Cart"
+        },
+        {
+          "brand": "MANN",
+          "part": "WK50051",
+          "note": "Category: Fuel Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15515737&cc=0&pt=6200",
+          "text": "MANN WK50051 Info Category: Fuel Filter $38.79 Add to Cart"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V200637",
+          "note": "Category: Fuel Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11277196&cc=0&pt=6200",
+          "text": "VAICO V200637 Screw-On Filter; In-Line Filter Info Category: Fuel Filter 3 Day Delay $62.79 Add to Cart"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V202073",
+          "note": "Category: Fuel Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11279856&cc=0&pt=6200",
+          "text": "VAICO V202073 Element Info Category: Fuel Filter 3 Day Delay $63.79 Add to Cart"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "pn": "31339023",
+      "search": "31339023",
+      "make": "Volvo",
+      "name": "Oil Filter",
+      "models": [
+        "S60",
+        "S80",
+        "V40"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=31339023",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 3,
+      "rows": [
+        {
+          "brand": "WIX",
+          "part": "57503",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7400184&cc=0&pt=5340",
+          "text": "WIX 57503 Info Category: Oil Filter $7.35 Add to Cart"
+        },
+        {
+          "brand": "ACKOJA",
+          "part": "A320500",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16107365&cc=0&pt=5340",
+          "text": "ACKOJA A320500 Info Category: Oil Filter 3 Day Delay $6.59 Add to Cart"
+        },
+        {
+          "brand": "PROFESSIONAL PARTS SWEDEN",
+          "part": "22431616",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=12758593&cc=0&pt=5340",
+          "text": "PROFESSIONAL PARTS SWEDEN 22431616 Info Category: Oil Filter 4 Day Delay $8.57 Add to Cart"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "pn": "31368353",
+      "search": "31368353",
+      "make": "Volvo",
+      "name": "Water Pump",
+      "models": [
+        "S40",
+        "S60",
+        "S80",
+        "V70"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=31368353",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 3,
+      "rows": [
+        {
+          "brand": "VAICO",
+          "part": "V2550019",
+          "note": "Category: Water Pump",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18301989&cc=0&pt=2208",
+          "text": "VAICO V2550019 Water Pump, Engine Cooling Info Category: Water Pump 3 Day Delay $85.79 Add to Cart"
+        },
+        {
+          "brand": "PROFESSIONAL PARTS SWEDEN",
+          "part": "26438353",
+          "note": "Category: Water Pump",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=17838973&cc=0&pt=2208",
+          "text": "PROFESSIONAL PARTS SWEDEN 26438353 Info Category: Water Pump 4 Day Delay $50.79 Add to Cart"
+        },
+        {
+          "brand": "SALERI",
+          "part": "K1PA1422A",
+          "note": "Category: Timing Belt & Component Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18788217&cc=0&pt=5759",
+          "text": "SALERI K1PA1422A Info Category: Timing Belt & Component Kit Out of Stock"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "pn": "30750672",
+      "search": "30750672",
+      "make": "Volvo",
+      "name": "Air Filter",
+      "models": [
+        "C30",
+        "S40",
+        "V50"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=30750672",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 0,
+      "rows": []
+    },
+    {
+      "id": 25,
+      "pn": "30769057",
+      "search": "30769057",
+      "make": "Volvo",
+      "name": "Brake Disc",
+      "models": [
+        "S60",
+        "V60"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=30769057",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 13,
+      "rows": [
+        {
+          "brand": "DURAGO",
+          "part": "BR900860",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=3873240&cc=0&pt=1896",
+          "text": "DURAGO BR900860 Info Category: Rotor Choose [Wholesaler Closeout - Private Label Pkg. - 30 Day Warranty] (Only 1 Remaining) ($25.79) $25.79 Add to Cart"
+        },
+        {
+          "brand": "DURAGO",
+          "part": "BR900860",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/catalog/moreinfo.php?condition=REGULAR",
+          "text": "DURAGO BR900860 Info Category: Rotor Choose [Wholesaler Closeout - Private Label Pkg. - 30 Day Warranty] (Only 1 Remaining) ($25.79) $25.79 Add to Cart"
+        },
+        {
+          "info": "https://www.rockauto.com/catalog/moreinfo.php?condition=REGULAR",
+          "text": "[Wholesaler Closeout - Private Label Pkg. - 30 Day Warranty] (Only 1 Remaining) ($25.79)"
+        },
+        {
+          "brand": "DYNAMIC FRICTION",
+          "part": "60027036",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11585769&cc=0&pt=1896",
+          "text": "DYNAMIC FRICTION 60027036 Info Category: Rotor $44.79 Add to Cart"
+        },
+        {
+          "brand": "FVP",
+          "part": "12039044",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16619001&cc=0&pt=1896",
+          "text": "FVP 12039044 Painted Info Category: Rotor $51.89 Add to Cart"
+        },
+        {
+          "brand": "DYNAMIC FRICTION",
+          "part": "60427036",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11594493&cc=0&pt=1896",
+          "text": "DYNAMIC FRICTION 60427036 Geospec Coated Rotor Info Category: Rotor $58.79 Add to Cart"
+        },
+        {
+          "brand": "DYNAMIC FRICTION",
+          "part": "90027036",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11639185&cc=0&pt=1896",
+          "text": "DYNAMIC FRICTION 90027036 Hi-Carbon Alloy GEOMET Coated Rotor Info Category: Rotor $66.79 Add to Cart"
+        },
+        {
+          "brand": "HELLA / PAGID",
+          "part": "355119131",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=8095876&cc=0&pt=1896",
+          "text": "HELLA / PAGID 355119131 Coated Info Category: Rotor $73.99 Add to Cart"
+        },
+        {
+          "brand": "ZIMMERMANN",
+          "part": "610371220",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16726933&cc=0&pt=1896",
+          "text": "ZIMMERMANN 610371220 COAT Z Info Category: Rotor $75.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "09958611",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=2020784&cc=0&pt=1896",
+          "text": "BREMBO 09958611 Prime OE Fully UV Coated; Vented Info Category: Rotor $84.79 Add to Cart"
+        },
+        {
+          "brand": "RAYBESTOS",
+          "part": "980659",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=1480820&cc=0&pt=1896",
+          "text": "RAYBESTOS 980659 Specialty; Street Performance Info Category: Rotor $94.89 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT20511",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18896409&cc=0&pt=13824",
+          "text": "BREMBO KT20511 Ceramic Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info Category: Rotor & Brake Pad Kit $228.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT21307",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18897553&cc=0&pt=13824",
+          "text": "BREMBO KT21307 Low-Metal Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info Category: Rotor & Brake Pad Kit $232.89 Add to Cart"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "pn": "04154PR3E00",
+      "search": "04154PR3E00",
+      "make": "Honda",
+      "name": "Oil Filter",
+      "models": [
+        "Accord",
+        "Civic",
+        "CR-V"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=04154PR3E00",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 8,
+      "rows": [
+        {
+          "brand": "HENGST",
+          "part": "H90W25",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11123053&cc=0&pt=5340",
+          "text": "HENGST H90W25 Info Category: Oil Filter $4.88 Add to Cart"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V240018",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11283000&cc=0&pt=5340",
+          "text": "VAICO V240018 Screw-on Filter Info Category: Oil Filter $5.39 Add to Cart"
+        },
+        {
+          "brand": "WIX",
+          "part": "51083",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=579385&cc=0&pt=5340",
+          "text": "WIX 51083 Spin-On Lube Filter Info Category: Oil Filter $5.96 Add to Cart"
+        },
+        {
+          "brand": "ACKOJA",
+          "part": "A520502",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16112101&cc=0&pt=5340",
+          "text": "ACKOJA A520502 Info Category: Oil Filter 3 Day Delay $10.53 Add to Cart"
+        },
+        {
+          "brand": "FEBI",
+          "part": "193871",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=19175349&cc=0&pt=5340",
+          "text": "FEBI 193871 Spin-On Filter Info Category: Oil Filter Out of Stock"
+        },
+        {
+          "brand": "HELLA",
+          "part": "366101281",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18881565&cc=0&pt=5340",
+          "text": "HELLA 366101281 Height [In]: 4.02; Includes Check Valve Info Category: Oil Filter Out of Stock"
+        },
+        {
+          "brand": "MANN",
+          "part": "W67",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15799129&cc=0&pt=5340",
+          "text": "MANN W67 Info Category: Oil Filter Out of Stock"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V301338",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18302077&cc=0&pt=5340",
+          "text": "VAICO V301338 Info Category: Oil Filter Out of Stock"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "pn": "31100RB0004",
+      "search": "31100RB0004",
+      "make": "Honda",
+      "name": "Alternator",
+      "models": [
+        "Civic",
+        "Jazz / Fit"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=31100RB0004",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 8,
+      "rows": [
+        {
+          "brand": "TYC",
+          "part": "211410",
+          "note": "Category: Alternator / Generator",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=8713352&cc=0&pt=2412",
+          "text": "TYC 211410 Info Category: Alternator / Generator $152.79 $0.00 $152.79 Add to Cart"
+        },
+        {
+          "brand": "BOSCH",
+          "part": "AL1332X",
+          "note": "Category: Alternator / Generator",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=17317017&cc=0&pt=2412",
+          "text": "BOSCH AL1332X Remanufactured Info Category: Alternator / Generator $153.79 $0.00 $153.79 Add to Cart"
+        },
+        {
+          "brand": "TERREPOWER",
+          "part": "11410",
+          "note": "Category: Alternator / Generator",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7503456&cc=0&pt=2412",
+          "text": "TERREPOWER 11410 Remanufactured Info Category: Alternator / Generator $136.79 $34.00 $170.79 Add to Cart"
+        },
+        {
+          "brand": "FVP",
+          "part": "11410",
+          "note": "Category: Alternator / Generator",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=13460713&cc=0&pt=2412",
+          "text": "FVP 11410 Remanufactured Info Category: Alternator / Generator $145.79 $44.00 $189.79 Add to Cart"
+        },
+        {
+          "brand": "WAI GLOBAL",
+          "part": "11410N",
+          "note": "Category: Alternator / Generator",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6676636&cc=0&pt=2412",
+          "text": "WAI GLOBAL 11410N Info Category: Alternator / Generator $200.79 $0.00 $200.79 Add to Cart"
+        },
+        {
+          "brand": "REMY",
+          "part": "12948",
+          "note": "Category: Alternator / Generator",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=2186534&cc=0&pt=2412",
+          "text": "REMY 12948 Remanufactured Info Category: Alternator / Generator $134.89 $73.00 $207.89 Add to Cart"
+        },
+        {
+          "brand": "PURE ENERGY",
+          "part": "11410",
+          "note": "Category: Alternator / Generator",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=3379254&cc=0&pt=2412",
+          "text": "PURE ENERGY 11410 Remanufactured Info Category: Alternator / Generator $152.79 $60.00 $212.79 Add to Cart"
+        },
+        {
+          "brand": "DENSO",
+          "part": "2104001",
+          "note": "Category: Alternator / Generator",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=8057084&cc=0&pt=2412",
+          "text": "DENSO 2104001 Reman Info Category: Alternator / Generator $207.79 $60.00 $267.79 Add to Cart"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "pn": "31200RB1013",
+      "search": "31200RB1013",
+      "make": "Honda",
+      "name": "Starter",
+      "models": [
+        "Civic",
+        "Jazz / Fit"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=31200RB1013",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 10,
+      "rows": [
+        {
+          "brand": "TYC",
+          "part": "119013",
+          "note": "Category: Starter Motor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7558284&cc=0&pt=4152",
+          "text": "TYC 119013 Info Category: Starter Motor $83.79 $0.00 $83.79 Add to Cart"
+        },
+        {
+          "brand": "TERREPOWER",
+          "part": "N19013",
+          "note": "Category: Starter Motor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11506213&cc=0&pt=4152",
+          "text": "TERREPOWER N19013 Info Category: Starter Motor $108.79 $0.00 $108.79 Add to Cart"
+        },
+        {
+          "brand": "REMY",
+          "part": "99147",
+          "note": "Category: Starter Motor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=13636913&cc=0&pt=4152",
+          "text": "REMY 99147 Info Category: Starter Motor $117.79 $0.00 $117.79 Add to Cart"
+        },
+        {
+          "brand": "WAI GLOBAL",
+          "part": "19013N",
+          "note": "Category: Starter Motor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=12165201&cc=0&pt=4152",
+          "text": "WAI GLOBAL 19013N Info Category: Starter Motor $131.89 $0.00 $131.89 Add to Cart"
+        },
+        {
+          "brand": "FVP",
+          "part": "19013",
+          "note": "Category: Starter Motor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=13470761&cc=0&pt=4152",
+          "text": "FVP 19013 Remanufactured Info Category: Starter Motor $95.89 $44.00 $139.89 Add to Cart"
+        },
+        {
+          "brand": "PURE ENERGY",
+          "part": "19013",
+          "note": "Category: Starter Motor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=4700610&cc=0&pt=4152",
+          "text": "PURE ENERGY 19013 Remanufactured Info Category: Starter Motor $96.79 $50.00 $146.79 Add to Cart"
+        },
+        {
+          "brand": "REMY",
+          "part": "16191",
+          "note": "Category: Starter Motor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6501171&cc=0&pt=4152",
+          "text": "REMY 16191 Remanufactured Info Category: Starter Motor $90.79 $58.50 $149.29 Add to Cart"
+        },
+        {
+          "brand": "TERREPOWER",
+          "part": "19013",
+          "note": "Category: Starter Motor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7503848&cc=0&pt=4152",
+          "text": "TERREPOWER 19013 Remanufactured Info Category: Starter Motor $86.79 $65.00 $151.79 Add to Cart"
+        },
+        {
+          "brand": "BOSCH",
+          "part": "SR1360X",
+          "note": "Category: Starter Motor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7512280&cc=0&pt=4152",
+          "text": "BOSCH SR1360X Remanufactured Info Category: Starter Motor $104.79 $50.00 $154.79 Add to Cart"
+        },
+        {
+          "brand": "DENSO",
+          "part": "2800412",
+          "note": "Category: Starter Motor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=5702412&cc=0&pt=4152",
+          "text": "DENSO 2800412 Reman Info Category: Starter Motor $146.99 $34.00 $180.99 Add to Cart"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "pn": "2630035503",
+      "search": "2630035503",
+      "make": "Hyundai/Kia",
+      "name": "Oil Filter",
+      "models": [
+        "Elantra",
+        "Tucson",
+        "Optima"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=2630035503",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 17,
+      "rows": [
+        {
+          "brand": "PRO-TEC",
+          "part": "PXL51334",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=13771881&cc=0&pt=5340",
+          "text": "PRO-TEC PXL51334 Info Category: Oil Filter ($1.82/Each) x1 $1.82 Add to Cart"
+        },
+        {
+          "brand": "PUROLATOR",
+          "part": "TL14459",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16397217&cc=0&pt=5340",
+          "text": "PUROLATOR TL14459 Bypass Relief Valve Setting: 22 PSI; Media Material: Cellulose Info Category: Oil Filter ($2.15/Each) x1 $2.15 Add to Cart"
+        },
+        {
+          "brand": "FVP",
+          "part": "R1334A",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6761024&cc=0&pt=5340",
+          "text": "FVP R1334A Spin-On Filter Info Category: Oil Filter ($2.54/Each) x1 $2.54 Add to Cart"
+        },
+        {
+          "brand": "VARIOUS MFR",
+          "part": "2630035503",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=8749100&cc=0&pt=5340",
+          "text": "VARIOUS MFR 2630035503 Info Category: Oil Filter ($3.11/Each) x1 $3.11 Add to Cart"
+        },
+        {
+          "brand": "BOSCH",
+          "part": "3312",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=978866&cc=0&pt=5340",
+          "text": "BOSCH 3312 Premium Oil Filter; Connection Size: M20X1.5 Info Category: Oil Filter ($4.13/Each) x1 $4.13 Add to Cart"
+        },
+        {
+          "brand": "HENGST",
+          "part": "H13W01",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11122557&cc=0&pt=5340",
+          "text": "HENGST H13W01 Spin-On Info Category: Oil Filter ($4.45/Each) x1 $4.45 Add to Cart"
+        },
+        {
+          "brand": "MANN",
+          "part": "W81180",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=8005424&cc=0&pt=5340",
+          "text": "MANN W81180 Anti-Drain Back Valve: YES; Bypass Relief Valve Setting: 15 PSI Info Category: Oil Filter ($4.46/Each) x1 $4.46 Add to Cart"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V320018",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11289244&cc=0&pt=5340",
+          "text": "VAICO V320018 Screw-on Filter Info Category: Oil Filter (Only 1 Remaining) ($4.51/Each) x1 $4.51 Add to Cart"
+        },
+        {
+          "brand": "ACKOJA",
+          "part": "A320018",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16106873&cc=0&pt=5340",
+          "text": "ACKOJA A320018 Info Category: Oil Filter ($5.04/Each) x1 $5.04 Add to Cart"
+        },
+        {
+          "brand": "DENSO",
+          "part": "1502043",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6391335&cc=0&pt=5340",
+          "text": "DENSO 1502043 Info Category: Oil Filter ($5.07/Each) x1 $5.07 Add to Cart"
+        },
+        {
+          "brand": "WIX",
+          "part": "51334",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=360626&cc=0&pt=5340",
+          "text": "WIX 51334 Info Category: Oil Filter Choose ($5.32/Each) x1 $5.32 ($5.32/Each) x1 $5.32 Add to Cart"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V240018",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11283000&cc=0&pt=5340",
+          "text": "VAICO V240018 Screw-on Filter Info Category: Oil Filter ($5.39/Each) x1 $5.39 Add to Cart"
+        },
+        {
+          "brand": "MAHLE / CLEVITE",
+          "part": "OC1673",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15099725&cc=0&pt=5340",
+          "text": "MAHLE / CLEVITE OC1673 Spin-On Info Category: Oil Filter ($6.11/Each) x1 $6.11 Add to Cart"
+        },
+        {
+          "brand": "BECK/ARNLEY",
+          "part": "0418707",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=478650&cc=0&pt=5340",
+          "text": "BECK/ARNLEY 0418707 Info Category: Oil Filter ($6.55/Each) x1 $6.55 Add to Cart"
+        },
+        {
+          "brand": "MOBIL",
+          "part": "M1104A",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=9662748&cc=0&pt=5340",
+          "text": "MOBIL M1104A Mobil 1 Extended Performance Info Category: Oil Filter ($8.45/Each) x1 $8.45 Add to Cart"
+        },
+        {
+          "brand": "WIX",
+          "part": "51334XP",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=4768875&cc=0&pt=5340",
+          "text": "WIX 51334XP XP Extreme Duty; Best for Synthetic Motor Oils Info Category: Oil Filter ($8.72/Each) x1 $8.72 Add to Cart"
+        },
+        {
+          "brand": "ACKOJA",
+          "part": "A520502",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16112101&cc=0&pt=5340",
+          "text": "ACKOJA A520502 Info Category: Oil Filter 3 Day Delay ($10.53/Each) x1 $10.53 Add to Cart"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "pn": "971332H000",
+      "search": "971332H000",
+      "make": "Hyundai/Kia",
+      "name": "Cabin Air Filter",
+      "models": [
+        "Accent",
+        "i20",
+        "Carens"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=971332H000",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 21,
+      "rows": [
+        {
+          "brand": "ULTRA-POWER",
+          "part": "49377",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7318248&cc=0&pt=6832",
+          "text": "ULTRA-POWER 49377 Info Category: Cabin Air Filter $3.72 Add to Cart"
+        },
+        {
+          "brand": "UAC",
+          "part": "FI1189C",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11767349&cc=0&pt=6832",
+          "text": "UAC FI1189C Particulate Info Category: Cabin Air Filter $4.67 Add to Cart"
+        },
+        {
+          "brand": "UAC",
+          "part": "FI1180C",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11767313&cc=0&pt=6832",
+          "text": "UAC FI1180C Particulate Info Category: Cabin Air Filter $5.05 Add to Cart"
+        },
+        {
+          "brand": "FVP",
+          "part": "F4484",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6652788&cc=0&pt=6832",
+          "text": "FVP F4484 Info Category: Cabin Air Filter $5.36 Add to Cart"
+        },
+        {
+          "brand": "PRO-TEC",
+          "part": "PXP24484",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11118413&cc=0&pt=6832",
+          "text": "PRO-TEC PXP24484 Particulate Info Category: Cabin Air Filter $6.13 Add to Cart"
+        },
+        {
+          "brand": "ACKOJA",
+          "part": "A52300011",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16113009&cc=0&pt=6832",
+          "text": "ACKOJA A52300011 Info Category: Cabin Air Filter $6.31 Add to Cart"
+        },
+        {
+          "brand": "PRO-TEC",
+          "part": "PXP49377",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11118129&cc=0&pt=6832",
+          "text": "PRO-TEC PXP49377 Particulate Info Category: Cabin Air Filter $6.43 Add to Cart"
+        },
+        {
+          "brand": "VARIOUS MFR",
+          "part": "PC5660",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6837696&cc=0&pt=6832",
+          "text": "VARIOUS MFR PC5660 Particulate Media Info Category: Cabin Air Filter $7.03 Add to Cart"
+        },
+        {
+          "brand": "PUROLATOR",
+          "part": "TC35660",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16548805&cc=0&pt=6832",
+          "text": "PUROLATOR TC35660 Particulate Info Category: Cabin Air Filter $7.68 Add to Cart"
+        },
+        {
+          "brand": "ATP",
+          "part": "VF173",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10447988&cc=0&pt=6832",
+          "text": "ATP VF173 Particulate; Electrostatic Info Category: Cabin Air Filter $8.54 Add to Cart"
+        },
+        {
+          "brand": "PUROLATOR",
+          "part": "PBC35660",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16519105&cc=0&pt=6832",
+          "text": "PUROLATOR PBC35660 PurolatorBOSS; Multi-Layer Media Info Category: Cabin Air Filter [Wholesaler Closeout -- 30 Day Warranty] $9.17 Add to Cart"
+        },
+        {
+          "brand": "HENGST",
+          "part": "E3902LI",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11121241&cc=0&pt=6832",
+          "text": "HENGST E3902LI Pollen Filter; Material: Particulate Info Category: Cabin Air Filter $9.94 Add to Cart"
+        },
+        {
+          "brand": "VARIOUS MFR",
+          "part": "PC5660X",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10113124&cc=0&pt=6832",
+          "text": "VARIOUS MFR PC5660X Info Category: Cabin Air Filter $11.11 Add to Cart"
+        },
+        {
+          "brand": "MAHLE / CLEVITE",
+          "part": "LAK447",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=14257013&cc=0&pt=6832",
+          "text": "MAHLE / CLEVITE LAK447 Carbon Filter Info Category: Cabin Air Filter $11.24 Add to Cart"
+        },
+        {
+          "brand": "MAHLE / CLEVITE",
+          "part": "LA447",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=3066840&cc=0&pt=6832",
+          "text": "MAHLE / CLEVITE LA447 Particulate Filter Info Category: Cabin Air Filter $11.64 Add to Cart"
+        },
+        {
+          "brand": "WIX",
+          "part": "24484",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=1129436&cc=0&pt=6832",
+          "text": "WIX 24484 Electrostatic Particulate; w/ Microban Antimicrobial Coating Info Category: Cabin Air Filter $11.66 Add to Cart"
+        },
+        {
+          "brand": "BECK/ARNLEY",
+          "part": "0422093",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=1328159&cc=0&pt=6832",
+          "text": "BECK/ARNLEY 0422093 Particulate Info Category: Cabin Air Filter $11.69 Add to Cart"
+        },
+        {
+          "brand": "ATP",
+          "part": "CF173",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=2478414&cc=0&pt=6832",
+          "text": "ATP CF173 Particulate; Electrostatic Info Category: Cabin Air Filter $12.72 Add to Cart"
+        },
+        {
+          "brand": "WIX",
+          "part": "49377",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=1573238&cc=0&pt=6832",
+          "text": "WIX 49377 Electrostatic Particulate; w/ Microban Antimicrobial Coating Info Category: Cabin Air Filter $13.64 Add to Cart"
+        },
+        {
+          "brand": "DENSO",
+          "part": "4536006",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=4718436&cc=0&pt=6832",
+          "text": "DENSO 4536006 Electrostatic Particulate Cabin Air Filter Info Category: Cabin Air Filter $14.25 Add to Cart"
+        },
+        {
+          "brand": "WIX",
+          "part": "49377XP",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11094584&cc=0&pt=6832",
+          "text": "WIX 49377XP Multi-Layer Media; w/ Microban Antimicrobial Coating Info Category: Cabin Air Filter $16.37 Add to Cart"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "pn": "55310H5000",
+      "search": "55310H5000",
+      "make": "Hyundai",
+      "name": "Shock Absorber",
+      "models": [
+        "Accent"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=55310H5000",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 0,
+      "rows": []
+    },
+    {
+      "id": 32,
+      "pn": "55310E4040",
+      "search": "55310E4040",
+      "make": "Kia",
+      "name": "Shock Absorber",
+      "models": [
+        "Soul"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=55310E4040",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 0,
+      "rows": []
+    },
+    {
+      "id": 33,
+      "pn": "281133X000",
+      "search": "281133X000",
+      "make": "Kia",
+      "name": "Air Filter",
+      "models": [
+        "Ceed",
+        "cee'd"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=281133X000",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 13,
+      "rows": [
+        {
+          "brand": "ULTRA-POWER",
+          "part": "49480",
+          "note": "Category: Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7518180&cc=0&pt=6192",
+          "text": "ULTRA-POWER 49480 Info Category: Air Filter $5.30 Add to Cart"
+        },
+        {
+          "brand": "CHAMP / LUBER-FINER",
+          "part": "AF5251",
+          "note": "Category: Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=8876480&cc=0&pt=6192",
+          "text": "CHAMP / LUBER-FINER AF5251 Flexible or Rigid: Rigid Info Category: Air Filter $5.61 Add to Cart"
+        },
+        {
+          "brand": "PRO-TEC",
+          "part": "PXA49480",
+          "note": "Category: Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11117805&cc=0&pt=6192",
+          "text": "PRO-TEC PXA49480 Info Category: Air Filter $7.83 Add to Cart"
+        },
+        {
+          "brand": "BECK/ARNLEY",
+          "part": "0421925",
+          "note": "Category: Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10932176&cc=0&pt=6192",
+          "text": "BECK/ARNLEY 0421925 Info Category: Air Filter $8.41 Add to Cart"
+        },
+        {
+          "brand": "VARIOUS MFR",
+          "part": "PA6166",
+          "note": "Category: Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6836904&cc=0&pt=6192",
+          "text": "VARIOUS MFR PA6166 Info Category: Air Filter $8.85 Add to Cart"
+        },
+        {
+          "brand": "HASTINGS / BALDWIN",
+          "part": "AF1511",
+          "note": "Category: Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=4485717&cc=0&pt=6192",
+          "text": "HASTINGS / BALDWIN AF1511 Info Category: Air Filter $9.53 Add to Cart"
+        },
+        {
+          "brand": "HENGST",
+          "part": "E1088L",
+          "note": "Category: Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11119837&cc=0&pt=6192",
+          "text": "HENGST E1088L Flame Retardant Media Info Category: Air Filter $9.65 Add to Cart"
+        },
+        {
+          "brand": "WIX",
+          "part": "49480",
+          "note": "Category: Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=3268161&cc=0&pt=6192",
+          "text": "WIX 49480 Info Category: Air Filter $11.11 Add to Cart"
+        },
+        {
+          "brand": "DENSO",
+          "part": "1433743",
+          "note": "Category: Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=8592648&cc=0&pt=6192",
+          "text": "DENSO 1433743 Info Category: Air Filter $11.30 Add to Cart"
+        },
+        {
+          "brand": "BOSCH",
+          "part": "5621WS",
+          "note": "Category: Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18446637&cc=0&pt=6192",
+          "text": "BOSCH 5621WS Workshop Air Filter Info Category: Air Filter $12.57 Add to Cart"
+        },
+        {
+          "brand": "FRAM",
+          "part": "CA11053A",
+          "note": "Category: Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7975436&cc=0&pt=6192",
+          "text": "FRAM CA11053A Extra Guard; Rigid Panel Info Category: Air Filter [Wholesaler Closeout -- 30 Day Warranty] $12.97 Add to Cart"
+        },
+        {
+          "brand": "MAHLE / CLEVITE",
+          "part": "LX3026",
+          "note": "Category: Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=3853413&cc=0&pt=6192",
+          "text": "MAHLE / CLEVITE LX3026 Info Category: Air Filter $13.22 Add to Cart"
+        },
+        {
+          "brand": "ACKOJA",
+          "part": "A520404",
+          "note": "Category: Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16112009&cc=0&pt=6192",
+          "text": "ACKOJA A520404 Info Category: Air Filter 3 Day Delay $19.19 Add to Cart"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "pn": "22401AA781",
+      "search": "22401AA781",
+      "make": "Subaru",
+      "name": "Spark Plug",
+      "models": [
+        "Forester",
+        "Impreza",
+        "Legacy"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=22401AA781",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 11,
+      "rows": [
+        {
+          "brand": "SKP",
+          "part": "SP1029",
+          "note": "Category: Spark Plug",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11398217&cc=0&pt=7212",
+          "text": "SKP SP1029 Tapered Ground Electrode w/ Platinum Chip Info Category: Spark Plug ($3.16/Each) x1 $3.16 Add to Cart"
+        },
+        {
+          "brand": "SKP",
+          "part": "SP1032",
+          "note": "Category: Spark Plug",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11398229&cc=0&pt=7212",
+          "text": "SKP SP1032 Info Category: Spark Plug ($3.71/Each) x1 $3.71 Add to Cart"
+        },
+        {
+          "brand": "AUTOLITE",
+          "part": "XP5702",
+          "note": "Category: Spark Plug",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=4745124&cc=0&pt=7212",
+          "text": "AUTOLITE XP5702 Iridium XP; Pre-Set Gap: 0.044\" Info Category: Spark Plug ($4.75/Each) x1 $4.75 Add to Cart"
+        },
+        {
+          "brand": "NGK",
+          "part": "92649",
+          "note": "Category: Spark Plug",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=9550132&cc=0&pt=7212",
+          "text": "NGK 92649 G-Power Info Category: Spark Plug ($5.23/Each) x1 $5.23 Add to Cart"
+        },
+        {
+          "brand": "AUTOLITE",
+          "part": "XP5683",
+          "note": "Category: Spark Plug",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=4368597&cc=0&pt=7212",
+          "text": "AUTOLITE XP5683 Iridium XP; Pre-Set Gap: 0.044\" Info Category: Spark Plug (Only 1 Remaining) ($5.38/Each) x1 $5.38 Add to Cart"
+        },
+        {
+          "brand": "CHAMPION",
+          "part": "9412",
+          "note": "Category: Spark Plug",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=3521691&cc=0&pt=7212",
+          "text": "CHAMPION 9412 Iridium; Pre-Set Gap: 0.041\" Info Category: Spark Plug ($6.50/Each) x1 $6.50 Add to Cart"
+        },
+        {
+          "brand": "NGK",
+          "part": "93501",
+          "note": "Category: Spark Plug",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=9550148&cc=0&pt=7212",
+          "text": "NGK 93501 Iridium IX; Pre-Set Gap: 0.044\" Info Category: Spark Plug ($6.58/Each) x1 $6.58 Add to Cart"
+        },
+        {
+          "brand": "NGK",
+          "part": "92274",
+          "note": "Category: Spark Plug",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=9779940&cc=0&pt=7212",
+          "text": "NGK 92274 Ruthenium HX High Ignitability; Pre-Set Gap: 0.044\" Info Category: Spark Plug ($9.28/Each) x1 $9.28 Add to Cart"
+        },
+        {
+          "brand": "NGK",
+          "part": "93482",
+          "note": "Category: Spark Plug",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=4938939&cc=0&pt=7212",
+          "text": "NGK 93482 Laser Iridium High Ignitability; Pre-Set Gap: 0.044\" Info Category: Spark Plug Choose ($14.25/Each) x1 $14.25 ($14.25/Each) x1 $14.25 Add to Cart"
+        },
+        {
+          "brand": "DENSO",
+          "part": "3442",
+          "note": "Category: Spark Plug",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=1293100&cc=0&pt=7212",
+          "text": "DENSO 3442 Iridium Long Life; Super Ignition Plug (SIP); Pre-Set Gap: 0.044\" Info Category: Spark Plug Choose x1 ($15.50/Each) x1 $15.50 Add to Cart"
+        },
+        {
+          "brand": "SUBARU",
+          "part": "22401AA781",
+          "note": "Category: Spark Plug",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7429856&cc=0&pt=7212",
+          "text": "SUBARU 22401AA781 Info Category: Spark Plug (Only 2 Remaining) 1 Day Delay ($23.79/Each) x1 $23.79 Add to Cart"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "pn": "22401AA670",
+      "search": "22401AA670",
+      "make": "Subaru",
+      "name": "Spark Plug",
+      "models": [
+        "Forester",
+        "Impreza",
+        "Legacy"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=22401AA670",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 12,
+      "rows": [
+        {
+          "brand": "SKP",
+          "part": "SP1022",
+          "note": "Category: Spark Plug",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11398189&cc=0&pt=7212",
+          "text": "SKP SP1022 Tapered Ground Electrode w/ Platinum Chip Info Category: Spark Plug ($3.87/Each) x1 $3.87 Add to Cart"
+        },
+        {
+          "brand": "CHAMPION",
+          "part": "7975",
+          "note": "Category: Spark Plug",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=960075&cc=0&pt=7212",
+          "text": "CHAMPION 7975 Double Platinum Power; Pre-Set Gap: 0.045\" Info Category: Spark Plug ($4.74/Each) x1 $4.74 Add to Cart"
+        },
+        {
+          "brand": "NGK",
+          "part": "1483",
+          "note": "Category: Spark Plug",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=3442557&cc=0&pt=7212",
+          "text": "NGK 1483 G-Power; Pre-Set Gap: 0.040\" Info Category: Spark Plug Choose ($5.25/Each) x1 $5.25 ($5.25/Each) x1 $5.25 Add to Cart"
+        },
+        {
+          "brand": "DENSO",
+          "part": "4506",
+          "note": "Category: Spark Plug",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=1607824&cc=0&pt=7212",
+          "text": "DENSO 4506 Platinum TT; Pre-Set Gap: 0.040\" Info Category: Spark Plug Choose ($5.87/Each) x1 $5.87 ($5.87/Each) x1 $5.87 Add to Cart"
+        },
+        {
+          "brand": "NGK",
+          "part": "93893",
+          "note": "Category: Spark Plug",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=9550156&cc=0&pt=7212",
+          "text": "NGK 93893 Iridium IX Info Category: Spark Plug ($6.44/Each) x1 $6.44 Add to Cart"
+        },
+        {
+          "brand": "CHAMPION",
+          "part": "9030",
+          "note": "Category: Spark Plug",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=3105126&cc=0&pt=7212",
+          "text": "CHAMPION 9030 Iridium; Pre-Set Gap: 0.03\" Info Category: Spark Plug ($6.95/Each) x1 $6.95 Add to Cart"
+        },
+        {
+          "brand": "DENSO",
+          "part": "5344",
+          "note": "Category: Spark Plug",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=993025&cc=0&pt=7212",
+          "text": "DENSO 5344 Iridium Plug; Pre-Set Gap: 0.044\" Info Category: Spark Plug Choose x1 ($7.42/Each) x1 $7.42 Add to Cart"
+        },
+        {
+          "brand": "DENSO",
+          "part": "4704",
+          "note": "Category: Spark Plug",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6276822&cc=0&pt=7212",
+          "text": "DENSO 4704 Iridium TT; Pre-Set Gap: 0.040\" Info Category: Spark Plug ($8.13/Each) x1 $8.13 Add to Cart"
+        },
+        {
+          "brand": "NGK",
+          "part": "93420",
+          "note": "Category: Spark Plug",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=9779956&cc=0&pt=7212",
+          "text": "NGK 93420 Ruthenium HX High Ignitability; Pre-Set Gap: 0.032\" Info Category: Spark Plug ($9.28/Each) x1 $9.28 Add to Cart"
+        },
+        {
+          "brand": "DENSO",
+          "part": "3433",
+          "note": "Category: Spark Plug",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=2143356&cc=0&pt=7212",
+          "text": "DENSO 3433 Iridium Long Life; Pre-Set Gap: 0.044\" Info Category: Spark Plug Choose x1 ($10.22/Each) x1 $10.22 Add to Cart"
+        },
+        {
+          "brand": "NGK",
+          "part": "7913",
+          "note": "Category: Spark Plug",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=916838&cc=0&pt=7212",
+          "text": "NGK 7913 Laser Iridium High Ignitability; Pre-Set Gap: 0.032\" Info Category: Spark Plug Choose ($10.88/Each) x1 $10.88 ($10.88/Each) x1 $10.88 Add to Cart"
+        },
+        {
+          "brand": "SUBARU",
+          "part": "22401AA670",
+          "note": "Category: Spark Plug",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7429844&cc=0&pt=7212",
+          "text": "SUBARU 22401AA670 Info Category: Spark Plug 1 Day Delay ($17.40/Each) x1 $17.40 Add to Cart"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "pn": "23300AA710",
+      "search": "23300AA710",
+      "make": "Subaru",
+      "name": "Starter",
+      "models": [
+        "Forester",
+        "Impreza",
+        "Legacy"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=23300AA710",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 8,
+      "rows": [
+        {
+          "brand": "PURE ENERGY",
+          "part": "19515",
+          "note": "Category: Starter Motor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6085719&cc=0&pt=4152",
+          "text": "PURE ENERGY 19515 Remanufactured Info Category: Starter Motor $29.79 $40.00 $69.79 Add to Cart"
+        },
+        {
+          "brand": "TYC",
+          "part": "119268",
+          "note": "Category: Starter Motor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=12675361&cc=0&pt=4152",
+          "text": "TYC 119268 Info Category: Starter Motor $71.99 $0.00 $71.99 Add to Cart"
+        },
+        {
+          "brand": "WAI GLOBAL",
+          "part": "19268N",
+          "note": "Category: Starter Motor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=12165517&cc=0&pt=4152",
+          "text": "WAI GLOBAL 19268N Info Category: Starter Motor $113.79 $0.00 $113.79 Add to Cart"
+        },
+        {
+          "brand": "BOSCH",
+          "part": "SR4316N",
+          "note": "Category: Starter Motor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16307993&cc=0&pt=4152",
+          "text": "BOSCH SR4316N Info Category: Starter Motor $144.79 $0.00 $144.79 Add to Cart"
+        },
+        {
+          "brand": "TERREPOWER",
+          "part": "19292",
+          "note": "Category: Starter Motor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=14830849&cc=0&pt=4152",
+          "text": "TERREPOWER 19292 Remanufactured Info Category: Starter Motor $134.79 $34.00 $168.79 Add to Cart"
+        },
+        {
+          "brand": "REMY",
+          "part": "17526",
+          "note": "Category: Starter Motor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=2990904&cc=0&pt=4152",
+          "text": "REMY 17526 Remanufactured Info Category: Starter Motor $131.79 $50.00 $181.79 Add to Cart"
+        },
+        {
+          "brand": "PURE ENERGY",
+          "part": "19515N",
+          "note": "Category: Starter Motor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11712413&cc=0&pt=4152",
+          "text": "PURE ENERGY 19515N Info Category: Starter Motor $189.79 $0.00 $189.79 Add to Cart"
+        },
+        {
+          "brand": "BOSCH",
+          "part": "SR4316X",
+          "note": "Category: Starter Motor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7512584&cc=0&pt=4152",
+          "text": "BOSCH SR4316X Remanufactured Info Category: Starter Motor $151.79 $50.00 $201.79 Add to Cart"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "pn": "2706038120",
+      "search": "2706038120",
+      "make": "Lexus",
+      "name": "Alternator",
+      "models": [
+        "GS",
+        "IS",
+        "LS"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=2706038120",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 4,
+      "rows": [
+        {
+          "brand": "TERREPOWER",
+          "part": "42148",
+          "note": "Category: Alternator / Generator",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11503989&cc=0&pt=2412",
+          "text": "TERREPOWER 42148 Remanufactured Info Category: Alternator / Generator $286.79 $39.00 $325.79 Add to Cart"
+        },
+        {
+          "brand": "PURE ENERGY",
+          "part": "10313",
+          "note": "Category: Alternator / Generator",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=8405640&cc=0&pt=2412",
+          "text": "PURE ENERGY 10313 Remanufactured Info Category: Alternator / Generator $285.79 $50.00 $335.79 Add to Cart"
+        },
+        {
+          "brand": "REMY",
+          "part": "11238",
+          "note": "Category: Alternator / Generator",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=12525269&cc=0&pt=2412",
+          "text": "REMY 11238 Remanufactured Info Category: Alternator / Generator (Only 1 Remaining) 1 Day Delay $272.79 $73.00 $345.79 Add to Cart"
+        },
+        {
+          "brand": "FVP",
+          "part": "10313",
+          "note": "Category: Alternator / Generator",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=13459541&cc=0&pt=2412",
+          "text": "FVP 10313 Remanufactured Info Category: Alternator / Generator Out of Stock"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "pn": "2810038091",
+      "search": "2810038091",
+      "make": "Lexus",
+      "name": "Starter",
+      "models": [
+        "GS",
+        "IS",
+        "LS"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=2810038091",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 5,
+      "rows": [
+        {
+          "brand": "WAI GLOBAL",
+          "part": "19314N",
+          "note": "Category: Starter Motor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=12165573&cc=0&pt=4152",
+          "text": "WAI GLOBAL 19314N Info Category: Starter Motor $125.79 $0.00 $125.79 Add to Cart"
+        },
+        {
+          "brand": "PURE ENERGY",
+          "part": "19567",
+          "note": "Category: Starter Motor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6788028&cc=0&pt=4152",
+          "text": "PURE ENERGY 19567 Remanufactured Info Category: Starter Motor $100.79 $40.00 $140.79 Add to Cart"
+        },
+        {
+          "brand": "TERREPOWER",
+          "part": "52011",
+          "note": "Category: Starter Motor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7504328&cc=0&pt=4152",
+          "text": "TERREPOWER 52011 Remanufactured Info Category: Starter Motor $106.79 $39.00 $145.79 Add to Cart"
+        },
+        {
+          "brand": "DENSO",
+          "part": "2800452",
+          "note": "Category: Starter Motor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=8057192&cc=0&pt=4152",
+          "text": "DENSO 2800452 Reman Info Category: Starter Motor $157.79 $45.00 $202.79 Add to Cart"
+        },
+        {
+          "brand": "REMY",
+          "part": "16234",
+          "note": "Category: Starter Motor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=12525937&cc=0&pt=4152",
+          "text": "REMY 16234 Remanufactured Info Category: Starter Motor (Only 1 Remaining) 1 Day Delay $104.79 $73.00 $177.79 Add to Cart"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "pn": "1613819980",
+      "search": "1613819980",
+      "make": "Toyota",
+      "name": "Brake Pad",
+      "models": [
+        "Aygo",
+        "Aygo X"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=1613819980",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 0,
+      "rows": []
+    },
+    {
+      "id": 40,
+      "pn": "1704765",
+      "search": "1704765",
+      "make": "Ford",
+      "name": "Brake Disc",
+      "models": [
+        "Focus RS",
+        "Focus ST",
+        "Focus US"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=1704765",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 5,
+      "rows": [
+        {
+          "brand": "BREMBO",
+          "part": "08A72511",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10198028&cc=0&pt=1896",
+          "text": "BREMBO 08A72511 Prime OE Fully UV Coated; Solid Info Category: Rotor Out of Stock"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT22198",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18899097&cc=0&pt=13824",
+          "text": "BREMBO KT22198 Ceramic Brake Pad and UV Coated Solid Smooth Full-Cast Disc Brake Kit; Brake Pads: Chamfered Edges: No Info Category: Rotor & Brake Pad Kit Out of Stock"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT22279",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=19088249&cc=0&pt=13824",
+          "text": "BREMBO KT22279 Ceramic Brake Pad and UV Coated Solid Smooth Full-Cast Disc Brake Kit; Brake Pads: Chamfered Edges: YES Info Category: Rotor & Brake Pad Kit Out of Stock"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT22398",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18899449&cc=0&pt=13824",
+          "text": "BREMBO KT22398 Ceramic Brake Pad and UV Coated Solid Smooth Full-Cast Disc Brake Kit Info Category: Rotor & Brake Pad Kit Out of Stock"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT22814",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18900225&cc=0&pt=13824",
+          "text": "BREMBO KT22814 Low-Metal Brake Pad and UV Coated Solid Smooth Full-Cast Disc Brake Kit; Brake Pads: WVA Number: 24137, 23482 Info Category: Rotor & Brake Pad Kit Out of Stock"
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "pn": "1321517",
+      "search": "1321517",
+      "make": "Ford",
+      "name": "Brake Pad",
+      "models": [
+        "EcoSport",
+        "Focus US"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=1321517",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 9,
+      "rows": [
+        {
+          "brand": "HELLA / PAGID",
+          "part": "355011191",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7190884&cc=0&pt=1684",
+          "text": "HELLA / PAGID 355011191 Low-Metallic; Includes Shims, Clips Info Category: Brake Pad $31.79 Add to Cart"
+        },
+        {
+          "brand": "HELLA / PAGID",
+          "part": "355046791",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18311885&cc=0&pt=1684",
+          "text": "HELLA / PAGID 355046791 Includes shims, Clips; Semi-Metallic Info Category: Brake Pad $35.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "P24061N",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10203660&cc=0&pt=1684",
+          "text": "BREMBO P24061N Prime OE+ Ceramic; Inner Pad Width: 155.10 mm Info Category: Brake Pad $39.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT00875",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15598445&cc=0&pt=13824",
+          "text": "BREMBO KT00875 Ceramic Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info Category: Rotor & Brake Pad Kit $167.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT00598",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15597857&cc=0&pt=13824",
+          "text": "BREMBO KT00598 Ceramic Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info Category: Rotor & Brake Pad Kit $168.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT00634",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15597921&cc=0&pt=13824",
+          "text": "BREMBO KT00634 Ceramic Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit; Brake Pads: Inner Pad Width: 155.10 mm; Rotors: Disc Brake Rotor Hat Inside Diameter: 139.8 mm Info Category: Rotor & Brake Pad Kit $191.79 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT00596",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15597853&cc=0&pt=13824",
+          "text": "BREMBO KT00596 Ceramic Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit; Brake Pads: Inner Pad Height: 62.40 mm Info Category: Rotor & Brake Pad Kit $194.89 Add to Cart"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KTX0107",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15600053&cc=0&pt=13824",
+          "text": "BREMBO KTX0107 Xtra Cross Drilled UV Coated Rotors Xtra Performance w/ Ceramic Pads Info Category: Rotor & Brake Pad Kit $260.79 Add to Cart"
+        },
+        {
+          "brand": "PROFESSIONAL PARTS SWEDEN",
+          "part": "51433554",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18136449&cc=0&pt=1684",
+          "text": "PROFESSIONAL PARTS SWEDEN 51433554 Info Category: Brake Pad 4 Day Delay $40.79 Add to Cart"
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "pn": "1047169",
+      "search": "1047169",
+      "make": "Ford",
+      "name": "Oil Filter",
+      "models": [
+        "Maverick",
+        "Puma"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=1047169",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 7,
+      "rows": [
+        {
+          "brand": "CHAMP / LUBER-FINER",
+          "part": "PH561",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=4493010&cc=0&pt=5340",
+          "text": "CHAMP / LUBER-FINER PH561 Inside Diameter: 3/4-16 UNS Thread Info Category: Oil Filter $1.33 Add to Cart"
+        },
+        {
+          "brand": "WIX",
+          "part": "51034",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=360545&cc=0&pt=5340",
+          "text": "WIX 51034 Spin-On Filter Info Category: Oil Filter $5.33 Add to Cart"
+        },
+        {
+          "brand": "MOBIL",
+          "part": "M1205A",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=9662780&cc=0&pt=5340",
+          "text": "MOBIL M1205A Mobil 1 Extended Performance; Style: Spin-On Lube Filter Info Category: Oil Filter $8.45 Add to Cart"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V250058",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11283048&cc=0&pt=5340",
+          "text": "VAICO V250058 Screw-on Filter Info Category: Oil Filter 3 Day Delay $7.22 Add to Cart"
+        },
+        {
+          "brand": "FEBI",
+          "part": "27136",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6473163&cc=0&pt=5340",
+          "text": "FEBI 27136 Spin-On Filter Info Category: Oil Filter Out of Stock"
+        },
+        {
+          "brand": "HELLA",
+          "part": "366101251",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18881561&cc=0&pt=5340",
+          "text": "HELLA 366101251 Info Category: Oil Filter Out of Stock"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V250144",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11283068&cc=0&pt=5340",
+          "text": "VAICO V250144 Screw-on Filter Info Category: Oil Filter Out of Stock"
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "pn": "1535505",
+      "search": "1535505",
+      "make": "Mitsubishi",
+      "name": "Oil Filter",
+      "models": [
+        "ASX",
+        "Lancer",
+        "Mirage",
+        "Outlander"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=1535505",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 8,
+      "rows": [
+        {
+          "brand": "HENGST",
+          "part": "H97W05",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11123077&cc=0&pt=5340",
+          "text": "HENGST H97W05 Filter Media Material: Enhanced Cellulose; Spin-On Info Category: Oil Filter $4.51 Add to Cart"
+        },
+        {
+          "brand": "ACKOJA",
+          "part": "A260500",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16105405&cc=0&pt=5340",
+          "text": "ACKOJA A260500 Info Category: Oil Filter $5.23 Add to Cart"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V240018",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11283000&cc=0&pt=5340",
+          "text": "VAICO V240018 Screw-on Filter Info Category: Oil Filter $5.39 Add to Cart"
+        },
+        {
+          "brand": "WIX",
+          "part": "51083",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=579385&cc=0&pt=5340",
+          "text": "WIX 51083 Spin-On Lube Filter Info Category: Oil Filter $5.96 Add to Cart"
+        },
+        {
+          "brand": "FEBI",
+          "part": "32100",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6480207&cc=0&pt=5340",
+          "text": "FEBI 32100 Spin-On Filter Info Category: Oil Filter Out of Stock"
+        },
+        {
+          "brand": "HELLA",
+          "part": "366100051",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18881433&cc=0&pt=5340",
+          "text": "HELLA 366100051 Height [In]: 3.43; Includes Valve LFS708A Info Category: Oil Filter Out of Stock"
+        },
+        {
+          "brand": "MANN",
+          "part": "W67",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15799129&cc=0&pt=5340",
+          "text": "MANN W67 Info Category: Oil Filter Out of Stock"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V301338",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18302077&cc=0&pt=5340",
+          "text": "VAICO V301338 Info Category: Oil Filter Out of Stock"
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "pn": "0649006",
+      "search": "0649006",
+      "make": "Mitsubishi",
+      "name": "Oil Filter",
+      "models": [
+        "ASX",
+        "Lancer",
+        "Mirage",
+        "Outlander"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=0649006",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 2,
+      "rows": [
+        {
+          "brand": "VAICO",
+          "part": "V240018",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11283000&cc=0&pt=5340",
+          "text": "VAICO V240018 Screw-on Filter Info Category: Oil Filter $5.39 Add to Cart"
+        },
+        {
+          "brand": "FEBI",
+          "part": "32100",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6480207&cc=0&pt=5340",
+          "text": "FEBI 32100 Spin-On Filter Info Category: Oil Filter Out of Stock"
+        }
+      ]
+    }
+  ]
+}
