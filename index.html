@@ -119,6 +119,23 @@
     .mot-row .action { flex: 0 0 auto; }
     .mot-out { margin-top: .45rem; }
     .mot-warn { margin: .45rem 0 0; padding: .45rem .55rem; border: 1px solid #f59e0b; border-radius: .45rem; background: #271a05; color: #fde68a; font-size: .84rem; }
+    .ov-grid { display: grid; gap: .7rem; margin-top: .7rem; }
+    .ov-grid .ov-block { margin-top: 0; }
+    @media (min-width: 52rem) { .ov-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+    .cs-list { display: grid; gap: .5rem; margin-top: .5rem; }
+    .cs-card { border: 1px solid #1e293b; border-radius: .5rem; padding: .5rem .6rem; background: #0f172a; min-width: 0; }
+    .cs-name { font-weight: 650; font-size: .88rem; color: #f1f5f9; overflow-wrap: anywhere; }
+    .cs-meta { margin-top: .15rem; font-size: .8rem; color: #cbd5e1; line-height: 1.4; }
+    .cs-perf { margin-top: .15rem; font-size: .8rem; color: #86efac; line-height: 1.4; }
+    .cs-extra { margin-top: .15rem; font-size: .78rem; color: #94a3b8; line-height: 1.4; }
+    .cs-scroll { overflow-x: auto; border: 1px solid #334155; border-radius: .55rem; margin-top: .5rem; }
+    .cs-table { border-collapse: collapse; width: 100%; min-width: 46rem; font-size: .8rem; }
+    .cs-table th, .cs-table td { padding: .42rem .5rem; text-align: left; border-top: 1px solid #1e293b; vertical-align: top; }
+    .cs-table thead th { background: #1e293b; color: #e2e8f0; border-top: 0; white-space: nowrap; }
+    .cs-table td { color: #dbe4f0; }
+    .cs-details { margin-top: .7rem; }
+    .cs-details > summary { font-weight: 650; }
+    .vd-panel { padding-top: .25rem; }
     .notice { background: #132034; border: 1px solid #3b82f6; color: #dbeafe; border-radius: .5rem; padding: .55rem .7rem; margin: .55rem 0; font-size: .875rem; }
     .fluid-block { border: 1px solid #334155; border-radius: .55rem; padding: .6rem .7rem; margin-top: .55rem; }
     .fluid-block h4 { margin: 0 0 .3rem; color: #6ee7b7; font-size: .9rem; }
@@ -401,7 +418,7 @@
       </button>
       <nav class="topnav" aria-label="Main">
         <button type="button" class="nav-link" onclick="document.getElementById('manual-selector').scrollIntoView({behavior:'smooth'})">Vehicles</button>
-        <button type="button" class="nav-link" onclick="document.getElementById('library').scrollIntoView({behavior:'smooth'})">Manuals</button>
+        <button type="button" class="nav-link" onclick="if(location.hash){location.hash='';setTimeout(()=>document.getElementById('library')?.scrollIntoView({behavior:'smooth'}),80);}else{document.getElementById('library')?.scrollIntoView({behavior:'smooth'});}">Manuals</button>
         <button type="button" class="nav-link" onclick="document.getElementById('contact-footer').scrollIntoView({behavior:'smooth'})">Contact</button>
         <a class="action" href="admin.html">+ Upload PDF</a>
       </nav>
@@ -2640,6 +2657,189 @@
       });
       return box;
     }
+    function cardataSlug(value) {
+      return ncapAscii(value).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    }
+    let cardataIndexPromise = null;
+    async function cardataForMake(make) {
+      if (!cardataIndexPromise) cardataIndexPromise = loadJsonOnce("specs/index.json");
+      const idx = await cardataIndexPromise;
+      const makes = (idx && idx.makes) || {};
+      const wanted = cardataSlug(make);
+      let entry = makes[wanted];
+      if (!entry) {
+        const alias = {vauxhall: "opel", opel: "vauxhall", vw: "volkswagen", mercedesamg: "mercedes-benz", mercedesbenz: "mercedes-benz"};
+        const cand = alias[wanted];
+        if (cand && makes[cand]) entry = makes[cand];
+      }
+      if (!entry) {
+        const key = Object.keys(makes).find(k => k === wanted || k.startsWith(wanted + "-") || wanted.startsWith(k + "-"));
+        if (key) entry = makes[key];
+      }
+      if (!entry || !entry.file) return null;
+      return loadJsonOnce("specs/" + entry.file);
+    }
+    function cardataModelRows(data, model) {
+      const rows = (data && Array.isArray(data.rows)) ? data.rows : [];
+      const md = ncapKey(model);
+      if (!md) return [];
+      return rows.filter(r => {
+        const rm = ncapKey(r.model);
+        if (!rm) return false;
+        if (rm === md) return true;
+        const min = Math.min(rm.length, md.length);
+        return (min >= 3 && (rm.startsWith(md) || md.startsWith(rm))) || (min >= 4 && (rm.includes(md) || md.includes(rm)));
+      });
+    }
+    function cardataFuelLabel(fuel) {
+      const f = String(fuel || "").toUpperCase();
+      if (/PLUG/.test(f)) return "Plug-in hybrid";
+      if (/HYBRID/.test(f) && /DIESEL/.test(f)) return "Diesel hybrid";
+      if (/HYBRID/.test(f)) return "Petrol hybrid";
+      if (/ELECTRIC/.test(f)) return "Electric";
+      if (/DIESEL/.test(f)) return "Diesel";
+      if (/PETROL/.test(f)) return "Petrol";
+      if (/HYDROGEN/.test(f)) return "Hydrogen";
+      if (/LPG/.test(f)) return "LPG";
+      return f ? f.charAt(0) + f.slice(1).toLowerCase() : "";
+    }
+    function cardataFuelKind(value) {
+      const f = String(value || "").toLowerCase();
+      if (/plug/.test(f)) return "hybrid";
+      if (/hybrid/.test(f)) return "hybrid";
+      if (/electric|bev/.test(f)) return "electric";
+      if (/diesel|tdi|dci|hdi|cdti|tdci|crdi/.test(f)) return "diesel";
+      if (/petrol|tsi|tfsi|puretech|ecoboost|tce|vti|mpi/.test(f)) return "petrol";
+      return "";
+    }
+    function cardataScore(r, ctx) {
+      let score = 0;
+      const y = Number(ctx.year);
+      if (y && (r.yf || r.yt)) {
+        const from = r.yf || 1900, to = r.yt || 2100;
+        if (y >= from && y <= to) score += 6;
+        else if (y >= from - 1 && y <= to + 1) score += 2;
+        else score -= 3;
+      }
+      const eng = ncapAscii(ctx.engine || "").toLowerCase();
+      if (r.code && eng.includes(String(r.code).toLowerCase())) score += 8;
+      const dm = eng.match(/\b([1-6]\.[0-9])\b/);
+      if (dm && r.cc && Math.abs(parseFloat(dm[1]) - r.cc / 1000) <= 0.16) score += 4;
+      const spec = ctx.spec;
+      if (spec) {
+        if (spec[5] && r.cc && Math.abs(Number(spec[5]) - r.cc) <= 80) score += 3;
+        if (spec[6] && r.hp && Math.abs(Number(spec[6]) - r.hp) <= 6) score += 4;
+        if (spec[7] && r.nm && Math.abs(Number(spec[7]) - r.nm) <= 15) score += 2;
+        const fk = cardataFuelKind([spec[4], ctx.engine].filter(Boolean).join(" "));
+        if (fk && r.fuel && cardataFuelKind(r.fuel) === fk) score += 2;
+      }
+      return score;
+    }
+    function cardataSorted(rows, ctx) {
+      return rows.map((r, i) => ({r, i, s: cardataScore(r, ctx)})).sort((a, b) => b.s - a.s || (b.r.yf || 0) - (a.r.yf || 0) || a.i - b.i).map(x => x.r);
+    }
+    function cardataVariantName(r) {
+      const v = String(r.variant || r.model || "Variant").trim();
+      return r.code ? `${v} · ${r.code}` : v;
+    }
+    function cardataMeta(r) {
+      const bits = [];
+      if (r.yf || r.yt) bits.push([r.yf, r.yt].filter(Boolean).join("\u2013"));
+      if (r.cc) bits.push(r.cc + " cc");
+      if (r.hp) bits.push(Math.round(r.hp) + " bhp");
+      if (r.nm) bits.push(Math.round(r.nm) + " Nm");
+      if (r.fuel) bits.push(cardataFuelLabel(r.fuel));
+      if (r.gearbox) bits.push((r.gearbox === "AUTOMATIC" ? "Automatic" : r.gearbox === "MANUAL" ? "Manual" : r.gearbox) + (r.gears ? " " + r.gears + "-speed" : ""));
+      if (r.drive) bits.push(r.drive === "FWD" ? "Front-wheel drive" : r.drive === "RWD" ? "Rear-wheel drive" : r.drive === "AWD" ? "All-wheel drive" : r.drive);
+      return bits.join(" \u00b7 ");
+    }
+    function cardataPerf(r) {
+      const bits = [];
+      if (r.z100) bits.push("0\u2013100 km/h " + r.z100 + " s");
+      if (r.ts) bits.push("Top speed " + Math.round(r.ts * 0.621371) + " mph (" + r.ts + " km/h)");
+      if (r.mpg) bits.push(r.mpg + " mpg UK");
+      if (r.l100) bits.push(r.l100 + " L/100 km");
+      if (r.co2) bits.push(r.co2 + " g/km CO2");
+      if (r.euro) bits.push(r.euro);
+      return bits.join(" \u00b7 ");
+    }
+    function cardataExtra(r) {
+      const bits = [];
+      if (r.wt) bits.push("Kerb weight " + Math.round(r.wt) + " kg");
+      if (r.len && r.wid) bits.push("Size " + r.len + " \u00d7 " + r.wid + (r.ht ? " \u00d7 " + r.ht : "") + " mm" + (r.wb ? " (wheelbase " + r.wb + " mm)" : ""));
+      if (r.boot) bits.push("Boot " + r.boot + " L");
+      if (r.tank) bits.push("Tank " + r.tank + " L");
+      if (r.battery) bits.push("Battery " + r.battery + " kWh" + (r.range ? ", range " + r.range + " km" : ""));
+      if (r.tyreF) bits.push("Tyres " + r.tyreF + (r.tyreR && r.tyreR !== r.tyreF ? " / " + r.tyreR : ""));
+      if (r.brakeF) bits.push("Brakes " + r.brakeF + (r.brakeR ? " / " + r.brakeR : ""));
+      return bits.join(" \u00b7 ");
+    }
+    function cardataOverviewBlock(ctx, signal) {
+      const box = el("div", "ov-block");
+      box.hidden = true;
+      const model = ctx.vehicleModelName || ctx.match?.model || ctx.model || "";
+      cardataForMake(ctx.make).then(data => {
+        if (signal?.aborted) return;
+        const rows = cardataSorted(cardataModelRows(data, model), ctx);
+        if (!rows.length) { box.remove(); return; }
+        box.hidden = false;
+        box.append(el("h4", "", "More specs for this model"));
+        box.append(el("p", "fluid-meta", `${rows.length} variant(s) in the open specifications database. Closest matches to your engine and year are shown first.`));
+        const list = el("div", "cs-list");
+        for (const r of rows.slice(0, 4)) {
+          const card = el("div", "cs-card");
+          card.append(el("div", "cs-name", cardataVariantName(r)));
+          const meta = cardataMeta(r), perf = cardataPerf(r), extra = cardataExtra(r);
+          if (meta) card.append(el("div", "cs-meta", meta));
+          if (perf) card.append(el("div", "cs-perf", perf));
+          if (extra) card.append(el("div", "cs-extra", extra));
+          list.append(card);
+        }
+        box.append(list);
+        if (rows.length > 4) box.append(el("p", "ov-note", `Open the Specs & Service Schedule tab to see all ${rows.length} matching variants.`));
+        box.append(el("p", "ov-note", "Extra data from the open cardata.wiki specifications database. Check the engine code and model year before use."));
+      }).catch(() => { box.remove(); });
+      return box;
+    }
+    function cardataSpecsBlock(ctx, signal) {
+      const box = el("div", "fluid-block");
+      const model = ctx.vehicleModelName || ctx.match?.model || ctx.model || "";
+      box.append(el("h4", "", "More Engine Specs"), el("p", "muted", "Loading extra engine specs…"));
+      cardataForMake(ctx.make).then(data => {
+        if (signal?.aborted) { box.remove(); return; }
+        const rows = cardataSorted(cardataModelRows(data, model), ctx);
+        if (!rows.length) { box.remove(); return; }
+        box.replaceChildren(el("h4", "", "More Engine Specs"), el("p", "fluid-meta", `${rows.length} variant(s) for this model from the open cardata.wiki specifications database. Closest matches to your engine and year are first.`));
+        const det = el("details", "oem-diagram cs-details");
+        det.append(el("summary", "", `Show ${Math.min(rows.length, 80)} engine variant(s) with power, performance, economy and size`));
+        const wrap = el("div", "cs-scroll");
+        const table = el("table", "cs-table");
+        const head = table.createTHead().insertRow();
+        for (const h of ["Variant", "Years", "Engine", "Power", "Torque", "0\u2013100", "Top speed", "MPG UK", "CO2", "Drive", "Weight", "Size (mm)"]) {
+          const th = el("th", "", h); th.scope = "col"; head.append(th);
+        }
+        const tbody = table.createTBody();
+        for (const r of rows.slice(0, 80)) {
+          const tr = tbody.insertRow();
+          tr.append(el("td", "", cardataVariantName(r)));
+          tr.append(el("td", "", [r.yf, r.yt].filter(Boolean).join("\u2013") || "\u2014"));
+          tr.append(el("td", "", [r.cc ? r.cc + " cc" : "", r.fuel ? cardataFuelLabel(r.fuel) : "", r.gearbox ? r.gearbox.toLowerCase() + (r.gears ? " " + r.gears + "-speed" : "") : ""].filter(Boolean).join(" \u00b7 ") || "\u2014"));
+          tr.append(el("td", "", r.hp ? Math.round(r.hp) + " bhp" : "\u2014"));
+          tr.append(el("td", "", r.nm ? Math.round(r.nm) + " Nm" : "\u2014"));
+          tr.append(el("td", "", r.z100 ? r.z100 + " s" : "\u2014"));
+          tr.append(el("td", "", r.ts ? Math.round(r.ts * 0.621371) + " mph" : "\u2014"));
+          tr.append(el("td", "", r.mpg ? String(r.mpg) : "\u2014"));
+          tr.append(el("td", "", r.co2 ? r.co2 + " g/km" : "\u2014"));
+          tr.append(el("td", "", r.drive || "\u2014"));
+          tr.append(el("td", "", r.wt ? Math.round(r.wt) + " kg" : "\u2014"));
+          tr.append(el("td", "", r.len ? [r.len, r.wid, r.ht].filter(Boolean).join("\u00d7") : "\u2014"));
+        }
+        wrap.append(table); det.append(wrap); box.append(det);
+        if (rows.length > 80) box.append(el("p", "fluid-meta", `Showing 80 of ${rows.length} variants.`));
+        box.append(el("p", "charm-note", "Extra data from cardata.wiki (CC BY 4.0). Figures can vary by market and trim. Check the engine code and model year."));
+      }).catch(() => { box.remove(); });
+      return box;
+    }
     function overviewTiles(modelObj, spec) {
       const grid = el("div", "specs-grid");
       const add = (lbl, val, accent) => {
@@ -2768,8 +2968,10 @@
       panel.append(el("p", "fluid-meta", "Quick facts for " + bits.join(" \u00b7 ") + "."));
       if (ctx.spec || ctx.modelObj) panel.append(overviewTiles(ctx.modelObj, ctx.spec));
       if (ctx.engine && !ctx.spec) panel.append(el("p", "muted", "No exact spec row for this engine label; showing model-level data."));
-      panel.append(ncapBlock(ctx, signal));
-      panel.append(motTaxBlock(ctx));
+      const ovGrid = el("div", "ov-grid");
+      ovGrid.append(ncapBlock(ctx, signal), motTaxBlock(ctx));
+      panel.append(ovGrid);
+      panel.append(cardataOverviewBlock(ctx, signal));
     }
     function fillVehicleSpecs(panel, ctx, signal) {
       panel.append(el("h3", "vd-h", "Specifications"));
@@ -2825,11 +3027,12 @@
           return head + " \u2014 " + torqueValueText(row);
         });
         panel.append(svcBox);
-        panel.append(apiEnginesBlock(ctx, signal));
-        const ownerManual = ownerManualBlock(ctx);
-        if (ownerManual) panel.append(ownerManual);
-        panel.append(manualFactsBlock(ctx, signal));
       }
+      panel.append(apiEnginesBlock(ctx, signal));
+      const ownerManual = ownerManualBlock(ctx);
+      if (ownerManual) panel.append(ownerManual);
+      panel.append(manualFactsBlock(ctx, signal));
+      panel.append(cardataSpecsBlock(ctx, signal));
       const genBox = el("div", "fluid-block");
       genBox.append(el("h4", "", "Chassis Generations"), el("p", "muted", "Loading generations…"));
       panel.append(genBox);
@@ -4319,6 +4522,7 @@
     const browseModeBtn = document.getElementById("browseModeBtn");
     const selectorModeBtn = document.getElementById("selectorModeBtn");
     const selectorView = document.getElementById("selectorView");
+    const libraryEl = document.getElementById("library");
     const vehicleSpecCard = document.getElementById("vehicleSpecCard");
     const crumbs = document.getElementById("crumbs");
     const treeView = document.getElementById("treeView");
@@ -4997,6 +5201,7 @@
       selectorModeBtn.setAttribute("aria-pressed", String(selectorOn));
       if (selectorOn) {
         detailRequest = new AbortController();
+        if (libraryEl) libraryEl.hidden = true;
         treeView.hidden = true; results.hidden = true; detail.hidden = true; vehicleSpecCard.hidden = true; crumbs.replaceChildren();
         const vrmCardEl = document.getElementById("vrmCard"); if (vrmCardEl) vrmCardEl.hidden = true;
         const homeTopEl = document.getElementById("homeTop"); if (homeTopEl) homeTopEl.hidden = true;
@@ -5008,6 +5213,7 @@
       selectorView.hidden = true;
       if (params.has("vehicle")) {
         detailRequest = new AbortController();
+        if (libraryEl) libraryEl.hidden = true;
         treeView.hidden = true; results.hidden = true; detail.hidden = false; vehicleSpecCard.hidden = true; crumbs.replaceChildren();
         const vrmCardEl = document.getElementById("vrmCard"); if (vrmCardEl) vrmCardEl.hidden = true;
         const homeTopEl = document.getElementById("homeTop"); if (homeTopEl) homeTopEl.hidden = true;
@@ -5016,9 +5222,10 @@
         renderVehiclePage(params, detailRequest.signal);
         return;
       }
-      if (!id) { detail.replaceChildren(); renderList(); return; }
+      if (!id) { if (libraryEl) libraryEl.hidden = false; detail.replaceChildren(); renderList(); return; }
       detailRequest = new AbortController();
       const {signal} = detailRequest;
+      if (libraryEl) libraryEl.hidden = true;
       treeView.hidden = true; results.hidden = true; detail.hidden = false; vehicleSpecCard.hidden = true; crumbs.replaceChildren();
       const vrmCardEl = document.getElementById("vrmCard"); if (vrmCardEl) vrmCardEl.hidden = true;
       const homeTopEl = document.getElementById("homeTop"); if (homeTopEl) homeTopEl.hidden = true;
