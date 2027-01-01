@@ -5613,7 +5613,7 @@
         const make = findCatalogMake(dvla.make || "") || (dvla.make ? normalizeBrand(dvla.make) : "");
         const year = dvla.yearOfManufacture || (dvla.monthOfFirstRegistration ? String(dvla.monthOfFirstRegistration).slice(0, 4) : "");
         const vehicleModel = data.vehicleModel && data.vehicleModel.model ? data.vehicleModel : null;
-        const reportedModel = vehicleModel ? String(vehicleModel.model).trim() : "";
+        const reportedModel = vehicleModel ? String(vehicleModel.model).trim().toUpperCase() : "";
         const bits = [make || "Unknown make"];
         if (reportedModel) bits.push(reportedModel);
         if (year) bits.push(String(year));
@@ -5675,7 +5675,7 @@
         btn.textContent = "Filter Manuals: " + [make, vrmData.model, year].filter(Boolean).join(" ");
         const partsHost = el("div");
         if (!matches.length) {
-          specBlock.append(el("p", "muted", `No engine specs for ${canon || "this make"} ${[vrmData.model, year, dvla.fuelType, dvla.engineCapacity ? dvla.engineCapacity + " cc" : ""].filter(Boolean).join(" ")} are stored yet.`));
+          specBlock.append(el("p", "muted", `No engine specs for ${canon || "this make"} ${[reportedModel || vrmData.model, year, dvla.fuelType, dvla.engineCapacity ? dvla.engineCapacity + " cc" : ""].filter(Boolean).join(" ")} are stored yet.`));
           const actions = el("div", "vrm-actions"); actions.append(btn);
           specBlock.append(actions);
           partsHost.replaceChildren(vrmPartsPlaceholder("No model match was found, so OEM parts and cross-references cannot be matched yet."));
