@@ -215,6 +215,20 @@
     .comparison { border-collapse: collapse; width: 100%; min-width: 34rem; font-size: .875rem; }
     .comparison th, .comparison td { padding: .65rem .75rem; text-align: left; vertical-align: top; border-top: 1px solid #334155; }
     .comparison thead th { background: #1e293b; color: #e2e8f0; border-top: 0; }
+    .xref { display: grid; gap: .6rem; margin-top: .55rem; }
+    .xref-legend { margin: 0; color: #b1bed0; font-size: .8rem; line-height: 1.4; }
+    .xref-card { border: 1px solid #334155; border-radius: .6rem; padding: .65rem .75rem; background: #0b1322; }
+    .xref-card.current { border-color: #b98a2b; }
+    .xref-head { display: grid; gap: .15rem; }
+    .xref-title { margin: 0; color: #fbbf24; font-size: .9rem; line-height: 1.3; overflow-wrap: anywhere; }
+    .xref-guide { margin: 0; font-size: .84rem; color: #cbd5e1; overflow-wrap: anywhere; }
+    .xref-guide a { color: #93c5fd; }
+    .xref-torque-list { list-style: none; margin: .45rem 0 0; padding: 0; display: grid; gap: .32rem; font-size: .86rem; }
+    .xref-torque-list li { padding-top: .32rem; border-top: 1px solid #1e293b; line-height: 1.42; overflow-wrap: anywhere; }
+    .xref-torque-list strong { color: #e2e8f0; font-weight: 600; }
+    .xref-torque-list .xref-val { color: #86efac; }
+    .xref-tools { margin: .45rem 0 0; }
+    .xref-list { margin-top: .45rem; }
     .comparison .current-guide { background: #132034; }
     .vrm-note { margin-top: .4rem; }
     /* --- 3-step visual vehicle selector (7zap-style white cards) --- */
@@ -634,7 +648,7 @@
     }
     function engineReference(engine, make) {
       const signature = canonicalEngine(engine);
-      if (!signature || /^(?:\d+(?:l|litres?|liters?)?|all(?:engines?)?|any(?:engines?)?|unknown|unspecified|not(?:available|applicable|specified)|na|none|diesel|petrol|gasoline|hybrid|electric|ev|turbo|v[0-9]+|[il][0-9]+|tdi|tdci|hdi|dci)$/.test(signature)) {
+      if (!signature || /^(?:\d+(?:l|litres?|liters?)?|all(?:engines?)?|any(?:engines?)?|unknown|unspecified|not(?:available|applicable|specified)|noengine|no engine|unknownengine|notknown|na|none|diesel|petrol|gasoline|hybrid|electric|ev|turbo|v[0-9]+|[il][0-9]+|tdi|tdci|hdi|dci)$/.test(signature)) {
         return null;
       }
       const identity = identify(engine, make);
@@ -1112,6 +1126,234 @@
         out.push(label + " \u2014 " + m[2] + " " + m[3]);
       }
       return out;
+    }
+    function cleanTorquePart(name) {
+      let t = String(name || "").replace(/\s+/g, " ").trim();
+      t = t.replace(/\(\s*(?:renew|replace|new)[^)]*\)/ig, "").replace(/\s+/g, " ").trim();
+      t = t.replace(/\s*[:;,.]+$/, "").trim();
+      return t;
+    }
+    function validTorquePart(name) {
+      const t = String(name || "").trim();
+      if (t.length < 2 || t.length > 80) return false;
+      if (!/[a-z]{3,}/i.test(t)) return false;
+      if (/zzzz|overall view|^(?:stage|engine|general|specifications?|torque(?: settings| values)?|note|warning|caution|page \d+|repair manuals?|adjustment data|technical drawings?)$/i.test(t)) return false;
+      if (/^(?:all trademarks?|companies\.|powered by|version-|december |january |february |march |april |may |june |july |august |september |october |november )/i.test(t)) return false;
+      if (/\b(19|20)\d{2}\b/.test(t) && t.length > 24) return false;
+      return true;
+    }
+    function normalTorqueText(text) {
+      return String(text || "").trim()
+        .replace(/\s*°\s*/g, "°")
+        .replace(/\s*([-–—])\s*/g, "–")
+        .replace(/(\d),(\d)/g, "$1.$2")
+        .replace(/\bN\s*[·⋅.]?\s*m\b/gi, "Nm")
+        .replace(/\bNM\b/g, "Nm");
+    }
+    function formatTorqueValue(num, unit) {
+      const n = normalTorqueText(num);
+      if (/^°/.test(unit) || /°/.test(unit)) return n + "°";
+      if (/lb/i.test(unit)) return n + " lb-ft";
+      return n + " Nm";
+    }
+    function stagesToText(stages, base) {
+      const list = [...stages.entries()].sort((a, b) => a[0] - b[0]).map(([n, vals]) => ({n, vals: vals.slice()}));
+      if (!list.length) return (base || []).join(" / ");
+      if (!list.some(x => x.n === 1) && base && base.length) list.unshift({n: 1, vals: base.slice()});
+      return list.map(x => {
+        const val = x.vals.join(" / ");
+        const onlyAngle = x.vals.every(v => /°/.test(v) && !/lb-?ft|Nm/i.test(v));
+        return "Stage " + x.n + ": " + (onlyAngle ? "turn a further " + val : "tighten to " + val);
+      }).join(". ") + ".";
+    }
+    function parseStageNote(note) {
+      const stages = new Map();
+      for (const raw of String(note || "").split(/\s*;\s*/).filter(Boolean)) {
+        const m = raw.match(/^stage\s*(\d+)\s*[:\-–]?\s*(.+)$/i);
+        if (!m) continue;
+        const n = Number(m[1]);
+        const val = normalTorqueText(m[2]);
+        if (!stages.has(n)) stages.set(n, []);
+        const arr = stages.get(n);
+        if (!arr.includes(val)) arr.push(val);
+      }
+      return stages;
+    }
+    function serviceTorqueItem(r) {
+      const label = cleanTorquePart(r.component);
+      if (!validTorquePart(label)) return null;
+      const note = String(r.note || "").trim();
+      let value;
+      if (/stage\s*\d/i.test(note)) {
+        const stages = parseStageNote(note);
+        if (!stages.has(1)) {
+          const base = normalTorqueText(torqueValueText(r));
+          if (base) stages.set(1, [base]);
+        }
+        value = stagesToText(stages, []);
+      } else {
+        value = normalTorqueText(torqueValueText(r));
+        if (note) value += " · " + normalTorqueText(note);
+      }
+      return {label, value, engine: String(r.engine || "").trim()};
+    }
+    function torqueTokenValue(tok) {
+      const t = String(tok || "").trim();
+      if (!t) return "";
+      let m = t.match(/^\(?\s*(\d+(?:[.,]\d+)?(?:\s*[-–—]\s*\d+(?:[.,]\d+)?)?)\s*\((Nm|N\s*[·⋅.]?\s*m|lb-?ft|°)\)\s*\)?$/i);
+      if (m) return formatTorqueValue(m[1], m[2]) + (m[2].includes("°") ? "" : "");
+      m = t.match(/^\(\s*(\d+(?:[.,]\d+)?(?:\s*[-–—]\s*\d+(?:[.,]\d+)?)?)\s*(Nm|N\s*[·⋅.]?\s*m|lb-?ft|°)\s*\)$/i);
+      if (m) return formatTorqueValue(m[1], m[2]);
+      m = t.match(/^(\d+(?:[.,]\d+)?(?:\s*[-–—]\s*\d+(?:[.,]\d+)?)?)\s*(Nm|N\s*[·⋅.]?\s*m|lb-?ft|°)(?:\s*\+\s*(\d+(?:[.,]\d+)?)\s*°)?$/i);
+      if (m) {
+        const base = formatTorqueValue(m[1], m[2]);
+        return m[3] ? base + " + " + normalTorqueText(m[3]) + "°" : base;
+      }
+      return "";
+    }
+    function extractStepTorqueItems(guide) {
+      const rawTokens = [];
+      for (const step of (Array.isArray(guide.steps) ? guide.steps : [])) {
+        const text = stepText(step);
+        if (!text) continue;
+        for (const tok of text.split(/\s*[•\n]\s*/)) if (tok.trim()) rawTokens.push(tok.trim());
+      }
+      const tokens = [];
+      for (let i = 0; i < rawTokens.length; i++) {
+        let tok = rawTokens[i];
+        const opens = (tok.match(/\(/g) || []).length; let closes = (tok.match(/\)/g) || []).length;
+        if (opens > closes) {
+          while (opens > closes && i + 1 < rawTokens.length) {
+            i++;
+            tok += " " + rawTokens[i];
+            closes = (tok.match(/\)/g) || []).length;
+          }
+        }
+        tokens.push(tok);
+      }
+      const found = new Map();
+      let label = "", parent = "", pendingStage = null;
+      const itemFor = lab => {
+        const key = normalizeText(lab);
+        if (!found.has(key)) found.set(key, {label: lab, base: [], stages: new Map(), order: found.size});
+        return found.get(key);
+      };
+      const addValue = val => {
+        if (!val || !validTorquePart(label)) { pendingStage = null; return; }
+        const item = itemFor(label);
+        if (pendingStage != null) {
+          if (!item.stages.has(pendingStage)) item.stages.set(pendingStage, []);
+          const arr = item.stages.get(pendingStage);
+          if (!arr.includes(val)) arr.push(val);
+          pendingStage = null;
+        } else if (!item.base.includes(val)) {
+          item.base.push(val);
+        }
+      };
+      const skipTok = tok => STEP_BOILER.test(tok) || /^page \d+ of/i.test(tok) || /\b(?:19|20)\d{2}\b.*\b\d{2,4}\b/.test(tok) || /\(\d{6,}\)\s*$/.test(tok);
+      const instructionRe = /^(clean|apply|lubricate|tighten|turn|fit|remove|install|check|measure|use|note|refit|loosen|replace|do not|ensure|make|undo|unscrew|support|drain|fill|connect|disconnect|reconnect|inspect|coat|smear|press|pull|push|slide|align|mark|set|release|attach|detach|feed|route|clamp|renew|warning|caution|the component|threads|further|special tools?|related parts?|keep|refitting|reconnect|refit)\b/i;
+      for (const raw of tokens) {
+        const tok = raw.replace(/\s+/g, " ").trim();
+        if (!tok || skipTok(tok)) continue;
+        if (/^torque (?:settings?|values?)$/i.test(tok)) { label = ""; parent = ""; pendingStage = null; continue; }
+        let m = tok.match(/^Stage\s*(\d+)\s*[:\-–]?\s*(.+)$/i);
+        if (m) {
+          const stageNo = Number(m[1]);
+          const rest = m[2].trim();
+          const stVal = torqueTokenValue(rest);
+          if (stVal) {
+            if (validTorquePart(label)) {
+              const item = itemFor(label);
+              if (!item.stages.has(stageNo)) item.stages.set(stageNo, []);
+              const arr = item.stages.get(stageNo);
+              if (!arr.includes(stVal)) arr.push(stVal);
+            }
+            pendingStage = null;
+          } else {
+            pendingStage = stageNo;
+          }
+          continue;
+        }
+        if (/^Stage\s*\d+$/i.test(tok)) { pendingStage = Number(tok.match(/\d+/)[0]); continue; }
+        // Pure value token.
+        let val = torqueTokenValue(tok);
+        if (val) { addValue(val); continue; }
+        // Skip other measurement tokens such as 2.1 (bar), 4.4 (l), 1380 (mm), 0.1 (mm).
+        if (/^[-\d\s.,±+–—]+\s*\((?:mm|l|ml|bar|g|cc|rpm|°C|%|bar|km\/h|kW|PS)\)$/i.test(tok)) continue;
+        // Inline label plus value, e.g. "Crankshaft pulley (Outer bolts) 27 - 33 (Nm)" or "Bolts: (23 - 28 Nm)".
+        m = tok.match(/^(.+?)\s*[:\-–]?\s*\(?\s*(\d+(?:[.,]\d+)?(?:\s*[-–—]\s*\d+(?:[.,]\d+)?)?)\s*\(?\s*(Nm|N\s*[·⋅.]?\s*m|lb-?ft|°)\s*\)?$/i);
+        if (m) {
+          let lead = cleanTorquePart(m[1]);
+          const wasColon = /:\s*$/.test(tok) || /:\s*\(/.test(tok);
+          if (lead && validTorquePart(lead)) {
+            if (parent && (/^(?:bolts?|nuts?|screws?|mounts?)\b/i.test(lead) || wasColon && lead.length <= 24)) label = parent + " – " + lead;
+            else { label = lead; parent = ""; }
+            addValue(formatTorqueValue(m[2], m[3]));
+            continue;
+          }
+        }
+        if (/[:：]$/.test(tok)) {
+          const p = cleanTorquePart(tok);
+          if (p && p.length <= 70) { parent = p; label = p; pendingStage = null; }
+          continue;
+        }
+        if (parent && /^(?:bolts?|nuts?|screws?|mounts?)\b/i.test(tok) && tok.length <= 28) {
+          label = parent + " – " + cleanTorquePart(tok);
+          continue;
+        }
+        if (instructionRe.test(tok)) continue;
+        const clean = cleanTorquePart(tok);
+        if (validTorquePart(clean) && clean.length <= 70 && /[a-z]/i.test(clean) && !/[.!?]$/.test(clean)) {
+          label = clean; parent = ""; pendingStage = null;
+        }
+      }
+      const out = [];
+      for (const it of [...found.values()].sort((a, b) => a.order - b.order)) {
+        let value = "";
+        if (it.stages.size) value = stagesToText(it.stages, it.base);
+        else if (it.base.length) value = it.base.join(" / ");
+        if (value) out.push({label: it.label, value, engine: ""});
+      }
+      return out;
+    }
+    function labelledSpecItems(guide) {
+      const out = [];
+      for (const raw of specsText(guide.torque_specs)) {
+        const t = String(raw || "").replace(/\s+/g, " ").trim();
+        if (!t) continue;
+        if (/^\(?\s*(?:Stage\s*\d+\s*[:\-]?\s*)?\d+(?:[.,]\d+)?(?:\s*[-–—]\s*\d+(?:[.,]\d+)?)?\s*(?:Nm|N\s*[·⋅.]?\s*m|lb-?ft|°)\s*\)?(?:\s*\+\s*\d+(?:[.,]\d+)?\s*°)?$/i.test(t)) continue;
+        const m = t.match(/^(.+?)\s*[:\-–,]+\s*(?:Stage\s*(\d+)\s*[:\-–]?\s*)?(\d+(?:[.,]\d+)?(?:\s*[-–—]\s*\d+(?:[.,]\d+)?)?)\s*\(?\s*(Nm|N\s*[·⋅.]?\s*m|lb-?ft|°)\s*\)?$/i);
+        if (!m) continue;
+        const label = cleanTorquePart(m[1]);
+        if (!validTorquePart(label)) continue;
+        const val = formatTorqueValue(m[3], m[4]);
+        let value = val;
+        if (m[2]) {
+          const isAngle = /°/.test(m[4]);
+          value = "Stage " + m[2] + ": " + (isAngle ? "turn a further " + val : "tighten to " + val) + ".";
+        }
+        out.push({label, value, engine: ""});
+      }
+      return out;
+    }
+    function guideTorqueItems(guide) {
+      const out = [], seen = new Set();
+      const add = it => {
+        if (!it || !it.label || !it.value) return;
+        const k = normalizeText(it.label + "|" + it.value + "|" + (it.engine || ""));
+        if (seen.has(k)) return;
+        seen.add(k);
+        out.push(it);
+      };
+      for (const r of filterRowsForSelectedEngine(torqueRowsFor(guide), guide.engine)) add(serviceTorqueItem(r));
+      for (const it of extractStepTorqueItems(guide)) add(it);
+      for (const it of labelledSpecItems(guide)) add(it);
+      return out;
+    }
+    function torqueLineText(it, baseEngine) {
+      let line = it.label + " — " + it.value;
+      if (it.engine && normalizeText(it.engine) !== normalizeText(baseEngine || "")) line += " (engine " + it.engine + ")";
+      return line;
     }
     function torqueValueText(r) {
       const nm = String(r.nm ?? "").trim();
@@ -4253,39 +4495,51 @@
       list.children[firstNew]?.focus();
     });
 
-    function referenceTable(current, related) {
-      const scroll = el("div", "comparison-scroll");
-      const table = el("table", "comparison");
-      const head = table.createTHead().insertRow();
-      for (const label of ["Vehicle & Guide", "Torque Specs", "Tools / Torx Sizes"]) {
-        const th = el("th", "", label); th.scope = "col"; head.append(th);
-      }
-      const tbody = table.createTBody();
+    function referenceCards(current, related) {
+      const wrap = el("div", "xref");
+      wrap.append(el("p", "xref-legend", "Each line names the part and its torque. For staged torque, Stage 1 is the first tighten in Nm or lb-ft. Stage 2 and later stages are the extra angle to turn that same bolt. Always check the part named on the line."));
+      const seen = new Set();
+      let shown = 0;
       for (const g of [current, ...related]) {
-        const specs = guideSpecs(g);
-        const row = tbody.insertRow();
-        const th = el("th"); th.scope = "row";
-        th.append(el("p", "muted", vehicleLabel(g)));
-        if (g === current) {
-          row.className = "current-guide";
-          th.append(el("p", "", g.title || "Current guide"), el("p", "muted", "Current guide"));
+        if (g !== current) {
+          const k = normalizeText([g.brand, g.model, g.engine, guideTitle(g)].join("|"));
+          if (seen.has(k)) continue;
+          seen.add(k);
+          if (shown >= 40) break;
+          shown++;
+        }
+        const card = el("article", "xref-card" + (g === current ? " current" : ""));
+        const head = el("div", "xref-head");
+        head.append(el("h4", "xref-title", [g.brand, g.model, g.engine].filter(Boolean).join(" · ")));
+        const gp = el("p", "xref-guide");
+        if (g === current) gp.append(el("strong", "", guideTitle(g)), el("span", "", " · this guide"));
+        else gp.append(guideLink(g, "", guideTitle(g)));
+        head.append(gp);
+        card.append(head);
+        const items = guideTorqueItems(g);
+        if (items.length) {
+          const ul = el("ul", "xref-torque-list");
+          for (const it of items) {
+            const li = el("li");
+            let val = it.value;
+            if (it.engine && normalizeText(it.engine) !== normalizeText(g.engine || "")) val += " (engine " + it.engine + ")";
+            li.append(el("strong", "", it.label), el("span", "xref-val", " — " + val));
+            ul.append(li);
+          }
+          card.append(ul);
         } else {
-          th.append(guideLink(g, "", g.title || "Untitled guide"));
+          card.append(el("p", "muted xref-list", "No torque values with part names are saved for this guide."));
         }
-        const torqueLines = [...specs.torque];
-        for (const r of filterRowsForSelectedEngine(torqueRowsFor(g), g.engine)) {
-          const bits = [torqueValueText(r)];
-          if (r.note) bits.push(r.note);
-          torqueLines.push([r.engine, r.component].filter(Boolean).join(" \u00b7 ") + " \u2014 " + bits.filter(Boolean).join(" \u00b7 "));
-        }
-        row.append(th, el("td", "torque", unique(torqueLines).join(" · ") || "Unavailable"), el("td", "", specs.tools.join(" · ") || "Unavailable"));
+        const tools = guideSpecs(g).tools;
+        if (tools.length) card.append(el("p", "fluid-meta xref-tools", "Tools / Torx sizes: " + tools.join(" · ")));
+        wrap.append(card);
       }
-      scroll.append(table);
-      return scroll;
+      if (related.length > shown) wrap.append(el("p", "fluid-meta", "Showing " + shown + " of " + related.length + " related guides."));
+      return wrap;
     }
     async function fillReferences(guide, status, comparison, signal) {
       const ref = engineReference(guide.engine, guide.brand);
-      if (!ref) { status.textContent = "This guide needs a specific engine name or code to find related vehicles."; return; }
+      if (!ref) { status.textContent = "This guide has no engine code, so shared-engine matches are not available. Open a guide with a full engine code to compare torque specs."; return; }
       status.textContent = "Finding guides for shared engines…";
       try {
         const rows = await fetchAll({
@@ -4297,7 +4551,7 @@
         const related = sortGuides(rows.filter(r => r.id !== guide.id && !sameVehicle(guide, r) && ref.matches(r.engine, r.brand)));
         if (!related.length) { status.textContent = "No other vehicles with a matching engine were found."; return; }
         status.textContent = "Check the engine code and model year before using another vehicle’s torque specs.";
-        comparison.append(referenceTable(guide, related));
+        comparison.append(referenceCards(guide, related));
       } catch {
         if (!signal.aborted) status.textContent = "Could not load the shared-engine guides.";
       }
@@ -4355,13 +4609,7 @@
       const torqueItems = [], seenTorque = new Set();
       const pushTorque = v => { const k = normalizeText(v); if (k && !seenTorque.has(k)) { seenTorque.add(k); torqueItems.push(v); } };
       const gs = guideSpecs(guide);
-      for (const r of torqueRowsFor(guide)) {
-        const bits = [torqueValueText(r)];
-        if (r.note) bits.push(r.note);
-        pushTorque((r.component || "Torque") + " \u2014 " + bits.filter(Boolean).join(" \u00b7 "));
-      }
-      gs.torque.forEach(v => pushTorque(v));
-      stepTorqueItems(guide).forEach(v => pushTorque(v));
+      for (const it of guideTorqueItems(guide)) pushTorque(torqueLineText(it, guide.engine));
       const intervals = [...new Set((oilRowsFor(guide).map(r => r.interval).filter(Boolean)))];
       if (torqueItems.length) {
         const block = el("div", "fluid-block");
