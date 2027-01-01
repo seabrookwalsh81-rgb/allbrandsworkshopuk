@@ -58,6 +58,14 @@ Built by `node scripts/build-external-data.mjs` from cloned copies of the source
 
 The build script needs `npm install` once (the only dependency is `yaml` for the OBDex files).
 
+### Parts data: OEM diagrams, filters and cross-references
+
+- `data/oem-diagrams.json` - 10,077 OEM parts diagrams for 30 makes with part numbers (split into `data/oem-diagrams-1.json` and `data/oem-diagrams-2.json` for the site by `node scripts/split-oem-diagrams.mjs`). Most come from Catcar.info. `python3 scripts/fetch-catcar-more.py` adds the Chrysler US/Mopar catalogue (Jeep, Dodge, Ram, Chrysler, Fiat 2017 model year) and the SsangYong catalogue, then merges into the same file.
+- `data/oem-parts-extra/<make>.json` - OEM part rows for 68 makes, built by `node scripts/build-oem-parts-from-diagrams.mjs` from `data/oem-diagrams.json` and the HDASHER filter rows in `data/dasher-filter-parts.json`. The site loads only the file for the selected make.
+- `data/oem-crossrefs.json` - 1,133 OEM numbers with linked aftermarket part numbers (AutoPartsAPI/TecDoc, RockAuto, HDASHER filters).
+- `data/dasher-filters.json` - HDASHER open filter OE and aftermarket cross-reference dataset (1,014 SKUs, 66 vehicle brands, 3,316 cross-references; CC BY 4.0, DOI 10.5281/zenodo.25655810, no key). Run `node scripts/fetch-dasher-filters.mjs` to refresh `data/dasher-filters.json`, `data/dasher-filter-parts.json` and the new entries in `data/oem-crossrefs.json`, then rebuild `oem-parts-extra`.
+- `data/specs/` - cardata.wiki specifications per make (CC BY 4.0, 142 makes, 32,580 rows). Refresh with `node scripts/fetch-cardata-specs.mjs`, `node scripts/build-cardata-specs.mjs` then `node scripts/clean-cardata-specs.mjs` (free CSV per make, no key).
+
 ### Supabase tables and import
 
 Apply `supabase/migrations/20261231096000_vehicle_datasets.sql` in the Supabase SQL editor (project `mgluitlhxwygauyseqeb`). It creates:
