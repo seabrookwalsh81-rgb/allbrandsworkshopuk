@@ -4899,6 +4899,7 @@
       const gMake = findCatalogMake(g.brand || "") || g.brand || "";
       const vMake = findCatalogMake(vrm.make) || vrm.make;
       if (vehicleName(gMake) !== vehicleName(vMake)) return false;
+      if (vrm.model && vrmModelScore(g.model, vrm.model) < 3) return false;
       const info = vehicleModelInfo(vMake, g.model);
       const textYears = [...String(g.model || "").matchAll(/\b(19[5-9]\d|20[0-3]\d)\b/g)]
         .map(m => Number(m[1])).filter(y => y >= 1950 && y <= 2030);
@@ -4943,7 +4944,7 @@
       return true;
     }
     function vrmFilterText(vrm) {
-      return [vrm.make, vrm.year, vrm.fuel ? String(vrm.fuel).toLowerCase() : "", vrm.cc ? vrm.cc + " cc" : ""].filter(Boolean).join(" · ");
+      return [vrm.make, vrm.model || "", vrm.year, vrm.fuel ? String(vrm.fuel).toLowerCase() : "", vrm.cc ? vrm.cc + " cc" : ""].filter(Boolean).join(" · ");
     }
     function renderList() {
       selectorView.hidden = true; selectorModeBtn.setAttribute("aria-pressed", "false");
@@ -4998,7 +4999,7 @@
       const shown = Math.min(visibleCount, matching.length);
       const count = shown === matching.length ? String(shown) : `${shown} of ${matching.length}`;
       msg.textContent = applyingVrm
-        ? `Showing ${count} ${matching.length === 1 ? "guide" : "guides"} for ${vrmFilterText(vrmFilter)}. The DVLA record has no model name, so guides for other ${vrmFilter.make} models with this year, engine size and fuel can appear. Check the model and engine code.`
+        ? `Showing ${count} ${matching.length === 1 ? "guide" : "guides"} for ${vrmFilterText(vrmFilter)}. ${vrmFilter.model ? `The MOT record model (${vrmFilter.reportedModel || vrmFilter.model}) was matched to ${vrmFilter.model}.` : `The DVLA record has no model name, so guides for other ${vrmFilter.make} models with this year, engine size and fuel can appear.`} Check the model and engine code.`
         : `Showing ${count} ${matching.length === 1 ? "guide" : "guides"}${term && global ? " across all makes and models." : "."}`;
       list.append(...matching.slice(0, shown).map(summaryCard));
       more.hidden = shown === matching.length;
@@ -5312,6 +5313,40 @@
       if (w === "hybrid" && (a === "petrol" || a === "electric")) return true;
       return false;
     }
+    // MOT model names (e.g. "GOLF", "TRANSPORTER") do not always match the
+    // site model names (e.g. "Golf", "Transporter Kombi"). Score the site
+    // models against the reported name and keep the best matches.
+    function vrmModelScore(siteModel, reportedModel) {
+      const clean = value => normalizeText(String(value ?? "").replace(/\([^)]*\)/g, " ").replace(/\b(19[5-9]\d|20[0-3]\d)\b/g, " ").trim());
+      const reported = clean(reportedModel);
+      if (!reported) return 0;
+      let best = 0;
+      const parts = String(siteModel ?? "").split(/[\/|,]/).map(clean).filter(Boolean);
+      for (const part of parts) {
+        let score = 0;
+        if (part === reported) score = 4;
+        else if (part.length >= 3 && reported.length >= 3 && (reported.startsWith(part + " ") || part.startsWith(reported + " "))) score = 3;
+        else if (part.length >= 4 && reported.length >= 4 && (part.includes(reported) || reported.includes(part))) score = 2;
+        if (score > best) best = score;
+      }
+      return best;
+    }
+    function vrmModelMatch(matches, reportedModel) {
+      const reported = normalizeText(String(reportedModel ?? ""));
+      const scores = new Map();
+      if (!reported) return {matched: false, models: new Set()};
+      for (const m of matches) {
+        const s = vrmModelScore(m.model, reported);
+        if (!s) continue;
+        scores.set(m.model, Math.max(scores.get(m.model) || 0, s));
+      }
+      let best = 0;
+      for (const s of scores.values()) if (s > best) best = s;
+      if (best < 3) return {matched: false, models: new Set()};
+      const models = new Set();
+      for (const [name, s] of scores) if (s === best) models.add(name);
+      return {matched: true, models};
+    }
     function vrmSpecMatches(vrm) {
       const canon = findCatalogMake(vrm.make) || vrm.make;
       const year = Number(vrm.year) || 0;
@@ -5367,7 +5402,7 @@
       add("Fuel economy", range(12, v => v.toFixed(1) + " mpg UK", v => 282.481453 / v), false);
       add("Engine size", range(5, v => Math.round(v) + " cc"), false);
     }
-    function vrmDvlaTiles(dvla) {
+    function vrmDvlaTiles(dvla, vehicleModel) {
       const grid = el("div", "specs-grid");
       const add = (lbl, val) => {
         if (val === null || val === undefined || val === "") return;
@@ -5375,6 +5410,7 @@
         t.append(el("div", "lbl", lbl), el("div", "val", String(val)));
         grid.append(t);
       };
+      add("Model (MOT record)", vehicleModel && vehicleModel.model ? vehicleModel.model : "");
       add("First registered", dvlaMonthYear(dvla.monthOfFirstRegistration) || dvla.yearOfManufacture || "");
       add("MOT status", dvla.motStatus || "");
       add("MOT expiry", dvlaDate(dvla.motExpiryDate));
@@ -5403,7 +5439,10 @@
           box.append(el("p", "muted", `No ${canon} guides in the library match this make, year, engine size and fuel yet.`));
           return;
         }
-        box.append(el("p", "fluid-meta", `${guides.length} guide(s) match this make, year, engine size and fuel. DVLA has no model name, so guides for other ${canon} models with this engine size and year can appear. Check the model and engine code.`));
+        const guideModelNote = vrm.model
+          ? `Model from the MOT record: ${vrm.reportedModel || vrm.model}. Matched to ${vrm.model}.`
+          : "DVLA has no model name and no MOT model match was found, so guides for other " + canon + " models with this engine size and year can appear.";
+        box.append(el("p", "fluid-meta", `${guides.length} guide(s) match this make, year, engine size and fuel. ${guideModelNote} Check the model and engine code.`));
         const ul = el("ul", "vrm-guide-list");
         const seen = new Set();
         for (const g of guides) {
@@ -5451,8 +5490,11 @@
           items.push({r, nums, hit: hits[0] || null});
         }
         const label = [canon, match.model, match.spec[3]].filter(Boolean).join(" \u00b7 ");
+        const partsModelNote = vrmData.model
+          ? `Model from the MOT record: ${vrmData.reportedModel || vrmData.model}.`
+          : "DVLA does not name the model, so check the engine code and VIN before you buy.";
         box.replaceChildren(el("h4", "", "OEM parts & cross-references"));
-        box.append(el("p", "fluid-meta", `Matched to ${label}. DVLA does not name the model, so check the engine code and VIN before you buy.`));
+        box.append(el("p", "fluid-meta", `Matched to ${label}. ${partsModelNote}`));
         if (!rows.length && !items.length) {
           box.append(el("p", "muted", "No OEM parts or cross-references are recorded for this match yet."));
           return;
@@ -5570,7 +5612,10 @@
         const dvla = data.dvla || data;
         const make = findCatalogMake(dvla.make || "") || (dvla.make ? normalizeBrand(dvla.make) : "");
         const year = dvla.yearOfManufacture || (dvla.monthOfFirstRegistration ? String(dvla.monthOfFirstRegistration).slice(0, 4) : "");
+        const vehicleModel = data.vehicleModel && data.vehicleModel.model ? data.vehicleModel : null;
+        const reportedModel = vehicleModel ? String(vehicleModel.model).trim() : "";
         const bits = [make || "Unknown make"];
+        if (reportedModel) bits.push(reportedModel);
         if (year) bits.push(String(year));
         if (dvla.fuelType) bits.push(String(dvla.fuelType));
         if (dvla.engineCapacity) bits.push(String(dvla.engineCapacity) + " cc");
@@ -5579,10 +5624,12 @@
         head.append(el("span", "badge live", "LIVE"), " ", el("strong", "", vrm), " \u00b7 " + bits.join(" \u00b7 "));
         const panel = el("div", "vrm-panel");
         vrmOut.replaceChildren(head, panel);
-        const vrmData = {make, year: String(year || ""), fuel: dvla.fuelType || "", cc: dvla.engineCapacity ? String(dvla.engineCapacity) : ""};
+        const vrmData = {make, year: String(year || ""), fuel: dvla.fuelType || "", cc: dvla.engineCapacity ? String(dvla.engineCapacity) : "", reportedModel, model: ""};
 
         const dvlaBlock = el("div", "vrm-block");
-        dvlaBlock.append(el("h4", "", "DVLA record"), vrmDvlaTiles(dvla));
+        dvlaBlock.append(el("h4", "", "DVLA record"), vrmDvlaTiles(dvla, vehicleModel));
+        if (reportedModel) dvlaBlock.append(el("p", "fluid-meta", "The model name comes from the MOT record. Check the V5C if it looks wrong."));
+        else dvlaBlock.append(el("p", "fluid-meta", "No model name was found for this car. New cars with no MOT record can be missing it."));
         panel.append(dvlaBlock);
 
         const btn = el("button", "action", "Filter Manuals: " + ([make || "All", year].filter(Boolean).join(" "))); btn.type = "button";
@@ -5604,15 +5651,44 @@
         const specBlock = el("div", "vrm-block");
         specBlock.append(el("h4", "", "Specs for this car"));
         const matchesInfo = vrmSpecMatches(vrmData);
-        const matches = matchesInfo.list;
+        const allMatches = matchesInfo.list;
+        const modelMatch = reportedModel ? vrmModelMatch(allMatches, reportedModel) : {matched: false, models: new Set()};
+        let matches = allMatches;
+        if (modelMatch.matched) {
+          matches = allMatches.filter(m => modelMatch.models.has(m.model));
+          vrmData.model = [...modelMatch.models].join(" / ");
+        } else if (reportedModel) {
+          // Check every stored model name for this make, not only the spec matches.
+          // If the car is a model we do not store (e.g. an older Transporter), keep
+          // it out of the unrelated models that share the engine size and year.
+          const siteModels = Object.keys(VEHICLE_DATA[canon] || {}).map(model => ({model}));
+          const anyName = vrmModelMatch(siteModels, reportedModel);
+          if (anyName.matched) {
+            vrmData.model = [...anyName.models].join(" / ");
+            matches = allMatches.filter(m => vrmModelScore(m.model, vrmData.model) >= 3);
+          } else {
+            vrmData.model = reportedModel;
+            matches = [];
+          }
+        }
+        const matchedModelCount = new Set(matches.map(m => m.model)).size;
+        btn.textContent = "Filter Manuals: " + [make, vrmData.model, year].filter(Boolean).join(" ");
         const partsHost = el("div");
         if (!matches.length) {
-          specBlock.append(el("p", "muted", `No engine specs for ${canon || "this make"} ${[year, dvla.fuelType, dvla.engineCapacity ? dvla.engineCapacity + " cc" : ""].filter(Boolean).join(" ")} are stored yet.`));
+          specBlock.append(el("p", "muted", `No engine specs for ${canon || "this make"} ${[vrmData.model, year, dvla.fuelType, dvla.engineCapacity ? dvla.engineCapacity + " cc" : ""].filter(Boolean).join(" ")} are stored yet.`));
           const actions = el("div", "vrm-actions"); actions.append(btn);
           specBlock.append(actions);
           partsHost.replaceChildren(vrmPartsPlaceholder("No model match was found, so OEM parts and cross-references cannot be matched yet."));
         } else {
-          specBlock.append(el("p", "fluid-meta", `DVLA gives the make, year, fuel and engine size, but not the model. ${matches.length} engine variant(s) across ${matchesInfo.modelCount} model(s) match this car.`));
+          let specNote;
+          if (reportedModel && modelMatch.matched) {
+            specNote = `MOT record model: ${reportedModel}. Matched to ${vrmData.model}. ${matches.length} engine variant(s) match this car.`;
+          } else if (reportedModel) {
+            specNote = `MOT record model: ${reportedModel}. It did not match a stored model name, so ${matches.length} engine variant(s) across ${matchedModelCount} model(s) match by year, engine size and fuel.`;
+          } else {
+            specNote = `DVLA gives the make, year, fuel and engine size, but not the model. No model name was found in the MOT record, so ${matches.length} engine variant(s) across ${matchedModelCount} model(s) match this car.`;
+          }
+          specBlock.append(el("p", "fluid-meta", specNote));
           const summaryGrid = el("div", "specs-grid");
           vrmRangeTiles(summaryGrid, matches);
           specBlock.append(summaryGrid);
@@ -5652,6 +5728,10 @@
             selectedBox.append(acts);
             partsHost.replaceChildren(vrmPartsBlock(m, vrmData, canon));
           });
+          if (matches.length === 1) {
+            sel.value = "0";
+            sel.dispatchEvent(new Event("change"));
+          }
         }
         panel.append(specBlock, vrmGuidesBlock(vrmData, canon), partsHost);
       } catch (err) {

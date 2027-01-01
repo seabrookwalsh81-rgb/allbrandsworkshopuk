@@ -16,6 +16,38 @@ function parseYear(dateStr?: string | null): number | null {
   return match ? Number(match[1]) : null;
 }
 
+// DVLA Vehicle Enquiry Service does not return the model name.
+// IsItAGoodCar's free anonymous API reads the model from the DVSA MOT record.
+// This is optional: if the call fails or is rate limited, the DVLA result still works.
+async function lookupModelFromMot(vrm: string): Promise<Record<string, unknown> | null> {
+  try {
+    const res = await fetch(
+      `https://api.isitagoodcar.com/api/v1/vehicles/${encodeURIComponent(vrm)}/`,
+      {
+        headers: {
+          Accept: "application/json",
+          "User-Agent": "allbrandsworkshopuk-vrm/1.0",
+        },
+        signal: AbortSignal.timeout(5000),
+      },
+    );
+    if (!res.ok) return null;
+    const data = await res.json().catch(() => null);
+    const vehicle = data?.vehicle || {};
+    const model = String(vehicle.model || "").trim();
+    if (!model) return null;
+    return {
+      make: String(vehicle.make || "").trim(),
+      model,
+      source: "IsItAGoodCar anonymous API (model from DVSA MOT record)",
+      sourceUrl: "https://isitagoodcar.com/developers",
+      checked: new Date().toISOString(),
+    };
+  } catch {
+    return null;
+  }
+}
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
@@ -150,6 +182,20 @@ serve(async (req) => {
         };
       }
 
+    }
+
+    let vehicleModel = (dvlaPayload?._third_party_model as Record<string, unknown> | undefined) ?? null;
+    let modelChanged = false;
+    if (!vehicleModel && !mockMode) {
+      const found = await lookupModelFromMot(vrmNormalized);
+      if (found) {
+        vehicleModel = found;
+        dvlaPayload = { ...(dvlaPayload || {}), _third_party_model: found };
+        modelChanged = true;
+      }
+    }
+
+    if (!cacheHit || modelChanged) {
       const { error: upsertErr } = await supabase
         .from("vrm_vehicles")
         .upsert(
@@ -196,6 +242,7 @@ serve(async (req) => {
         cacheHit,
         mot: null,
         dvla: dvlaOut,
+        vehicleModel,
         catalogue,
       }),
       {
