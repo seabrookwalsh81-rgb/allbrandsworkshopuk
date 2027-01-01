@@ -1305,6 +1305,8 @@
         const clean = cleanTorquePart(tok);
         if (validTorquePart(clean) && clean.length <= 70 && /[a-z]/i.test(clean) && !/[.!?]$/.test(clean)) {
           label = clean; parent = ""; pendingStage = null;
+        } else if (/overall view|disc brakes|\bbrakes\b|trademark|haynespro|companies/i.test(clean)) {
+          label = ""; parent = ""; pendingStage = null;
         }
       }
       const out = [];
