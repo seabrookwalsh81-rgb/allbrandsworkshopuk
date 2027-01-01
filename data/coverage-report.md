@@ -4,8 +4,8 @@ Counts from the data files: vehicles.js (models and engine rows), data/specs (ex
 
 - Makes in the vehicle database: 160
 - Makes with extra spec rows: 126 (32,181 rows)
-- Makes with OEM diagrams: 24 (8,792 diagrams)
-- Makes with OEM part numbers from diagrams: 24 (103,500 rows)
+- Makes with OEM diagrams: 24 (9,473 diagrams)
+- Makes with OEM part numbers from diagrams: 24 (106,863 rows)
 - Total models: 2,985, engine rows: 37,356
 
 Missing values count only the rows in vehicles.js. Body type is not in most cardata.wiki files, so it stays empty for many rows.
@@ -16,21 +16,21 @@ Missing values count only the rows in vehicles.js. Body type is not in most card
 | Subaru | 29 | 302 | 236 | 855 | 7150 | 2 | z100: 83, fe: 40, cc: 20, nm: 13, trans: 6, drive: 32, ts: 90, len: 15, wid: 15, ht: 15, wt: 20, wb: 6, hp: 1 |
 | Volvo | 51 | 1082 | 1055 | 696 | 5223 | 14 | fe: 79, z100: 63, ts: 64, cc: 31, nm: 81, drive: 102, wt: 60, len: 57, wid: 57, ht: 57, wb: 57, trans: 4, hp: 5, fuel: 11 |
 | MINI | 10 | 286 | 309 | 638 | 2778 | 8 | cc: 11, nm: 8, fe: 7, ts: 7, len: 11, wid: 11, ht: 11, wt: 8, wb: 6, hp: 1, trans: 3, drive: 2 |
+| SEAT | 29 | 839 | 654 | 619 | 5068 | 28 | fe: 60, z100: 35, ts: 28, nm: 23, cc: 11, wt: 4, len: 5, wid: 6, ht: 5, trans: 16, drive: 2, fuel: 3, wb: 1 |
 | Honda | 52 | 714 | 595 | 599 | 9626 | 12 | z100: 208, ts: 178, fe: 62, drive: 21, cc: 11, wt: 20, len: 18, wid: 19, ht: 20, wb: 16, hp: 3, nm: 18, trans: 3, fuel: 8 |
+| Škoda | 36 | 859 | 723 | 574 | 5232 | 50 | cc: 64, fe: 94, wt: 35, wb: 12, nm: 36, hp: 7, trans: 4, z100: 57, ts: 52, drive: 27, len: 12, wid: 12, ht: 19, fuel: 7 |
 | Suzuki | 25 | 302 | 273 | 456 | 7374 | 10 | z100: 61, fe: 13, ts: 35, wb: 6, wt: 7, fuel: 3, drive: 29, nm: 4, len: 2, wid: 2, ht: 2, hp: 1, trans: 1, cc: 4 |
 | Hyundai | 51 | 1091 | 1045 | 442 | 5617 | 25 | z100: 265, ts: 258, fe: 164, wt: 136, nm: 82, drive: 90, len: 83, wid: 83, ht: 83, wb: 66, fuel: 19, cc: 107, trans: 34, hp: 22 |
-| SEAT | 29 | 839 | 654 | 376 | 3864 | 28 | fe: 60, z100: 35, ts: 28, nm: 23, cc: 11, wt: 4, len: 5, wid: 6, ht: 5, trans: 16, drive: 2, fuel: 3, wb: 1 |
+| Lexus | 22 | 225 | 403 | 360 | 1405 | 4 | fuel: 3, nm: 27, ts: 44, z100: 28, fe: 39, wt: 28, len: 17, wid: 17, ht: 17, wb: 12, cc: 22, trans: 2, drive: 12, hp: 1 |
 | Audi | 78 | 2318 | 2015 | 337 | 6744 | 84 | drive: 161, cc: 95, hp: 31, nm: 42, trans: 27, z100: 26, ts: 42, fe: 107, wt: 22, len: 20, wid: 28, ht: 28, wb: 9, fuel: 2 |
 | Kia | 47 | 782 | 714 | 329 | 4491 | 24 | z100: 250, ts: 237, fe: 151, drive: 38, cc: 75, nm: 76, len: 60, wid: 66, ht: 61, wt: 89, wb: 35, trans: 10, hp: 2 |
 | Toyota | 69 | 1226 | 1121 | 321 | 3859 | 15 | cc: 41, trans: 15, drive: 45, z100: 363, ts: 377, fe: 105, len: 33, wid: 33, ht: 33, wb: 26, wt: 68, nm: 54, hp: 9, fuel: 20 |
-| Škoda | 36 | 859 | 723 | 320 | 3529 | 50 | cc: 64, fe: 94, wt: 35, wb: 12, nm: 36, hp: 7, trans: 4, z100: 57, ts: 52, drive: 27, len: 12, wid: 12, ht: 19, fuel: 7 |
 | Ford | 85 | 1947 | 1503 | 281 | 5151 | 26 | hp: 34, nm: 66, z100: 536, ts: 456, fe: 344, cc: 59, wt: 75, drive: 87, wb: 36, len: 21, wid: 21, ht: 55, fuel: 4, trans: 12 |
 | Renault | 65 | 1381 | 1308 | 275 | 2021 | 21 | z100: 95, fe: 128, ts: 88, cc: 67, wb: 6, hp: 14, trans: 21, wt: 19, len: 22, wid: 22, ht: 22, nm: 33, drive: 8, fuel: 1 |
 | Mitsubishi | 28 | 443 | 348 | 270 | 4045 | 11 | z100: 137, fe: 79, ts: 101, wt: 14, nm: 2, drive: 22, fuel: 1, cc: 8, hp: 3, trans: 1, len: 7, wid: 7, ht: 7, wb: 1 |
 | Volkswagen | 81 | 2285 | 1763 | 266 | 5211 | 2606 | z100: 163, ts: 117, fe: 212, wt: 24, cc: 83, len: 62, wid: 60, ht: 60, nm: 47, drive: 139, trans: 22, fuel: 37, hp: 15, wb: 11 |
 | BMW | 65 | 2585 | 2507 | 248 | 1784 | 1720 | wt: 19, fuel: 14, drive: 49, fe: 55, ts: 14, z100: 13, ht: 15, nm: 34, wb: 8, len: 12, wid: 12, cc: 45, trans: 6, hp: 8 |
 | Opel | 50 | 1420 | 1164 | 216 | 2194 | 16 | cc: 36, fe: 64, nm: 26, trans: 10, drive: 27, z100: 81, ht: 41, ts: 78, len: 22, wid: 21, wt: 4, wb: 5, hp: 3, fuel: 1 |
-| Lexus | 22 | 225 | 403 | 176 | 949 | 4 | fuel: 3, nm: 27, ts: 44, z100: 28, fe: 39, wt: 28, len: 17, wid: 17, ht: 17, wb: 12, cc: 22, trans: 2, drive: 12, hp: 1 |
 | Nissan | 58 | 772 | 708 | 169 | 2583 | 13 | z100: 194, ts: 178, fe: 106, wt: 37, cc: 43, trans: 15, hp: 7, drive: 26, nm: 11, len: 17, wid: 17, ht: 17, wb: 12, fuel: 3 |
 | Peugeot | 55 | 1054 | 961 | 167 | 1906 | 27 | fe: 59, cc: 26, nm: 30, wt: 10, z100: 53, ts: 50, wb: 5, trans: 2, fuel: 2, drive: 2, len: 2, wid: 2, ht: 2 |
 | Vauxhall | 33 | 449 | 465 | 163 | 1558 | 4 | wt: 28, nm: 4, drive: 5, z100: 26, ts: 16, len: 3, wid: 3, ht: 3, wb: 5, cc: 6, fe: 13, fuel: 1 |
