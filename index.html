@@ -115,8 +115,8 @@
     .sub-acc { border: 1px solid #334155; border-radius: .55rem; margin-top: .5rem; overflow: hidden; }
     .sub-acc .acc-btn { padding: .65rem .75rem; background: #111c31; }
     .sub-acc .acc-title { font-size: .9rem; color: #e2e8f0; }
-    .part-table { width: 100%; border-collapse: collapse; font-size: .875rem; }
-    .part-table th, .part-table td { text-align: left; padding: .45rem .5rem; border-top: 1px solid #334155; vertical-align: top; }
+    .part-table { width: 100%; border-collapse: collapse; font-size: .875rem; table-layout: fixed; }
+    .part-table th, .part-table td { text-align: left; padding: .45rem .5rem; border-top: 1px solid #334155; vertical-align: top; overflow-wrap: anywhere; word-break: break-word; }
     .part-table thead th { border-top: 0; color: #94a3b8; font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; }
     .part-no { color: #6ee7b7; font-weight: 600; }
     .charm-tools { display: flex; flex-wrap: wrap; gap: .4rem; margin: .35rem 0 .55rem; }
@@ -147,6 +147,13 @@
     .part-pills { display: flex; flex-wrap: wrap; gap: .35rem; margin: .35rem 0 .65rem; }
     .part-pill { background: #1e293b; border: 1px solid #334155; border-radius: 999px; color: #cbd5e1; padding: .28rem .6rem; font-size: .78rem; cursor: pointer; }
     .part-pill.active { background: #422d16; border-color: #fbbf24; color: #fbbf24; }
+    .vd-panels, .vd-panel { min-width: 0; }
+    .xref-list { display: grid; gap: .5rem; margin: .5rem 0; }
+    .xref-item { border: 1px solid #1e293b; border-radius: .6rem; padding: .55rem .65rem; background: #0f172a; min-width: 0; }
+    .xref-title { font-weight: 600; font-size: .88rem; color: #f1f5f9; overflow-wrap: anywhere; }
+    .xref-nums { font-size: .8rem; color: #6ee7b7; overflow-wrap: anywhere; margin-top: .15rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .xref-more { margin-top: .25rem; font-size: .8rem; }
+    .xref-more summary { cursor: pointer; color: #93c5fd; }
     .part-group { margin-top: .7rem; }
     .part-group h4 { margin: 0 0 .35rem; color: #6ee7b7; font-size: .88rem; }
     .part-list { display: flex; flex-wrap: wrap; gap: .3rem; }
@@ -1829,15 +1836,29 @@
       }).catch(() => {});
       return box;
     }
-    // US safety recalls and crash ratings from NHTSA (US government, public domain, no key).
+    // UK safety recalls from DVSA data (data/uk-recalls.json, Open Government Licence v3.0).
+    // Falls back to US NHTSA recalls and ratings when no UK notice lists this model.
+    function ukRecallFitsModel(recallModels, model, make) {
+      const raw = String(recallModels || "");
+      const parts = raw.split(/[,/|;]/).map(s => s.trim()).filter(Boolean);
+      parts.push(raw);
+      const style = /\b(saloon|sedan|touring|estate|avant|coupe|convertible|cabrio|cabriolet|hatchback|sportback|fastback|suv|crossover|mpv|van|cargo|crew cab|double cab|single cab|pickup|pick-up|lwb|swb|mhev|phev|bev|4xe|4x4|awd|rwd|fwd|ice|hybrid|petrol|diesel|electric|cab|chassis|platform|combi|tourer|sports tourer|gran coupe|gran turismo|active tourer|gran tourer|shooting brake|allroad|alltrack|country)\b/gi;
+      for (const p of parts) {
+        if (sameModelName(p, model, make)) return true;
+        const trimmed = p.replace(style, " ").replace(/\bmk\s*[0-9ivx]+\b/gi, " ").replace(/\s+/g, " ").trim();
+        if (trimmed && trimmed !== p && sameModelName(trimmed, model, make)) return true;
+      }
+      return false;
+    }
     function nhtsaSafetyBlock(ctx, signal) {
       const box = el("div");
       const make = String(findCatalogMake(ctx.make) || ctx.make || "").trim();
       const model = String((ctx.match && ctx.match.model) || ctx.vehicleModelName || ctx.model || "").trim();
       const year = ctx.year;
-      if (!make || !model || !year) return box;
+      if (!make || !model) return box;
       const q = encodeURIComponent;
-      (async () => {
+      const fillUs = () => (async () => {
+        if (!year) return;
         try {
           const recallsRes = await fetch(`https://api.nhtsa.gov/recalls/recallsByVehicle?make=${q(make)}&model=${q(model)}&modelYear=${q(String(year))}`);
           const rd = await recallsRes.json();
@@ -1884,6 +1905,30 @@
           box.append(el("p", "fluid-meta", ""), link);
         } catch {}
       })();
+      loadJsonOnce("uk-recalls.json").then(uk => {
+        if (signal?.aborted) return;
+        const makes = uk && uk.makes ? uk.makes : {};
+        const key = Object.keys(makes).find(k => vehicleName(k) === vehicleName(make)) ||
+          Object.keys(makes).find(k => vehicleName(k) === vehicleName(ctx.make || ""));
+        const list = key ? (makes[key] || []) : [];
+        const hits = list.filter(r => ukRecallFitsModel(r.m, model, make));
+        if (!hits.length) { void fillUs(); return; }
+        box.append(el("h4", "", "UK Safety Recalls"));
+        box.append(el("p", "fluid-meta", `${hits.length} UK recall notice(s) list this model across model years. Check your registration on GOV.UK to see if your car has an open recall.`));
+        hits.slice(0, 12).forEach(rc => {
+          const det = el("details", "garage-job");
+          const meta = [rc.r, rc.d].filter(Boolean).join(" \u00b7 ");
+          det.append(el("summary", "", [meta, rc.m].filter(Boolean).join(" \u00b7 ")));
+          if (rc.c) det.append(el("p", "", rc.c));
+          if (rc.v) det.append(el("p", "fluid-meta", `Vehicles affected: ${Number(rc.v).toLocaleString("en-GB")}.`));
+          if (rc.d) det.append(el("p", "fluid-meta", "Recall date: " + rc.d));
+          box.append(det);
+        });
+        if (hits.length > 12) box.append(el("p", "muted", `Showing 12 of ${hits.length} UK recall notices for this model.`));
+        const link = el("a", "action", "Check recalls on GOV.UK");
+        link.href = "https://www.gov.uk/check-vehicle-recall"; link.target = "_blank"; link.rel = "noopener noreferrer";
+        box.append(el("p", "fluid-meta", ""), link);
+      }).catch(() => { if (!signal?.aborted) void fillUs(); });
       return box;
     }
     // Maintenance schedules by model year (Servlog open dataset, CC BY 4.0).
@@ -1965,37 +2010,116 @@
       }).catch(() => {});
       return box;
     }
-    // Cross-brand OEM numbers (data/oem-crossrefs.json): one OEM number used by many makes.
+    // OEM part helpers: strict make, model, engine and year matching for the OEM parts records.
+    function oemPartKey(value) { return String(value || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
+    function oemPartNumbers(row) { return String((row && row.partNumber) || "").split("/").map(s => s.trim()).filter(Boolean); }
+    function oemPartRowKey(row) { return [normalizeText((row && (row.name || row.category)) || ""), oemPartNumbers(row).map(oemPartKey).sort().join("+")].join("|"); }
+    function oemRowMatchesVehicle(row, ctx, makeName) {
+      if (!row || !row.partNumber) return false;
+      const mk = makeName || findCatalogMake(ctx.make) || ctx.make;
+      if (vehicleName(findCatalogMake(row.make) || row.make) !== vehicleName(mk)) return false;
+      return sameModelName(row.model, ctx.vehicleModelName || ctx.model, mk);
+    }
+    function oemRowMatchesEngine(row, ctx) {
+      const spec = ctx.spec || null;
+      const eng = normalizeText(ctx.engine || "");
+      const rowYear = String((row && row.year) || "");
+      const years = rowYear.match(/(?:19|20)\d{2}/g) || [];
+      const yearIsRange = /\+/.test(rowYear) || years.length > 1;
+      if (yearIsRange) {
+        const rf = Number(years[0]), rt = /\+/.test(rowYear) ? Math.max(new Date().getFullYear(), 2026) : Number(years[years.length - 1]);
+        const sf = Number(spec?.[1]) || Number(ctx.year) || 0;
+        const st = sf ? (Number(spec?.[2]) || Math.max(new Date().getFullYear(), 2026)) : 0;
+        if (sf && (rt < sf || rf > st)) return false;
+      }
+      if (!ctx.engine && !spec) return true;
+      const targetCc = Number(spec?.[5]) || (() => { const m = eng.match(/\b(\d[.,]\d)\s*l?\b/); return m ? Math.round(Number(m[1].replace(",", ".")) * 1000) : 0; })();
+      const re = normalizeText((row && row.engine) || "");
+      if (targetCc) {
+        const rowCc = Number((re.match(/\b(\d{3,4})\s*cc\b/) || [])[1] || 0);
+        const rowLitre = Number((re.match(/\b(\d[.,]\d)\b/) || [])[1]?.replace(",", ".") || 0);
+        const ccOk = rowCc
+          ? Math.abs(rowCc - targetCc) <= Math.max(50, Math.round(targetCc * 0.03))
+          : (rowLitre ? Math.abs(rowLitre * 1000 - targetCc) <= Math.max(60, Math.round(targetCc * 0.035)) : true);
+        if (!ccOk) return false;
+      }
+      const targetFuel = vrmFuelKind(spec?.[4] || "");
+      if (targetFuel) {
+        const hint = guideFuelHint({engine: row && row.engine, title: ""});
+        if (hint === "electric" && targetFuel !== "electric") return false;
+        if (targetFuel === "electric" && re && !/electric|bev/.test(re)) return false;
+        if (hint === "diesel" && targetFuel !== "diesel" && targetFuel !== "hybrid") return false;
+        if (targetFuel === "diesel" && hint && hint !== "diesel" && hint !== "hybrid") return false;
+      }
+      return true;
+    }
+    // Cross-referenced parts for this vehicle only: OEM numbers shared with other models or brands.
     function apiCrossRefsBlock(ctx, signal) {
       const box = el("div");
-      loadJsonOnce("oem-crossrefs.json").then(list => {
+      Promise.all([loadJsonOnce("oem-parts.json"), loadJsonOnce("oem-crossrefs.json")]).then(([partsList, crossList]) => {
         if (signal?.aborted) return;
-        const rows = (Array.isArray(list) ? list : []).filter(r => r.vehicleMakes && r.vehicleMakes.length);
-        if (!rows.length) return;
-        const make = vehicleName(findCatalogMake(ctx.make) || ctx.make);
-        rows.sort((a, b) => (b.vehicleMakes.includes(make) ? 1 : 0) - (a.vehicleMakes.includes(make) ? 1 : 0));
-        box.append(el("h3", "vd-h", "OEM Numbers Shared Across Brands"));
-        box.append(el("p", "fluid-meta", "One OEM number can fit many makes and models. These numbers are used by several vehicle brands. Counts show aftermarket parts that list the same OEM number. Check your VIN or engine code before you buy."));
-        const table = el("table", "part-table");
-        const head = table.createTHead().insertRow();
-        for (const h of ["OEM Number", "Part", "Vehicle brands", "Aftermarket cross-references"]) head.append(el("th", "", h));
-        const tb = table.createTBody();
-        for (const r of rows) {
-          const tr = tb.insertRow();
-          const brands = r.vehicleMakes.includes(make) ? r.vehicleMakes : r.vehicleMakes;
-          tr.append(el("td", "", r.oemNumber), el("td", "", r.name || "Part"));
-          const tdM = el("td", "");
-          for (const b of brands) {
-            const chip = el("span", "part-pill" + (b === make ? " active" : ""), b);
-            chip.style.margin = "0 .25rem .25rem 0";
-            tdM.append(chip);
-          }
-          const tdR = el("td", "");
-          tdR.append(el("div", "", `${Number(r.totalAftermarket || 0).toLocaleString("en-GB")} aftermarket parts`));
-          if (r.aftermarket && r.aftermarket.length) tdR.append(el("div", "fluid-meta", "Examples: " + r.aftermarket.map(a => `${a.supplier} ${a.articleNo}`).join("; ")));
-          tr.append(tdM, tdR);
+        const makeName = findCatalogMake(ctx.make) || ctx.make;
+        const rows = (Array.isArray(partsList) ? partsList : []).filter(r => oemRowMatchesVehicle(r, ctx, makeName) && oemRowMatchesEngine(r, ctx));
+        const cross = new Map();
+        for (const c of (Array.isArray(crossList) ? crossList : [])) {
+          if (c && c.oemNumber) cross.set(oemPartKey(c.oemNumber), c);
         }
-        box.append(table);
+        const items = [], seen = new Set();
+        for (const r of rows) {
+          const nums = oemPartNumbers(r);
+          if (!nums.length) continue;
+          const hits = nums.map(k => cross.get(oemPartKey(k))).filter(Boolean);
+          if (nums.length < 2 && !hits.length) continue;
+          const key = oemPartRowKey(r);
+          if (seen.has(key)) continue;
+          seen.add(key);
+          items.push({r, nums, hit: hits[0] || null});
+        }
+        box.append(el("h3", "vd-h", "Cross-Referenced Parts for This Vehicle"));
+        const label = [ctx.make, ctx.model, ctx.engine].filter(Boolean).join(" \u00b7 ");
+        if (!items.length) {
+          box.append(el("p", "muted", `No OEM numbers shared with other models or brands are recorded for ${label} yet.`));
+          return;
+        }
+        box.append(el("p", "fluid-meta", `Parts recorded for ${label} with OEM numbers shared with other models or brands (${items.length} part group(s)). Check the engine code and VIN before you buy.`));
+        const list = el("div", "xref-list");
+        const more = el("button", "action", ""); more.type = "button";
+        let shown = 10;
+        const render = () => {
+          list.replaceChildren();
+          for (const it of items.slice(0, shown)) {
+            const r = it.r;
+            const card = el("div", "xref-item");
+            card.append(el("div", "xref-title", [r.name || r.category || "Part", r.category && r.name ? r.category : ""].filter(Boolean).join(" \u00b7 ")));
+            const meta = [r.engine, r.year].filter(Boolean).join(" \u00b7 ");
+            if (meta) card.append(el("div", "fluid-meta", meta));
+            card.append(el("div", "xref-nums", "OEM: " + it.nums.join(" \u00b7 ")));
+            if (it.hit) {
+              const brands = Array.isArray(it.hit.vehicleMakes) ? it.hit.vehicleMakes : [];
+              if (brands.length) card.append(el("div", "fluid-meta", "Shared with: " + brands.join(", ")));
+              const total = Number(it.hit.totalAftermarket || 0);
+              const aft = Array.isArray(it.hit.aftermarket) ? it.hit.aftermarket : [];
+              if (total || aft.length) {
+                const det = el("details", "xref-more");
+                det.append(el("summary", "", `${total.toLocaleString("en-GB")} linked aftermarket part(s)`));
+                if (aft.length) {
+                  const ul = el("ul", "fluid-items");
+                  aft.slice(0, 12).forEach(a => ul.append(el("li", "", [a.supplier, a.articleNo].filter(Boolean).join(" \u00b7 "))));
+                  det.append(ul);
+                  if (total > Math.min(12, aft.length)) det.append(el("p", "fluid-meta", `Showing ${Math.min(12, aft.length)} of ${total.toLocaleString("en-GB")}. Confirm the part by VIN or engine code.`));
+                }
+                card.append(det);
+              }
+            }
+            list.append(card);
+          }
+          more.hidden = shown >= items.length;
+          more.textContent = `Show more cross-referenced parts (${items.length - shown} left)`;
+        };
+        render();
+        more.addEventListener("click", () => { shown += 10; render(); });
+        box.append(list, more);
+        box.append(el("p", "charm-note", "Only parts tied to this vehicle record are listed. A shared OEM number fits several models or brands; always check the engine code and VIN."));
       }).catch(() => {});
       return box;
     }
@@ -2213,24 +2337,32 @@
       const intro = el("p", "muted", `Parts and diagrams for ${ctx.make} ${ctx.model}. OEM numbers come from saved service data and the OEM parts catalogue; check fitment for your vehicle by registration or VIN before you buy.`);
       const oemBox = el("div", "fluid-block");
       let oemLookupNote = "";
+      let oemShown = 40;
       const renderOemBox = () => {
         oemBox.replaceChildren();
         oemBox.append(el("h3", "vd-h", "OEM Part Numbers"));
         if (oemRows.length) {
-          oemBox.append(el("p", "fluid-meta", "OEM part numbers recorded for this vehicle. Confirm the exact number with your parts supplier or by VIN."));
+          const vehicleLabel = [ctx.make, ctx.model, ctx.engine].filter(Boolean).join(" \u00b7 ");
+          oemBox.append(el("p", "fluid-meta", `OEM part numbers recorded for ${vehicleLabel}. Confirm the exact number with your parts supplier or by VIN.`));
           const table = el("table", "part-table");
           const thead = table.createTHead().insertRow();
           for (const label of ["Part", "OEM Part Number", "Note"]) {
             const th = el("th", "", label); th.scope = "col"; thead.append(th);
           }
           const tbody = table.createTBody();
-          for (const r of oemRows) {
+          for (const r of oemRows.slice(0, oemShown)) {
             const row = tbody.insertRow();
             row.append(el("td", "", [r.name || r.category, r.engine, r.year].filter(Boolean).join(" · ")));
             row.append(el("td", "part-no", r.partNumber));
             row.append(el("td", "fluid-meta", r.note || ""));
           }
           oemBox.append(table);
+          if (oemRows.length > oemShown) {
+            const moreOem = el("button", "action", `Show more OEM parts (${oemRows.length - oemShown} left)`);
+            moreOem.type = "button";
+            moreOem.addEventListener("click", () => { oemShown += 40; renderOemBox(); });
+            oemBox.append(moreOem);
+          }
           if (oemLookupNote) oemBox.append(el("p", "fluid-meta", oemLookupNote));
         } else if (oemLookupNote) {
           oemBox.append(el("p", "muted", oemLookupNote));
@@ -2245,24 +2377,19 @@
       loadJsonOnce("oem-parts.json").then(list => {
         if (signal?.aborted) return;
         const rows = Array.isArray(list) ? list : [];
-        const make = vehicleName(findCatalogMake(serviceGuide.brand) || serviceGuide.brand);
-        const model = normModelName(serviceGuide.model);
+        const makeName = findCatalogMake(serviceGuide.brand) || serviceGuide.brand;
         let added = 0;
+        const seen = new Set(oemRows.map(r => oemPartRowKey(r)));
         for (const r of rows) {
-          if (!r || !r.partNumber) continue;
-          if (make && r.make && vehicleName(r.make) !== make) continue;
-          const rm = normModelName(r.model);
-          const modelMatch = rm && model && (rm === model ||
-            (Math.min(rm.length, model.length) >= 2 && (rm.startsWith(model) || model.startsWith(rm))) ||
-            (Math.min(rm.length, model.length) >= 4 && (rm.includes(model) || model.includes(rm))));
-          if (!modelMatch) continue;
-          const key = partKey([r.name || r.category || "", r.partNumber].join("|"));
-          if (oemRows.some(x => partKey([x.name || x.category || "", x.partNumber || ""].join("|")) === key)) continue;
+          if (!oemRowMatchesVehicle(r, ctx, makeName) || !oemRowMatchesEngine(r, ctx)) continue;
+          const key = oemPartRowKey(r);
+          if (seen.has(key)) continue;
+          seen.add(key);
           oemRows = [...oemRows, r];
           added++;
         }
         if (added) {
-          oemLookupNote = "OEM catalogue rows show a matched engine type. Check the engine code and VIN before you buy.";
+          oemLookupNote = "OEM catalogue rows are filtered to the selected model, engine and year. Check the engine code and VIN before you buy.";
           renderOemBox();
           renderParts();
         }
