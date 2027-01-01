@@ -14,7 +14,7 @@ Each hourly run:
 - Picks up to 6 new OEM numbers from the site part data that have no cross-reference yet and were not searched before.
 - Searches each number with RockAuto Part Number Search.
 - Reads up to 3 product info pages per search and saves the visible OEM / Interchange Numbers and Alternate Inventory Numbers.
-- Appends to `search-results.json`, `moreinfo-results.json` and `moreinfo-queue.json`.
+- Appends to `search-results.json`, `moreinfo-results.json` and `moreinfo-queue.json`, and writes the last run result to `status.json`.
 - Rebuilds `rockauto-crossrefs.json` and merges new aftermarket links into `data/oem-crossrefs.json`.
 - Commits the data to `main`. Cloudflare redeploys the static site from `main`.
 
