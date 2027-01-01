@@ -3402,7 +3402,6 @@
       ]).then(([catalogData, oemParts, oemPartsExtra, apiPhotos, diagrams, tqExtra, oilExtra, garage]) => {
         if (signal?.aborted) return;
         const extraRows = (oemPartsExtra && Array.isArray(oemPartsExtra.rows)) ? oemPartsExtra.rows : [];
-        if (location.search.includes("dbgx")) console.log("DBGX", {file: oemExtraFile, has: !!oemPartsExtra, rows: extraRows.length, first: extraRows[0], ctxMake: ctx.make, makeName, modelName, vm: ctx.vehicleModelName, model: ctx.model, match: extraRows[0] ? oemRowMatchesVehicle(extraRows[0], ctx, makeName) : null});
         const oemAll = [], oemSeen = new Set();
         const addOemRow = r => {
           const k = oemPartRowKey(r);
@@ -3415,8 +3414,17 @@
           addOemRow(r);
         }
         // Model-level OEM numbers from diagram part lists apply to all engines; the note says to check engine code and VIN.
-        for (const r of extraRows) {
-          if (!oemRowMatchesVehicle(r, ctx, makeName)) continue;
+        pickup: for (const r of extraRows) {
+          if (!r || !r.partNumber) continue;
+          if (vehicleName(findCatalogMake(r.make) || r.make) !== makeV) continue;
+          if (!sameModelName(r.model, modelName, makeName)) {
+            const aKeys = [...modelNameKeys(r.model, makeName)], bKeys = [...modelNameKeys(modelName, makeName)];
+            const loose = aKeys.some(x => bKeys.some(y => {
+              const min = Math.min(x.length, y.length);
+              return min >= 3 && (x.startsWith(y) || y.startsWith(x) || x.includes(y) || y.includes(x));
+            }));
+            if (!loose) continue pickup;
+          }
           addOemRow(r);
         }
         const photoAll = (Array.isArray(apiPhotos) ? apiPhotos : []).filter(r =>
