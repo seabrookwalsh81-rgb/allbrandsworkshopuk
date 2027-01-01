@@ -3108,6 +3108,10 @@
         return false;
       });
     }
+    function loadOemDiagrams() {
+      return Promise.all([loadJsonOnce("oem-diagrams-1.json").catch(() => []), loadJsonOnce("oem-diagrams-2.json").catch(() => [])])
+        .then(([a, b]) => [].concat(Array.isArray(a) ? a : [], Array.isArray(b) ? b : []));
+    }
     function oemDiagramMatchesVehicle(r, make, model) {
       if (!r || !r.diagramUrl) return false;
       if (make && r.make && vehicleName(r.make) !== make) return false;
@@ -3128,7 +3132,7 @@
     function oemDiagramBlock(ctx, signal) {
       const box = el("div", "fluid-block");
       box.append(el("h3", "vd-h", "OEM Parts Diagrams with Part Numbers"), el("p", "muted", "Loading OEM diagrams…"));
-      loadJsonOnce("oem-diagrams.json").then(list => {
+      loadOemDiagrams().then(list => {
         if (signal?.aborted) return;
         box.replaceChildren();
         box.append(el("h3", "vd-h", "OEM Parts Diagrams with Part Numbers"));
@@ -3409,7 +3413,7 @@
         loadJsonOnce("oem-parts.json").catch(() => []),
         loadJsonOnce(oemExtraFile).catch(() => []),
         loadJsonOnce("api-part-photos.json").catch(() => []),
-        loadJsonOnce("oem-diagrams.json").catch(() => []),
+        loadOemDiagrams().catch(() => []),
         loadJsonOnce("torque-specs.json").catch(() => ({specs: []})),
         loadJsonOnce("oil-specs.json").catch(() => ({items: []})),
         loadJsonOnce("garage-repair.json").catch(() => []),
