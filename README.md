@@ -88,6 +88,12 @@ Set `IMPORT_ONLY=parts,generations,schedules,obd` to import some tables, or `DRY
 
 No app UI code from these repositories is copied; only the data and schema are extracted. The cached charm.li pages still use `charm_guides` (see the section above) so the live `repair_guides` table with your uploaded PDF guides is not changed.
 
+### Extra specs and diagrams (2027-01-01)
+
+- `data/specs/` - 32,601 extra engine and vehicle variants for 152 makes from the free cardata.wiki CSV exports (CC BY 4.0). Split by make and loaded only for the selected make. Shown in the Overview and Specs tabs (engine code, power, torque, 0-100, top speed, MPG, CO2, drive, weight, dimensions, tyres, brakes, battery).
+- `data/oem-diagrams.json` - 2,764 OEM diagrams with part numbers and 16 makes, including Renault, Dacia, Peugeot and Citroen added from Catcar.info. Built by `scripts/fetch-catcar-diagrams.py`, `scripts/fetch-catcar-psa.py` and earlier Catcar fetches.
+- `scripts/fetch-cardata-specs.mjs` downloads the cardata CSVs; `scripts/build-cardata-specs.mjs` splits them into `data/specs/`.
+
 ## Three-step vehicle selector and vehicle images
 
 The header button **Select Vehicle** (or `#select`) opens a 7zap-style step-by-step selector in a light panel with white rounded cards and a breadcrumb at the top (`Brands > Audi > A1 > 2019`).
