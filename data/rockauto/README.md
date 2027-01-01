@@ -6,11 +6,11 @@ Source: https://www.rockauto.com/
 
 Direct `curl` and normal requests get a security-code page for RockAuto catalog and part pages. The data is read through a normal browser session, one page at a time, with a short pause between pages.
 
-## Hourly update job
+## 10-minute update job
 
-`.github/workflows/rockauto-hourly.yml` runs at minute 17 of every hour. It runs `scripts/rockauto/scrape.mjs`, then `scripts/build-rockauto-crossrefs.mjs`.
+`.github/workflows/rockauto-hourly.yml` runs every 10 minutes. It runs `scripts/rockauto/scrape.mjs`, then `scripts/build-rockauto-crossrefs.mjs`.
 
-Each hourly run:
+Each run:
 - Picks up to 6 new OEM numbers from the site part data that have no cross-reference yet and were not searched before.
 - Searches each number with RockAuto Part Number Search.
 - Reads up to 3 product info pages per search and saves the visible OEM / Interchange Numbers and Alternate Inventory Numbers.

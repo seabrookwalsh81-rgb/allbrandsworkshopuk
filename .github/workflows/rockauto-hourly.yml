@@ -1,8 +1,8 @@
-name: RockAuto hourly OEM cross-reference scrape
+name: RockAuto OEM cross-reference scrape (every 10 minutes)
 
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "*/10 * * * *"
   workflow_dispatch:
     inputs:
       searches:
@@ -64,7 +64,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No new RockAuto data this run."
           else
-            git commit -m "Update RockAuto OEM cross-references (hourly scrape)"
+            git commit -m "Update RockAuto OEM cross-references (scheduled scrape)"
             git pull --rebase origin main
             git push
           fi

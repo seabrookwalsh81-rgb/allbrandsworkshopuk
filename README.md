@@ -177,9 +177,9 @@ Apply the SQL first (Supabase SQL editor, project `mgluitlhxwygauyseqeb`):
 
 Photo credits are shown in the selector's **Photo credits & sources** panel and under the vehicle photo card. Photos come from Wikimedia Commons under their individual Creative Commons licences; logos come from `filippofilip95/car-logos-dataset`.
 
-## Hourly RockAuto OEM cross-reference updates
+## RockAuto OEM cross-reference updates (every 10 minutes)
 
-`.github/workflows/rockauto-hourly.yml` runs at minute 17 of every hour (and on manual dispatch). Each run searches up to 6 new OEM numbers from `data/oem-parts.json` that have no cross-reference yet, reads up to 3 RockAuto product info pages per search, saves the visible OEM / Interchange Numbers, then runs `scripts/build-rockauto-crossrefs.mjs` to merge new links into `data/oem-crossrefs.json`. The workflow commits `data/rockauto/` and `data/oem-crossrefs.json` to `main`; Cloudflare then redeploys the site so the cross-reference section updates automatically.
+`.github/workflows/rockauto-hourly.yml` runs every 10 minutes (and on manual dispatch). GitHub Actions can delay scheduled runs at busy times. Each run searches up to 6 new OEM numbers from `data/oem-parts.json` that have no cross-reference yet, reads up to 3 RockAuto product info pages per search, saves the visible OEM / Interchange Numbers, then runs `scripts/build-rockauto-crossrefs.mjs` to merge new links into `data/oem-crossrefs.json`. The workflow commits `data/rockauto/` and `data/oem-crossrefs.json` to `main`; Cloudflare then redeploys the site so the cross-reference section updates automatically.
 
 - Scraper: `scripts/rockauto/scrape.mjs` (Playwright Chromium, own `package.json` in `scripts/rockauto/`). It uses a normal browser session because direct requests get a RockAuto security-code page. If RockAuto shows a security-code or CAPTCHA page, the run stops and saves only the pages read before the block. It does not try to bypass the check.
 - State: `data/rockauto/search-results.json`, `data/rockauto/moreinfo-results.json`, `data/rockauto/moreinfo-queue.json` and `data/rockauto/status.json` (last run result and counts). Existing searched numbers are skipped, so each run continues with the next batch.
