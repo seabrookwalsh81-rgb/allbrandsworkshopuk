@@ -2,11 +2,11 @@
 
 Counts from the data files: vehicles.js (models and engine rows), data/specs (extra cardata.wiki spec rows), data/oem-diagrams.json (OEM diagrams with part numbers), data/oem-parts-extra (OEM part numbers taken from diagrams) and data/oem-parts.json (base parts).
 
-- Makes in the vehicle database: 170
+- Makes in the vehicle database: 195
 - Makes with extra spec rows: 142 (32,580 rows)
-- Makes with OEM diagrams: 30 (10,077 diagrams)
-- Makes with OEM part numbers from diagrams: 57 (117,899 rows)
-- Total models: 3,018, engine rows: 37,423
+- Makes with OEM diagrams: 48 (10,910 diagrams)
+- Makes with OEM part numbers from diagrams: 82 (137,552 rows)
+- Total models: 3,203, engine rows: 37,608
 
 Missing values count only the rows in vehicles.js. Body type is not in most cardata.wiki files, so it stays empty for many rows.
 
@@ -37,11 +37,29 @@ Missing values count only the rows in vehicles.js. Body type is not in most card
 | Vauxhall | 33 | 449 | 465 | 163 | 1558 | 4 | wt: 28, nm: 4, drive: 5, z100: 26, ts: 16, len: 3, wid: 15, ht: 3, wb: 6, cc: 6, fe: 14, fuel: 1 |
 | Citroën | 52 | 880 | 816 | 161 | 1926 | 25 | z100: 32, cc: 11, hp: 1, nm: 30, trans: 2, drive: 5, ts: 22, fe: 33, wb: 8, wt: 33, wid: 6, ht: 12, len: 5 |
 | Dacia | 28 | 283 | 363 | 148 | 1431 | 21 | wt: 8, nm: 24, wb: 5, wid: 23, cc: 18, z100: 71, ts: 38, fe: 37, len: 12, ht: 12, fuel: 4, trans: 3, drive: 3, hp: 6 |
+| Sea-Doo | 24 | 24 | 0 | 96 | 2712 | 0 | fuel: 24, cc: 24, hp: 24, nm: 24, trans: 24, drive: 24, z100: 24, ts: 24, fe: 24, wt: 24, len: 24, wid: 24, ht: 24, wb: 24 |
 | Dodge | 24 | 363 | 259 | 80 | 1057 | 0 | z100: 265, ts: 259, fe: 46, len: 2, wid: 2, ht: 2, wb: 2, cc: 2, nm: 3, trans: 3, drive: 11, wt: 13 |
 | Jeep | 14 | 305 | 243 | 80 | 1046 | 0 | cc: 22, nm: 5, fe: 40, z100: 124, ts: 126, drive: 57, fuel: 2, len: 16, wid: 16, ht: 16, wb: 10, wt: 3, trans: 3 |
 | Ram | 3 | 133 | 118 | 80 | 689 | 0 | z100: 131, ts: 132, fe: 91, wt: 11, len: 3, wid: 21, ht: 3, wb: 3, cc: 3, nm: 2, trans: 2 |
+| Yamaha | 12 | 12 | 0 | 68 | 1782 | 0 | fuel: 12, cc: 12, hp: 12, nm: 12, trans: 12, drive: 12, z100: 12, ts: 12, fe: 12, wt: 12, len: 12, wid: 12, ht: 12, wb: 12 |
+| Suzuki Marine | 12 | 12 | 0 | 67 | 1014 | 0 | fuel: 12, cc: 12, hp: 12, nm: 12, trans: 12, drive: 12, z100: 12, ts: 12, fe: 12, wt: 12, len: 12, wid: 12, ht: 12, wb: 12 |
+| Kawasaki | 14 | 14 | 0 | 66 | 1057 | 0 | fuel: 14, cc: 14, hp: 14, nm: 14, trans: 14, drive: 14, z100: 14, ts: 14, fe: 14, wt: 14, len: 14, wid: 14, ht: 14, wb: 14 |
+| Honda Motorcycles | 11 | 11 | 0 | 66 | 1358 | 0 | fuel: 11, cc: 11, hp: 11, nm: 11, trans: 11, drive: 11, z100: 11, ts: 11, fe: 11, wt: 11, len: 11, wid: 11, ht: 11, wb: 11 |
+| Suzuki Motorcycles | 12 | 12 | 0 | 65 | 959 | 0 | fuel: 12, cc: 12, hp: 12, nm: 12, trans: 12, drive: 12, z100: 12, ts: 12, fe: 12, wt: 12, len: 12, wid: 12, ht: 12, wb: 12 |
 | Chrysler | 17 | 185 | 153 | 64 | 757 | 0 | z100: 57, ts: 55, drive: 10, fe: 9, wt: 8, len: 3, wid: 5, ht: 3, wb: 3, cc: 1, nm: 1 |
+| Yamaha Marine | 16 | 16 | 0 | 64 | 1618 | 0 | fuel: 16, cc: 16, hp: 16, nm: 16, trans: 16, drive: 16, z100: 16, ts: 16, fe: 16, wt: 16, len: 16, wid: 16, ht: 16, wb: 16 |
+| Tohatsu | 10 | 10 | 0 | 60 | 1894 | 0 | fuel: 10, cc: 10, hp: 10, nm: 10, trans: 10, drive: 10, z100: 10, ts: 10, fe: 10, wt: 10, len: 10, wid: 10, ht: 10, wb: 10 |
+| Johnson | 9 | 9 | 0 | 54 | 1078 | 0 | fuel: 9, cc: 9, hp: 9, nm: 9, trans: 9, drive: 9, z100: 9, ts: 9, fe: 9, wt: 9, len: 9, wid: 9, ht: 9, wb: 9 |
 | Fiat | 72 | 920 | 741 | 48 | 494 | 20 | cc: 32, nm: 29, drive: 26, fe: 100, len: 34, wid: 37, ht: 36, trans: 14, z100: 75, ts: 35, wt: 29, wb: 28, fuel: 1, hp: 1 |
+| Evinrude | 12 | 12 | 0 | 40 | 1258 | 0 | fuel: 12, cc: 12, hp: 12, nm: 12, trans: 12, drive: 12, z100: 12, ts: 12, fe: 12, wt: 12, len: 12, wid: 12, ht: 12, wb: 12 |
+| Force | 6 | 6 | 0 | 36 | 945 | 0 | fuel: 6, cc: 6, hp: 6, nm: 6, trans: 6, drive: 6, z100: 6, ts: 6, fe: 6, wt: 6, len: 6, wid: 6, ht: 6, wb: 6 |
+| MerCruiser | 6 | 6 | 0 | 36 | 672 | 0 | fuel: 6, cc: 6, hp: 6, nm: 6, trans: 6, drive: 6, z100: 6, ts: 6, fe: 6, wt: 6, len: 6, wid: 6, ht: 6, wb: 6 |
+| Mercury Marine | 6 | 6 | 0 | 36 | 672 | 0 | fuel: 6, cc: 6, hp: 6, nm: 6, trans: 6, drive: 6, z100: 6, ts: 6, fe: 6, wt: 6, len: 6, wid: 6, ht: 6, wb: 6 |
+| Mariner | 6 | 6 | 0 | 25 | 458 | 0 | fuel: 6, cc: 6, hp: 6, nm: 6, trans: 6, drive: 6, z100: 6, ts: 6, fe: 6, wt: 6, len: 6, wid: 6, ht: 6, wb: 6 |
+| Victory Motorcycles | 6 | 6 | 0 | 24 | 390 | 0 | fuel: 6, cc: 6, hp: 6, nm: 6, trans: 6, drive: 6, z100: 6, ts: 6, fe: 6, wt: 6, len: 6, wid: 6, ht: 6, wb: 6 |
+| Husaberg | 2 | 2 | 0 | 12 | 319 | 0 | fuel: 2, cc: 2, hp: 2, nm: 2, trans: 2, drive: 2, z100: 2, ts: 2, fe: 2, wt: 2, len: 2, wid: 2, ht: 2, wb: 2 |
+| Kymco | 2 | 2 | 0 | 12 | 241 | 0 | fuel: 2, cc: 2, hp: 2, nm: 2, trans: 2, drive: 2, z100: 2, ts: 2, fe: 2, wt: 2, len: 2, wid: 2, ht: 2, wb: 2 |
+| BRP Can-Am | 1 | 1 | 0 | 6 | 199 | 0 | fuel: 1, cc: 1, hp: 1, nm: 1, trans: 1, drive: 1, z100: 1, ts: 1, fe: 1, wt: 1, len: 1, wid: 1, ht: 1, wb: 1 |
 | Mercedes-Benz | 88 | 2499 | 2430 | 0 | 15 | 115 | z100: 163, ts: 91, len: 172, wid: 166, ht: 193, trans: 67, wt: 178, wb: 118, cc: 68, fe: 185, nm: 115, fuel: 35, drive: 62, hp: 8 |
 | Chevrolet | 56 | 902 | 781 | 0 | 21 | 0 | z100: 525, ts: 520, fe: 239, cc: 62, drive: 40, hp: 9, trans: 14, wt: 52, wb: 16, len: 21, wid: 31, ht: 21, nm: 8, fuel: 4 |
 | Porsche | 98 | 936 | 511 | 0 | 33 | 26 | cc: 88, nm: 18, drive: 195, fe: 215, z100: 50, wb: 5, ht: 13, ts: 43, len: 8, wid: 7, wt: 4, fuel: 11, hp: 39, trans: 46 |
@@ -178,7 +196,14 @@ Missing values count only the rows in vehicles.js. Body type is not in most card
 | RUF | 5 | 6 | 0 | 0 | 0 | 0 | nm: 6, trans: 6, drive: 6, z100: 6, ts: 6, fe: 6, wt: 6, len: 6, wid: 6, ht: 6, wb: 6 |
 | Togg | 2 | 6 | 0 | 0 | 0 | 0 | cc: 6, nm: 6, fe: 6 |
 | Seres | 3 | 5 | 0 | 0 | 0 | 0 | cc: 4, nm: 5, trans: 5, drive: 5, z100: 5, ts: 5, fe: 5, wt: 5, len: 5, wid: 5, ht: 5, wb: 5, fuel: 1, hp: 1 |
+| DAF | 3 | 3 | 0 | 0 | 124 | 0 | fuel: 3, cc: 3, hp: 3, nm: 3, trans: 3, drive: 3, z100: 3, ts: 3, fe: 3, wt: 3, len: 3, wid: 3, ht: 3, wb: 3 |
+| Iveco | 3 | 3 | 0 | 0 | 230 | 0 | fuel: 3, cc: 3, hp: 3, nm: 3, trans: 3, drive: 3, z100: 3, ts: 3, fe: 3, wt: 3, len: 3, wid: 3, ht: 3, wb: 3 |
+| MAN | 3 | 3 | 0 | 0 | 126 | 0 | fuel: 3, cc: 3, hp: 3, nm: 3, trans: 3, drive: 3, z100: 3, ts: 3, fe: 3, wt: 3, len: 3, wid: 3, ht: 3, wb: 3 |
+| Mercedes-Benz Trucks | 3 | 3 | 0 | 0 | 279 | 0 | fuel: 3, cc: 3, hp: 3, nm: 3, trans: 3, drive: 3, z100: 3, ts: 3, fe: 3, wt: 3, len: 3, wid: 3, ht: 3, wb: 3 |
 | EMC | 1 | 2 | 0 | 0 | 0 | 0 | nm: 2, trans: 2, drive: 2, z100: 2, ts: 2, fe: 2, wt: 2, len: 2, wid: 2, ht: 2, wb: 2 |
+| Renault Trucks | 2 | 2 | 0 | 0 | 73 | 0 | fuel: 2, cc: 2, hp: 2, nm: 2, trans: 2, drive: 2, z100: 2, ts: 2, fe: 2, wt: 2, len: 2, wid: 2, ht: 2, wb: 2 |
+| Scania | 2 | 2 | 0 | 0 | 82 | 0 | fuel: 2, cc: 2, hp: 2, nm: 2, trans: 2, drive: 2, z100: 2, ts: 2, fe: 2, wt: 2, len: 2, wid: 2, ht: 2, wb: 2 |
+| Volvo Trucks | 2 | 2 | 0 | 0 | 113 | 0 | fuel: 2, cc: 2, hp: 2, nm: 2, trans: 2, drive: 2, z100: 2, ts: 2, fe: 2, wt: 2, len: 2, wid: 2, ht: 2, wb: 2 |
 | BAIC | 1 | 1 | 0 | 0 | 0 | 0 | cc: 1, z100: 1, ts: 1, wt: 1 |
 | Borgward | 1 | 1 | 0 | 0 | 0 | 0 | z100: 1, fe: 1 |
 | Xiaomi | 1 | 1 | 0 | 0 | 0 | 0 | cc: 1, nm: 1, fe: 1 |

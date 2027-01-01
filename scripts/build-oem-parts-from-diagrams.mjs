@@ -69,6 +69,22 @@ if (fs.existsSync("data/dasher-filter-parts.json")) {
   }
   console.log("HDASHER filter rows added:", filterAdded);
 }
+// Merge lorry/HGV aftermarket rows built by scripts/fetch-catcar-trucks.py.
+if (fs.existsSync("data/catcar-extra-parts.json")) {
+  const trucks = JSON.parse(fs.readFileSync("data/catcar-extra-parts.json", "utf8"));
+  let truckAdded = 0;
+  for (const r of (trucks.rows || [])) {
+    if (!r || !r.make || !r.model || !r.partNumber) continue;
+    const mk = slug(r.make);
+    const key = [mk, String(r.model).toLowerCase(), String(r.partNumber).toUpperCase(), String(r.name || "").toLowerCase()].join("|");
+    if (seen.has(key)) continue;
+    seen.add(key);
+    if (!byMake.has(mk)) byMake.set(mk, { make: r.make, rows: [] });
+    byMake.get(mk).rows.push(r);
+    truckAdded++;
+  }
+  console.log("Catcar truck aftermarket rows added:", truckAdded);
+}
 const sizes = {};
 for (const [mk, group] of byMake) {
   const body = JSON.stringify({ make: group.make, count: group.rows.length, rows: group.rows });
