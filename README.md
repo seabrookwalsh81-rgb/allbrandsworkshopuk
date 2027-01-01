@@ -91,8 +91,8 @@ No app UI code from these repositories is copied; only the data and schema are e
 ### Extra specs and diagrams (2027-01-01)
 
 - `data/specs/` - 32,601 extra engine and vehicle variants for 152 makes from the free cardata.wiki CSV exports (CC BY 4.0). Split by make and loaded only for the selected make. Shown in the Overview and Specs tabs (engine code, power, torque, 0-100, top speed, MPG, CO2, drive, weight, dimensions, tyres, brakes, battery).
-- `data/oem-diagrams.json` - 3,045 OEM diagrams with part numbers and 17 makes, including Renault, Dacia, Peugeot, Citroen and Ford added from Catcar.info. Built by `scripts/fetch-catcar-diagrams.py`, `scripts/fetch-catcar-psa.py`, `scripts/fetch-catcar-ford.py` and earlier Catcar fetches.
-- `data/oem-parts-extra/` - 43,342 extra OEM part rows for 17 makes, built from the OEM diagram part lists by `scripts/build-oem-parts-from-diagrams.mjs`. Split by make and loaded only for the selected make in the Parts tab.
+- `data/oem-diagrams.json` - 3,424 OEM diagrams with part numbers and 19 makes, including Renault, Dacia, Peugeot, Citroen, Ford, Opel and Vauxhall added from Catcar.info. Built by `scripts/fetch-catcar-diagrams.py`, `scripts/fetch-catcar-psa.py`, `scripts/fetch-catcar-ford.py`, `scripts/fetch-catcar-opel.py` and earlier Catcar fetches.
+- `data/oem-parts-extra/` - 47,094 extra OEM part rows for 19 makes, built from the OEM diagram part lists by `scripts/build-oem-parts-from-diagrams.mjs`. Split by make and loaded only for the selected make in the Parts tab.
 - `vehicles.js` - missing top speed, 0-100, fuel use, weight, dimensions, torque, engine size and body values filled from the cardata specs by `scripts/fill-vehicles-from-cardata.mjs` (existing values are not overwritten).
 - `scripts/fetch-cardata-specs.mjs` downloads the cardata CSVs; `scripts/build-cardata-specs.mjs` splits them into `data/specs/`.
 
