@@ -5000,6 +5000,376 @@
         "95861236550",
         "9Y0907253C"
       ]
+    },
+    {
+      "key": "FEBI|43485",
+      "searchId": 58,
+      "searchedPn": "8T0907637",
+      "brand": "FEBI",
+      "part": "43485",
+      "category": "Brake Pad Wear Sensor",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=6495117&cc=0&pt=10283",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for FEBI 43485",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "4G0615121B",
+        "8K0615121",
+        "8T0907637"
+      ]
+    },
+    {
+      "key": "DYNAMIC FRICTION|34173003",
+      "searchId": 58,
+      "searchedPn": "8T0907637",
+      "brand": "DYNAMIC FRICTION",
+      "part": "34173003",
+      "category": "Brake Pad Wear Sensor",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=12188993&cc=0&pt=10283",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for DYNAMIC FRICTION 34173003",
+      "alternateNumbers": [
+        "341-73003"
+      ],
+      "oemNumbers": [
+        "4G0615121B",
+        "8K0615121",
+        "8T0907637"
+      ]
+    },
+    {
+      "key": "BETTER BRAKE PARTS|19053",
+      "searchId": 58,
+      "searchedPn": "8T0907637",
+      "brand": "BETTER BRAKE PARTS",
+      "part": "19053",
+      "category": "Brake Pad Wear Sensor",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=17631177&cc=0&pt=10283",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for BETTER BRAKE PARTS 19053",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "4G0615121",
+        "4G0615121B",
+        "8K0615121",
+        "8T0907637"
+      ]
+    },
+    {
+      "key": "POWER STOP|161561",
+      "searchId": 59,
+      "searchedPn": "34106859182",
+      "brand": "POWER STOP",
+      "part": "161561",
+      "category": "Brake Pad",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=4293231&cc=0&pt=1684",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for POWER STOP 161561",
+      "alternateNumbers": [
+        "16-1561"
+      ],
+      "oemNumbers": [
+        "34106799801",
+        "34106856191",
+        "34106859181",
+        "34106859182",
+        "34114073936",
+        "34116854126",
+        "34116856193"
+      ]
+    },
+    {
+      "key": "POWER STOP|171561",
+      "searchId": 59,
+      "searchedPn": "34106859182",
+      "brand": "POWER STOP",
+      "part": "171561",
+      "category": "Brake Pad",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=4503411&cc=0&pt=1684",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for POWER STOP 171561",
+      "alternateNumbers": [
+        "17-1561"
+      ],
+      "oemNumbers": [
+        "34106799801",
+        "34106856191",
+        "34106859181",
+        "34106859182",
+        "34114073936",
+        "34116854126",
+        "34116856193"
+      ]
+    },
+    {
+      "key": "RAYBESTOS|MGD1561MH",
+      "searchId": 59,
+      "searchedPn": "34106859182",
+      "brand": "RAYBESTOS",
+      "part": "MGD1561MH",
+      "category": "Brake Pad",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=11751065&cc=0&pt=1684",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for RAYBESTOS MGD1561MH",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "34106799801",
+        "34106856191",
+        "34106859181",
+        "34106859182",
+        "34114073936",
+        "34116854126",
+        "34116856193",
+        "MGD1561M"
+      ]
+    },
+    {
+      "key": "GPD|1813554",
+      "searchId": 60,
+      "searchedPn": "34356792289",
+      "brand": "GPD",
+      "part": "1813554",
+      "category": "Brake Pad Wear Sensor",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=14964733&cc=0&pt=10283",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for GPD 1813554",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "34356792289"
+      ]
+    },
+    {
+      "key": "DYNAMIC FRICTION|34131069",
+      "searchId": 60,
+      "searchedPn": "34356792289",
+      "brand": "DYNAMIC FRICTION",
+      "part": "34131069",
+      "category": "Brake Pad Wear Sensor",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=12188653&cc=0&pt=10283",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for DYNAMIC FRICTION 34131069",
+      "alternateNumbers": [
+        "341-31069"
+      ],
+      "oemNumbers": [
+        "34356792289"
+      ]
+    },
+    {
+      "key": "HELLA / PAGID|355252341",
+      "searchId": 60,
+      "searchedPn": "34356792289",
+      "brand": "HELLA / PAGID",
+      "part": "355252341",
+      "category": "Brake Pad Wear Sensor",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=8096596&cc=0&pt=10283",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for HELLA / PAGID 355252341",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "34356792289",
+        "34436228289",
+        "6792289"
+      ]
+    },
+    {
+      "key": "GPD|1813555",
+      "searchId": 61,
+      "searchedPn": "34356792292",
+      "brand": "GPD",
+      "part": "1813555",
+      "category": "Brake Pad Wear Sensor",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=14964737&cc=0&pt=10283",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for GPD 1813555",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "34356792292"
+      ]
+    },
+    {
+      "key": "DYNAMIC FRICTION|34131067",
+      "searchId": 61,
+      "searchedPn": "34356792292",
+      "brand": "DYNAMIC FRICTION",
+      "part": "34131067",
+      "category": "Brake Pad Wear Sensor",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=12188645&cc=0&pt=10283",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for DYNAMIC FRICTION 34131067",
+      "alternateNumbers": [
+        "341-31067"
+      ],
+      "oemNumbers": [
+        "34356792292"
+      ]
+    },
+    {
+      "key": "HELLA / PAGID|355252351",
+      "searchId": 61,
+      "searchedPn": "34356792292",
+      "brand": "HELLA / PAGID",
+      "part": "355252351",
+      "category": "Brake Pad Wear Sensor",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=8096600&cc=0&pt=10283",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for HELLA / PAGID 355252351",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "34356792292",
+        "34436229292",
+        "6792292"
+      ]
+    },
+    {
+      "key": "HELLA / PAGID|355015101",
+      "searchId": 62,
+      "searchedPn": "95835293900",
+      "brand": "HELLA / PAGID",
+      "part": "355015101",
+      "category": "Brake Pad",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=7191296&cc=0&pt=1684",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for HELLA / PAGID 355015101",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "7P0698451",
+        "7P0698451A",
+        "7P0698451D",
+        "7P6669451",
+        "7P6669845C",
+        "7P6698451",
+        "7P6698451C",
+        "95835293900",
+        "95835293972",
+        "95835293981"
+      ]
+    },
+    {
+      "key": "RAYBESTOS|MGD1453MH",
+      "searchId": 62,
+      "searchedPn": "95835293900",
+      "brand": "RAYBESTOS",
+      "part": "MGD1453MH",
+      "category": "Brake Pad",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=11509445&cc=0&pt=1684",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for RAYBESTOS MGD1453MH",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "7P0698451",
+        "7P6698451",
+        "7P6698451C",
+        "95835293900",
+        "95835293950",
+        "95835293980"
+      ]
+    },
+    {
+      "key": "RAYBESTOS|PGD1453M",
+      "searchId": 62,
+      "searchedPn": "95835293900",
+      "brand": "RAYBESTOS",
+      "part": "PGD1453M",
+      "category": "Brake Pad [Wholesaler Closeout - Private Label Pkg. - 30 Day Warranty]",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=4625262&cc=0&pt=1684",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for RAYBESTOS PGD1453M",
+      "alternateNumbers": [
+        "PGD1453M:8",
+        "MD1453"
+      ],
+      "oemNumbers": [
+        "7P0698451",
+        "7P6698451",
+        "7P6698451C",
+        "95835293900",
+        "95835293950",
+        "95835293980"
+      ]
+    },
+    {
+      "key": "DURAGO|BR900412",
+      "searchId": 63,
+      "searchedPn": "1K0615301T",
+      "brand": "DURAGO",
+      "part": "BR900412",
+      "category": "Rotor",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=3868974&cc=0&pt=1896",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for DURAGO BR900412",
+      "alternateNumbers": [
+        "126323",
+        "AX900412"
+      ],
+      "oemNumbers": [
+        "1C0615301A",
+        "1K0615301K",
+        "1K0615301T",
+        "5C0615301A",
+        "5C0615301D",
+        "5Q0615301H"
+      ]
+    },
+    {
+      "key": "FVP|BR900412",
+      "searchId": 63,
+      "searchedPn": "1K0615301T",
+      "brand": "FVP",
+      "part": "BR900412",
+      "category": "Rotor (Only 1 Remaining)",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=18761721&cc=0&pt=1896",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for FVP BR900412",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "1C0615301A",
+        "1K0615301K",
+        "1K0615301T",
+        "5C0615301A",
+        "5C0615301D",
+        "5Q0615301H"
+      ]
+    },
+    {
+      "key": "DURAGO|BR90041205",
+      "searchId": 63,
+      "searchedPn": "1K0615301T",
+      "brand": "DURAGO",
+      "part": "BR90041205",
+      "category": "Rotor",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=19076701&cc=0&pt=1896",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for DURAGO BR90041205",
+      "alternateNumbers": [
+        "BR900412-05"
+      ],
+      "oemNumbers": [
+        "1C0615301A",
+        "1K0615301K",
+        "1K0615301T",
+        "5C0615301A",
+        "5C0615301D",
+        "5Q0615301H"
+      ]
     }
   ]
 }

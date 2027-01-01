@@ -4892,5 +4892,532 @@
     "source": "RockAuto product information (OEM / Interchange Numbers)",
     "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11777697&cc=0&pt=10283",
     "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "1K0615301K",
+    "name": "Brake Disc",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR900412"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90041205"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR900412"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3868974&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "1K0615301T",
+    "name": "Brake Disc",
+    "category": "Brake Disc",
+    "vehicleMakes": [
+      "Audi",
+      "SEAT",
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR900412"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90041205"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR900412"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3868974&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "34 10 6 859 182",
+    "name": "Brake Pad",
+    "category": "Brake Pad",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "161561"
+      },
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "171561"
+      },
+      {
+        "supplier": "RAYBESTOS",
+        "articleNo": "MGD1561MH"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=4293231&cc=0&pt=1684",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "34 35 6 792 289",
+    "name": "Brake Pad",
+    "category": "Brake Pad",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "34131069"
+      },
+      {
+        "supplier": "GPD",
+        "articleNo": "1813554"
+      },
+      {
+        "supplier": "HELLA / PAGID",
+        "articleNo": "355252341"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=14964733&cc=0&pt=10283",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "34 35 6 792 292",
+    "name": "Brake Pad",
+    "category": "Brake Pad",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "34131067"
+      },
+      {
+        "supplier": "GPD",
+        "articleNo": "1813555"
+      },
+      {
+        "supplier": "HELLA / PAGID",
+        "articleNo": "355252351"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=14964737&cc=0&pt=10283",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "34106799801",
+    "name": "Brake Pad Set, disc brake",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "161561"
+      },
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "171561"
+      },
+      {
+        "supplier": "RAYBESTOS",
+        "articleNo": "MGD1561MH"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=4293231&cc=0&pt=1684",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "34106856191",
+    "name": "Brake Pad Set, disc brake",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "161561"
+      },
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "171561"
+      },
+      {
+        "supplier": "RAYBESTOS",
+        "articleNo": "MGD1561MH"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=4293231&cc=0&pt=1684",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "34106859181",
+    "name": "Brake Pad Set, disc brake",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "161561"
+      },
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "171561"
+      },
+      {
+        "supplier": "RAYBESTOS",
+        "articleNo": "MGD1561MH"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=4293231&cc=0&pt=1684",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "34114073936",
+    "name": "Brake Pad Set, disc brake",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "161561"
+      },
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "171561"
+      },
+      {
+        "supplier": "RAYBESTOS",
+        "articleNo": "MGD1561MH"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=4293231&cc=0&pt=1684",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "34116854126",
+    "name": "Brake Pad Set, disc brake",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "161561"
+      },
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "171561"
+      },
+      {
+        "supplier": "RAYBESTOS",
+        "articleNo": "MGD1561MH"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=4293231&cc=0&pt=1684",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "34116856193",
+    "name": "Brake Pad Set, disc brake",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "161561"
+      },
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "171561"
+      },
+      {
+        "supplier": "RAYBESTOS",
+        "articleNo": "MGD1561MH"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=4293231&cc=0&pt=1684",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "4G0 615 121",
+    "name": "Brake Pad",
+    "category": "Brake Pad",
+    "vehicleMakes": [
+      "Audi"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "BETTER BRAKE PARTS",
+        "articleNo": "19053"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=17631177&cc=0&pt=10283",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "4G0615121B",
+    "name": "sender wire(pad wear indicator) D - 12.10.2015>>",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Audi"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "BETTER BRAKE PARTS",
+        "articleNo": "19053"
+      },
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "34173003"
+      },
+      {
+        "supplier": "FEBI",
+        "articleNo": "43485"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=6495117&cc=0&pt=10283",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "5C0615301A",
+    "name": "Brake Disc",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Audi",
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR900412"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90041205"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR900412"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3868974&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "5C0615301D",
+    "name": "Brake Disc",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR900412"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90041205"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR900412"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3868974&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "5Q0615301H",
+    "name": "Brake Disc",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "SEAT",
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR900412"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90041205"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR900412"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3868974&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "6792289",
+    "name": "Wear Indicator, brake pad",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "HELLA / PAGID",
+        "articleNo": "355252341"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=8096596&cc=0&pt=10283",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "6792292",
+    "name": "Wear Indicator, brake pad",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "HELLA / PAGID",
+        "articleNo": "355252351"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=8096600&cc=0&pt=10283",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "8K0615121",
+    "name": "contacts for vehicles with brake padwear indicator",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Audi"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "BETTER BRAKE PARTS",
+        "articleNo": "19053"
+      },
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "34173003"
+      },
+      {
+        "supplier": "FEBI",
+        "articleNo": "43485"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=6495117&cc=0&pt=10283",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "8T0 907 637",
+    "name": "Brake Pad",
+    "category": "Brake Pad",
+    "vehicleMakes": [
+      "Audi"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "BETTER BRAKE PARTS",
+        "articleNo": "19053"
+      },
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "34173003"
+      },
+      {
+        "supplier": "FEBI",
+        "articleNo": "43485"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=6495117&cc=0&pt=10283",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "958 352 939 00",
+    "name": "Brake Pad",
+    "category": "Brake Pad",
+    "vehicleMakes": [
+      "Porsche",
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "HELLA / PAGID",
+        "articleNo": "355015101"
+      },
+      {
+        "supplier": "RAYBESTOS",
+        "articleNo": "MGD1453MH"
+      },
+      {
+        "supplier": "RAYBESTOS",
+        "articleNo": "PGD1453M"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=7191296&cc=0&pt=1684",
+    "checked": "2027-01-01"
   }
 ]
