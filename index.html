@@ -2101,7 +2101,9 @@
           for (const it of items.slice(0, shown)) {
             const r = it.r;
             const card = el("div", "xref-item");
-            card.append(el("div", "xref-title", [r.name || r.category || "Part", r.category && r.name ? r.category : ""].filter(Boolean).join(" \u00b7 ")));
+            const titleParts = [r.name || r.category || "Part"];
+            if (r.category && r.name && normalizeText(r.name) !== normalizeText(r.category)) titleParts.push(r.category);
+            card.append(el("div", "xref-title", titleParts.join(" \u00b7 ")));
             const meta = [r.engine, r.year].filter(Boolean).join(" \u00b7 ");
             if (meta) card.append(el("div", "fluid-meta", meta));
             card.append(el("div", "xref-nums", "OEM: " + it.nums.join(" \u00b7 ")));
