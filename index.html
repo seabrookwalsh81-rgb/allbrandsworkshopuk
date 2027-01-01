@@ -1314,7 +1314,7 @@
     }
     function relatedGuideList(guide) {
       const related = relatedVehicleGuides(guide);
-      const out = [], seen = new Set();
+      const out = [], seen = new Set([normalizeText(guideTitle(guide))]);
       for (const key of SECTION_ORDER) {
         for (const g of (related[key] || [])) {
           const k = normalizeText(guideTitle(g));
