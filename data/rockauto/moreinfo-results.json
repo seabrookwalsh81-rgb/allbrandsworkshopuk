@@ -6976,6 +6976,403 @@
         "31471028",
         "314710280"
       ]
+    },
+    {
+      "key": "DYNAMIC FRICTION|60092099",
+      "searchId": 100,
+      "searchedPn": "34116792217",
+      "brand": "DYNAMIC FRICTION",
+      "part": "60092099",
+      "category": "Rotor",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=11593289&cc=0&pt=1896",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for DYNAMIC FRICTION 60092099",
+      "alternateNumbers": [
+        "600-92099"
+      ],
+      "oemNumbers": [
+        "34116792217"
+      ]
+    },
+    {
+      "key": "FEBI|39111",
+      "searchId": 100,
+      "searchedPn": "34116792217",
+      "brand": "FEBI",
+      "part": "39111",
+      "category": "Rotor",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=6488055&cc=0&pt=1896",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for FEBI 39111",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "34116792217"
+      ]
+    },
+    {
+      "key": "ZIMMERMANN|150349720",
+      "searchId": 100,
+      "searchedPn": "34116792217",
+      "brand": "ZIMMERMANN",
+      "part": "150349720",
+      "category": "Rotor",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=16719705&cc=0&pt=1896",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for ZIMMERMANN 150349720",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "34116792217"
+      ]
+    },
+    {
+      "key": "DYNAMIC FRICTION|60092081",
+      "searchId": 101,
+      "searchedPn": "424983",
+      "brand": "DYNAMIC FRICTION",
+      "part": "60092081",
+      "category": "Rotor",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=11593241&cc=0&pt=1896",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for DYNAMIC FRICTION 60092081",
+      "alternateNumbers": [
+        "600-92081"
+      ],
+      "oemNumbers": [
+        "00004246W1",
+        "4246W1",
+        "4246W7",
+        "424915",
+        "424916",
+        "424983",
+        "4249G1",
+        "4294G1",
+        "4541000"
+      ]
+    },
+    {
+      "key": "ELRING|570495",
+      "searchId": 101,
+      "searchedPn": "424983",
+      "brand": "ELRING",
+      "part": "570495",
+      "category": "Crankshaft Seal",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=15086097&cc=0&pt=5604",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for ELRING 570495",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "424983",
+        "4249835"
+      ]
+    },
+    {
+      "key": "FEBI|21120",
+      "searchId": 101,
+      "searchedPn": "424983",
+      "brand": "FEBI",
+      "part": "21120",
+      "category": "Rotor",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=6465822&cc=0&pt=1896",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for FEBI 21120",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "1613191380",
+        "1618890480",
+        "1629058880",
+        "1647868480",
+        "3556159",
+        "3637225",
+        "4246W1",
+        "4246W7",
+        "424915",
+        "424916"
+      ]
+    },
+    {
+      "key": "HELLA / PAGID|355117891",
+      "searchId": 102,
+      "searchedPn": "4249L3",
+      "brand": "HELLA / PAGID",
+      "part": "355117891",
+      "category": "Rotor",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=15642657&cc=0&pt=1896",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for HELLA / PAGID 355117891",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "00004249L3",
+        "1606308680",
+        "1687773380",
+        "4246F4",
+        "4246F6",
+        "4246N8",
+        "4246P7",
+        "4249L3",
+        "95661813",
+        "96099616"
+      ]
+    },
+    {
+      "key": "ZIMMERMANN|440311120",
+      "searchId": 102,
+      "searchedPn": "4249L3",
+      "brand": "ZIMMERMANN",
+      "part": "440311120",
+      "category": "Rotor",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=16725105&cc=0&pt=1896",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for ZIMMERMANN 440311120",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "3554083",
+        "4246P7",
+        "4246V4",
+        "4249L3"
+      ]
+    },
+    {
+      "key": "ZIMMERMANN|440311152",
+      "searchId": 102,
+      "searchedPn": "4249L3",
+      "brand": "ZIMMERMANN",
+      "part": "440311152",
+      "category": "Rotor",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=16725109&cc=0&pt=1896",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for ZIMMERMANN 440311152",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "3554083",
+        "4246P7",
+        "4246V4",
+        "4249L3"
+      ]
+    },
+    {
+      "key": "BECK/ARNLEY|0852098",
+      "searchId": 103,
+      "searchedPn": "4G0698451",
+      "brand": "BECK/ARNLEY",
+      "part": "0852098",
+      "category": "Brake Pad",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=11372497&cc=0&pt=1684",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for BECK/ARNLEY 0852098",
+      "alternateNumbers": [
+        "085-2098"
+      ],
+      "oemNumbers": [
+        "4G0698451",
+        "4G0698451A",
+        "4G0698451B",
+        "4G0698451H",
+        "4G0698451J",
+        "4G0698451K",
+        "4H0698451A",
+        "4H0698451D",
+        "4H0698451K",
+        "4H0698451L"
+      ]
+    },
+    {
+      "key": "POWER STOP|161547",
+      "searchId": 103,
+      "searchedPn": "4G0698451",
+      "brand": "POWER STOP",
+      "part": "161547",
+      "category": "Brake Pad",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=4294377&cc=0&pt=1684",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for POWER STOP 161547",
+      "alternateNumbers": [
+        "16-1547"
+      ],
+      "oemNumbers": [
+        "4G0698451",
+        "4G0698451A",
+        "4G0698451B",
+        "4G0698451C",
+        "4H0698451A",
+        "4H0698451C",
+        "4H0698451D",
+        "4H0698451K",
+        "9A769845100"
+      ]
+    },
+    {
+      "key": "DYNAMIC FRICTION|1551154710",
+      "searchId": 103,
+      "searchedPn": "4G0698451",
+      "brand": "DYNAMIC FRICTION",
+      "part": "1551154710",
+      "category": "Brake Pad",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=11576021&cc=0&pt=1684",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for DYNAMIC FRICTION 1551154710",
+      "alternateNumbers": [
+        "1551-1547-10"
+      ],
+      "oemNumbers": [
+        "4G0698451",
+        "4G0698451H",
+        "4G0698451L"
+      ]
+    },
+    {
+      "key": "FEBI|43880",
+      "searchId": 104,
+      "searchedPn": "51760273",
+      "brand": "FEBI",
+      "part": "43880",
+      "category": "Rotor",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=19192457&cc=0&pt=1896",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for FEBI 43880",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "46843610",
+        "51760273",
+        "51767377",
+        "51767378",
+        "51963547",
+        "51964082",
+        "52059174",
+        "68248043AA",
+        "68249842AC",
+        "68254088AA"
+      ]
+    },
+    {
+      "key": "ZIMMERMANN|110221320",
+      "searchId": 104,
+      "searchedPn": "51760273",
+      "brand": "ZIMMERMANN",
+      "part": "110221320",
+      "category": "Rotor",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=16717997&cc=0&pt=1896",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for ZIMMERMANN 110221320",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "46843610",
+        "51760273",
+        "51767377",
+        "51767378",
+        "51964082",
+        "K68249842AA",
+        "K68254088AA"
+      ]
+    },
+    {
+      "key": "ZIMMERMANN|110221352",
+      "searchId": 104,
+      "searchedPn": "51760273",
+      "brand": "ZIMMERMANN",
+      "part": "110221352",
+      "category": "Rotor",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=16718001&cc=0&pt=1896",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for ZIMMERMANN 110221352",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "46843610",
+        "51760273",
+        "51767377",
+        "51767378",
+        "51964082",
+        "K68249842AA",
+        "K68254088AA"
+      ]
+    },
+    {
+      "key": "ULTRA-POWER|57038",
+      "searchId": 105,
+      "searchedPn": "6111800009",
+      "brand": "ULTRA-POWER",
+      "part": "57038",
+      "category": "Oil Filter (Only 2 Remaining)",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=7178220&cc=0&pt=5340",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for ULTRA-POWER 57038",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "0011849425",
+        "05086301AA",
+        "11849425",
+        "5021188249",
+        "5086301AA",
+        "6111800009",
+        "A1121840025",
+        "A6111800009",
+        "CH9301ECO",
+        "LF3997"
+      ]
+    },
+    {
+      "key": "CHAMP / LUBER-FINER|P8153",
+      "searchId": 105,
+      "searchedPn": "6111800009",
+      "brand": "CHAMP / LUBER-FINER",
+      "part": "P8153",
+      "category": "Oil Filter",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=6363660&cc=0&pt=5340",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for CHAMP / LUBER-FINER P8153",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "0001802209",
+        "0001802309",
+        "0001802609",
+        "0001803109",
+        "0011849425",
+        "1121800009",
+        "1121840025",
+        "1121840225",
+        "1121840425",
+        "1121840525"
+      ]
+    },
+    {
+      "key": "PRO-TEC|PXL57038",
+      "searchId": 105,
+      "searchedPn": "6111800009",
+      "brand": "PRO-TEC",
+      "part": "PXL57038",
+      "category": "Oil Filter",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=11117861&cc=0&pt=5340",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for PRO-TEC PXL57038",
+      "alternateNumbers": [
+        "720",
+        "61857038"
+      ],
+      "oemNumbers": [
+        "0011849425",
+        "05086301AA",
+        "11849425",
+        "5086301AA",
+        "6111800009",
+        "A6111800009"
+      ]
     }
   ]
 }

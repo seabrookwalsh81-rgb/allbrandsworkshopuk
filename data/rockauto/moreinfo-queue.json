@@ -3474,5 +3474,203 @@
     "note": "Category: Rotor",
     "info": "https://www.rockauto.com/en/moreinfo.php?pk=18762349&cc=0&pt=1896",
     "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=31341483"
+  },
+  {
+    "key": "DYNAMIC FRICTION|60092099",
+    "searchId": 100,
+    "searchedPn": "34116792217",
+    "brand": "DYNAMIC FRICTION",
+    "part": "60092099",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=11593289&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=34116792217"
+  },
+  {
+    "key": "FEBI|39111",
+    "searchId": 100,
+    "searchedPn": "34116792217",
+    "brand": "FEBI",
+    "part": "39111",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=6488055&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=34116792217"
+  },
+  {
+    "key": "ZIMMERMANN|150349720",
+    "searchId": 100,
+    "searchedPn": "34116792217",
+    "brand": "ZIMMERMANN",
+    "part": "150349720",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=16719705&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=34116792217"
+  },
+  {
+    "key": "DYNAMIC FRICTION|60092081",
+    "searchId": 101,
+    "searchedPn": "424983",
+    "brand": "DYNAMIC FRICTION",
+    "part": "60092081",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=11593241&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=424983"
+  },
+  {
+    "key": "ELRING|570495",
+    "searchId": 101,
+    "searchedPn": "424983",
+    "brand": "ELRING",
+    "part": "570495",
+    "category": "Crankshaft Seal",
+    "note": "Category: Crankshaft Seal",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=15086097&cc=0&pt=5604",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=424983"
+  },
+  {
+    "key": "FEBI|21120",
+    "searchId": 101,
+    "searchedPn": "424983",
+    "brand": "FEBI",
+    "part": "21120",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=6465822&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=424983"
+  },
+  {
+    "key": "HELLA / PAGID|355117891",
+    "searchId": 102,
+    "searchedPn": "4249L3",
+    "brand": "HELLA / PAGID",
+    "part": "355117891",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=15642657&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=4249L3"
+  },
+  {
+    "key": "ZIMMERMANN|440311120",
+    "searchId": 102,
+    "searchedPn": "4249L3",
+    "brand": "ZIMMERMANN",
+    "part": "440311120",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=16725105&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=4249L3"
+  },
+  {
+    "key": "ZIMMERMANN|440311152",
+    "searchId": 102,
+    "searchedPn": "4249L3",
+    "brand": "ZIMMERMANN",
+    "part": "440311152",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=16725109&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=4249L3"
+  },
+  {
+    "key": "BECK/ARNLEY|0852098",
+    "searchId": 103,
+    "searchedPn": "4G0698451",
+    "brand": "BECK/ARNLEY",
+    "part": "0852098",
+    "category": "Brake Pad",
+    "note": "Category: Brake Pad",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=11372497&cc=0&pt=1684",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=4G0698451"
+  },
+  {
+    "key": "POWER STOP|161547",
+    "searchId": 103,
+    "searchedPn": "4G0698451",
+    "brand": "POWER STOP",
+    "part": "161547",
+    "category": "Brake Pad",
+    "note": "Category: Brake Pad",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=4294377&cc=0&pt=1684",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=4G0698451"
+  },
+  {
+    "key": "DYNAMIC FRICTION|1551154710",
+    "searchId": 103,
+    "searchedPn": "4G0698451",
+    "brand": "DYNAMIC FRICTION",
+    "part": "1551154710",
+    "category": "Brake Pad",
+    "note": "Category: Brake Pad",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=11576021&cc=0&pt=1684",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=4G0698451"
+  },
+  {
+    "key": "FEBI|43880",
+    "searchId": 104,
+    "searchedPn": "51760273",
+    "brand": "FEBI",
+    "part": "43880",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=19192457&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=51760273"
+  },
+  {
+    "key": "ZIMMERMANN|110221320",
+    "searchId": 104,
+    "searchedPn": "51760273",
+    "brand": "ZIMMERMANN",
+    "part": "110221320",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=16717997&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=51760273"
+  },
+  {
+    "key": "ZIMMERMANN|110221352",
+    "searchId": 104,
+    "searchedPn": "51760273",
+    "brand": "ZIMMERMANN",
+    "part": "110221352",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=16718001&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=51760273"
+  },
+  {
+    "key": "ULTRA-POWER|57038",
+    "searchId": 105,
+    "searchedPn": "6111800009",
+    "brand": "ULTRA-POWER",
+    "part": "57038",
+    "category": "Oil Filter (Only 2 Remaining)",
+    "note": "Category: Oil Filter (Only 2 Remaining)",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=7178220&cc=0&pt=5340",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=6111800009"
+  },
+  {
+    "key": "CHAMP / LUBER-FINER|P8153",
+    "searchId": 105,
+    "searchedPn": "6111800009",
+    "brand": "CHAMP / LUBER-FINER",
+    "part": "P8153",
+    "category": "Oil Filter",
+    "note": "Category: Oil Filter",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=6363660&cc=0&pt=5340",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=6111800009"
+  },
+  {
+    "key": "PRO-TEC|PXL57038",
+    "searchId": 105,
+    "searchedPn": "6111800009",
+    "brand": "PRO-TEC",
+    "part": "PXL57038",
+    "category": "Oil Filter",
+    "note": "Category: Oil Filter",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=11117861&cc=0&pt=5340",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=6111800009"
   }
 ]

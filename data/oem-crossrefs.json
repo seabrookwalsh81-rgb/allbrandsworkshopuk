@@ -4888,7 +4888,7 @@
     "vehicleMakes": [
       "Maxus"
     ],
-    "totalAftermarket": 18,
+    "totalAftermarket": 21,
     "aftermarket": [
       {
         "supplier": "MAHLE",
@@ -7713,8 +7713,13 @@
     "vehicleMakes": [
       "Mercedes-Benz"
     ],
-    "totalAftermarket": 0,
-    "aftermarket": [],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "CHAMP / LUBER-FINER",
+        "articleNo": "P8153"
+      }
+    ],
     "source": "HDASHER filter OE & aftermarket cross-reference dataset (CC BY 4.0)",
     "sourceUrl": "https://www.dasherfilter.com/lookup/",
     "checked": "2027-01-01"
@@ -32268,6 +32273,218 @@
     ],
     "source": "RockAuto product information (OEM / Interchange Numbers)",
     "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3869262&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "34116792217",
+    "name": "Brake Disc",
+    "category": "Brake Disc",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "60092099"
+      },
+      {
+        "supplier": "FEBI",
+        "articleNo": "39111"
+      },
+      {
+        "supplier": "ZIMMERMANN",
+        "articleNo": "150349720"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11593289&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "424983",
+    "name": "Brake Disc",
+    "category": "Brake Disc",
+    "vehicleMakes": [
+      "Citroën",
+      "Peugeot"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "60092081"
+      },
+      {
+        "supplier": "ELRING",
+        "articleNo": "570495"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11593241&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "4249L3",
+    "name": "Brake Disc",
+    "category": "Brake Disc",
+    "vehicleMakes": [
+      "Peugeot"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "HELLA / PAGID",
+        "articleNo": "355117891"
+      },
+      {
+        "supplier": "ZIMMERMANN",
+        "articleNo": "440311120"
+      },
+      {
+        "supplier": "ZIMMERMANN",
+        "articleNo": "440311152"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=15642657&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "4G0 698 451",
+    "name": "Brake Pad",
+    "category": "Brake Pad",
+    "vehicleMakes": [
+      "Audi"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "BECK/ARNLEY",
+        "articleNo": "0852098"
+      },
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "1551154710"
+      },
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "161547"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11372497&cc=0&pt=1684",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "4G0698451A",
+    "name": "1 set of brake pads fordisk brake use if required: WHT 001 921",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Audi"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "BECK/ARNLEY",
+        "articleNo": "0852098"
+      },
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "161547"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11372497&cc=0&pt=1684",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "4G0698451B",
+    "name": "1 set of brake pads fordisk brake",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Audi"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "BECK/ARNLEY",
+        "articleNo": "0852098"
+      },
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "161547"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11372497&cc=0&pt=1684",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "51760273",
+    "name": "Brake Disc",
+    "category": "Brake Disc",
+    "vehicleMakes": [
+      "Alfa Romeo",
+      "Fiat"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "FEBI",
+        "articleNo": "43880"
+      },
+      {
+        "supplier": "ZIMMERMANN",
+        "articleNo": "110221320"
+      },
+      {
+        "supplier": "ZIMMERMANN",
+        "articleNo": "110221352"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=19192457&cc=0&pt=1896",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "611 180 0009",
+    "name": "Oil Filter",
+    "category": "Oil Filter",
+    "vehicleMakes": [
+      "Mercedes-Benz"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "PRO-TEC",
+        "articleNo": "PXL57038"
+      },
+      {
+        "supplier": "ULTRA-POWER",
+        "articleNo": "57038"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=7178220&cc=0&pt=5340",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "68248043AA",
+    "name": "BRAKES Rear",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Fiat"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "FEBI",
+        "articleNo": "43880"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=19192457&cc=0&pt=1896",
     "checked": "2027-01-01"
   }
 ]

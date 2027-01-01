@@ -10172,6 +10172,467 @@
           "text": "DYNAMIC FRICTION 60027060 Info"
         }
       ]
+    },
+    {
+      "id": 100,
+      "pn": "34116792217",
+      "search": "34116792217",
+      "make": "BMW",
+      "name": "Brake Disc",
+      "models": [
+        "3 Series Gran Turismo",
+        "3 Series",
+        "4 Series Gran",
+        "4 Series"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=34116792217",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 4,
+      "rows": [
+        {
+          "brand": "DYNAMIC FRICTION",
+          "part": "60092099",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11593289&cc=0&pt=1896",
+          "text": "DYNAMIC FRICTION 60092099 Info"
+        },
+        {
+          "brand": "FEBI",
+          "part": "39111",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6488055&cc=0&pt=1896",
+          "text": "FEBI 39111 Surface: Coated Info"
+        },
+        {
+          "brand": "ZIMMERMANN",
+          "part": "150349720",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16719705&cc=0&pt=1896",
+          "text": "ZIMMERMANN 150349720 COAT Z Info"
+        },
+        {
+          "brand": "ZIMMERMANN",
+          "part": "150349752",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16719709&cc=0&pt=1896",
+          "text": "ZIMMERMANN 150349752 SPORT COAT Z Cross Drilled Info"
+        }
+      ]
+    },
+    {
+      "id": 101,
+      "pn": "424983",
+      "search": "424983",
+      "make": "Citroën",
+      "name": "Brake Disc",
+      "models": [
+        "C4 Cactus",
+        "2008",
+        "208",
+        "301"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=424983",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 6,
+      "rows": [
+        {
+          "brand": "DYNAMIC FRICTION",
+          "part": "60092081",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11593241&cc=0&pt=1896",
+          "text": "DYNAMIC FRICTION 60092081 Info"
+        },
+        {
+          "brand": "ELRING",
+          "part": "570495",
+          "note": "Category: Crankshaft Seal",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15086097&cc=0&pt=5604",
+          "text": "ELRING 570495 Info"
+        },
+        {
+          "brand": "FEBI",
+          "part": "21120",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6465822&cc=0&pt=1896",
+          "text": "FEBI 21120 Info"
+        },
+        {
+          "brand": "VALEO",
+          "part": "186695",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=2612464&cc=0&pt=1896",
+          "text": "VALEO 186695 Brake Disc Type: Vented; Outer Diameter [mm]: 266; Brake Disc Thickness [mm]: 22; Inner Diameter [mm]: 66,1; Minimum Thickness [mm]: 20,4; Number of Holes: 4; Number of mounting bores: 2; Height [mm]: 34.5 Info"
+        },
+        {
+          "brand": "ZIMMERMANN",
+          "part": "440310520",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16725081&cc=0&pt=1896",
+          "text": "ZIMMERMANN 440310520 COAT Z Info"
+        },
+        {
+          "brand": "ZIMMERMANN",
+          "part": "440310552",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16725085&cc=0&pt=1896",
+          "text": "ZIMMERMANN 440310552 SPORT COAT Z Cross Drilled Info"
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "pn": "4249L3",
+      "search": "4249L3",
+      "make": "Peugeot",
+      "name": "Brake Disc",
+      "models": [
+        "508 SW",
+        "508"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=4249L3",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 3,
+      "rows": [
+        {
+          "brand": "HELLA / PAGID",
+          "part": "355117891",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15642657&cc=0&pt=1896",
+          "text": "HELLA / PAGID 355117891 Coated; High Carbon - Fully Coated Info"
+        },
+        {
+          "brand": "ZIMMERMANN",
+          "part": "440311120",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16725105&cc=0&pt=1896",
+          "text": "ZIMMERMANN 440311120 COAT Z Info"
+        },
+        {
+          "brand": "ZIMMERMANN",
+          "part": "440311152",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16725109&cc=0&pt=1896",
+          "text": "ZIMMERMANN 440311152 SPORT COAT Z Cross Drilled Info"
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "pn": "4G0 698 451",
+      "search": "4G0698451",
+      "make": "Audi",
+      "name": "Brake Pad",
+      "models": [
+        "A6 Avant",
+        "A6",
+        "A7"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=4G0698451",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 19,
+      "rows": [
+        {
+          "brand": "BECK/ARNLEY",
+          "part": "0852098",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11372497&cc=0&pt=1684",
+          "text": "BECK/ARNLEY 0852098 True Friction; Semi-Metallic; Does Not Include Hardware Info"
+        },
+        {
+          "brand": "POWER STOP",
+          "part": "161547",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=4294377&cc=0&pt=1684",
+          "text": "POWER STOP 161547 Z16 Evolution Clean Ride Ceramic Info"
+        },
+        {
+          "brand": "DYNAMIC FRICTION",
+          "part": "1551154710",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11576021&cc=0&pt=1684",
+          "text": "DYNAMIC FRICTION 1551154710 5000 Advanced; Low Metallic Info"
+        },
+        {
+          "brand": "POWER STOP",
+          "part": "171547",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=4504527&cc=0&pt=1684",
+          "text": "POWER STOP 171547 Z17 Low-Dust Ceramic w/ Hardware Kit Info"
+        },
+        {
+          "brand": "AKEBONO",
+          "part": "EUR1547",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=4754376&cc=0&pt=1684",
+          "text": "AKEBONO EUR1547 Euro Ceramic Pad w/ Premium Stainless Hardware Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "P85117N",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10205588&cc=0&pt=1684",
+          "text": "BREMBO P85117N Prime OE+ Ceramic; Chamfered Edges: YES Info"
+        },
+        {
+          "brand": "POWER STOP",
+          "part": "Z231547",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=8172636&cc=0&pt=1684",
+          "text": "POWER STOP Z231547 Evolution Pro Z23 Stop & Go Traffic Carbon-Fiber Ceramic w/ Hardware Kit Info"
+        },
+        {
+          "brand": "HELLA / PAGID",
+          "part": "355016061",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7191416&cc=0&pt=1684",
+          "text": "HELLA / PAGID 355016061 Low-Metallic; Includes Clips; Number of wear indicators [Per axle]: 2.00 Info"
+        },
+        {
+          "brand": "HELLA / PAGID",
+          "part": "355016001",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7191392&cc=0&pt=1684",
+          "text": "HELLA / PAGID 355016001 Low-Metallic; Includes Clips; Number of wear indicators [Per axle]: 2.00 Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "P85117",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10482748&cc=0&pt=1684",
+          "text": "BREMBO P85117 Prime OE+ Low-Met; Low-Metallic Info"
+        },
+        {
+          "brand": "POWER STOP",
+          "part": "Z261547",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10323936&cc=0&pt=1684",
+          "text": "POWER STOP Z261547 Z26 Evolution Pro Muscle Performance Carbon-Fiber Ceramic w/ Hardware Kit Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "P85118",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10482752&cc=0&pt=1684",
+          "text": "BREMBO P85118 Prime OE+ Low-Met; Low-Metallic Info"
+        },
+        {
+          "brand": "ZIMMERMANN",
+          "part": "252141752",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16722909&cc=0&pt=1684",
+          "text": "ZIMMERMANN 252141752 Includes Wear Sensor; Height 2 [mm]: 59 Info"
+        },
+        {
+          "brand": "ZIMMERMANN",
+          "part": "252141754",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16722917&cc=0&pt=1684",
+          "text": "ZIMMERMANN 252141754 Includes Hardware, Wear Sensor; Brake System: Lucas; Height 2 [mm]: 59 Info"
+        },
+        {
+          "brand": "ZIMMERMANN",
+          "part": "252141755",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16722921&cc=0&pt=1684",
+          "text": "ZIMMERMANN 252141755 Includes Hardware, Wear Sensor; Height 2 [mm]: 58,8 Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT00B12",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15599045&cc=0&pt=13824",
+          "text": "BREMBO KT00B12 Ceramic Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT22195",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18899093&cc=0&pt=13824",
+          "text": "BREMBO KT22195 Ceramic Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT04426",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15599837&cc=0&pt=13824",
+          "text": "BREMBO KT04426 Low-Metal Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT22811",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18900217&cc=0&pt=13824",
+          "text": "BREMBO KT22811 Low-Metal Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info"
+        }
+      ]
+    },
+    {
+      "id": 104,
+      "pn": "51760273",
+      "search": "51760273",
+      "make": "Alfa Romeo",
+      "name": "Brake Disc",
+      "models": [
+        "Giulietta",
+        "500X"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=51760273",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 3,
+      "rows": [
+        {
+          "brand": "FEBI",
+          "part": "43880",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=19192457&cc=0&pt=1896",
+          "text": "FEBI 43880 Surface: Coated Info"
+        },
+        {
+          "brand": "ZIMMERMANN",
+          "part": "110221320",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16717997&cc=0&pt=1896",
+          "text": "ZIMMERMANN 110221320 COAT Z Info"
+        },
+        {
+          "brand": "ZIMMERMANN",
+          "part": "110221352",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16718001&cc=0&pt=1896",
+          "text": "ZIMMERMANN 110221352 SPORT COAT Z Cross Drilled Info"
+        }
+      ]
+    },
+    {
+      "id": 105,
+      "pn": "611 180 0009",
+      "search": "6111800009",
+      "make": "Mercedes-Benz",
+      "name": "Oil Filter",
+      "models": [
+        "MERCEDES BENZ A-Klasse Saloon",
+        "MERCEDES BENZ A-Klasse",
+        "MERCEDES BENZ C-Klasse All-Terrain",
+        "MERCEDES BENZ C-Klasse T-Modell",
+        "MERCEDES BENZ CLS-Klasse",
+        "MERCEDES BENZ V-Class and predecessors"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=6111800009",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 15,
+      "rows": [
+        {
+          "brand": "ULTRA-POWER",
+          "part": "57038",
+          "note": "Category: Oil Filter (Only 2 Remaining)",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7178220&cc=0&pt=5340",
+          "text": "ULTRA-POWER 57038 Info"
+        },
+        {
+          "brand": "CHAMP / LUBER-FINER",
+          "part": "P8153",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6363660&cc=0&pt=5340",
+          "text": "CHAMP / LUBER-FINER P8153 Anti-Drain Back Valve: No Info"
+        },
+        {
+          "brand": "PRO-TEC",
+          "part": "PXL57038",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11117861&cc=0&pt=5340",
+          "text": "PRO-TEC PXL57038 Info"
+        },
+        {
+          "brand": "HENGST",
+          "part": "E11HD57",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11120017&cc=0&pt=5340",
+          "text": "HENGST E11HD57 Includes Gasket Set; Cartridge Info"
+        },
+        {
+          "brand": "MANN",
+          "part": "HU7181K",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=2264808&cc=0&pt=5340",
+          "text": "MANN HU7181K Info"
+        },
+        {
+          "brand": "PUROLATOR",
+          "part": "L25536",
+          "note": "Category: Oil Filter [Wholesaler Closeout -- 30 Day Warranty]",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7184264&cc=0&pt=5340",
+          "text": "PUROLATOR L25536 Info"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V300931",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11284952&cc=0&pt=5340",
+          "text": "VAICO V300931 Includes Gasket Info"
+        },
+        {
+          "brand": "MAHLE / CLEVITE",
+          "part": "OX153D3",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=3067698&cc=0&pt=5340",
+          "text": "MAHLE / CLEVITE OX153D3 115mm Height Info"
+        },
+        {
+          "brand": "WIX",
+          "part": "57038",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=820027&cc=0&pt=5340",
+          "text": "WIX 57038 Info"
+        },
+        {
+          "brand": "FRAM",
+          "part": "CH9301",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=417614&cc=0&pt=5340",
+          "text": "FRAM CH9301 Cartridge Filter; Includes Gasket Info"
+        },
+        {
+          "brand": "DONALDSON",
+          "part": "P550564",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18333933&cc=0&pt=5340",
+          "text": "DONALDSON P550564 Mercedes 6111800009 Info"
+        },
+        {
+          "brand": "MOBIL",
+          "part": "M1C253A",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=9662860&cc=0&pt=5340",
+          "text": "MOBIL M1C253A Mobil 1 Extended Performance Info"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V300860",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=13604725&cc=0&pt=5340",
+          "text": "VAICO V300860 Info"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V300859",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11284772&cc=0&pt=5340",
+          "text": "VAICO V300859 Includes Gasket Info"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V304131",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15688397&cc=0&pt=5340",
+          "text": "VAICO V304131 Expert Kits + : Contains V30-31-1008; Filter Kit Info"
+        }
+      ]
     }
   ]
 }
