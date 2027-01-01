@@ -2633,13 +2633,21 @@
           const testTorque = text => { const t = normalizeText(text || ""); return Boolean(t && torqueRe.test(t)); };
           const vvtNameRe = /\b(vvt|vtec|vanos|valvetronic|mivec|cam phaser|vario cam|camshaft adjust|camshaft adjustment|central magnet camshaft)\b/;
           const vvtOk = text => prof.vvt || !vvtNameRe.test(normalizeText(text || ""));
-          const oemRows = oemAll.filter(r => test([r.name, r.category, r.note].filter(Boolean).join(" ")) && vvtOk([r.name, r.category].filter(Boolean).join(" ")))
-            .sort((a, b) => normalizeText(a.name || a.category || "").length - normalizeText(b.name || b.category || "").length);
-          const photoRows = photoAll.filter(r => test([r.name, r.category].filter(Boolean).join(" ")) && vvtOk([r.name, r.category].filter(Boolean).join(" ")));
-          let diagRows = diagramsAll.filter(r => test([r.title, (r.parts || []).map(p => p.name).join(" ")].join(" ")));
-          if (!diagRows.length && g.wiring) diagRows = diagramsAll.filter(r => normalizeText(r.category || "") === "electrical").slice(0, 4);
-          const trSvc = torqueSvc.filter(r => testTorque([r.component, r.engine, r.note].filter(Boolean).join(" ")));
-          const trExtra = torqueExtra.filter(r => testTorque([r.component_label, r.component, r.engine, r.note].filter(Boolean).join(" ")));
+          const partRank = r => {
+            const toks = normalizeText(g.name).split(/\s+/).filter(t => t.length >= 3 && !/^(and|the|for|with|set)$/.test(t));
+            const n = normalizeText(r.name || r.category || "");
+            let score = 0;
+            for (const t of toks) if (n.includes(t)) score++;
+            return score;
+          };
+          const oemRows = oemAll.filter(r => test(r.name || r.category || "") && vvtOk(r.name || r.category || ""))
+            .sort((a, b) => partRank(b) - partRank(a) || normalizeText(a.name || a.category || "").length - normalizeText(b.name || b.category || "").length);
+          const photoRows = photoAll.filter(r => test(r.name || "") && vvtOk(r.name || ""));
+          const evDiagramRe = /\b(e gulf|e golf|electric motor|high voltage|high-voltage|charger for high voltage|battery control unit|hybrid battery)\b/;
+          let diagRows = diagramsAll.filter(r => test([r.title, (r.parts || []).map(p => p.name).join(" ")].join(" ")) && (prof.ev || !evDiagramRe.test(normalizeText(r.title || ""))));
+          if (!diagRows.length && g.wiring) diagRows = diagramsAll.filter(r => normalizeText(r.category || "") === "electrical" && (prof.ev || !evDiagramRe.test(normalizeText(r.title || "")))).slice(0, 4);
+          const trSvc = torqueSvc.filter(r => testTorque([r.component, r.note].filter(Boolean).join(" ")));
+          const trExtra = torqueExtra.filter(r => testTorque([r.component_label, r.component, r.note].filter(Boolean).join(" ")));
           const guideHits = guideList.filter(gr => test([guideTitle(gr), gr.category, gr.engine].filter(Boolean).join(" ")));
           const jobHits = garageJobs.filter(({job}) => test([job.name, job.area, (job.parts || []).join(" ")].filter(Boolean).join(" ")));
           const partsHere = g.parts || [];
