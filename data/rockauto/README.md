@@ -11,9 +11,9 @@ Direct `curl` and normal requests get a security-code page for RockAuto catalog 
 `.github/workflows/rockauto-hourly.yml` runs at minute 17 of every hour. It runs `scripts/rockauto/scrape.mjs`, then `scripts/build-rockauto-crossrefs.mjs`.
 
 Each hourly run:
-- Picks up to 12 new OEM numbers from the site part data that have no cross-reference yet and were not searched before.
+- Picks up to 6 new OEM numbers from the site part data that have no cross-reference yet and were not searched before.
 - Searches each number with RockAuto Part Number Search.
-- Reads up to 5 product info pages per search and saves the visible OEM / Interchange Numbers and Alternate Inventory Numbers.
+- Reads up to 3 product info pages per search and saves the visible OEM / Interchange Numbers and Alternate Inventory Numbers.
 - Appends to `search-results.json`, `moreinfo-results.json` and `moreinfo-queue.json`.
 - Rebuilds `rockauto-crossrefs.json` and merges new aftermarket links into `data/oem-crossrefs.json`.
 - Commits the data to `main`. Cloudflare redeploys the static site from `main`.
@@ -28,7 +28,7 @@ Local test:
 ROCK_DRY_RUN=1 node scripts/rockauto/scrape.mjs
 ```
 
-Optional settings: `ROCK_SEARCH_LIMIT` (default 12), `ROCK_INFO_PER_SEARCH` (default 5), `ROCK_DELAY_MS` (default 1500).
+Optional settings: `ROCK_SEARCH_LIMIT` (default 6), `ROCK_INFO_PER_SEARCH` (default 3), `ROCK_DELAY_MS` (default 1000).
 
 ## First manual scrape (2027-01-01)
 

@@ -15,9 +15,9 @@
 // Cloudflare redeploys the static site.
 //
 // Env:
-//   ROCK_SEARCH_LIMIT     new OEM numbers per run (default 12)
-//   ROCK_INFO_PER_SEARCH  product info pages per search (default 5)
-//   ROCK_DELAY_MS         pause between page loads in ms (default 1500)
+//   ROCK_SEARCH_LIMIT     new OEM numbers per run (default 6)
+//   ROCK_INFO_PER_SEARCH  product info pages per search (default 3)
+//   ROCK_DELAY_MS         pause between page loads in ms (default 1000)
 //   ROCK_DRY_RUN=1        print the next candidates and exit without a browser
 import fs from "node:fs";
 import path from "node:path";
@@ -34,9 +34,9 @@ const intEnv = (name, def) => {
   const n = parseInt(process.env[name] || "", 10);
   return Number.isFinite(n) && n > 0 ? n : def;
 };
-const SEARCH_LIMIT = intEnv("ROCK_SEARCH_LIMIT", 12);
-const INFO_PER_SEARCH = intEnv("ROCK_INFO_PER_SEARCH", 5);
-const DELAY_MS = intEnv("ROCK_DELAY_MS", 1500);
+const SEARCH_LIMIT = intEnv("ROCK_SEARCH_LIMIT", 6);
+const INFO_PER_SEARCH = intEnv("ROCK_INFO_PER_SEARCH", 3);
+const DELAY_MS = intEnv("ROCK_DELAY_MS", 1000);
 const DRY_RUN = /^(1|true|yes)$/i.test(String(process.env.ROCK_DRY_RUN || ""));
 const SEARCH_URL = "https://www.rockauto.com/en/partsearch/?partnum=";
 
@@ -159,30 +159,25 @@ function save() {
   writeJson(path.join(RA, "moreinfo-queue.json"), queue);
 }
 
+const CHALLENGE_RE = /security code|\bcaptcha\b|verify you are human|are you a robot|attention required|access denied|just a moment|checking your browser|enable javascript and cookies|unusual traffic|press\s*&\s*hold/i;
+
 async function openPage(page, url) {
   let resp = null;
   let error = "";
-  for (let attempt = 0; attempt < 2; attempt++) {
-    try {
-      resp = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 45000 });
-      error = "";
-      break;
-    } catch (e) {
-      error = e.message || String(e);
-      await sleep(1000);
-    }
+  try {
+    resp = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 25000 });
+  } catch (e) {
+    error = e.message || String(e);
   }
-  await page.waitForTimeout(2500);
+  await page.waitForTimeout(1800);
   const meta = await page.evaluate(() => ({
     url: location.href,
     title: document.title,
-    head: document.body ? document.body.innerText.slice(0, 5000) : "",
-  })).catch(() => ({ url: page.url(), title: "", head: "" }));
-  const blocked = !error && (
-    /\/captcha|captcha\.php|security.?code/i.test(`${meta.url} ${meta.title}`) ||
-    /security code|\bcaptcha\b|verify you are human|are you a robot|attention required|access denied/i.test(meta.head)
-  );
-  return { status: resp ? resp.status() : 0, url: meta.url, title: meta.title, blocked, error };
+    text: document.body ? document.body.innerText : "",
+  })).catch(() => ({ url: page.url(), title: "", text: "" }));
+  const blocked = /\/captcha|captcha\.php|security.?code/i.test(`${meta.url} ${meta.title}`) || CHALLENGE_RE.test(meta.text.slice(0, 5000));
+  const rockautoPage = /rockauto/i.test(meta.title) || /ALL THE PARTS YOUR CAR WILL EVER NEED/i.test(meta.text) || /more information for/i.test(meta.title) || /OEM\s*\/\s*Interchange Numbers:/i.test(meta.text) || /Warranty Information/i.test(meta.text);
+  return { status: resp ? resp.status() : 0, url: meta.url, title: meta.title, text: meta.text, blocked, rockautoPage, error };
 }
 
 const browser = await chromium.launch({
@@ -203,18 +198,25 @@ try {
   const page = await context.newPage();
 
   // Visit the home page first, like a normal visitor.
+  console.log("Opening RockAuto home page...");
   const home = await openPage(page, "https://www.rockauto.com/");
-  if (home.blocked) {
-    blockedAt = home.url;
+  console.log("Home page:", home.url, "|", home.title, home.blocked ? "(challenge/blocked)" : "");
+  if (home.blocked || !home.rockautoPage) {
+    blockedAt = home.url || "home page not recognised";
+    console.log("RockAuto home page did not load normally. Title:", home.title, "Error:", home.error || "none");
   } else {
     await sleep(DELAY_MS);
+    let searchNo = 0;
 
     for (const c of candidates) {
       if (blockedAt) break;
+      searchNo++;
       const url = SEARCH_URL + encodeURIComponent(c.search);
+      console.log(`[search ${searchNo}/${candidates.length}] ${c.pn}`);
       const res = await openPage(page, url);
-      if (res.blocked) {
+      if (res.blocked || !res.rockautoPage) {
         blockedAt = res.url;
+        console.log("Search page did not load normally. Title:", res.title, "Error:", res.error || "none");
         break;
       }
       const rows = await page.evaluate(() => {
@@ -239,6 +241,7 @@ try {
         console.log(`Search parse failed for ${c.pn}; stopping this run.`);
         break;
       }
+      console.log(`  ${rows.length} listing row(s)`);
 
       const entry = {
         id: nextSearchId++,
@@ -282,11 +285,15 @@ try {
       save();
       await sleep(DELAY_MS);
 
+      let infoNo = 0;
       for (const row of infoRows) {
         if (blockedAt) break;
+        infoNo++;
+        console.log(`  [info ${infoNo}/${infoRows.length}] ${row.brand} ${row.part}`);
         const infoRes = await openPage(page, row.info);
-        if (infoRes.blocked) {
+        if (infoRes.blocked || !infoRes.rockautoPage) {
           blockedAt = infoRes.url;
+          console.log("Info page did not load normally. Title:", infoRes.title, "Error:", infoRes.error || "none");
           break;
         }
         const parsed = await page.evaluate(() => {
@@ -294,10 +301,10 @@ try {
           const grab = label => {
             const i = text.toLowerCase().indexOf(label.toLowerCase());
             if (i < 0) return [];
-            const line = text.slice(i + label.length).split(/\r?\n/)[0].replace(/^\s*:?\s*/, "");
+            const line = text.slice(i + label.length).split(/\r?\n/)[0].replace(/^[\s:{]+/, "").replace(/[}\s]+$/, "");
             const out = [];
             for (const raw of line.split(",")) {
-              const v = raw.trim();
+              const v = raw.replace(/^[{\s]+|[}\s]+$/g, "");
               if (!v || /^\.{2,}$/.test(v) || /show all/i.test(v)) continue;
               if (!out.includes(v)) out.push(v);
             }
@@ -333,6 +340,7 @@ try {
         infoUrls.add(row.info);
         infoDone++;
         changed = true;
+        console.log(`    OEM numbers shown: ${parsed.oemNumbers.length}, alternate: ${parsed.alternateNumbers.length}`);
         save();
         await sleep(DELAY_MS);
       }

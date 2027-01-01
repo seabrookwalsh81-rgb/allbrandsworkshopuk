@@ -6,16 +6,13 @@ on:
   workflow_dispatch:
     inputs:
       searches:
-        description: "New OEM numbers to search this run (default 12)"
+        description: "New OEM numbers to search this run (default 6)"
         required: false
-        default: "12"
+        default: "6"
       info_per_search:
-        description: "RockAuto product info pages per search (default 5)"
+        description: "RockAuto product info pages per search (default 3)"
         required: false
-        default: "5"
-  push:
-    paths:
-      - ".github/workflows/rockauto-hourly.yml"
+        default: "3"
 
 concurrency:
   group: rockauto-hourly
