@@ -53,7 +53,7 @@ Built by `node scripts/build-external-data.mjs` from cloned copies of the source
 - `data/obd/manufacturers.json` - 9,314 manufacturer-specific codes in 32 groups (Wal33D/dtc-database).
 - `data/obd/generic-index.json` + `data/obd/generic/<prefix>.json` - 9,625 generic codes (9,533 enriched with OBDex descriptions, symptoms, causes, repair data and flags; details lazy-loaded by 3-character code prefix).
 - `data/obd/common.json` - 63 common generic codes shown by default.
-- `vehicles.js` - 160 makes, 2,985 models, 37,356 engine rows. Dimensions (length, width, height, wheelbase) and body types were added from gor3a/vehicle-makes-models (ODbL) for 30,366 engine rows; missing top speed, 0-100, fuel economy and kerb weight values were also filled where the source had them.
+- `vehicles.js` - 170 makes, 3,007 models, 37,399 engine rows. Dimensions (length, width, height, wheelbase) and body types were added from gor3a/vehicle-makes-models (ODbL) for 30,366 engine rows; missing top speed, 0-100, fuel economy and kerb weight values were also filled where the source had them.
 - `data/vehicle-datasets-manifest.json` - counts and source list.
 
 The build script needs `npm install` once (the only dependency is `yaml` for the OBDex files).
@@ -90,12 +90,19 @@ No app UI code from these repositories is copied; only the data and schema are e
 
 ### Extra specs and diagrams (2027-01-01)
 
-- `data/specs/` - 32,601 extra engine and vehicle variants for 152 makes from the free cardata.wiki CSV exports (CC BY 4.0). Split by make and loaded only for the selected make. Shown in the Overview and Specs tabs (engine code, power, torque, 0-100, top speed, MPG, CO2, drive, weight, dimensions, tyres, brakes, battery).
+- `data/specs/` - 32,580 extra engine and vehicle variants for 142 makes from the free cardata.wiki CSV exports (CC BY 4.0). Split by make and loaded only for the selected make. Shown in the Overview and Specs tabs (engine code, power, torque, 0-100, top speed, MPG, CO2, drive, weight, dimensions, tyres, brakes, battery).
 - `data/oem-diagrams.json` - 8,714 OEM diagrams (source file; split for the live site into `data/oem-diagrams-1.json` and `data/oem-diagrams-2.json` by `scripts/split-oem-diagrams.mjs` to stay below the 25 MiB asset limit) with part numbers, categories and model year ranges (where known) across 24 makes, including Renault, Dacia, Peugeot, Citroen, Ford, Opel, Vauxhall, Volvo, Suzuki, Mazda, Honda and Subaru added from Catcar.info. Built by `scripts/fetch-catcar-diagrams.py`, `scripts/fetch-catcar-psa.py`, `scripts/fetch-catcar-ford.py`, `scripts/fetch-catcar-opel.py`, `scripts/fetch-catcar-volvo.py`, `scripts/fetch-catcar-suzuki.py`, `scripts/fetch-catcar-mazda.py`, `scripts/fetch-catcar-honda.py`, `scripts/fetch-catcar-subaru.py`, `scripts/fetch-catcar-kia.py`, `scripts/fetch-catcar-hyundai.py`, `scripts/fetch-catcar-vag.py`, `scripts/fetch-catcar-mini.py`, `scripts/fetch-catcar-lexus.py` and earlier Catcar fetches. Categories and year ranges can be rebuilt with `scripts/fix-diagram-categories.py`. The Repair and Parts tabs filter diagrams to the selected model year when a year range is known.
 - `data/coverage-report.md` - counts for every make: models, engines, extra specs, diagrams, OEM part numbers and missing fields.
 - `data/oem-parts-extra/` - 106,863 extra OEM part rows for 24 makes, built from the OEM diagram part lists by `scripts/build-oem-parts-from-diagrams.mjs`. Split by make and loaded only for the selected make in the Parts tab.
 - `vehicles.js` - missing top speed, 0-100, fuel use, weight, dimensions, torque, engine size, fuel, gearbox, drive and year-end values filled from the cardata specs by `scripts/fill-vehicles-from-cardata.mjs`, and 5,918 missing engine rows added (existing values are not overwritten).
 - `scripts/fetch-cardata-specs.mjs` downloads the cardata CSVs; `scripts/build-cardata-specs.mjs` splits them into `data/specs/`.
+
+### Data clean-up (2027-01-01)
+
+- `scripts/clean-cardata-specs.mjs` - merges cardata files that use another make name into the main make file (for example DS AUTOMOBILES into DS, RAM Trucks into Ram, TATA MOTORS into Tata, Chrysler Jeep into Jeep), decodes HTML entities and broken characters, and removes impossible values (top speed above 460 km/h, weight outside 100-4,000 kg, size outside the normal car range, fuel use above 40 L/100 km, and so on). It also rebuilds `data/specs/index.json`.
+- `scripts/fix-vehicles-data.mjs` - fixes model names that include the make company name (for example "AUTOMOBILES DS 3" becomes "DS 3", "Trucks 1500" becomes "1500", "MERCEDES BENZ GLC Class" becomes "GLC Class"), decodes HTML entities, removes junk rows named "nan", and sets impossible spec values to empty.
+- `scripts/add-cardata-makes-to-vehicles.mjs` - adds makes that were in `data/specs/` but not in `vehicles.js` (Abarth, BAC, Farizon, GWM, Ginetta, LEVC, Leapmotor, Munro, Skywell and Zender).
+- The model matcher in `index.html` now also compares spec model names without a generation code in brackets and without the make name, so models with short names (X3, A5, 75 and others) find their extra specs.
 
 ## Three-step vehicle selector and vehicle images
 

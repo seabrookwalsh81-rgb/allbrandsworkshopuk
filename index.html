@@ -2738,17 +2738,32 @@
       if (!entry || !entry.file) return null;
       return loadJsonOnce("specs/" + entry.file);
     }
-    function cardataModelRows(data, model) {
+    function cardataModelRows(data, model, make) {
       const rows = (data && Array.isArray(data.rows)) ? data.rows : [];
       const md = ncapKey(model);
       if (!md) return [];
-      return rows.filter(r => {
-        const rm = ncapKey(r.model);
-        if (!rm) return false;
-        if (rm === md) return true;
-        const min = Math.min(rm.length, md.length);
-        return (min >= 3 && (rm.startsWith(md) || md.startsWith(rm))) || (min >= 4 && (rm.includes(md) || md.includes(rm)));
-      });
+      const mdBase = ncapKey(String(model).replace(/\([^)]*\)/g, " ")) || md;
+      const mk = ncapKey(make);
+      // Spec model names can carry a generation code "X3 (G01)", a year or the make
+      // name ("BMW X3"). Compare all of those forms so short names like X3, A5, 75 match.
+      const nameForms = raw => {
+        const out = [];
+        const full = ncapKey(raw);
+        if (full) out.push(full);
+        const base = ncapKey(String(raw).replace(/\([^)]*\)/g, " "));
+        if (base && base !== full) out.push(base);
+        if (mk) for (const s of [...out]) {
+          if (s.startsWith(mk) && s.length > mk.length + 1) out.push(s.slice(mk.length));
+        }
+        return out;
+      };
+      const hit = (rm, target) => {
+        if (rm === target) return true;
+        const min = Math.min(rm.length, target.length);
+        return (min >= 3 && (rm.startsWith(target) || target.startsWith(rm))) ||
+          (min >= 4 && (rm.includes(target) || target.includes(rm)));
+      };
+      return rows.filter(r => nameForms(r.model).some(rm => hit(rm, md) || hit(rm, mdBase)));
     }
     function cardataFuelLabel(fuel) {
       const f = String(fuel || "").toUpperCase();
@@ -2839,7 +2854,7 @@
       const model = ctx.vehicleModelName || ctx.match?.model || ctx.model || "";
       cardataForMake(ctx.make).then(data => {
         if (signal?.aborted) return;
-        const rows = cardataSorted(cardataModelRows(data, model), ctx);
+        const rows = cardataSorted(cardataModelRows(data, model, ctx.make), ctx);
         if (!rows.length) { box.remove(); return; }
         box.hidden = false;
         box.append(el("h4", "", "More specs for this model"));
@@ -2866,7 +2881,7 @@
       box.append(el("h4", "", "More Engine Specs"), el("p", "muted", "Loading extra engine specs…"));
       cardataForMake(ctx.make).then(data => {
         if (signal?.aborted) { box.remove(); return; }
-        const rows = cardataSorted(cardataModelRows(data, model), ctx);
+        const rows = cardataSorted(cardataModelRows(data, model, ctx.make), ctx);
         if (!rows.length) { box.remove(); return; }
         box.replaceChildren(el("h4", "", "More Engine Specs"), el("p", "fluid-meta", `${rows.length} variant(s) for this model from the open cardata.wiki specifications database. Closest matches to your engine and year are first.`));
         const det = el("details", "oem-diagram cs-details");
