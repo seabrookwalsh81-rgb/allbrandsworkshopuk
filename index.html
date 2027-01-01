@@ -5410,7 +5410,7 @@
         t.append(el("div", "lbl", lbl), el("div", "val", String(val)));
         grid.append(t);
       };
-      add("Model (MOT record)", vehicleModel && vehicleModel.model ? vehicleModel.model : "");
+      add("Model (MOT record)", vehicleModel && vehicleModel.model ? String(vehicleModel.model).toUpperCase() : "");
       add("First registered", dvlaMonthYear(dvla.monthOfFirstRegistration) || dvla.yearOfManufacture || "");
       add("MOT status", dvla.motStatus || "");
       add("MOT expiry", dvlaDate(dvla.motExpiryDate));
