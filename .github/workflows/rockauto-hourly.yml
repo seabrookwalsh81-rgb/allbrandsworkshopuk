@@ -1,0 +1,73 @@
+name: RockAuto hourly OEM cross-reference scrape
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+    inputs:
+      searches:
+        description: "New OEM numbers to search this run (default 12)"
+        required: false
+        default: "12"
+      info_per_search:
+        description: "RockAuto product info pages per search (default 5)"
+        required: false
+        default: "5"
+  push:
+    paths:
+      - ".github/workflows/rockauto-hourly.yml"
+
+concurrency:
+  group: rockauto-hourly
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install scraper dependencies
+        run: npm ci --prefix scripts/rockauto --no-audit --no-fund
+
+      - name: Install Chromium for the scraper
+        working-directory: scripts/rockauto
+        run: npx playwright install --with-deps chromium
+
+      - name: Scrape new RockAuto OEM cross-references
+        env:
+          ROCK_SEARCH_LIMIT: ${{ github.event.inputs.searches }}
+          ROCK_INFO_PER_SEARCH: ${{ github.event.inputs.info_per_search }}
+        run: node scripts/rockauto/scrape.mjs
+
+      - name: Merge new cross-references into site data
+        run: node scripts/build-rockauto-crossrefs.mjs
+
+      - name: Check JSON data
+        run: |
+          node --check scripts/rockauto/scrape.mjs
+          node --check scripts/build-rockauto-crossrefs.mjs
+          node -e 'for (const f of ["data/rockauto/search-results.json","data/rockauto/moreinfo-results.json","data/rockauto/rockauto-crossrefs.json","data/oem-crossrefs.json"]) { JSON.parse(require("fs").readFileSync(f,"utf8")); } console.log("JSON files valid");'
+
+      - name: Commit updated cross-reference data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/rockauto data/oem-crossrefs.json
+          if git diff --cached --quiet; then
+            echo "No new RockAuto data this run."
+          else
+            git commit -m "Update RockAuto OEM cross-references (hourly scrape)"
+            git pull --rebase origin main
+            git push
+          fi

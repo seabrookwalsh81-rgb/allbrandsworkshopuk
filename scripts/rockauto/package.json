@@ -1,0 +1,9 @@
+{
+  "name": "abb-rockauto-scraper",
+  "private": true,
+  "type": "module",
+  "description": "Scheduled RockAuto OEM cross-reference scraper for the All Brands Workshop UK site.",
+  "dependencies": {
+    "playwright": "^1.66.1"
+  }
+}

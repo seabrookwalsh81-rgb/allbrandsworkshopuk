@@ -159,3 +159,12 @@ Apply the SQL first (Supabase SQL editor, project `mgluitlhxwygauyseqeb`):
 - `supabase/migrations/20261231100000_vehicle_images.sql` - table `vehicle_image_overrides` (public read, authenticated write), public bucket `vehicle-images`, and Storage object policies.
 
 Photo credits are shown in the selector's **Photo credits & sources** panel and under the vehicle photo card. Photos come from Wikimedia Commons under their individual Creative Commons licences; logos come from `filippofilip95/car-logos-dataset`.
+
+## Hourly RockAuto OEM cross-reference updates
+
+`.github/workflows/rockauto-hourly.yml` runs at minute 17 of every hour (and on manual dispatch). Each run searches up to 12 new OEM numbers from `data/oem-parts.json` that have no cross-reference yet, reads up to 5 RockAuto product info pages per search, saves the visible OEM / Interchange Numbers, then runs `scripts/build-rockauto-crossrefs.mjs` to merge new links into `data/oem-crossrefs.json`. The workflow commits `data/rockauto/` and `data/oem-crossrefs.json` to `main`; Cloudflare then redeploys the site so the cross-reference section updates automatically.
+
+- Scraper: `scripts/rockauto/scrape.mjs` (Playwright Chromium, own `package.json` in `scripts/rockauto/`). It uses a normal browser session because direct requests get a RockAuto security-code page. If RockAuto shows a security-code or CAPTCHA page, the run stops and saves only the pages read before the block. It does not try to bypass the check.
+- State: `data/rockauto/search-results.json`, `data/rockauto/moreinfo-results.json` and `data/rockauto/moreinfo-queue.json`. Existing searched numbers are skipped, so each run continues with the next batch.
+- Local test: `ROCK_DRY_RUN=1 node scripts/rockauto/scrape.mjs` lists the next candidates without opening a browser. Set `ROCK_SEARCH_LIMIT`, `ROCK_INFO_PER_SEARCH` or `ROCK_DELAY_MS` to change the batch size or pause.
+- Notes: `data/rockauto/README.md`.

@@ -6,7 +6,7 @@
 import fs from "node:fs";
 
 const DATA = "data";
-const CHECKED = "2027-01-01";
+const CHECKED = new Date().toISOString().slice(0, 10);
 const SOURCE = "RockAuto product information (OEM / Interchange Numbers)";
 const norm = s => String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
 const generic = new Set(["VARIOUS MFR", "PRO-TEC", "ULTRA-POWER", "CHAMP / LUBER-FINER"]);
@@ -40,18 +40,20 @@ for (const item of more) {
   const supplier = String(item.brand || "").trim();
   const articleNo = String(item.part || "").trim();
   if (!supplier || !articleNo || /undefined/i.test(supplier + articleNo)) continue;
+  const checked = String(item.checked || CHECKED);
   for (const raw of item.oemNumbers || []) {
     const oem = String(raw || "").trim();
     if (!oem || /show all|\.\.\./i.test(oem)) continue;
     const k = norm(oem);
     if (k.length < 4 || /^0+$/.test(k)) continue;
-    if (!byOem.has(k)) byOem.set(k, { key: k, oemNumber: oem, items: new Map() });
+    if (!byOem.has(k)) byOem.set(k, { key: k, oemNumber: oem, checked: "", items: new Map() });
     const e = byOem.get(k);
     const real = dataIndex.get(k)?.rows?.[0]?.partNumber;
     if (real) {
       const realMatch = String(real).split("/").map(s => s.trim()).find(p => norm(p) === k);
       if (realMatch) e.oemNumber = realMatch;
     }
+    if (checked > e.checked) e.checked = checked;
     e.items.set(supplier.toUpperCase() + "|" + articleNo.toUpperCase(), { supplier, articleNo, info: item.info, category: item.category });
   }
 }
@@ -81,7 +83,7 @@ for (const e of byOem.values()) {
     aftermarket: aft.slice(0, 12),
     source: SOURCE,
     sourceUrl: first?.info || "https://www.rockauto.com/en/partsearch/",
-    checked: CHECKED,
+    checked: e.checked || CHECKED,
   };
   allEntries.push(entry);
   siteEntries.push(entry);
@@ -114,6 +116,7 @@ for (const e of siteEntries) {
   }
   existing.totalAftermarket = Number(existing.totalAftermarket || 0) + n;
   if (existing.aftermarket.length > 12) existing.aftermarket = existing.aftermarket.slice(0, 12);
+  if (n > 0 && String(e.checked || "") > String(existing.checked || "")) existing.checked = e.checked;
   updated++;
 }
 fs.writeFileSync(`${DATA}/oem-crossrefs.json`, JSON.stringify(cross, null, 2));
