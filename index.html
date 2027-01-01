@@ -1129,7 +1129,7 @@
     }
     function cleanTorquePart(name) {
       let t = String(name || "").replace(/\s+/g, " ").trim();
-      t = t.replace(/\(\s*(?:renew|replace|new)[^)]*\)/ig, "").replace(/\s+/g, " ").trim();
+      t = t.replace(/\(\s*(?:renew|replace|new|clean|apply|lubricate|tighten|check|inspect)\b[^)]*\)/ig, "").replace(/\s+/g, " ").trim();
       t = t.replace(/\s*[:;,.]+$/, "").trim();
       return t;
     }
@@ -1137,7 +1137,7 @@
       const t = String(name || "").trim();
       if (t.length < 2 || t.length > 80) return false;
       if (!/[a-z]{3,}/i.test(t)) return false;
-      if (/zzzz|overall view|^(?:stage|engine|general|specifications?|torque(?: settings| values)?|note|warning|caution|page \d+|repair manuals?|adjustment data|technical drawings?)$/i.test(t)) return false;
+      if (/zzzz|haynespro|trademark|connection between|related parts|overall view|^(?:front |rear )?(?:disc |drum )?brakes$|^(?:engine|gearbox|transmission|suspension|steering|body|electrical|exhaust|fuel system)$|^(?:stage|engine|general|specifications?|torque(?: settings| values)?|note|warning|caution|page \d+|repair manuals?|adjustment data|technical drawings?)$/i.test(t)) return false;
       if (/^(?:all trademarks?|companies\.|powered by|version-|december |january |february |march |april |may |june |july |august |september |october |november )/i.test(t)) return false;
       if (/\b(19|20)\d{2}\b/.test(t) && t.length > 24) return false;
       return true;
@@ -1250,7 +1250,7 @@
           item.base.push(val);
         }
       };
-      const skipTok = tok => STEP_BOILER.test(tok) || /^page \d+ of/i.test(tok) || /\b(?:19|20)\d{2}\b.*\b\d{2,4}\b/.test(tok) || /\(\d{6,}\)\s*$/.test(tok);
+      const skipTok = tok => STEP_BOILER.test(tok) || /^(?:all trademarks?|connection between|companies\.|related parts?|powered by|version-)\b/i.test(tok) || /^page \d+ of/i.test(tok) || /\b(?:19|20)\d{2}\b.*\b\d{2,4}\b/.test(tok) || /\(\d{6,}\)\s*$/.test(tok);
       const instructionRe = /^(clean|apply|lubricate|tighten|turn|fit|remove|install|check|measure|use|note|refit|loosen|replace|do not|ensure|make|undo|unscrew|support|drain|fill|connect|disconnect|reconnect|inspect|coat|smear|press|pull|push|slide|align|mark|set|release|attach|detach|feed|route|clamp|renew|warning|caution|the component|threads|further|special tools?|related parts?|keep|refitting|reconnect|refit)\b/i;
       for (const raw of tokens) {
         const tok = raw.replace(/\s+/g, " ").trim();
