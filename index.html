@@ -2631,9 +2631,13 @@
           const test = text => { const t = normalizeText(text || ""); return Boolean(t && g.data.test(t)); };
           const torqueRe = g.torque || g.data;
           const testTorque = text => { const t = normalizeText(text || ""); return Boolean(t && torqueRe.test(t)); };
-          const oemRows = oemAll.filter(r => test([r.name, r.category, r.note].filter(Boolean).join(" ")));
-          const photoRows = photoAll.filter(r => test([r.name, r.category].filter(Boolean).join(" ")));
-          const diagRows = diagramsAll.filter(r => test([r.title, (r.parts || []).map(p => p.name).join(" ")].join(" ")));
+          const vvtNameRe = /\b(vvt|vtec|vanos|valvetronic|mivec|cam phaser|vario cam|camshaft adjust|camshaft adjustment|central magnet camshaft)\b/;
+          const vvtOk = text => prof.vvt || !vvtNameRe.test(normalizeText(text || ""));
+          const oemRows = oemAll.filter(r => test([r.name, r.category, r.note].filter(Boolean).join(" ")) && vvtOk([r.name, r.category].filter(Boolean).join(" ")))
+            .sort((a, b) => normalizeText(a.name || a.category || "").length - normalizeText(b.name || b.category || "").length);
+          const photoRows = photoAll.filter(r => test([r.name, r.category].filter(Boolean).join(" ")) && vvtOk([r.name, r.category].filter(Boolean).join(" ")));
+          let diagRows = diagramsAll.filter(r => test([r.title, (r.parts || []).map(p => p.name).join(" ")].join(" ")));
+          if (!diagRows.length && g.wiring) diagRows = diagramsAll.filter(r => normalizeText(r.category || "") === "electrical").slice(0, 4);
           const trSvc = torqueSvc.filter(r => testTorque([r.component, r.engine, r.note].filter(Boolean).join(" ")));
           const trExtra = torqueExtra.filter(r => testTorque([r.component_label, r.component, r.engine, r.note].filter(Boolean).join(" ")));
           const guideHits = guideList.filter(gr => test([guideTitle(gr), gr.category, gr.engine].filter(Boolean).join(" ")));
@@ -2716,14 +2720,25 @@
             anything = true;
             section(body, "OEM Part Numbers");
             if (oemRows.length) {
-              const t = tableFor(["Part", "OEM Number", "Engine / Year"]);
-              const tb = t.createTBody();
-              for (const r of oemRows.slice(0, 30)) {
-                const tr = tb.insertRow();
-                tr.append(el("td", "", r.name || r.category || "Part"), el("td", "part-no", r.partNumber), el("td", "fluid-meta", [r.engine, r.year].filter(Boolean).join(" · ")));
-              }
-              body.append(t);
-              if (oemRows.length > 30) body.append(el("p", "muted", `Showing 30 of ${oemRows.length} OEM part row(s) for this component.`));
+              let oemShown = 30;
+              const oemWrap = el("div");
+              const paintOem = () => {
+                oemWrap.replaceChildren();
+                const t = tableFor(["Part", "OEM Number", "Engine / Year"]);
+                const tb = t.createTBody();
+                for (const r of oemRows.slice(0, oemShown)) {
+                  const tr = tb.insertRow();
+                  tr.append(el("td", "", r.name || r.category || "Part"), el("td", "part-no", r.partNumber), el("td", "fluid-meta", [r.engine, r.year].filter(Boolean).join(" · ")));
+                }
+                oemWrap.append(t);
+                if (oemRows.length > oemShown) {
+                  const more = el("button", "action", `Show more OEM parts (${oemRows.length - oemShown} left)`); more.type = "button";
+                  more.addEventListener("click", () => { oemShown += 30; paintOem(); });
+                  oemWrap.append(more);
+                }
+              };
+              paintOem();
+              body.append(oemWrap);
             } else {
               body.append(el("p", "fluid-meta", "No OEM numbers are recorded for this component yet. Check with your dealer or parts supplier by VIN."));
             }
@@ -2853,7 +2868,15 @@
               }
               body.append(ul);
             } else {
-              body.append(el("p", "fluid-meta", "No saved wiring troubleshooting steps for this model yet. Use the wiring diagrams above, then check fuses, relays, earth points and connector pins with a multimeter."));
+              const ul = el("ul", "fluid-items");
+              [
+                "Check the battery voltage and the earth straps first. A poor earth causes many sensor and module faults.",
+                "Check the fuses and relays for this circuit. Replace a blown fuse only after you find the cause.",
+                "Disconnect the connector and check the pins for corrosion, water or a loose fit.",
+                "Measure continuity on each wire and voltage drop under load with a multimeter.",
+                "Read the fault codes before and after the repair, then clear them and run a road test."
+              ].forEach(t => ul.append(el("li", "", t)));
+              body.append(ul);
             }
             const dtcHref = vehicleHash(ctx.make, ctx.model, ctx.engine, ctx.year, "faults");
             const dtcLink = el("a", "action", "Open fault codes for this vehicle");
