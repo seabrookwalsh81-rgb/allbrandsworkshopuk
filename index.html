@@ -2416,12 +2416,17 @@
       if (vehicleName(findCatalogMake(row.make) || row.make) !== vehicleName(mk)) return false;
       return sameModelName(row.model, ctx.vehicleModelName || ctx.model, mk);
     }
-    function oemSpecMatchesRow(row, ctx, spec) {
+    function oemSpecMatchesRow(row, ctx, spec, strictYear) {
       const eng = normalizeText(ctx.engine || "");
       const rowYear = String((row && row.year) || "");
       const years = rowYear.match(/(?:19|20)\d{2}/g) || [];
       const yearIsRange = /\+/.test(rowYear) || years.length > 1;
-      if (yearIsRange) {
+      const vrmYear = Number(ctx.year) || 0;
+      if (strictYear && vrmYear && years.length) {
+        const rf = Number(years[0]);
+        const rt = /\+/.test(rowYear) ? Math.max(new Date().getFullYear(), 2026) : Number(years[years.length - 1]) || rf;
+        if (vrmYear < rf || vrmYear > rt) return false;
+      } else if (yearIsRange) {
         const rf = Number(years[0]), rt = /\+/.test(rowYear) ? Math.max(new Date().getFullYear(), 2026) : Number(years[years.length - 1]);
         const sf = Number(spec?.[1]) || Number(ctx.year) || 0;
         const st = sf ? (Number(spec?.[2]) || Math.max(new Date().getFullYear(), 2026)) : 0;
@@ -2448,7 +2453,7 @@
       }
       return true;
     }
-    function oemRowMatchesEngine(row, ctx) {
+    function oemRowMatchesEngine(row, ctx, strictYear) {
       let specs = ctx.spec ? [ctx.spec] : [null];
       const mk = findCatalogMake(ctx.make) || ctx.make;
       const modelKey = ctx.vehicleModelName || ctx.model;
@@ -2458,7 +2463,7 @@
         const same = rows.filter(r => normalizeText(r[3]) === labelNorm);
         if (same.length > 1) specs = same;
       }
-      return specs.some(s => oemSpecMatchesRow(row, ctx, s));
+      return specs.some(s => oemSpecMatchesRow(row, ctx, s, strictYear));
     }
     // Cross-referenced parts for this vehicle only: OEM numbers shared with other models or brands.
     function apiCrossRefsBlock(ctx, signal) {
@@ -5431,7 +5436,7 @@
           loadJsonOnce("oem-parts.json").catch(() => []),
           loadJsonOnce("oem-crossrefs.json").catch(() => []),
         ]);
-        const rows = (Array.isArray(partsList) ? partsList : []).filter(r => oemRowMatchesVehicle(r, ctx, canon) && oemRowMatchesEngine(r, ctx));
+        const rows = (Array.isArray(partsList) ? partsList : []).filter(r => oemRowMatchesVehicle(r, ctx, canon) && oemRowMatchesEngine(r, ctx, true));
         const crossMap = new Map();
         for (const c of (Array.isArray(crossList) ? crossList : [])) if (c && c.oemNumber) crossMap.set(oemPartKey(c.oemNumber), c);
         const items = [], seen = new Set();
