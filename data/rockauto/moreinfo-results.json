@@ -5970,6 +5970,391 @@
         "71773192",
         "77365638"
       ]
+    },
+    {
+      "key": "INA|ZP06231",
+      "searchId": 76,
+      "searchedPn": "03L109244G",
+      "brand": "INA",
+      "part": "ZP06231",
+      "category": "Timing Idler",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=11192045&cc=0&pt=5748",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for INA ZP06231",
+      "alternateNumbers": [
+        "5320623100"
+      ],
+      "oemNumbers": [
+        "03L109244G",
+        "03L109244H"
+      ]
+    },
+    {
+      "key": "CLOYES|96089",
+      "searchId": 76,
+      "searchedPn": "03L109244G",
+      "brand": "CLOYES",
+      "part": "96089",
+      "category": "Timing Idler",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=15585677&cc=0&pt=5748",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for CLOYES 96089",
+      "alternateNumbers": [
+        "9-6089"
+      ],
+      "oemNumbers": [
+        "03L109244G"
+      ]
+    },
+    {
+      "key": "GATES|T42309",
+      "searchId": 76,
+      "searchedPn": "03L109244G",
+      "brand": "GATES",
+      "part": "T42309",
+      "category": "Timing Idler",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=8883960&cc=0&pt=5748",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for GATES T42309",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "03L109244G"
+      ]
+    },
+    {
+      "key": "STANDARD MOTOR PRODUCTS|UF22",
+      "searchId": 77,
+      "searchedPn": "119298",
+      "brand": "STANDARD MOTOR PRODUCTS",
+      "part": "UF22",
+      "category": "Ignition Coil",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=47812&cc=0&pt=7060",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for STANDARD MOTOR PRODUCTS UF22",
+      "alternateNumbers": [
+        "UF-22"
+      ],
+      "oemNumbers": [
+        "1115012",
+        "1115103",
+        "1115142",
+        "1115143",
+        "1115145",
+        "1115146",
+        "1115148",
+        "1115149",
+        "1115151",
+        "1115326"
+      ]
+    },
+    {
+      "key": "SPECTRA PREMIUM|C660",
+      "searchId": 77,
+      "searchedPn": "119298",
+      "brand": "SPECTRA PREMIUM",
+      "part": "C660",
+      "category": "Ignition Coil",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=6280728&cc=0&pt=7060",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for SPECTRA PREMIUM C660",
+      "alternateNumbers": [
+        "C-660"
+      ],
+      "oemNumbers": [
+        "1115012",
+        "1115103",
+        "1115142",
+        "1115143",
+        "1115145",
+        "1115146",
+        "1115148",
+        "1115149",
+        "1115151",
+        "1115326"
+      ]
+    },
+    {
+      "key": "STANDARD MOTOR PRODUCTS|UC14T",
+      "searchId": 77,
+      "searchedPn": "119298",
+      "brand": "STANDARD MOTOR PRODUCTS",
+      "part": "UC14T",
+      "category": "Ignition Coil",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=1006272&cc=0&pt=7060",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for STANDARD MOTOR PRODUCTS UC14T",
+      "alternateNumbers": [
+        "UC-14T"
+      ],
+      "oemNumbers": [
+        "1115012",
+        "1115103",
+        "1115142",
+        "1115143",
+        "1115145",
+        "1115146",
+        "1115148",
+        "1115149",
+        "1115151",
+        "1115326"
+      ]
+    },
+    {
+      "key": "WAGNER|MX768A",
+      "searchId": 78,
+      "searchedPn": "1J0698151G",
+      "brand": "WAGNER",
+      "part": "MX768A",
+      "category": "Brake Pad",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=274149&cc=0&pt=1684",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for WAGNER MX768A",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "1J0698151D",
+        "1J0698151E",
+        "1J0698151F",
+        "1J0698151G",
+        "1K0698151D"
+      ]
+    },
+    {
+      "key": "WAGNER|ZD768A",
+      "searchId": 78,
+      "searchedPn": "1J0698151G",
+      "brand": "WAGNER",
+      "part": "ZD768A",
+      "category": "Brake Pad",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=3638607&cc=0&pt=1684",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for WAGNER ZD768A",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "1J0698151D",
+        "1J0698151E",
+        "1J0698151F",
+        "1J0698151G",
+        "1J0698151P",
+        "1K0698151A"
+      ]
+    },
+    {
+      "key": "WAGNER|ZX768A",
+      "searchId": 78,
+      "searchedPn": "1J0698151G",
+      "brand": "WAGNER",
+      "part": "ZX768A",
+      "category": "Brake Pad",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=274461&cc=0&pt=1684",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for WAGNER ZX768A",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "1J0698151D",
+        "1J0698151E",
+        "1J0698151F",
+        "1J0698151G",
+        "1K0698151D"
+      ]
+    },
+    {
+      "key": "MONROE|FX1359",
+      "searchId": 79,
+      "searchedPn": "1K0698451K",
+      "brand": "MONROE",
+      "part": "FX1359",
+      "category": "Brake Pad [Wholesaler Closeout -- 30 Day Warranty]",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=3538203&cc=0&pt=1684",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for MONROE FX1359",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "1K0698451G",
+        "1K0698451K",
+        "8J0698151C",
+        "8J0698151F"
+      ]
+    },
+    {
+      "key": "TRW|TXM1108",
+      "searchId": 79,
+      "searchedPn": "1K0698451K",
+      "brand": "TRW",
+      "part": "TXM1108",
+      "category": "Brake Pad [Wholesaler Closeout -- 30 Day Warranty]",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=13911333&cc=0&pt=1684",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for TRW TXM1108",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "1K0698451D",
+        "1K0698451E",
+        "1K0698451F",
+        "1K0698451G",
+        "1K0698451H",
+        "1K0698451K",
+        "3C0698451",
+        "3C0698451A",
+        "3C0698451B",
+        "4F0698451A"
+      ]
+    },
+    {
+      "key": "WAGNER|ZD1108",
+      "searchId": 79,
+      "searchedPn": "1K0698451K",
+      "brand": "WAGNER",
+      "part": "ZD1108",
+      "category": "Brake Pad",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=1253976&cc=0&pt=1684",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for WAGNER ZD1108",
+      "alternateNumbers": [
+        "ZD1108:8"
+      ],
+      "oemNumbers": [
+        "1K0698451B",
+        "1K0698451D",
+        "1K0698451E",
+        "1K0698451F",
+        "1K0698451G",
+        "1K0698451H",
+        "1K0698451K",
+        "3AA698451",
+        "3AA698451B",
+        "3C0698451"
+      ]
+    },
+    {
+      "key": "DYNAMIC FRICTION|60092128",
+      "searchId": 80,
+      "searchedPn": "4249C1",
+      "brand": "DYNAMIC FRICTION",
+      "part": "60092128",
+      "category": "Rotor",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=11593389&cc=0&pt=1896",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for DYNAMIC FRICTION 60092128",
+      "alternateNumbers": [
+        "600-92128"
+      ],
+      "oemNumbers": [
+        "1609583080",
+        "4249C1"
+      ]
+    },
+    {
+      "key": "FEBI|26037",
+      "searchId": 80,
+      "searchedPn": "4249C1",
+      "brand": "FEBI",
+      "part": "26037",
+      "category": "Rotor",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=6471507&cc=0&pt=1896",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for FEBI 26037",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "1618861880",
+        "4246P9",
+        "424972",
+        "4249C1",
+        "E169157"
+      ]
+    },
+    {
+      "key": "ZIMMERMANN|440311220",
+      "searchId": 80,
+      "searchedPn": "4249C1",
+      "brand": "ZIMMERMANN",
+      "part": "440311220",
+      "category": "Rotor",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=16725113&cc=0&pt=1896",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for ZIMMERMANN 440311220",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "1618861880",
+        "4246P9",
+        "424972",
+        "4249C1",
+        "E169157"
+      ]
+    },
+    {
+      "key": "FEBI|43865",
+      "searchId": 81,
+      "searchedPn": "4249K1",
+      "brand": "FEBI",
+      "part": "43865",
+      "category": "Rotor",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=19192429&cc=0&pt=1896",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for FEBI 43865",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "03641958",
+        "042558752",
+        "3641958",
+        "424993",
+        "4249K1",
+        "9688354588",
+        "SU001A9002"
+      ]
+    },
+    {
+      "key": "ZIMMERMANN|440312820",
+      "searchId": 81,
+      "searchedPn": "4249K1",
+      "brand": "ZIMMERMANN",
+      "part": "440312820",
+      "category": "Rotor",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=16725169&cc=0&pt=1896",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for ZIMMERMANN 440312820",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "3641958",
+        "424993",
+        "4249K1",
+        "9686324780"
+      ]
+    },
+    {
+      "key": "ZIMMERMANN|440312852",
+      "searchId": 81,
+      "searchedPn": "4249K1",
+      "brand": "ZIMMERMANN",
+      "part": "440312852",
+      "category": "Rotor",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=16725173&cc=0&pt=1896",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for ZIMMERMANN 440312852",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "3641958",
+        "424993",
+        "4249K1",
+        "9686324780"
+      ]
     }
   ]
 }
