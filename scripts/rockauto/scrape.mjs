@@ -38,6 +38,7 @@ const SEARCH_LIMIT = intEnv("ROCK_SEARCH_LIMIT", 6);
 const INFO_PER_SEARCH = intEnv("ROCK_INFO_PER_SEARCH", 3);
 const DELAY_MS = intEnv("ROCK_DELAY_MS", 1000);
 const DRY_RUN = /^(1|true|yes)$/i.test(String(process.env.ROCK_DRY_RUN || ""));
+const STATUS_FILE = path.join(RA, "status.json");
 const SEARCH_URL = "https://www.rockauto.com/en/partsearch/?partnum=";
 
 function readJson(file, fallback) {
@@ -70,6 +71,7 @@ const queue = readJson(path.join(RA, "moreinfo-queue.json"), []);
 if (!Array.isArray(searchData.searches)) searchData.searches = [];
 if (!Array.isArray(infoData.items)) infoData.items = [];
 if (!Array.isArray(queue)) queue.length = 0;
+const prevStatus = readJson(STATUS_FILE, null);
 
 const crossKeys = new Set(cross.map(c => norm(c.oemNumber)).filter(Boolean));
 const searchedKeys = new Set();
@@ -188,6 +190,7 @@ let searchesDone = 0;
 let infoDone = 0;
 let blockedAt = "";
 let changed = false;
+const diag = {};
 
 try {
   const context = await browser.newContext({
@@ -201,6 +204,7 @@ try {
   console.log("Opening RockAuto home page...");
   const home = await openPage(page, "https://www.rockauto.com/");
   console.log("Home page:", home.url, "|", home.title, home.blocked ? "(challenge/blocked)" : "");
+  diag.home = { url: home.url, title: home.title, blocked: home.blocked, rockautoPage: home.rockautoPage, error: home.error || null, head: home.text.slice(0, 400) };
   if (home.blocked || !home.rockautoPage) {
     blockedAt = home.url || "home page not recognised";
     console.log("RockAuto home page did not load normally. Title:", home.title, "Error:", home.error || "none");
@@ -216,6 +220,7 @@ try {
       const res = await openPage(page, url);
       if (res.blocked || !res.rockautoPage) {
         blockedAt = res.url;
+        diag.failedSearch = { pn: c.pn, url: res.url, title: res.title, blocked: res.blocked, rockautoPage: res.rockautoPage, error: res.error || null, head: res.text.slice(0, 400) };
         console.log("Search page did not load normally. Title:", res.title, "Error:", res.error || "none");
         break;
       }
@@ -293,6 +298,7 @@ try {
         const infoRes = await openPage(page, row.info);
         if (infoRes.blocked || !infoRes.rockautoPage) {
           blockedAt = infoRes.url;
+          diag.failedInfo = { info: row.info, url: infoRes.url, title: infoRes.title, blocked: infoRes.blocked, rockautoPage: infoRes.rockautoPage, error: infoRes.error || null, head: infoRes.text.slice(0, 400) };
           console.log("Info page did not load normally. Title:", infoRes.title, "Error:", infoRes.error || "none");
           break;
         }
@@ -351,15 +357,24 @@ try {
 }
 
 if (changed) save();
-console.log(JSON.stringify({
-  date: TODAY,
+const status = {
+  checked: TODAY,
+  lastRunAt: new Date().toISOString(),
+  lastStatus: changed ? (blockedAt ? "partial" : "ok") : (blockedAt ? "blocked" : "no-change"),
   searchesDone,
   infoDone,
   totalSearches: searchData.searches.length,
   totalInfoPages: infoData.items.length,
-  blocked: blockedAt || false,
+  blocked: Boolean(blockedAt),
   blockedAt: blockedAt || null,
-}, null, 2));
+  diagnostic: diag,
+};
+const prevComparable = prevStatus ? { ...prevStatus, lastRunAt: null } : null;
+const nextComparable = { ...status, lastRunAt: null };
+if (changed || JSON.stringify(prevComparable) !== JSON.stringify(nextComparable)) {
+  writeJson(STATUS_FILE, status);
+}
+console.log(JSON.stringify(status, null, 2));
 if (blockedAt) {
   console.log("RockAuto showed a security-code or CAPTCHA page. The run stopped and saved only the pages read before the block.");
 }
