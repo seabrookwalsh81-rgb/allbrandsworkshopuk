@@ -104,6 +104,21 @@
     .overview-title { color: #fbbf24; font-size: 1rem; }
     .overview-line { margin-top: .4rem; font-size: 1rem; }
     .overview .specs-grid { margin-top: .65rem; }
+    .ov-block { border: 1px solid #334155; border-radius: .6rem; padding: .7rem .8rem; margin-top: .7rem; background: #0b1322; }
+    .ov-block h4 { margin: 0 0 .3rem; color: #fbbf24; font-size: .92rem; }
+    .ov-stars { font-size: 1.15rem; letter-spacing: .08em; color: #fbbf24; line-height: 1.2; }
+    .ov-score { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem; margin-top: .15rem; }
+    .ov-score strong { font-size: 1rem; color: #f1f5f9; }
+    .ov-note { margin: .45rem 0 0; color: #cbd5e1; font-size: .84rem; line-height: 1.42; }
+    .ov-other { margin: .4rem 0 0; padding-left: 1.1rem; color: #cbd5e1; font-size: .82rem; }
+    .ov-other li { margin: .15rem 0; }
+    .ov-links { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .5rem; }
+    .ov-links .action { font-size: .8rem; padding: .32rem .55rem; }
+    .mot-row { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; margin: .45rem 0; }
+    .mot-row input { flex: 1 1 9rem; min-width: 0; padding: .5rem .6rem; text-transform: uppercase; }
+    .mot-row .action { flex: 0 0 auto; }
+    .mot-out { margin-top: .45rem; }
+    .mot-warn { margin: .45rem 0 0; padding: .45rem .55rem; border: 1px solid #f59e0b; border-radius: .45rem; background: #271a05; color: #fde68a; font-size: .84rem; }
     .notice { background: #132034; border: 1px solid #3b82f6; color: #dbeafe; border-radius: .5rem; padding: .55rem .7rem; margin: .55rem 0; font-size: .875rem; }
     .fluid-block { border: 1px solid #334155; border-radius: .55rem; padding: .6rem .7rem; margin-top: .55rem; }
     .fluid-block h4 { margin: 0 0 .3rem; color: #6ee7b7; font-size: .9rem; }
@@ -2487,6 +2502,275 @@
       }).catch(() => {});
       return box;
     }
+    function ncapAscii(value) {
+      return String(value ?? "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
+    }
+    function ncapKey(value) {
+      return ncapAscii(value).toLowerCase().replace(/[^a-z0-9]+/g, "");
+    }
+    function ncapMakeKey(make) {
+      const k = ncapKey(make);
+      const alias = {vauxhall: "opel", mercedesamg: "mercedesbenz", vw: "volkswagen"};
+      return alias[k] || k;
+    }
+    function ncapFind(make, model, data) {
+      const mk = ncapMakeKey(make), md = ncapKey(model);
+      if (!mk || !md) return [];
+      const rows = (data && Array.isArray(data.rows)) ? data.rows : [];
+      const exact = rows.filter(r => ncapMakeKey(r.make) === mk && ncapKey(r.model) === md);
+      if (exact.length) return exact;
+      return rows.filter(r => {
+        if (ncapMakeKey(r.make) !== mk) return false;
+        const rm = ncapKey(r.model);
+        if (!rm || rm.length < 3 || md.length < 3) return false;
+        return md === rm || md.startsWith(rm) || rm.startsWith(md);
+      });
+    }
+    function ncapPick(rows, year) {
+      const y = Number(year);
+      const sorted = rows.slice().sort((a, b) => (b.year || 0) - (a.year || 0) || (a.pack ? 1 : 0) - (b.pack ? 1 : 0) || b.stars - a.stars || String(a.id).localeCompare(String(b.id)));
+      if (!Number.isFinite(y) || !y) return {list: sorted, applies: true};
+      const valid = sorted.filter(r => r.year && r.year <= y + 1 && y <= r.year + 7);
+      if (valid.length) {
+        valid.sort((a, b) => ((b.year <= y) - (a.year <= y)) || (b.year - a.year) || (a.pack ? 1 : 0) - (b.pack ? 1 : 0) || b.stars - a.stars || String(a.id).localeCompare(String(b.id)));
+        return {list: valid, applies: true};
+      }
+      const nearest = sorted.slice().sort((a, b) => Math.abs((a.year || 0) - y) - Math.abs((b.year || 0) - y) || (a.pack ? 1 : 0) - (b.pack ? 1 : 0) || b.stars - a.stars)[0];
+      return {list: nearest ? [nearest] : [], applies: false};
+    }
+    function ncapSummary(make, model, year, data) {
+      const found = ncapFind(make, model, data);
+      if (!found.length) return null;
+      const pick = ncapPick(found, year);
+      const primary = pick.list[0] || null;
+      if (!primary) return null;
+      return {found, list: pick.list, applies: pick.applies, primary, matchedModel: found[0].model};
+    }
+    function ncapStarsText(stars) {
+      const n = Math.max(0, Math.min(5, Number(stars) || 0));
+      return "\u2605".repeat(n) + "\u2606".repeat(5 - n);
+    }
+    function ncapResultUrl(row) {
+      const slug = v => encodeURIComponent(ncapAscii(v).toLowerCase().trim()).replace(/%20/g, "+");
+      return "https://www.euroncap.com/assessments/" + slug(row.make || "") + "/" + slug(row.model || "") + "/" + encodeURIComponent(String(row.id || "")) + "/";
+    }
+    function ncapBlock(ctx, signal) {
+      const box = el("div", "ov-block");
+      box.append(el("h4", "", "Crash rating"), el("p", "fluid-meta", "Loading Euro NCAP rating\u2026"));
+      const model = ctx.vehicleModelName || ctx.match?.model || ctx.model || "";
+      loadJsonOnce("euro-ncap.json").then(async data => {
+        if (signal?.aborted) return;
+        const summary = ncapSummary(ctx.make, model, ctx.year, data);
+        if (summary) {
+          const r = summary.primary;
+          box.replaceChildren(el("h4", "", "Crash rating (Euro NCAP)"));
+          const score = el("div", "ov-score");
+          score.append(el("span", "ov-stars", ncapStarsText(r.stars)), el("strong", "", `${r.stars} out of 5 stars` + (r.year ? ` \u00b7 rated ${r.year}` : "")));
+          box.append(score);
+          if (!summary.applies) box.append(el("p", "ov-note", `The closest Euro NCAP test for this model is from ${r.year}. It may not cover the selected ${ctx.year || "model"} year.`));
+          const grid = el("div", "specs-grid");
+          const add = (lbl, val) => {
+            if (val === null || val === undefined || val === "") return;
+            const t = el("div", "spec-tile");
+            t.append(el("div", "lbl", lbl), el("div", "val", String(val)));
+            grid.append(t);
+          };
+          add("Adult occupant", r.adult != null ? r.adult + "%" : null);
+          add("Child occupant", r.child != null ? r.child + "%" : null);
+          add("Pedestrian / cyclist", r.pedestrian != null ? r.pedestrian + "%" : null);
+          add("Safety assist", r.assist != null ? r.assist + "%" : null);
+          if (grid.childElementCount) box.append(grid);
+          const meta = [r.variant ? "Tested version: " + r.variant : "", r.pack ? "Result with safety pack" : "", r.applicability ? "Applies to: " + r.applicability : ""].filter(Boolean).join(" \u00b7 ");
+          if (meta) box.append(el("p", "ov-note", meta + "."));
+          const others = summary.list.filter(x => x !== r && (x.pack || x.stars !== r.stars || x.year !== r.year));
+          if (others.length) {
+            box.append(el("p", "ov-note", "Other assessments for this model:"));
+            const ul = el("ul", "ov-other");
+            for (const o of others.slice(0, 4)) ul.append(el("li", "", `${o.year || "?"} \u00b7 ${o.stars} stars${o.pack ? " (with safety pack)" : ""}${o.variant ? " \u00b7 " + o.variant : ""}`));
+            box.append(ul);
+          }
+          box.append(el("p", "ov-note", "Euro NCAP ratings cover the tested version only. A rating is valid for six years from the year after the test. Standard equipment can differ on UK cars."));
+          const links = el("div", "ov-links");
+          const a = el("a", "action", "View this result on Euro NCAP");
+          a.href = ncapResultUrl(r); a.target = "_blank"; a.rel = "noopener noreferrer";
+          links.append(a);
+          box.append(links);
+          return;
+        }
+        // No Euro NCAP match: try US NHTSA safety rating as a fallback.
+        box.replaceChildren(el("h4", "", "Crash rating"), el("p", "fluid-meta", "No Euro NCAP rating found for this model. Checking US NHTSA data\u2026"));
+        const make = String(findCatalogMake(ctx.make) || displayMake({brand: ctx.make}) || ctx.make || "").trim();
+        if (!make || !model || !ctx.year) { box.replaceChildren(el("h4", "", "Crash rating"), el("p", "muted", "No Euro NCAP crash rating found for this model.")); return; }
+        const q = encodeURIComponent;
+        try {
+          const r1 = await fetch(`https://api.nhtsa.gov/SafetyRatings/modelyear/${q(String(ctx.year))}/make/${q(make)}/model/${q(model)}`);
+          const d1 = await r1.json();
+          const vid = d1.Results && d1.Results[0] && d1.Results[0].VehicleId;
+          if (!vid) throw new Error("none");
+          const r2 = await fetch(`https://api.nhtsa.gov/SafetyRatings/VehicleId/${vid}`);
+          const d2 = await r2.json();
+          const rt = d2.Results && d2.Results[0];
+          if (!rt || signal?.aborted) throw new Error("none");
+          box.replaceChildren(el("h4", "", "Crash rating (US NHTSA)"));
+          const rate = v => (v && !/not rated/i.test(v) ? `${v} out of 5 stars` : "");
+          const overall = rate(rt.OverallRating);
+          if (overall) {
+            const score = el("div", "ov-score");
+            score.append(el("span", "ov-stars", ncapStarsText(Number(rt.OverallRating))), el("strong", "", overall));
+            box.append(score);
+          }
+          const grid = el("div", "specs-grid");
+          for (const [lbl, val] of [["Front crash (driver)", rate(rt.OverallFrontCrashRating)], ["Side crash (front seat)", rate(rt.OverallSideCrashRating)], ["Rollover", rate(rt.RolloverRating)]]) {
+            if (!val) continue;
+            const t = el("div", "spec-tile");
+            t.append(el("div", "lbl", lbl), el("div", "val", val));
+            grid.append(t);
+          }
+          if (grid.childElementCount) box.append(grid);
+          box.append(el("p", "ov-note", "US NHTSA rating for the US market version of this model. UK cars can have different safety equipment."));
+          const links = el("div", "ov-links");
+          const a = el("a", "action", "Check rating on NHTSA");
+          a.href = "https://www.nhtsa.gov/ratings"; a.target = "_blank"; a.rel = "noopener noreferrer";
+          links.append(a); box.append(links);
+        } catch {
+          if (!signal?.aborted) box.replaceChildren(el("h4", "", "Crash rating"), el("p", "muted", "No Euro NCAP or NHTSA crash rating was found for this model."));
+        }
+      }).catch(() => {
+        if (!signal?.aborted) box.replaceChildren(el("h4", "", "Crash rating"), el("p", "muted", "Crash rating data is not available right now."));
+      });
+      return box;
+    }
+    function overviewTiles(modelObj, spec) {
+      const grid = el("div", "specs-grid");
+      const add = (lbl, val, accent) => {
+        if (val === null || val === undefined || val === "") return;
+        const t = el("div", "spec-tile");
+        t.append(el("div", "lbl", lbl), el("div", "val" + (accent ? " accent" : ""), String(val)));
+        grid.append(t);
+      };
+      if (spec) {
+        add("Power (BHP)", spec[6] ? `${spec[6]} bhp` : null, true);
+        add("Top speed", spec[11] ? `${Math.round(spec[11] * 0.621371)} mph (${spec[11]} km/h)` : null, true);
+        add("0\u2013100 km/h", spec[10] ? `${spec[10]} s` : null, false);
+        add("Torque", spec[7] ? `${spec[7]} Nm` : null, false);
+        add("Fuel economy", spec[12] ? `${(282.481453 / spec[12]).toFixed(1)} mpg UK` : null, true);
+        add("Engine", spec[5] ? `${spec[5]} cc` + (spec[4] ? ` \u00b7 ${spec[4]}` : "") : spec[4], false);
+        add("Gearbox", spec[8], false);
+        add("Drive", spec[9], false);
+        add("Body", spec[18], false);
+        add("Kerb weight", spec[13] ? `${spec[13]} kg` : null, false);
+        add("Generation", spec[0], false);
+        add("Model years", getYearLabel(modelObj), false);
+      } else {
+        add("Model years", getYearLabel(modelObj), false);
+        add("Engine variants", modelObj?.eng?.length ? `${modelObj.eng.length} in database` : null, true);
+      }
+      return grid;
+    }
+    function dvlaDate(value) {
+      const s = String(value || "").trim();
+      if (!s) return "";
+      const d = new Date(s + (s.length === 10 ? "T00:00:00Z" : ""));
+      if (Number.isNaN(d.getTime())) return s;
+      return d.toLocaleDateString("en-GB", {day: "numeric", month: "long", year: "numeric", timeZone: "UTC"});
+    }
+    function dvlaMonthYear(value) {
+      const s = String(value || "").trim();
+      if (!/^\d{4}-\d{2}/.test(s)) return s;
+      const d = new Date(s.slice(0, 7) + "-01T00:00:00Z");
+      if (Number.isNaN(d.getTime())) return s;
+      return d.toLocaleDateString("en-GB", {month: "long", year: "numeric", timeZone: "UTC"});
+    }
+    function motTaxBlock(ctx) {
+      const box = el("div", "ov-block");
+      box.append(el("h4", "", "MOT & tax for your car"));
+      box.append(el("p", "fluid-meta", "MOT expiry and tax are tied to one registration, not to the model. Enter your UK registration to check the DVLA record."));
+      const row = el("div", "mot-row");
+      const input = el("input", "uk-plate-input plate-font");
+      input.type = "text"; input.placeholder = "ENTER REG"; input.maxLength = 8; input.autocomplete = "off"; input.spellcheck = false;
+      input.setAttribute("aria-label", "Registration for MOT and tax check");
+      const btn = el("button", "action primary", "Check MOT & tax"); btn.type = "button";
+      const out = el("div", "mot-out"); out.setAttribute("role", "status");
+      row.append(input, btn);
+      box.append(row, out);
+      const links = el("div", "ov-links");
+      for (const [href, label] of [["https://www.gov.uk/check-mot-history", "MOT history on GOV.UK"], ["https://www.gov.uk/check-vehicle-tax", "Tax check on GOV.UK"]]) {
+        const a = el("a", "action", label); a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer"; links.append(a);
+      }
+      box.append(links);
+      async function runLookup() {
+        const vrm = input.value.trim().toUpperCase();
+        if (!vrm) { out.replaceChildren(el("p", "muted", "Enter a registration first.")); return; }
+        if (!/^[A-Z0-9 ]{2,8}$/.test(vrm)) { out.replaceChildren(el("p", "muted", "Enter a UK registration, for example WA04 SEA.")); return; }
+        out.replaceChildren(el("p", "muted", "Checking the DVLA record\u2026"));
+        try {
+          const postVrm = body => fetch(`${U}/functions/v1/vrm-resolve`, {
+            method: "POST",
+            headers: {"Content-Type": "application/json", apikey: K, Authorization: "Bearer " + K},
+            body: JSON.stringify(body),
+          });
+          let res = await postVrm({vrm});
+          let data = await res.json().catch(() => ({}));
+          if (res.ok && data.cacheHit && data.dvla && (!data.dvla.motStatus || !data.dvla.taxStatus)) {
+            res = await postVrm({vrm, forceRefresh: true});
+            data = await res.json().catch(() => ({}));
+          }
+          if (!res.ok || data.error) {
+            if (/Missing DVLA_API_KEY/i.test(data.error || "")) throw new Error("MOT and tax lookup is not switched on yet. Add the DVLA Vehicle Enquiry Service key as DVLA_API_KEY in Supabase, then deploy the vrm-resolve function.");
+            if (data.error === "DVLA lookup failed") {
+              const st = Number(data.status || res.status);
+              if (st === 404) throw new Error("DVLA has no record for that registration. Check the number and try again.");
+              if (st === 403 || st === 401) throw new Error(data.keyKind === "test" ? "The saved DVLA key is the test key. Use the live key from the DVLA email." : "DVLA did not accept the saved key. Check the live key from the DVLA email.");
+              if (st === 400) throw new Error("DVLA rejected that registration. Check the number and try again.");
+              if (st === 429) throw new Error("DVLA is busy right now. Wait a minute and try again.");
+              throw new Error("DVLA lookup failed (HTTP " + st + "). Try again later.");
+            }
+            throw new Error(data.error || `HTTP ${res.status}`);
+          }
+          const d = data.dvla || data;
+          const grid = el("div", "specs-grid");
+          const add = (lbl, val) => {
+            if (val === null || val === undefined || val === "") return;
+            const t = el("div", "spec-tile");
+            t.append(el("div", "lbl", lbl), el("div", "val", String(val)));
+            grid.append(t);
+          };
+          add("Registration", d.registrationNumber || vrm);
+          add("MOT status", d.motStatus || "Not known");
+          add("MOT expiry", dvlaDate(d.motExpiryDate) || "Not known");
+          add("Tax status", d.taxStatus || "Not known");
+          add("Tax due date", dvlaDate(d.taxDueDate) || (d.taxStatus && /sorn/i.test(d.taxStatus) ? "SORN" : "Not known"));
+          add("First registered", dvlaMonthYear(d.monthOfFirstRegistration) || d.yearOfManufacture || "");
+          add("Colour", d.colour || "");
+          add("CO2", d.co2Emissions ? `${d.co2Emissions} g/km` : "");
+          add("Euro status", d.euroStatus || "");
+          add("Engine", d.engineCapacity ? `${d.engineCapacity} cc` : "");
+          add("Fuel", d.fuelType || "");
+          add("Last V5C issued", dvlaDate(d.dateOfLastV5CIssued) || "");
+          out.replaceChildren(grid);
+          const notes = [];
+          if (/expired|invalid/i.test(String(d.motStatus || ""))) notes.push("The DVLA record says the MOT has expired.");
+          if (/untaxed|sorn/i.test(String(d.taxStatus || ""))) notes.push(`The DVLA record says this car is not taxed for road use (${d.taxStatus}).`);
+          if (d.markedForExport) notes.push("The DVLA record says this car is marked for export.");
+          if (notes.length) out.append(el("p", "mot-warn", notes.join(" ")));
+          out.append(el("p", "ov-note", "MOT and tax data comes from the DVLA record for this registration. Check GOV.UK before you drive or tax the car."));
+        } catch (err) {
+          out.replaceChildren(el("p", "mot-warn", (err && err.message) ? err.message : "Could not check MOT and tax right now."));
+        }
+      }
+      btn.addEventListener("click", runLookup);
+      input.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); void runLookup(); } });
+      return box;
+    }
+    function fillVehicleOverview(panel, ctx, signal) {
+      panel.append(el("h3", "vd-h", "Overview"));
+      const bits = [ctx.make, ctx.vehicleModelName || ctx.model, ctx.engine, ctx.year ? String(ctx.year) : ""].filter(Boolean);
+      panel.append(el("p", "fluid-meta", "Quick facts for " + bits.join(" \u00b7 ") + "."));
+      if (ctx.spec || ctx.modelObj) panel.append(overviewTiles(ctx.modelObj, ctx.spec));
+      if (ctx.engine && !ctx.spec) panel.append(el("p", "muted", "No exact spec row for this engine label; showing model-level data."));
+      panel.append(ncapBlock(ctx, signal));
+      panel.append(motTaxBlock(ctx));
+    }
     function fillVehicleSpecs(panel, ctx, signal) {
       panel.append(el("h3", "vd-h", "Specifications"));
       if (ctx.spec || ctx.modelObj) {
@@ -3626,9 +3910,9 @@
       const vehicleModelName = match.model || model;
       if (!year) year = spec?.[1] ? String(spec[1]) : (modelObj?.ys ? String(modelObj.ys) : "");
       const ctx = {make, model, engine, year, vehicleModelName, match: {model: vehicleModelName, modelObj, spec}, modelObj, spec};
-      const tabs = [["specs", "Specs & Service Schedule"], ["parts", "Parts Categories"], ["repair", "Repair Guides & Diagrams"], ["faults", "Fault Codes"]];
+      const tabs = [["overview", "Overview"], ["specs", "Specs & Service Schedule"], ["parts", "Parts Categories"], ["repair", "Repair Guides & Diagrams"], ["faults", "Fault Codes"]];
       const requested = params.get("tab");
-      const active = tabs.some(t => t[0] === requested) ? requested : "specs";
+      const active = tabs.some(t => t[0] === requested) ? requested : "overview";
       const back = el("a", "back", "← Back"); back.href = "#";
       const crumbItems = [
         { label: "Brands", href: "#select" },
@@ -3682,7 +3966,8 @@
           const panel = el("section", "vd-panel"); panel.setAttribute("role", "tabpanel");
           built.set(id, panel); host.append(panel);
           try {
-            if (id === "specs") fillVehicleSpecs(panel, ctx, signal);
+            if (id === "overview") fillVehicleOverview(panel, ctx, signal);
+            else if (id === "specs") fillVehicleSpecs(panel, ctx, signal);
             else if (id === "parts") fillPartsTab(panel, ctx, signal);
             else if (id === "repair") fillVehicleRepairTab(panel, ctx, signal);
             else fillFaultCodes(panel, ctx, signal);
@@ -3990,7 +4275,7 @@
           const sub = gens.length ? (y.genName || "") : "";
           grid.append(selectorCard({
             manifest, image, label: String(y.year), sub, alt: `${make} ${model} ${y.year}`,
-            onClick: () => { location.hash = vehicleHash(make, model, "", String(y.year), "specs"); },
+            onClick: () => { location.hash = vehicleHash(make, model, "", String(y.year), "overview"); },
           }));
         }
       }
@@ -4089,7 +4374,7 @@
       const head = el("div", "row");
       head.append(el("strong", "", `${mk} ${md}` + (en ? ` · ${en}` : "")));
       head.append(el("span", "badge", spec ? (spec[0] || getYearLabel(modelObj)) : getYearLabel(modelObj)));
-      const vdHref = vehicleHash(mk, md, en, spec?.[1] ? String(spec[1]) : (modelObj?.ys ? String(modelObj.ys) : ""), "specs");
+      const vdHref = vehicleHash(mk, md, en, spec?.[1] ? String(spec[1]) : (modelObj?.ys ? String(modelObj.ys) : ""), "overview");
       const vdLink = el("a", "action", "Vehicle Detail");
       vdLink.href = vdHref;
       head.append(vdLink);
@@ -4123,6 +4408,16 @@
         addTile("Engine Variants", `${count} in database`, true);
       }
       vehicleSpecCard.replaceChildren(head, grid);
+      const ncapYear = spec?.[1] || modelObj?.ys || "";
+      loadJsonOnce("euro-ncap.json").then(data => {
+        if (!grid.isConnected) return;
+        const summary = ncapSummary(mk, md, ncapYear, data);
+        if (!summary) return;
+        const t = el("div", "spec-tile");
+        const r = summary.primary;
+        t.append(el("div", "lbl", "Crash rating"), el("div", "val accent", `${ncapStarsText(r.stars)} ${r.stars}/5` + (r.year ? ` (${r.year})` : "")));
+        grid.append(t);
+      }).catch(() => {});
     }
 
     async function fetchRows(params, signal) {
@@ -4254,7 +4549,7 @@
           parts.push(`${gCount} guide(s)`);
           grid.append(treeButton(eng, parts.join(" · "), !gCount, () => {
             const yr = spec?.[1] ? String(spec[1]) : (mObj?.ys ? String(mObj.ys) : "");
-            location.hash = vehicleHash(treeState.brand, treeState.model, eng, yr, "specs");
+            location.hash = vehicleHash(treeState.brand, treeState.model, eng, yr, "overview");
           }));
         });
         msg.textContent = `${treeState.brand} ${treeState.model} (${treeState.year}) — ${engineLabels.length} engine(s).`;
@@ -4567,7 +4862,7 @@
       const vehicleLine = el("p", "muted", [make, guide.model, guide.engine].filter(Boolean).join(" · "));
       const vq = charmVehicleQuery(guide, match);
       const vLink = el("a", "vd-link", "Open full vehicle page: specs, service schedule, parts, guides & fault codes →");
-      vLink.href = vehicleHash(vq.make || make, guide.model, guide.engine, vq.year, "specs");
+      vLink.href = vehicleHash(vq.make || make, guide.model, guide.engine, vq.year, "overview");
 
       const stack = el("div", "section-stack");
       stack.append(overviewCard(guide, match, ev));
@@ -4857,7 +5152,7 @@
             const btn = el("button", "action", "Open " + catMake + " " + mk + " on this site →");
             btn.type = "button";
             btn.style.marginTop = ".6rem";
-            btn.addEventListener("click", () => { location.hash = vehicleHash(catMake, mk, "", r.ModelYear || "", "specs"); window.scrollTo({top: 0, behavior: "smooth"}); });
+            btn.addEventListener("click", () => { location.hash = vehicleHash(catMake, mk, "", r.ModelYear || "", "overview"); window.scrollTo({top: 0, behavior: "smooth"}); });
             box.append(btn);
           }
         }
