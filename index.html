@@ -3403,12 +3403,20 @@
         if (signal?.aborted) return;
         const extraRows = (oemPartsExtra && Array.isArray(oemPartsExtra.rows)) ? oemPartsExtra.rows : [];
         const oemAll = [], oemSeen = new Set();
-        for (const r of [...(Array.isArray(oemParts) ? oemParts : []), ...extraRows]) {
-          if (!oemRowMatchesVehicle(r, ctx, makeName) || !oemRowMatchesEngine(r, ctx)) continue;
+        const addOemRow = r => {
           const k = oemPartRowKey(r);
-          if (oemSeen.has(k)) continue;
+          if (oemSeen.has(k)) return;
           oemSeen.add(k);
           oemAll.push(r);
+        };
+        for (const r of (Array.isArray(oemParts) ? oemParts : [])) {
+          if (!oemRowMatchesVehicle(r, ctx, makeName) || !oemRowMatchesEngine(r, ctx)) continue;
+          addOemRow(r);
+        }
+        // Model-level OEM numbers from diagram part lists apply to all engines; the note says to check engine code and VIN.
+        for (const r of extraRows) {
+          if (!oemRowMatchesVehicle(r, ctx, makeName)) continue;
+          addOemRow(r);
         }
         const photoAll = (Array.isArray(apiPhotos) ? apiPhotos : []).filter(r =>
           vehicleName(findCatalogMake(r.make) || r.make) === makeV && sameModelName(r.model, modelName, makeName));
