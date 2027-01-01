@@ -4392,6 +4392,265 @@
           "text": "FEBI 32100 Spin-On Filter Info Category: Oil Filter Out of Stock"
         }
       ]
+    },
+    {
+      "id": 45,
+      "pn": "1K0 615 601 AA",
+      "search": "1K0615601AA",
+      "make": "Audi",
+      "name": "Brake Disc",
+      "models": [
+        "A1",
+        "TT",
+        "Leon SC",
+        "Leon ST Cupra",
+        "Leon ST",
+        "Leon"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=1K0615601AA",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "count": 34,
+      "rows": [
+        {
+          "brand": "DURAGO",
+          "part": "BR900930",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=3868164&cc=0&pt=1896",
+          "text": "DURAGO BR900930 Info"
+        },
+        {
+          "brand": "FVP",
+          "part": "BR900930",
+          "note": "Category: Rotor (Only 1 Remaining)",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18762473&cc=0&pt=1896",
+          "text": "FVP BR900930 Info"
+        },
+        {
+          "brand": "DURAGO",
+          "part": "BR90093005",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=19076925&cc=0&pt=1896",
+          "text": "DURAGO BR90093005 Fully Coated Info"
+        },
+        {
+          "brand": "FVP",
+          "part": "BR90093001",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18560353&cc=0&pt=1896",
+          "text": "FVP BR90093001 Coated Hat and Edge Info"
+        },
+        {
+          "brand": "DURAGO",
+          "part": "BR90093001",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11330629&cc=0&pt=1896",
+          "text": "DURAGO BR90093001 Coated Hat and Edge Info"
+        },
+        {
+          "brand": "DYNAMIC FRICTION",
+          "part": "60074031",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11591685&cc=0&pt=1896",
+          "text": "DYNAMIC FRICTION 60074031 Info"
+        },
+        {
+          "brand": "WAGNER",
+          "part": "BD180424UC",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18163165&cc=0&pt=1896",
+          "text": "WAGNER BD180424UC Essentials Info"
+        },
+        {
+          "brand": "FVP",
+          "part": "661915",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=13445041&cc=0&pt=1896",
+          "text": "FVP 661915 Semi-Coated Info"
+        },
+        {
+          "brand": "RAYBESTOS",
+          "part": "980798R2",
+          "note": "Category: Rotor (Only 2 Remaining)",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15557773&cc=0&pt=1896",
+          "text": "RAYBESTOS 980798R2 R-Line+; Painted Hat & Edge; R-Line; Conventional Or Drum-In-Hat Type Rotor: Conventional; Outside Diameter (In): 10.7 Info"
+        },
+        {
+          "brand": "DURAGO",
+          "part": "BR90093002",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7977192&cc=0&pt=1896",
+          "text": "DURAGO BR90093002 Electrophoretic Coated Info"
+        },
+        {
+          "brand": "DYNAMIC FRICTION",
+          "part": "60474031",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11598489&cc=0&pt=1896",
+          "text": "DYNAMIC FRICTION 60474031 Geospec Coated Rotor Info"
+        },
+        {
+          "brand": "FVP",
+          "part": "12133131",
+          "note": "Category: Rotor (Only 1 Remaining)",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=13428085&cc=0&pt=1896",
+          "text": "FVP 12133131 Info"
+        },
+        {
+          "brand": "RAYBESTOS",
+          "part": "980798FZN",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=8826652&cc=0&pt=1896",
+          "text": "RAYBESTOS 980798FZN Element 3; Conventional Or Drum-In-Hat Type Rotor: Conventional; Outside Diameter (In): 10.7 Info"
+        },
+        {
+          "brand": "BENDIX",
+          "part": "PRT6086",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=3268308&cc=0&pt=1896",
+          "text": "BENDIX PRT6086 Info"
+        },
+        {
+          "brand": "DYNAMIC FRICTION",
+          "part": "90074031",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11643081&cc=0&pt=1896",
+          "text": "DYNAMIC FRICTION 90074031 Hi-Carbon Alloy GEOMET Coated Rotor Info"
+        },
+        {
+          "brand": "FVP",
+          "part": "12033131",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15692917&cc=0&pt=1896",
+          "text": "FVP 12033131 Painted; Outside Diameter (In): 10.709; Solid Info"
+        },
+        {
+          "brand": "WAGNER",
+          "part": "BD180424E",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6907356&cc=0&pt=1896",
+          "text": "WAGNER BD180424E Info"
+        },
+        {
+          "brand": "WAGNER",
+          "part": "BD180424PR",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18733917&cc=0&pt=1896",
+          "text": "WAGNER BD180424PR Premium Info"
+        },
+        {
+          "brand": "HELLA / PAGID",
+          "part": "355116972",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7193912&cc=0&pt=1896",
+          "text": "HELLA / PAGID 355116972 Coated; High Carbon - Fully Coated Info"
+        },
+        {
+          "brand": "RAYBESTOS",
+          "part": "980798",
+          "note": "Category: Rotor (Only 1 Remaining)",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=3107196&cc=0&pt=1896",
+          "text": "RAYBESTOS 980798 Specialty; Street Performance; Conventional Or Drum-In-Hat Type Rotor: Conventional; Outside Diameter (In): 10.7 Info"
+        },
+        {
+          "brand": "ZIMMERMANN",
+          "part": "600324120",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16726673&cc=0&pt=1896",
+          "text": "ZIMMERMANN 600324120 Coat Z; Thickness [mm]: 10,0 Info"
+        },
+        {
+          "brand": "BECK/ARNLEY",
+          "part": "0833527",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=4974969&cc=0&pt=1896",
+          "text": "BECK/ARNLEY 0833527 Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "08B41311",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10198116&cc=0&pt=1896",
+          "text": "BREMBO 08B41311 Prime OE Fully UV Coated; Solid Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "08B4131X",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10481632&cc=0&pt=1896",
+          "text": "BREMBO 08B4131X Xtra Performance Drilled; Premium Xtra Cross Drilled UV Coated Rotor; Solid Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT21993",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18898773&cc=0&pt=13824",
+          "text": "BREMBO KT21993 Ceramic Brake Pad and UV Coated Solid Smooth Full-Cast Disc Brake Kit Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT22293",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18899257&cc=0&pt=13824",
+          "text": "BREMBO KT22293 Ceramic Brake Pad and UV Coated Solid Smooth Full-Cast Disc Brake Kit Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT00348",
+          "note": "Category: Rotor & Brake Pad Kit (Only 1 Remaining)",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=17724193&cc=0&pt=13824",
+          "text": "BREMBO KT00348 Ceramic Brake Pad and UV Coated Solid Smooth Full-Cast Disc Brake Kit; Disc Brake Rotor (Rear) Outside Diameter: 272 mm Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT00054",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=17723365&cc=0&pt=13824",
+          "text": "BREMBO KT00054 Ceramic Brake Pad and UV Coated Solid Smooth Full-Cast Disc Brake Kit Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT00A37",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15598901&cc=0&pt=13824",
+          "text": "BREMBO KT00A37 Ceramic Brake Pad and UV Coated Solid Smooth Full-Cast Disc Brake Kit Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT22164",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18899049&cc=0&pt=13824",
+          "text": "BREMBO KT22164 Ceramic Brake Pad and UV Coated Solid Smooth Full-Cast Disc Brake Kit Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT04340",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15599597&cc=0&pt=13824",
+          "text": "BREMBO KT04340 Low-Metal Brake Pad and UV Coated Solid Smooth Full-Cast Disc Brake Kit Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT22777",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18900149&cc=0&pt=13824",
+          "text": "BREMBO KT22777 Low-Metal Brake Pad and UV Coated Solid Smooth Full-Cast Disc Brake Kit Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT22879",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18900357&cc=0&pt=13824",
+          "text": "BREMBO KT22879 Low-Metal Brake Pad and UV Coated Solid Smooth Full-Cast Disc Brake Kit Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT08025",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15697421&cc=0&pt=13824",
+          "text": "BREMBO KT08025 Beyond EV; Low-Metallic Pads Info"
+        }
+      ]
     }
   ]
 }

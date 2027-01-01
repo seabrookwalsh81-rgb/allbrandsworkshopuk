@@ -4252,6 +4252,29 @@
         "1109K9",
         "... Show All"
       ]
+    },
+    {
+      "key": "DURAGO|BR900930",
+      "searchId": 45,
+      "searchedPn": "1K0615601AA",
+      "brand": "DURAGO",
+      "part": "BR900930",
+      "category": "Rotor",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=3868164&cc=0&pt=1896",
+      "checked": "2027-01-01",
+      "captcha": false,
+      "title": "More Information for DURAGO BR900930",
+      "alternateNumbers": [
+        "900930",
+        "AX900930"
+      ],
+      "oemNumbers": [
+        "1K0615601AA",
+        "561615601",
+        "561615601A",
+        "5Q0615601D",
+        "5QM615601C"
+      ]
     }
   ]
 }

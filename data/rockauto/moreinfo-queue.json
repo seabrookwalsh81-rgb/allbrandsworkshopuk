@@ -2088,5 +2088,16 @@
     "note": "Category: Oil Filter",
     "info": "https://www.rockauto.com/en/moreinfo.php?pk=15799129&cc=0&pt=5340",
     "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=1535505"
+  },
+  {
+    "key": "DURAGO|BR900930",
+    "searchId": 45,
+    "searchedPn": "1K0615601AA",
+    "brand": "DURAGO",
+    "part": "BR900930",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=3868164&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=1K0615601AA"
   }
 ]
