@@ -3397,5 +3397,82 @@
     "note": "Category: Cornering Lamp Assembly",
     "info": "https://www.rockauto.com/en/moreinfo.php?pk=15004697&cc=0&pt=801",
     "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=1312756"
+  },
+  {
+    "key": "MANN|WK327",
+    "searchId": 97,
+    "searchedPn": "2123200169",
+    "brand": "MANN",
+    "part": "WK327",
+    "category": "Fuel Filter",
+    "note": "Category: Fuel Filter",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=2265220&cc=0&pt=6200",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=2123200169"
+  },
+  {
+    "key": "DURAGO|BR900858",
+    "searchId": 98,
+    "searchedPn": "30769059",
+    "brand": "DURAGO",
+    "part": "BR900858",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=3871824&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=30769059"
+  },
+  {
+    "key": "FVP|12139043",
+    "searchId": 98,
+    "searchedPn": "30769059",
+    "brand": "FVP",
+    "part": "12139043",
+    "category": "Rotor (Only 1 Remaining)",
+    "note": "Category: Rotor (Only 1 Remaining)",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=13429809&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=30769059"
+  },
+  {
+    "key": "FVP|BR900858",
+    "searchId": 98,
+    "searchedPn": "30769059",
+    "brand": "FVP",
+    "part": "BR900858",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=18762353&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=30769059"
+  },
+  {
+    "key": "DURAGO|BR900856",
+    "searchId": 99,
+    "searchedPn": "31341483",
+    "brand": "DURAGO",
+    "part": "BR900856",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=3869262&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=31341483"
+  },
+  {
+    "key": "DURAGO|BR90085601",
+    "searchId": 99,
+    "searchedPn": "31341483",
+    "brand": "DURAGO",
+    "part": "BR90085601",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=11330525&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=31341483"
+  },
+  {
+    "key": "FVP|BR90085601",
+    "searchId": 99,
+    "searchedPn": "31341483",
+    "brand": "FVP",
+    "part": "BR90085601",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=18762349&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=31341483"
   }
 ]
