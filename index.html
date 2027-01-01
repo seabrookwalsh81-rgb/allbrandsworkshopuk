@@ -3388,19 +3388,22 @@
       panel.append(intro, status, searchRow, resultsBox, treeBox, extraBox);
       extraBox.append(apiCrossRefsBlock(ctx, signal));
 
+      const oemExtraFile = "oem-parts-extra/" + cardataSlug(findCatalogMake(ctx.make) || ctx.make) + ".json";
       Promise.all([
         loadJsonOnce("parts-catalog.json").catch(() => ({categories: []})),
         loadJsonOnce("oem-parts.json").catch(() => []),
+        loadJsonOnce(oemExtraFile).catch(() => []),
         loadJsonOnce("api-part-photos.json").catch(() => []),
         loadJsonOnce("oem-diagrams.json").catch(() => []),
         loadJsonOnce("torque-specs.json").catch(() => ({specs: []})),
         loadJsonOnce("oil-specs.json").catch(() => ({items: []})),
         loadJsonOnce("garage-repair.json").catch(() => []),
         catalog ? Promise.resolve(catalog) : catalogReady.then(() => catalog)
-      ]).then(([catalogData, oemParts, apiPhotos, diagrams, tqExtra, oilExtra, garage]) => {
+      ]).then(([catalogData, oemParts, oemPartsExtra, apiPhotos, diagrams, tqExtra, oilExtra, garage]) => {
         if (signal?.aborted) return;
+        const extraRows = (oemPartsExtra && Array.isArray(oemPartsExtra.rows)) ? oemPartsExtra.rows : [];
         const oemAll = [], oemSeen = new Set();
-        for (const r of (Array.isArray(oemParts) ? oemParts : [])) {
+        for (const r of [...(Array.isArray(oemParts) ? oemParts : []), ...extraRows]) {
           if (!oemRowMatchesVehicle(r, ctx, makeName) || !oemRowMatchesEngine(r, ctx)) continue;
           const k = oemPartRowKey(r);
           if (oemSeen.has(k)) continue;
