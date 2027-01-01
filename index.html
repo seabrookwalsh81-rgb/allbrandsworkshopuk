@@ -418,6 +418,26 @@
     .garage-spec { font-size: .85rem; color: #93c5fd; }
     .garage-warn { font-size: .85rem; color: #fbbf24; }
     .garage-parts { font-size: .82rem; color: #94a3b8; margin: .25rem 0; }
+    .vd-save-row { margin: 0 0 .85rem; }
+    .save-garage-btn { cursor: pointer; background: #1e293b; color: #f1f5f9; border: 1px solid #475569; border-radius: .5rem; padding: .5rem .8rem; font: inherit; font-size: .85rem; }
+    .save-garage-btn:hover { border-color: #fbbf24; }
+    .save-garage-btn.saved { border-color: #34d399; color: #a7f3d0; background: rgba(16,185,129,.12); }
+    .save-garage-btn:disabled { opacity: .55; cursor: default; }
+    .auth-dialog { width: min(92vw, 26rem); }
+    .auth-form { display: flex; flex-direction: column; gap: .65rem; }
+    .auth-form h3 { color: #fbbf24; margin: 0; font-size: 1.15rem; }
+    .auth-form label { display: flex; flex-direction: column; gap: .25rem; font-size: .82rem; color: #cbd5e1; }
+    .auth-form input { width: 100%; padding: .55rem .7rem; border: 1px solid #475569; border-radius: .5rem; background: #020617; color: #f1f5f9; font: inherit; }
+    .auth-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .auth-form .action { cursor: pointer; background: #1e293b; color: #f1f5f9; border: 1px solid #475569; border-radius: .5rem; padding: .5rem .75rem; font: inherit; }
+    .auth-form .action.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+    .auth-form .action:disabled { opacity: .55; cursor: default; }
+    .garage-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; margin-bottom: .5rem; }
+    .garage-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: .75rem; margin-top: 1rem; }
+    .garage-save-card { border: 1px solid #1e293b; border-radius: .8rem; padding: .9rem; background: rgba(15,23,42,.7); display: flex; flex-direction: column; gap: .45rem; }
+    .garage-save-card .g-title { font-size: 1rem; font-weight: 700; color: #f1f5f9; }
+    .garage-save-card .g-meta { font-size: .8rem; color: #94a3b8; }
+    .garage-save-card .action { align-self: flex-start; cursor: pointer; background: #1e293b; color: #f1f5f9; border: 1px solid #475569; border-radius: .5rem; padding: .4rem .65rem; font: inherit; font-size: .82rem; }
   </style>
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
 </head>
@@ -432,6 +452,8 @@
       <nav class="topnav" aria-label="Main">
         <button type="button" class="nav-link" onclick="document.getElementById('manual-selector').scrollIntoView({behavior:'smooth'})">Vehicles</button>
         <button type="button" class="nav-link" onclick="if(location.hash){location.hash='';setTimeout(()=>document.getElementById('library')?.scrollIntoView({behavior:'smooth'}),80);}else{document.getElementById('library')?.scrollIntoView({behavior:'smooth'});}">Manuals</button>
+        <button type="button" class="nav-link" id="garageNavBtn" title="Saved vehicles">My Garage</button>
+        <button type="button" class="nav-link" id="authNavBtn" title="Sign in or create an account">Sign in</button>
         <button type="button" class="nav-link" onclick="document.getElementById('contact-footer').scrollIntoView({behavior:'smooth'})">Contact</button>
         <a class="action" href="admin.html">+ Upload PDF</a>
       </nav>
@@ -575,6 +597,21 @@
   <dialog id="modal" aria-label="Workshop diagram">
     <img id="mImg" alt="Enlarged workshop diagram">
     <form method="dialog"><button type="submit" class="action">Close diagram</button></form>
+  </dialog>
+
+  <dialog id="authDialog" class="auth-dialog" aria-labelledby="authTitle">
+    <form id="authForm" class="auth-form">
+      <h3 id="authTitle">Sign in to your garage</h3>
+      <p id="authIntro" class="muted">Sign in to save vehicles and see them in My Garage.</p>
+      <label>Email<input id="authEmail" type="email" autocomplete="email" required></label>
+      <label>Password<input id="authPass" type="password" autocomplete="current-password" minlength="6" required></label>
+      <p id="authMsg" class="muted" role="status"></p>
+      <div class="auth-actions">
+        <button type="submit" class="action primary" id="authSubmit">Sign in</button>
+        <button type="button" class="action" id="authSwitch">Create an account</button>
+        <button type="button" class="action" id="authCancel">Close</button>
+      </div>
+    </form>
   </dialog>
 
   <!-- Vehicle database lives in vehicles.js. Row indices: [0:gen, 1:ys, 2:ye, 3:label, 4:fuel, 5:cc, 6:hp, 7:nm, 8:trans, 9:drive, 10:z100, 11:ts, 12:fe, 13:wt, 14:lengthMm, 15:widthMm, 16:heightMm, 17:wheelbaseMm, 18:bodyType] -->
@@ -4187,6 +4224,34 @@
       const fuelLabel = ctx.spec?.[4] || (fuelKind(ctx.spec, ctx.engine) === "ev" ? "Electric" : "");
       const sub = el("p", "muted", [ctx.year ? String(ctx.year) : "", ctx.engine || "All engines", modelObj ? getYearLabel(modelObj) : "", fuelLabel].filter(Boolean).join(" · "));
 
+      // Save this vehicle to the signed-in user's garage.
+      const saveBtn = el("button", "save-garage-btn", "Save to garage");
+      saveBtn.type = "button"; saveBtn.id = "saveGarageBtn"; saveBtn.setAttribute("aria-pressed", "false");
+      saveBtn.dataset.make = ctx.make; saveBtn.dataset.model = ctx.model; saveBtn.dataset.year = String(ctx.year || ""); saveBtn.dataset.engine = ctx.engine || "";
+      currentVehicleForSave = { make: ctx.make, model: ctx.model, year: Number(ctx.year) || 0, engine: ctx.engine || "" };
+      saveBtn.addEventListener("click", async () => {
+        const v = currentVehicleForSave;
+        if (!v) return;
+        if (!authSession) {
+          openAuthDialog("signin", async () => {
+            try { await saveVehicle(v); } catch (err) { alert(err && err.message ? err.message : "Could not save this vehicle."); }
+          });
+          return;
+        }
+        const row = garageRows.find(r => garageKeyOf(r) === garageKeyOf(v));
+        saveBtn.disabled = true;
+        try {
+          if (row) await removeVehicle(row); else await saveVehicle(v);
+          updateSaveButton();
+        } catch (err) {
+          alert(err && err.message ? err.message : "Could not update your garage.");
+        } finally {
+          saveBtn.disabled = false;
+        }
+      });
+      const saveRow = el("div", "vd-save-row"); saveRow.append(saveBtn);
+      updateSaveButton();
+
       // Engine / trim selection on the vehicle detail page.
       const trimRow = el("div", "trim-row");
       const trimLabel = el("label", "", "Engine / Trim"); trimLabel.htmlFor = "trimSel";
@@ -4244,7 +4309,7 @@
         b.addEventListener("click", () => selectTab(id, true));
         tabBar.append(b);
       }
-      detail.replaceChildren(vdCrumbs, back, title, sub, trimRow, hero, tabBar, host);
+      detail.replaceChildren(vdCrumbs, back, title, sub, saveRow, trimRow, hero, tabBar, host);
       msg.textContent = "";
       title.focus({preventScroll: true});
       window.scrollTo(0, 0);
@@ -5282,6 +5347,10 @@
         renderVehiclePage(params, detailRequest.signal);
         return;
       }
+      if (params.has("garage")) {
+        renderGaragePage();
+        return;
+      }
       if (!id) { if (libraryEl) libraryEl.hidden = false; detail.replaceChildren(); renderList(); return; }
       detailRequest = new AbortController();
       const {signal} = detailRequest;
@@ -5795,9 +5864,313 @@
     vinInput.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); void decodeVin(); } });
     document.getElementById("vinClearBtn").addEventListener("click", () => { vinInput.value = ""; vinOut.replaceChildren(); });
 
+    // --- Garage saves and account login (Supabase Auth + owner-only garage_vehicles table) ---
+    const AUTH_KEY = "abb_garage_session_v1";
+    let authSession = null;
+    let garageRows = [];
+    let garageLoadedFor = "";
+    let pendingGarageAction = null;
+    let authMode = "signin";
+    let currentVehicleForSave = null;
+    const authDialog = document.getElementById("authDialog");
+    const authForm = document.getElementById("authForm");
+    const authTitle = document.getElementById("authTitle");
+    const authIntro = document.getElementById("authIntro");
+    const authEmail = document.getElementById("authEmail");
+    const authPass = document.getElementById("authPass");
+    const authMsg = document.getElementById("authMsg");
+    const authSubmit = document.getElementById("authSubmit");
+    const authSwitch = document.getElementById("authSwitch");
+    const authCancel = document.getElementById("authCancel");
+    const authNavBtn = document.getElementById("authNavBtn");
+    const garageNavBtn = document.getElementById("garageNavBtn");
+
+    function storeSession(s) {
+      authSession = s;
+      try {
+        if (s) localStorage.setItem(AUTH_KEY, JSON.stringify(s));
+        else localStorage.removeItem(AUTH_KEY);
+      } catch {}
+    }
+    function loadStoredSession() {
+      try {
+        const raw = localStorage.getItem(AUTH_KEY);
+        if (!raw) return null;
+        const s = JSON.parse(raw);
+        if (!s || !s.access_token || !s.user || !s.user.id) return null;
+        return s;
+      } catch { return null; }
+    }
+    function authHeaders(token) {
+      return { apikey: K, "Content-Type": "application/json", ...(token ? { Authorization: "Bearer " + token } : {}) };
+    }
+    function garageKeyOf(v) {
+      return [v.make || "", v.model || "", Number(v.year) || 0, v.engine || ""].join("|").toLowerCase();
+    }
+    function isInGarage(make, model, year, engine) {
+      const k = garageKeyOf({ make, model, year, engine });
+      return garageRows.some(r => garageKeyOf(r) === k);
+    }
+    function updateSaveButton() {
+      const btn = document.getElementById("saveGarageBtn");
+      if (!btn || !currentVehicleForSave) return;
+      const v = currentVehicleForSave;
+      const saved = authSession ? isInGarage(v.make, v.model, v.year, v.engine) : false;
+      btn.textContent = saved ? "Saved in garage ✓" : "Save to garage";
+      btn.classList.toggle("saved", saved);
+      btn.setAttribute("aria-pressed", String(saved));
+      btn.title = saved ? "Remove this vehicle from your garage" : (authSession ? "Save this vehicle to your garage" : "Sign in to save this vehicle");
+    }
+    function updateAuthUi() {
+      if (authNavBtn) {
+        authNavBtn.textContent = authSession ? "Sign out" : "Sign in";
+        authNavBtn.title = authSession && authSession.user && authSession.user.email ? "Signed in as " + authSession.user.email : "Sign in or create an account";
+      }
+      if (garageNavBtn) garageNavBtn.textContent = authSession && garageRows.length ? `My Garage (${garageRows.length})` : "My Garage";
+      updateSaveButton();
+    }
+    async function ensureFreshSession() {
+      if (!authSession) return null;
+      const now = Math.floor(Date.now() / 1000);
+      if (!authSession.expires_at || authSession.expires_at > now + 45) return authSession;
+      if (!authSession.refresh_token) { setSession(null); return null; }
+      try {
+        const r = await fetch(U + "/auth/v1/token?grant_type=refresh_token", {
+          method: "POST",
+          headers: { apikey: K, "Content-Type": "application/json" },
+          body: JSON.stringify({ refresh_token: authSession.refresh_token }),
+        });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok || !d.access_token) { setSession(null); return null; }
+        const s = { access_token: d.access_token, refresh_token: d.refresh_token || authSession.refresh_token, expires_at: d.expires_at || (Math.floor(Date.now() / 1000) + (Number(d.expires_in) || 3600)), user: d.user || authSession.user };
+        setSession(s);
+        return s;
+      } catch { return authSession; }
+    }
+    function setSession(s) {
+      storeSession(s);
+      if (!s) { garageRows = []; garageLoadedFor = ""; }
+      updateAuthUi();
+      window.dispatchEvent(new Event("abb-auth-changed"));
+      if (s) void loadGarage();
+      else if (location.hash.startsWith("#garage")) renderGaragePage();
+    }
+    function authErrorText(d, status) {
+      const raw = String(d && (d.error_description || d.msg || d.message || d.error) || "").trim();
+      const code = String(d && (d.error_code || d.code) || "");
+      const all = raw + " " + code;
+      if (/invalid login credentials|invalid_credentials/i.test(all)) return "Email or password is not correct.";
+      if (/email not confirmed|email_not_confirmed/i.test(all)) return "Confirm your email first. Check your inbox for the link.";
+      if (/already registered|already exists|user_already_exists/i.test(all)) return "That email already has an account. Sign in instead.";
+      if (/password should be|password.*at least|weak_password/i.test(all)) return "Use a password of at least 6 characters.";
+      if (/rate limit|too many|over_email/i.test(all)) return "Too many tries. Wait a minute and try again.";
+      if (/failed to fetch|network/i.test(all)) return "Cannot reach the login service. Check your connection and try again.";
+      return raw || "Sign in failed (HTTP " + status + "). Try again.";
+    }
+    function setAuthMode(mode) {
+      authMode = mode === "signup" ? "signup" : "signin";
+      if (!authTitle) return;
+      authTitle.textContent = authMode === "signup" ? "Create an account" : "Sign in to your garage";
+      authIntro.textContent = authMode === "signup"
+        ? "Use your email and a password of at least 6 characters. We will send a link to confirm your email."
+        : "Sign in to save vehicles and see them in My Garage.";
+      authSubmit.textContent = authMode === "signup" ? "Create account" : "Sign in";
+      authSwitch.textContent = authMode === "signup" ? "I already have an account" : "Create an account";
+      authPass.autocomplete = authMode === "signup" ? "new-password" : "current-password";
+      authMsg.textContent = "";
+    }
+    function openAuthDialog(mode, pending) {
+      pendingGarageAction = pending || null;
+      setAuthMode(mode || "signin");
+      if (typeof authDialog.showModal === "function") { if (!authDialog.open) authDialog.showModal(); }
+      else authDialog.setAttribute("open", "");
+      setTimeout(() => { try { authEmail.focus(); } catch {} }, 40);
+    }
+    function finishAuth(d) {
+      const session = { access_token: d.access_token, refresh_token: d.refresh_token, expires_at: d.expires_at || (Math.floor(Date.now() / 1000) + (Number(d.expires_in) || 3600)), user: d.user || {} };
+      authPass.value = "";
+      if (authDialog.open) authDialog.close();
+      setSession(session);
+      const action = pendingGarageAction; pendingGarageAction = null;
+      if (action) void action();
+    }
+    async function submitAuth(ev) {
+      ev.preventDefault();
+      const email = authEmail.value.trim();
+      const password = authPass.value;
+      if (!email || !email.includes("@")) { authMsg.textContent = "Enter your email address."; return; }
+      if (!password || password.length < 6) { authMsg.textContent = "Enter a password of at least 6 characters."; return; }
+      authSubmit.disabled = true;
+      authMsg.textContent = authMode === "signup" ? "Creating your account…" : "Signing in…";
+      try {
+        if (authMode === "signup") {
+          const r = await fetch(U + "/auth/v1/signup", {
+            method: "POST",
+            headers: { apikey: K, "Content-Type": "application/json" },
+            body: JSON.stringify({ email, password }),
+          });
+          const d = await r.json().catch(() => ({}));
+          if (!r.ok) throw new Error(authErrorText(d, r.status));
+          if (d.access_token && d.user) { finishAuth(d); return; }
+          setAuthMode("signin");
+          authEmail.value = email;
+          authMsg.textContent = "Account created. Check your email for the confirmation link. Then sign in here.";
+        } else {
+          const r = await fetch(U + "/auth/v1/token?grant_type=password", {
+            method: "POST",
+            headers: { apikey: K, "Content-Type": "application/json" },
+            body: JSON.stringify({ email, password }),
+          });
+          const d = await r.json().catch(() => ({}));
+          if (!r.ok || !d.access_token) throw new Error(authErrorText(d, r.status));
+          finishAuth(d);
+        }
+      } catch (err) {
+        authMsg.textContent = err && err.message ? err.message : "Could not sign in. Try again.";
+      } finally {
+        authSubmit.disabled = false;
+      }
+    }
+    async function signOut() {
+      const old = authSession;
+      setSession(null);
+      updateAuthUi();
+      if (old && old.access_token) {
+        fetch(U + "/auth/v1/logout", { method: "POST", headers: { apikey: K, Authorization: "Bearer " + old.access_token } }).catch(() => {});
+      }
+    }
+    async function loadGarage() {
+      if (!authSession) { garageRows = []; garageLoadedFor = ""; updateAuthUi(); return; }
+      const uid = authSession.user.id;
+      if (garageLoadedFor === uid) { updateAuthUi(); return; }
+      try {
+        const s = await ensureFreshSession();
+        if (!s || !s.user || s.user.id !== uid) return;
+        const res = await fetch(`${U}/rest/v1/garage_vehicles?select=*&user_id=eq.${encodeURIComponent(uid)}&order=created_at.desc`, { headers: authHeaders(s.access_token) });
+        if (res.status === 401) { setSession(null); return; }
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const rows = await res.json();
+        if (!Array.isArray(rows)) throw new Error("Unexpected garage data");
+        garageRows = rows;
+        garageLoadedFor = uid;
+        updateAuthUi();
+        if (location.hash.startsWith("#garage")) renderGaragePage();
+      } catch (err) {
+        if (authSession && authSession.user && authSession.user.id === uid) {
+          updateAuthUi();
+          if (location.hash.startsWith("#garage")) renderGaragePage("Could not load your garage. Check your connection and try again.");
+        }
+      }
+    }
+    async function saveVehicle(v) {
+      const s = await ensureFreshSession();
+      if (!s) { openAuthDialog("signin", () => saveVehicle(v)); return; }
+      const payload = { user_id: s.user.id, make: v.make, model: v.model || "", year: Number(v.year) || 0, engine: v.engine || "" };
+      const res = await fetch(`${U}/rest/v1/garage_vehicles?on_conflict=user_id,make,model,year,engine`, {
+        method: "POST",
+        headers: { ...authHeaders(s.access_token), Prefer: "resolution=ignore-duplicates,return=representation" },
+        body: JSON.stringify(payload),
+      });
+      if (res.status === 401) { setSession(null); openAuthDialog("signin", () => saveVehicle(v)); return; }
+      if (!res.ok) throw new Error("Could not save this vehicle (HTTP " + res.status + ").");
+      garageLoadedFor = "";
+      await loadGarage();
+      updateSaveButton();
+    }
+    async function removeVehicle(row) {
+      const s = await ensureFreshSession();
+      if (!s || !row || !row.id) return;
+      const res = await fetch(`${U}/rest/v1/garage_vehicles?id=eq.${encodeURIComponent(row.id)}`, { method: "DELETE", headers: authHeaders(s.access_token) });
+      if (res.status === 401) { setSession(null); return; }
+      if (!res.ok) throw new Error("Could not remove this vehicle (HTTP " + res.status + ").");
+      garageLoadedFor = "";
+      await loadGarage();
+      updateSaveButton();
+    }
+    function renderGaragePage(message) {
+      detailRequest?.abort();
+      selectorView.hidden = true;
+      if (libraryEl) libraryEl.hidden = true;
+      treeView.hidden = true; results.hidden = true; detail.hidden = false; vehicleSpecCard.hidden = true; crumbs.replaceChildren();
+      const vrmCardEl = document.getElementById("vrmCard"); if (vrmCardEl) vrmCardEl.hidden = true;
+      const homeTopEl = document.getElementById("homeTop"); if (homeTopEl) homeTopEl.hidden = true;
+      msg.textContent = "";
+      detail.replaceChildren();
+      const crumbItems = [{ label: "Home", href: "#" }, { label: "My Garage", href: null }];
+      detail.append(buildBreadcrumbs(crumbItems, "vd-crumbs"));
+      const title = el("h2", "detail-title", "My Garage"); title.tabIndex = -1;
+      detail.append(title);
+      if (!authSession) {
+        detail.append(el("p", "muted", "Sign in to save vehicles and keep them here on any device."));
+        const actions = el("div", "vrm-actions");
+        const signInBtn = el("button", "action primary", "Sign in or create an account"); signInBtn.type = "button";
+        signInBtn.addEventListener("click", () => openAuthDialog("signin"));
+        actions.append(signInBtn);
+        detail.append(actions);
+      } else {
+        const head = el("div", "garage-head");
+        head.append(el("p", "muted", "Signed in as " + (authSession.user.email || "your account")));
+        const outBtn = el("button", "action", "Sign out"); outBtn.type = "button";
+        outBtn.addEventListener("click", () => void signOut());
+        head.append(outBtn);
+        detail.append(head);
+        if (message) detail.append(el("p", "err-box", message));
+        if (garageLoadedFor !== authSession.user.id) detail.append(el("p", "muted", "Loading your garage…"));
+        else if (!garageRows.length) {
+          detail.append(el("p", "muted", "No saved vehicles yet. Open a vehicle page and press Save to garage."));
+          const browse = el("button", "action", "Browse vehicles"); browse.type = "button";
+          browse.addEventListener("click", () => { location.hash = "select"; });
+          detail.append(browse);
+        } else {
+          const grid = el("div", "garage-list");
+          for (const row of garageRows) {
+            const card = el("article", "garage-save-card");
+            const link = el("a", "g-title", [row.make, row.model].filter(Boolean).join(" "));
+            link.href = vehicleHash(row.make, row.model || "", row.engine || "", row.year ? String(row.year) : "", "overview");
+            const meta = [row.year ? String(row.year) : "", row.engine || ""].filter(Boolean).join(" · ") || "All engines";
+            const rm = el("button", "action", "Remove"); rm.type = "button";
+            rm.addEventListener("click", async () => {
+              rm.disabled = true;
+              try { await removeVehicle(row); } catch (err) { alert(err && err.message ? err.message : "Could not remove this vehicle."); rm.disabled = false; }
+            });
+            card.append(link, el("div", "g-meta", meta), rm);
+            grid.append(card);
+          }
+          detail.append(grid);
+        }
+      }
+      window.scrollTo(0, 0);
+    }
+    function initAuth() {
+      if (authNavBtn) authNavBtn.addEventListener("click", () => { if (authSession) void signOut(); else openAuthDialog("signin"); });
+      if (garageNavBtn) garageNavBtn.addEventListener("click", () => { location.hash = "garage"; });
+      if (authForm) authForm.addEventListener("submit", submitAuth);
+      if (authSwitch) authSwitch.addEventListener("click", () => setAuthMode(authMode === "signin" ? "signup" : "signin"));
+      if (authCancel) authCancel.addEventListener("click", () => { pendingGarageAction = null; if (authDialog.open) authDialog.close(); });
+      window.addEventListener("abb-auth-changed", updateSaveButton);
+      const stored = loadStoredSession();
+      if (!stored) { updateAuthUi(); return; }
+      authSession = stored;
+      updateAuthUi();
+      void (async () => {
+        try {
+          const s = await ensureFreshSession();
+          if (!s) return;
+          const r = await fetch(U + "/auth/v1/user", { headers: authHeaders(s.access_token) });
+          if (r.status === 401) { setSession(null); return; }
+          if (r.ok) {
+            const user = await r.json();
+            if (user && user.id) { s.user = user; setSession(s); }
+          }
+        } catch {}
+        void loadGarage();
+      })();
+    }
+
     // Populate makes immediately from VEHICLE_DATA before Supabase returns
     updateOptions(makeSel, "All Makes", getAllMakes());
     updateFilters();
+    initAuth();
 
     window.addEventListener("hashchange", () => void showRoute());
     void showRoute();
