@@ -2020,8 +2020,7 @@
       if (vehicleName(findCatalogMake(row.make) || row.make) !== vehicleName(mk)) return false;
       return sameModelName(row.model, ctx.vehicleModelName || ctx.model, mk);
     }
-    function oemRowMatchesEngine(row, ctx) {
-      const spec = ctx.spec || null;
+    function oemSpecMatchesRow(row, ctx, spec) {
       const eng = normalizeText(ctx.engine || "");
       const rowYear = String((row && row.year) || "");
       const years = rowYear.match(/(?:19|20)\d{2}/g) || [];
@@ -2052,6 +2051,18 @@
         if (targetFuel === "diesel" && hint && hint !== "diesel" && hint !== "hybrid") return false;
       }
       return true;
+    }
+    function oemRowMatchesEngine(row, ctx) {
+      let specs = ctx.spec ? [ctx.spec] : [null];
+      const mk = findCatalogMake(ctx.make) || ctx.make;
+      const modelKey = ctx.vehicleModelName || ctx.model;
+      const rows = (modelKey && VEHICLE_DATA[mk]?.[modelKey]?.eng) || [];
+      const labelNorm = normalizeText(ctx.engine || "");
+      if (labelNorm) {
+        const same = rows.filter(r => normalizeText(r[3]) === labelNorm);
+        if (same.length > 1) specs = same;
+      }
+      return specs.some(s => oemSpecMatchesRow(row, ctx, s));
     }
     // Cross-referenced parts for this vehicle only: OEM numbers shared with other models or brands.
     function apiCrossRefsBlock(ctx, signal) {
