@@ -4888,7 +4888,7 @@
     "vehicleMakes": [
       "Maxus"
     ],
-    "totalAftermarket": 111,
+    "totalAftermarket": 114,
     "aftermarket": [
       {
         "supplier": "MAHLE",
@@ -36390,6 +36390,282 @@
     ],
     "source": "RockAuto product information (OEM / Interchange Numbers)",
     "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11959813&cc=0&pt=8600",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "02E409061B",
+    "name": "Oil Cooler, automatic transmission",
+    "category": "Lubricants & Fluids",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "MAHLE / CLEVITE",
+        "articleNo": "CLC202000S"
+      },
+      {
+        "supplier": "SKP",
+        "articleNo": "SK90653"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=8715552&cc=0&pt=2088",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "03G103707",
+    "name": "Drain Plate, oil sump",
+    "category": "Lubricants & Fluids",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "SPECTRA PREMIUM",
+        "articleNo": "OPA001"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V1026381"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=4840983&cc=0&pt=11869",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "03L117021B",
+    "name": "Housing, oil filter",
+    "category": "Filters",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "VEMO",
+        "articleNo": "V156096087"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11212649&cc=0&pt=15547",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "03L117021C",
+    "name": "Housing, oil filter",
+    "category": "Filters",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "SKP",
+        "articleNo": "SK90681"
+      },
+      {
+        "supplier": "VEMO",
+        "articleNo": "V156096061"
+      },
+      {
+        "supplier": "VEMO",
+        "articleNo": "V156096087"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11212649&cc=0&pt=15547",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "03L145215J",
+    "name": "Gasket, timing case",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "ELRING",
+        "articleNo": "798300"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=15103769&cc=0&pt=11906",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "03L198070",
+    "name": "set of seals for oil cooler",
+    "category": "Filters",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "VEMO",
+        "articleNo": "V156096061"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11212645&cc=0&pt=10422",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "03L198441",
+    "name": "gasket set for oil filterholder",
+    "category": "Filters",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "VEMO",
+        "articleNo": "V156096087"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11212649&cc=0&pt=15547",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "03N117070",
+    "name": "Cap, oil filter housing",
+    "category": "Filters",
+    "vehicleMakes": [
+      "SEAT",
+      "Volkswagen",
+      "Škoda"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "ELRING",
+        "articleNo": "330260"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=17350741&cc=0&pt=15547",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "04E145299AH",
+    "name": "Belt Tensioner, V-ribbed belt",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "CONTINENTAL",
+        "articleNo": "49854"
+      },
+      {
+        "supplier": "LITENS",
+        "articleNo": "950080A"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=16454369&cc=0&pt=11659",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "04E145299AQ",
+    "name": "Belt Tensioner, V-ribbed belt",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "CONTINENTAL",
+        "articleNo": "49854"
+      },
+      {
+        "supplier": "LITENS",
+        "articleNo": "950080A"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=16454369&cc=0&pt=11659",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "04E145299L",
+    "name": "Belt Tensioner, V-ribbed belt",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "CONTINENTAL",
+        "articleNo": "49854"
+      },
+      {
+        "supplier": "LITENS",
+        "articleNo": "950080A"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=16454369&cc=0&pt=11659",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "04E145299N",
+    "name": "Belt Tensioner, V-ribbed belt",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "CONTINENTAL",
+        "articleNo": "49854"
+      },
+      {
+        "supplier": "GATES",
+        "articleNo": "39380"
+      },
+      {
+        "supplier": "LITENS",
+        "articleNo": "950080A"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=16454369&cc=0&pt=11659",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "04E145299P",
+    "name": "Belt Tensioner, V-ribbed belt",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "CONTINENTAL",
+        "articleNo": "49854"
+      },
+      {
+        "supplier": "LITENS",
+        "articleNo": "950080A"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=16454369&cc=0&pt=11659",
     "checked": "2027-01-02"
   }
 ]

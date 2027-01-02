@@ -11302,6 +11302,253 @@
         "02E305051C",
         "02E398051"
       ]
+    },
+    {
+      "key": "SKP|SK90653",
+      "searchId": 208,
+      "searchedPn": "02E409061B",
+      "brand": "SKP",
+      "part": "SK90653",
+      "category": "Fluid Cooler",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=8715552&cc=0&pt=2088",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for SKP SK90653",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "02E409061B"
+      ]
+    },
+    {
+      "key": "MAHLE / CLEVITE|CLC202000S",
+      "searchId": 208,
+      "searchedPn": "02E409061B",
+      "brand": "MAHLE / CLEVITE",
+      "part": "CLC202000S",
+      "category": "Oil Cooler",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=6621556&cc=0&pt=2084",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for MAHLE / CLEVITE CLC202000S",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "02E409061B"
+      ]
+    },
+    {
+      "key": "ÜRO PARTS|02E409061B",
+      "searchId": 208,
+      "searchedPn": "02E409061B",
+      "brand": "ÜRO PARTS",
+      "part": "02E409061B",
+      "category": "Fluid Cooler",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=6860636&cc=0&pt=2088",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for ÜRO PARTS 02E409061B",
+      "alternateNumbers": [
+        "URO-010263"
+      ],
+      "oemNumbers": []
+    },
+    {
+      "key": "ÜRO PARTS|03G103707",
+      "searchId": 209,
+      "searchedPn": "03G103707",
+      "brand": "ÜRO PARTS",
+      "part": "03G103707",
+      "category": "Oil Level Sensor",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=5430426&cc=0&pt=5700",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for ÜRO PARTS 03G103707",
+      "alternateNumbers": [
+        "URO009113"
+      ],
+      "oemNumbers": []
+    },
+    {
+      "key": "SPECTRA PREMIUM|OPA001",
+      "searchId": 209,
+      "searchedPn": "03G103707",
+      "brand": "SPECTRA PREMIUM",
+      "part": "OPA001",
+      "category": "Oil Sump Plate",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=4840983&cc=0&pt=11869",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for SPECTRA PREMIUM OPA001",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "03G103707"
+      ]
+    },
+    {
+      "key": "VAICO|V1026381",
+      "searchId": 209,
+      "searchedPn": "03G103707",
+      "brand": "VAICO",
+      "part": "V1026381",
+      "category": "Oil Pan Gasket",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=14750641&cc=0&pt=5436",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for VAICO V1026381",
+      "alternateNumbers": [
+        "V10-2638-1"
+      ],
+      "oemNumbers": [
+        "03G103707",
+        "3G103707"
+      ]
+    },
+    {
+      "key": "VEMO|V156096087",
+      "searchId": 210,
+      "searchedPn": "03L117021C",
+      "brand": "VEMO",
+      "part": "V156096087",
+      "category": "Oil Filter Housing / Adapter Gasket",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=11212649&cc=0&pt=15547",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for VEMO V156096087",
+      "alternateNumbers": [
+        "V15-60-96087"
+      ],
+      "oemNumbers": [
+        "03L115389J",
+        "03L117021B",
+        "03L117021C",
+        "03L198441"
+      ]
+    },
+    {
+      "key": "VEMO|V156096061",
+      "searchId": 210,
+      "searchedPn": "03L117021C",
+      "brand": "VEMO",
+      "part": "V156096061",
+      "category": "Oil Cooler Gasket",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=11212645&cc=0&pt=10422",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for VEMO V156096061",
+      "alternateNumbers": [
+        "V15-60-96061"
+      ],
+      "oemNumbers": [
+        "03L115389J",
+        "03L117021C",
+        "03L198070"
+      ]
+    },
+    {
+      "key": "SKP|SK90681",
+      "searchId": 210,
+      "searchedPn": "03L117021C",
+      "brand": "SKP",
+      "part": "SK90681",
+      "category": "Oil Cooler",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=8715592&cc=0&pt=2084",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for SKP SK90681",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "03L117021C"
+      ]
+    },
+    {
+      "key": "ELRING|798300",
+      "searchId": 211,
+      "searchedPn": "03L145215J",
+      "brand": "ELRING",
+      "part": "798300",
+      "category": "Variable Valve Timing (VVT) Solenoid Gasket / Seal",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=15103769&cc=0&pt=11906",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for ELRING 798300",
+      "alternateNumbers": [
+        "798.300"
+      ],
+      "oemNumbers": [
+        "03L145215J"
+      ]
+    },
+    {
+      "key": "ELRING|330260",
+      "searchId": 212,
+      "searchedPn": "03N117070",
+      "brand": "ELRING",
+      "part": "330260",
+      "category": "Oil Filter Housing / Adapter Gasket",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=17350741&cc=0&pt=15547",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for ELRING 330260",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "03N117070"
+      ]
+    },
+    {
+      "key": "LITENS|950080A",
+      "searchId": 213,
+      "searchedPn": "04E145299N",
+      "brand": "LITENS",
+      "part": "950080A",
+      "category": "Belt Tensioner",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=16454369&cc=0&pt=11659",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for LITENS 950080A",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "04E145299AH",
+        "04E145299AQ",
+        "04E145299L",
+        "04E145299N",
+        "04E145299P"
+      ]
+    },
+    {
+      "key": "CONTINENTAL|49854",
+      "searchId": 213,
+      "searchedPn": "04E145299N",
+      "brand": "CONTINENTAL",
+      "part": "49854",
+      "category": "Belt Tensioner",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=11452005&cc=0&pt=11659",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for CONTINENTAL 49854",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "04E145299AH",
+        "04E145299AQ",
+        "04E145299L",
+        "04E145299N",
+        "04E145299P",
+        "4E145299N"
+      ]
+    },
+    {
+      "key": "GATES|39380",
+      "searchId": 213,
+      "searchedPn": "04E145299N",
+      "brand": "GATES",
+      "part": "39380",
+      "category": "Belt Tensioner",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=10860156&cc=0&pt=11659",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for GATES 39380",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "04E145299N"
+      ]
     }
   ]
 }
