@@ -4579,6 +4579,8 @@
         const e = hit ? manifest?.generations?.[imgGenKey(hit.manifestMake || make, hit.modelName, hit.genName)] : null;
         if (e?.image) return { path: e.image, credit: e.credit, creditUrl: e.creditUrl };
       }
+      const me = manifest?.models?.[imgModelKey(make, model)];
+      if (me?.image) return { path: me.image, credit: me.credit, creditUrl: me.creditUrl };
       return null;
     }
     function selectorCard({ manifest, image, label, sub, alt, fallbackSrc, onClick }) {
@@ -4670,7 +4672,8 @@
           else if (gens.length) {
             const e = manifest?.generations?.[imgGenKey(y.manifestMake || make, y.modelName, y.genName)];
             if (e?.image) image = { path: e.image };
-          } else if (modelImage) image = { path: modelImage };
+          }
+          if (!image && modelImage) image = { path: modelImage };
           const sub = gens.length ? (y.genName || "") : "";
           grid.append(selectorCard({
             manifest, image, label: String(y.year), sub, alt: `${make} ${model} ${y.year}`,

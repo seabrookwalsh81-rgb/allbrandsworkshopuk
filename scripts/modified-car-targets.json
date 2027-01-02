@@ -1,0 +1,233 @@
+[
+ {
+  "make": "Mazda",
+  "model": "RX-7",
+  "src": "File:Tuned Mazda RX-7 (FD) front.JPG",
+  "path": "cars/mazda/rx-7/tuned-fd-1992.png",
+  "year": 1992
+ },
+ {
+  "make": "Mazda",
+  "model": "RX-8",
+  "src": "File:Tuned Mazda RX-8 (ABA-SE3P) front.jpg",
+  "path": "cars/mazda/rx-8/tuned-se3p-2003.png",
+  "year": 2003
+ },
+ {
+  "make": "Mazda",
+  "model": "MX-5 / Miata",
+  "src": "File:Tuned Mazda MX-5 Miata (Orange Julep '10).jpg",
+  "path": "cars/mazda/mx-5/tuned-mx-5.png",
+  "year": 1989
+ },
+ {
+  "make": "Mazda",
+  "model": "3 MPS / MAZDASPEED 3",
+  "src": "File:Mazda 3 MPS fr IAA 2009.JPG",
+  "path": "cars/mazda/3-mps/mazda-3-mps-2006.png",
+  "year": 2006
+ },
+ {
+  "make": "Honda",
+  "model": "Civic",
+  "src": "File:Tuned 2009 Honda Civic.jpg",
+  "path": "cars/honda/civic/tuned-civic-2009.png",
+  "year": 2005
+ },
+ {
+  "make": "Honda",
+  "model": "Civic Type-R",
+  "src": "File:Nagoya Auto Trend 2011 (27) SCOOT CIVIC TYPE R (FD2).JPG",
+  "path": "cars/honda/civic-type-r/tuned-ek9-1997.png",
+  "year": 1997
+ },
+ {
+  "make": "Honda",
+  "model": "Prelude",
+  "src": "File:Honda Prelude blue custom.jpg",
+  "path": "cars/honda/prelude/custom-prelude.png",
+  "year": 1991
+ },
+ {
+  "make": "Honda",
+  "model": "CR-Z",
+  "src": "File:Nagoya Auto Trend 2011 (26) SCOOT CR-Z (ZF1).JPG",
+  "path": "cars/honda/cr-z/tuned-cr-z-2011.png",
+  "year": 2010
+ },
+ {
+  "make": "Honda",
+  "model": "Accord",
+  "src": "File:Tuned '92-'93 Honda Accord EX Sedan.jpg",
+  "path": "cars/honda/accord/tuned-accord-2005.png",
+  "year": 2002
+ },
+ {
+  "make": "Honda",
+  "model": "Accord Euro",
+  "src": "File:2007 Honda Accord Euro R with Mugen tuning front.jpg",
+  "path": "cars/honda/accord-euro/mugen-accord-euro-2007.png",
+  "year": 2003
+ },
+ {
+  "make": "Honda",
+  "model": "Jazz / Fit",
+  "src": "File:Tuned Honda Jazz Hybrid in Bangkok Thailand Front.jpg",
+  "path": "cars/honda/jazz/tuned-jazz-hybrid.png",
+  "year": 2008
+ },
+ {
+  "make": "Toyota",
+  "model": "Supra",
+  "src": "File:Tuned Toyota Supra (A80) front.JPG",
+  "path": "cars/toyota/supra/tuned-a80-1993.png",
+  "year": 1993
+ },
+ {
+  "make": "Toyota",
+  "model": "GR Supra",
+  "src": "File:Osaka Auto Messe 2020 (275) - Toyota GR Supra (A90) tuned by AIMGAIN.jpg",
+  "path": "cars/toyota/gr-supra/tuned-a90-2019.png",
+  "year": 2019
+ },
+ {
+  "make": "Toyota",
+  "model": "MR2",
+  "src": "File:Tuned Toyota MR2 (E-SW20).jpg",
+  "path": "cars/toyota/mr2/tuned-sw20-1989.png",
+  "year": 1989
+ },
+ {
+  "make": "Toyota",
+  "model": "GT 86",
+  "src": "File:Toyota GT86 (24255541181).jpg",
+  "path": "cars/toyota/gt-86/rocket-bunny-2012.png",
+  "year": 2012
+ },
+ {
+  "make": "Toyota",
+  "model": "Celica",
+  "src": "File:Osaka Auto Messe 2018 (521) - Toyota CELICA LIFTBACK 2000GT (A20) tuned by DIXCEL.jpg",
+  "path": "cars/toyota/celica/tuned-a20.png",
+  "year": 1970
+ },
+ {
+  "make": "Toyota",
+  "model": "GR Yaris",
+  "src": "File:2020 Toyota GR Yaris Circuit 5.jpg",
+  "path": "cars/toyota/gr-yaris/tuned-gxpa16-2020.png",
+  "year": 2020
+ },
+ {
+  "make": "Toyota",
+  "model": "GR Corolla",
+  "src": "File:Osaka Auto Messe 2024 (67) - GR×GROW Design GR COROLLA.jpg",
+  "path": "cars/toyota/gr-corolla/tuned-2022.png",
+  "year": 2022
+ },
+ {
+  "make": "Nissan",
+  "model": "Skyline",
+  "src": "File:Tuned Nissan SKYLINE GT-R (BNR32) front.JPG",
+  "path": "cars/nissan/skyline/tuned-bnr32-1989.png",
+  "year": 1989
+ },
+ {
+  "make": "Nissan",
+  "model": "Micra",
+  "src": "File:2003NissanMicra350SR.jpg",
+  "path": "cars/nissan/micra/micra-350sr-2003.png",
+  "year": 2003
+ },
+ {
+  "make": "Nissan",
+  "model": "350Z",
+  "src": "File:Streetcarl Nissan 350 Z Tuned (6406416981).jpg",
+  "path": "cars/nissan/350z/tuned-350z-2002.png",
+  "year": 2002
+ },
+ {
+  "make": "Subaru",
+  "model": "Impreza WRX STi",
+  "src": "File:Tuned Subaru IMPREZA WRX STI (GH-GDB) front.jpg",
+  "path": "cars/subaru/impreza-wrx-sti/tuned-gdb.png",
+  "year": 2001
+ },
+ {
+  "make": "Subaru",
+  "model": "Legacy",
+  "src": "File:Subaru LEGACY B4 tuned by STI (BL) front.JPG",
+  "path": "cars/subaru/legacy/tuned-b4-bl.png",
+  "year": 2003
+ },
+ {
+  "make": "Subaru",
+  "model": "Forester",
+  "src": "File:The frontview of Subaru FORESTER SPORT EX (3BA-SL5) with Adventure Style Package parts.jpg",
+  "path": "cars/subaru/forester/tuned-sti.png",
+  "year": 2002
+ },
+ {
+  "make": "Mitsubishi",
+  "model": "3000 GT",
+  "src": "File:Tuned Mitsubishi 3000GT (Orange Julep '10).jpg",
+  "path": "cars/mitsubishi/3000-gt/tuned-3000gt.png",
+  "year": 1990
+ },
+ {
+  "make": "Lexus",
+  "model": "IS",
+  "src": "File:Osaka Auto Messe 2018 (241) - LEXUS IS F (DBA-USE20) tuned by K-TECH.jpg",
+  "path": "cars/lexus/is/tuned-is-f-2007.png",
+  "year": 2007
+ },
+ {
+  "make": "Lexus",
+  "model": "RC",
+  "src": "File:Osaka Auto Messe 2016 (336) - T-DEMAND LEXUS RC AVC10.jpg",
+  "path": "cars/lexus/rc/tuned-rc-2014.png",
+  "year": 2014
+ },
+ {
+  "make": "Lexus",
+  "model": "GS",
+  "src": "File:Osaka Auto Messe 2016 (207) - Lexus GS (L10) tuned by NIZO-LOW.jpg",
+  "path": "cars/lexus/gs/tuned-gs-1991.png",
+  "year": 1991
+ },
+ {
+  "make": "Acura",
+  "model": "RSX",
+  "src": "File:2005 Acura RSX Type-S A-Spec in Vivid Blue, Front Left, 08-14-2022.jpg",
+  "path": "cars/acura/rsx/type-s-a-spec-2005.png",
+  "year": 2002
+ },
+ {
+  "make": "Mitsubishi",
+  "model": "Eclipse",
+  "src": "File:Tuned '00 Mitsubishi Eclipse Liftback.JPG",
+  "path": "cars/mitsubishi/eclipse/tuned-eclipse-2000.png",
+  "year": 2000
+ },
+ {
+  "make": "Infiniti",
+  "model": "G35",
+  "src": "File:Tuned '03-'05 Infiniti G35 Coupe (Orange Julep '10).jpg",
+  "path": "cars/infiniti/g35/tuned-g35-coupe.png",
+  "year": 2003
+ },
+ {
+  "make": "Honda",
+  "model": "S660",
+  "src": "File:Honda DBA-JW5 S660 Modulo X (23022607122).jpg",
+  "path": "cars/honda/s660/modulo-x-2015.png",
+  "year": 2015
+ },
+ {
+  "make": "Honda",
+  "model": "S2000",
+  "src": "File:Honda S2000 2004.jpg",
+  "path": "cars/honda/s2000/s2000-2006.png",
+  "year": 1999
+ }
+]

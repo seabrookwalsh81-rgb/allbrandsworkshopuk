@@ -243,8 +243,10 @@
       const rows = document.getElementById("photo-rows");
       const td = (text) => { const c = document.createElement("td"); c.textContent = text; return c; };
       fetch("data/vehicle-images.json").then(r => r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status))).then(data => {
-        const gens = Object.values(data.generations || {});
-        const list = gens.filter(g => g.image).sort((a, b) => {
+        const gens = Object.values(data.generations || {}).filter(g => g.image);
+        const genImages = new Set(gens.map(g => g.image));
+        const modelPhotos = Object.values(data.models || {}).filter(m => m.image && !genImages.has(m.image));
+        const list = [...gens, ...modelPhotos].sort((a, b) => {
           const ma = (a.make || "") + " " + (a.model || ""), mb = (b.make || "") + " " + (b.model || "");
           return ma.localeCompare(mb) || (Number(a.from) || 0) - (Number(b.from) || 0);
         });
@@ -254,7 +256,7 @@
           const tr = document.createElement("tr");
           const name = [g.make, g.model, g.gen].filter(Boolean).join(" ");
           tr.append(td(name));
-          const years = g.from ? (g.to ? `${g.from}–${g.to}` : `${g.from}–present`) : (g.to ? `to ${g.to}` : "");
+          const years = g.from ? (g.to ? `${g.from}–${g.to}` : `${g.from}–present`) : (g.to ? `to ${g.to}` : (g.gen ? "" : "Model photo"));
           tr.append(td(years), td(g.credit || "Unknown author"), td(g.license || "See source"));
           const last = document.createElement("td");
           if (g.creditUrl) {
