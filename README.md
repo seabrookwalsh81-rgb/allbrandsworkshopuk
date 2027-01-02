@@ -43,6 +43,8 @@ The site now has a unified **Vehicle Detail** page (`#vehicle&make=Ford&model=Fo
 
 Open the page from the **Vehicle Detail** button on the vehicle spec card, the **Open full vehicle page** link on any guide, or by choosing an engine in the Brand / Year Tree.
 
+OEM and aftermarket numbers are shown with context: a plain-English part name and a short line that says what the part is (for example "Brake disc - The round metal disc that the brake pads press on to stop the car."), the catalogue name when it differs, the OEM number labelled as yours or the other vehicle's, and an aftermarket list where each line gives the maker and that maker's own part number for the same part. The part-name rules live in `PART_INFO_RULES` in `index.html`.
+
 When an engine and year are chosen, the Vehicle Detail page shows only data for that engine and model year: guides, oil and torque rows, catalogue part rows, OEM diagrams and extra cardata.wiki variants for other engines or years are hidden (diagram part rows with no engine or year in the data stay visible and say so). In the cross-reference cards and the "All OEM Part Numbers" table, a part row whose OEM number is also listed for another vehicle gets fitment details in the style `2014 Audi TT · Audi OEM 1K0615301AD / ... >> your Volkswagen OEM 1K0615301AA · confirmed fitment`. "Confirmed fitment" means the same OEM number (ignoring spaces and case) is listed for both vehicles in `data/oem-parts.json`; a row with a different part name for the same number is marked "shares an OEM number, check the part name".
 
 ### Data files shipped with the site (`data/`)

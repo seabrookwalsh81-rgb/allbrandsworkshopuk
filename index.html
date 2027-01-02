@@ -202,6 +202,15 @@
     .xref-fit-list strong { color: #f1f5f9; }
     .xref-fit-ok { color: #6ee7b7; }
     .xref-fit-warn { color: #fca5a5; }
+    .xref-head-row { display: flex; flex-wrap: wrap; gap: .4rem; align-items: baseline; }
+    .xref-cat { font-size: .68rem; text-transform: uppercase; letter-spacing: .03em; color: #93c5fd; border: 1px solid #334155; border-radius: 999px; padding: .05rem .4rem; white-space: nowrap; }
+    .xref-what { margin: .2rem 0 0; font-size: .8rem; color: #cbd5e1; line-height: 1.4; }
+    .xref-cat-name { margin-top: .1rem; font-size: .72rem; color: #94a3b8; overflow-wrap: anywhere; }
+    .xref-fit-line { margin-top: .1rem; }
+    .aft-list { margin: .35rem 0 0; padding-left: 1.05rem; }
+    .aft-list li { margin: .15rem 0; overflow-wrap: anywhere; }
+    .xref-item .xref-nums { color: #6ee7b7; }
+    .part-what { display: block; font-size: .74rem; color: #94a3b8; margin-top: .05rem; overflow-wrap: anywhere; }
     .part-group { margin-top: .7rem; }
     .part-group h4 { margin: 0 0 .35rem; color: #6ee7b7; font-size: .88rem; }
     .part-list { display: flex; flex-wrap: wrap; gap: .3rem; }
@@ -2683,34 +2692,283 @@
       }
       return [...out.values()].sort((a, b) => Number(b.confirmed) - Number(a.confirmed) || b.score - a.score || a.vehicle.localeCompare(b.vehicle));
     }
-    // "Golf OEM 1234 >> Audi OEM 4321 - confirmed fitment" list for one cross-referenced part.
+    // --- Plain-English part names and short explanations (catalogue names can be hard to read) ---
+    const PART_INFO_RULES = [
+      // Brakes
+      [/brake pad wear|pad wear indicator|wear indicator,? brake|padwear|sender wire/i, "Brake pad wear sensor", "A sensor that tells you when the brake pads are worn."],
+      [/accessory kit,? (?:disc )?brake pad/i, "Brake pad fitting kit", "Small clips and springs that hold the brake pads in the caliper."],
+      [/brake kit,? disc brake/i, "Brake kit (disc and pads)", "A brake disc with matching brake pads for one axle."],
+      [/brake pad/i, "Brake pads", "The pads that press on the brake disc to slow the car. A set does one axle (two wheels)."],
+      [/^bolt,? brake caliper/i, "Brake caliper bolt", "A bolt that holds the brake caliper in place."],
+      [/^bolt,? brake disc/i, "Brake disc bolt", "A bolt that holds the brake disc in place."],
+      [/^bolt,? splash guard/i, "Brake disc splash guard bolt", "A bolt that holds the brake disc splash guard."],
+      [/^bellow,? brake caliper/i, "Brake caliper guide boot", "A rubber boot that protects the brake caliper guide pin."],
+      [/brake caliper axle kit|accessory kit,? brake caliper/i, "Brake caliper fitting kit", "Small parts used to fit or repair the brake caliper."],
+      [/^bracket,? brake caliper/i, "Brake caliper bracket", "Holds the brake caliper in place."],
+      [/bleeder screw|bleed screw/i, "Brake bleed screw", "A screw that lets air out of the brake system."],
+      [/brake caliper/i, "Brake caliper", "Clamps the brake pads onto the brake disc."],
+      [/brake disc|brake rotor/i, "Brake disc", "The round metal disc that the brake pads press on to stop the car."],
+      [/brake hose/i, "Brake hose", "A rubber hose that carries brake fluid to the brake caliper."],
+      [/brake booster/i, "Brake servo", "Uses engine vacuum to make the brake pedal lighter."],
+      [/brake fluid/i, "Brake fluid", "The fluid that carries the pressure in the brake system."],
+      // Gaskets, bolts and cables first, so they do not match the part they seal or hold
+      [/^gasket set,? air filter housing|^gasket,? air filter housing|^seal,? air filter housing/i, "Air filter housing seal", "A seal for the air filter housing."],
+      [/^gasket set,? oil cooler|^gasket,? oil cooler/i, "Oil cooler gasket set", "Seals for the oil cooler."],
+      [/^gasket,? oil filter housing/i, "Oil filter housing gasket", "A seal for the oil filter housing."],
+      [/^seal ring,? hydraulic filter/i, "Gearbox oil filter seal", "A seal ring for the gearbox oil filter housing."],
+      [/^gasket,? oil outlet|oil outlet \(charger\)/i, "Turbo oil pipe gasket", "A seal for the turbo oil pipe."],
+      [/^gasket,? oil pump/i, "Oil pump gasket", "A seal for the oil pump."],
+      [/^gasket set,? oil sump|^gasket,? oil sump/i, "Oil sump gasket", "A seal for the oil sump."],
+      [/^gasket,? automatic transmission oil sump/i, "Gearbox oil sump gasket", "A seal for the automatic gearbox oil sump."],
+      [/^oil seal,? automatic transmission/i, "Gearbox oil seal", "A seal that stops oil leaking from the automatic gearbox."],
+      [/^gasket set,? timing case|^gasket,? timing case/i, "Timing case gasket", "A seal for the cover over the timing belt or chain."],
+      [/^seal cap,? camshaft/i, "Camshaft seal cap", "A small cap that seals the end of the camshaft."],
+      [/^shaft seal,? camshaft|camshaft.*shaft seal/i, "Camshaft seal", "A seal for the end of the camshaft."],
+      [/^seal,? camshaft adjustment|camshaft adjustment.*seal/i, "Camshaft adjuster seal", "A seal for the camshaft adjuster."],
+      [/^gasket\b|^seal ring\b|^seal cap\b|^shaft seal\b|^seal\b/i, "Gasket or seal", "A seal that stops oil, coolant or air leaking."],
+      [/^bolt.*oil sump|oil sump.*bolt/i, "Oil sump bolt", "A bolt for the oil sump."],
+      [/^bolt\b|^hex socket.*bolt|^torx-bolt|bolt with washer/i, "Bolt", "A fixing bolt."],
+      [/\b(?:bolt|screw)\b/i, "Bolt or screw", "A fixing bolt or screw."],
+      [/\bnut\b/i, "Nut", "A fixing nut."],
+      [/cable repair.*water separator|water separator.*(?:cable|kit)/i, "Fuel filter water sensor cable", "A small repair cable for the water sensor in the fuel filter."],
+      [/^cable repair/i, "Repair cable", "A small repair cable with connectors for this part."],
+      [/^cover cap/i, "Cover cap", "A small protective cap."],
+      // Filters and fluids
+      [/^oil filter module/i, "Oil filter module", "The housing that holds the oil filter."],
+      [/^housing lid,? hydraulic filter/i, "Gearbox oil filter housing lid", "The lid of the gearbox oil filter housing."],
+      [/^housing,? .*hydraulic filter/i, "Gearbox oil filter housing", "The housing that holds the gearbox oil filter."],
+      [/^housing,? oil filter|^oil filter housing\b/i, "Oil filter housing", "The housing that holds the oil filter."],
+      [/^cap,? oil filter housing/i, "Oil filter housing cap", "The cap on the oil filter housing."],
+      [/threaded union/i, "Oil filter housing union", "A threaded connector on the oil filter housing."],
+      [/^hydraulic filter kit,? automatic|^hydraulic filter,? automatic|automatic transmission hydraulic filter/i, "Gearbox oil filter (automatic)", "A filter for the oil in an automatic gearbox."],
+      [/^filter assy,? oil|filter element with gasket/i, "Oil filter", "Cleans the engine oil."],
+      [/cabin air|pollen/i, "Cabin air filter", "Cleans the air that comes into the car."],
+      [/^housing,? air filter|air filter housing/i, "Air filter housing", "The box that holds the air filter."],
+      [/engine air|^air filter/i, "Engine air filter", "Cleans the air that goes into the engine."],
+      [/water separator.*(?:cable|kit)/i, "Fuel filter water sensor cable", "A repair cable for the water sensor in the fuel filter."],
+      [/fuel filter|fuel strainer/i, "Fuel filter", "Cleans the fuel before it reaches the engine."],
+      [/windscreen washer/i, "Washer fluid filter", "A small filter for the windscreen washer fluid."],
+      [/filter set/i, "Filter kit", "A set of filters for one service."],
+      [/oil filter/i, "Oil filter", "Cleans the engine oil."],
+      [/^filter\b/i, "Filter", "A filter for this vehicle."],
+      [/^cap,? coolant tank|^cap,? radiator/i, "Coolant cap", "The cap on the coolant tank or radiator."],
+      [/^expansion tank/i, "Coolant expansion tank", "The tank that holds extra coolant."],
+      [/^mounting,? radiator|radiator mounting/i, "Radiator mount", "A bracket or bush that holds the radiator."],
+      [/antifreeze|coolant/i, "Coolant (antifreeze)", "Liquid that carries heat away from the engine."],
+      [/^engine oil/i, "Engine oil", "The oil that lubricates the engine."],
+      [/^manual transmission oil/i, "Gearbox oil (manual)", "The oil that lubricates a manual gearbox."],
+      [/^automatic transmission fluid/i, "Gearbox fluid (automatic)", "The fluid that works an automatic gearbox."],
+      [/^central hydraulic fluid/i, "Hydraulic fluid", "Fluid for the hydraulic system."],
+      [/grease/i, "Grease", "Lubricating grease for moving parts."],
+      // Ignition and electrics
+      [/spark plug|^plug,? spark/i, "Spark plug", "Makes the spark that burns the fuel in a petrol engine."],
+      [/glow plug/i, "Glow plug", "Warms the air in a diesel engine to help it start."],
+      [/starter/i, "Starter motor", "Turns the engine over to start it."],
+      [/freewheel/i, "Alternator pulley", "The pulley on the alternator that lets it turn freely."],
+      [/alternator/i, "Alternator", "Charges the battery when the engine runs."],
+      [/oil pressure switch/i, "Oil pressure switch", "Warns you when the engine oil pressure is low."],
+      [/oil pressure valve/i, "Oil pressure valve", "Controls the oil pressure in the engine."],
+      [/wiper/i, "Wiper blade", "Clears rain and dirt from the windscreen."],
+      // Cooling and timing
+      [/water pump & timing belt kit/i, "Timing belt and water pump kit", "The timing belt, tensioners and water pump, sold as one kit."],
+      [/water pump drive belt|water pump belt/i, "Water pump belt", "Drives the coolant pump. It is not the timing belt."],
+      [/auxiliary water pump/i, "Auxiliary water pump", "An extra pump that moves coolant around the heater or turbo."],
+      [/water pump/i, "Water pump", "Pumps coolant around the engine to keep it cool."],
+      [/belt pulley.*crankshaft|crankshaft.*pulley/i, "Crankshaft pulley", "The pulley on the end of the crankshaft that drives the belts."],
+      [/^cover,? timing belt/i, "Timing belt cover", "The cover over the timing belt."],
+      [/^timing case cover/i, "Timing case cover", "The cover over the timing belt or chain."],
+      [/mounting set,? (?:tension|deflection)|adjustment tool kit|mounting tools|retaining tool/i, "Engine timing tool or fitting kit", "Tools or bolts used to set or lock the engine timing."],
+      [/timing belt kit/i, "Timing belt kit", "The timing belt with its tensioners and pulleys."],
+      [/timing chain|drive chain|chain tensioner/i, "Timing chain kit", "The chain that keeps the camshaft in time with the crankshaft."],
+      [/tensioner.*timing|timing.*tensioner/i, "Timing belt tensioner", "Holds the timing belt tight."],
+      [/deflection pulley|guide pulley|idler/i, "Belt idler pulley", "A small pulley that guides the belt."],
+      [/tensioner.*v-ribbed|v-ribbed.*tensioner|tensioner lever/i, "Drive belt tensioner", "Holds the drive belt tight."],
+      [/tensioner|pulley/i, "Belt tensioner or pulley", "Holds a belt tight or guides it."],
+      [/v-ribbed belt/i, "Drive belt (ribbed)", "Drives parts such as the alternator and water pump."],
+      [/timing belt/i, "Timing belt", "Keeps the camshaft in time with the crankshaft."],
+      [/heat exchanger|heater matrix/i, "Heater matrix", "The small radiator that warms the air in the cabin."],
+      [/thermostat/i, "Thermostat", "Regulates the engine temperature."],
+      [/magnetic clutch|clutch coil/i, "Air conditioning clutch coil", "The magnetic coil that engages the air conditioning compressor."],
+      // Engine, gearbox and exhaust
+      [/^oil sump,? automatic transmission/i, "Gearbox oil sump", "The tank under an automatic gearbox that holds the oil."],
+      [/oil cooler.*automatic|automatic transmission.*oil cooler/i, "Gearbox oil cooler", "Cools the oil in an automatic gearbox."],
+      [/oil cooler.*manual|manual transmission.*oil cooler/i, "Gearbox oil cooler", "Cools the oil in a manual gearbox."],
+      [/oil cooler/i, "Oil cooler", "Cools the engine oil."],
+      [/oil separator|crankcase ventilation/i, "Oil separator (breather)", "Separates oil mist from the air that leaves the engine."],
+      [/^oil pump\b/i, "Oil pump", "Pumps oil around the engine."],
+      [/oil pipe,? charger|oil outlet \(charger\)|oil pipe.*turbo/i, "Turbo oil pipe", "Carries oil to or from the turbocharger."],
+      [/oil jet/i, "Piston cooling jet", "Sprays oil under the pistons to cool them."],
+      [/drain plate,? oil sump/i, "Oil sump drain plate", "A plate on the oil sump."],
+      [/^bolt.*oil sump|oil sump.*bolt/i, "Oil sump bolt", "A bolt for the oil sump."],
+      [/oil sump|oil pan/i, "Oil sump", "The tank under the engine that holds the oil."],
+      [/^oil seal\b/i, "Oil seal", "A seal that stops oil leaking out."],
+      [/soot\/particulate filter cleaning|dpf cleaning/i, "DPF cleaning additive", "An additive that helps clean the diesel particulate filter."],
+      [/mounting kit,? (?:soot|particulate)/i, "DPF fitting kit", "Gaskets and clamps used to fit the diesel particulate filter."],
+      [/pressure pipe.*(?:soot|particulate)/i, "DPF pressure pipe", "A pipe that lets the car measure the pressure across the DPF."],
+      [/soot|particulate|dpf/i, "Diesel particulate filter (DPF)", "Traps soot from the exhaust of a diesel engine."],
+      [/actuator,? turbo|turbocharger/i, "Turbo actuator", "Controls the boost pressure of the turbocharger."],
+      [/gear\/sprocket/i, "Camshaft sprocket", "The wheel that turns the camshaft."],
+      [/camshaft adjust|central magnet|control valve.*camshaft|camshaft.*adjust|central valve/i, "Camshaft adjuster (VVT)", "Changes the camshaft timing to improve power and economy."],
+      [/camshaft/i, "Camshaft", "Opens the valves in time with the engine."],
+      [/valve keeper|intake valve|exhaust valve|valve kit/i, "Valve", "Opens and closes to let air and fuel into the engine and exhaust out."],
+      [/tappet|finger follower|rocker arm/i, "Valve tappet or rocker arm", "Passes the movement of the camshaft to the valve."],
+      // Electrics, body and trim
+      [/wiring|harness/i, "Wiring harness", "A set of wires with connectors."],
+      [/(?:flat )?(?:contact|connector) housing/i, "Electrical connector housing", "A plastic housing for an electrical connector."],
+      [/cable tie/i, "Cable tie", "A tie that holds cables in place."],
+      [/cable holder/i, "Cable holder", "A holder that keeps cables in place."],
+      [/grommet/i, "Grommet", "A rubber ring that protects a cable where it passes through a panel."],
+      [/stone chip guard/i, "Stone chip guard", "A cover that protects the paint from stones."],
+      [/spacer bush/i, "Spacer bush", "A bush that sets the spacing between parts."],
+      [/spacer ring/i, "Spacer ring", "A ring that sets the spacing between parts."],
+      [/anti-roll bar/i, "Anti-roll bar", "A bar that reduces body roll when the car turns."],
+      [/^clamp$|clamp for/i, "Clamp", "A clamp that holds a part in place."],
+      [/stop.*shock absorber|bump stop/i, "Shock absorber bump stop", "A rubber stop that limits how far the suspension moves."],
+      // Steering and suspension
+      [/control arm|wishbone/i, "Suspension control arm", "Connects the wheel hub to the car body and lets the wheel move up and down."],
+      [/ball joint/i, "Ball joint", "A joint that lets the suspension and steering move together."],
+      [/coil spring/i, "Coil spring", "Holds the car up and absorbs bumps in the road."],
+      [/shock absorber|damper/i, "Shock absorber", "Stops the suspension spring bouncing."],
+      [/track rod|tie rod/i, "Track rod", "Connects the steering rack to the wheel hub."],
+      [/drop link|stabiliser link|stabilizer link|anti-roll bar link/i, "Anti-roll bar link", "Connects the anti-roll bar to the suspension."],
+      [/wheel bearing|wheel hub/i, "Wheel bearing or hub", "Lets the wheel turn freely."],
+      [/bush|bushing/i, "Suspension bush", "A rubber or metal bush that allows movement in the suspension."],
+      [/air channel|air duct/i, "Air duct", "A duct that guides air into the engine or brakes."],
+      [/sensor/i, "Sensor", "A sensor that sends a signal to the car's computer."]
+    ];
+    function cleanCatalogueName(raw) {
+      return String(raw || "")
+        .replace(/\s*(?:D\s*-[^|]*|D\s*>>.*|also use:.*|optional:.*|contains additional positions:.*|for\s*\d{2}\.\d{2}\.\d{4}.*)$/i, "")
+        .replace(/\bfor\s*disk\s*brake/i, "for disc brake")
+        .replace(/\bpadwear\b/i, "pad wear")
+        .replace(/\b((?:\d+\s+)?[a-z]+\s+[a-z]+)\s+\1\b/gi, "$1")
+        .replace(/\b((?:\d+\s+)?[a-z]+\s+[a-z]+)\s+\1\b/gi, "$1")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+    function partInfo(rawName, category) {
+      const raw = String(rawName || "").replace(/\s+/g, " ").trim();
+      const clean = cleanCatalogueName(raw);
+      for (const [re, label, what] of PART_INFO_RULES) {
+        if (re.test(raw)) return {label, what, raw: clean};
+      }
+      let label = clean;
+      if (label && label === label.toUpperCase()) label = label.toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase());
+      const m = label.match(/^(gasket set|gasket|seal ring|seal cap|shaft seal|seal|bolt|cap|bracket|housing|bellow|pulley|valve|hose|pipe),?\s+(.{2,});?$/i);
+      if (m) {
+        const type = m[1].toLowerCase().replace(/^shaft seal$/, "seal");
+        label = m[2].charAt(0).toUpperCase() + m[2].slice(1) + " " + type;
+      }
+      if (!label || /^[\d.\s\-\u2013]+(\.{2,})?$/.test(label)) label = category || "Part";
+      return {label: label.charAt(0).toUpperCase() + label.slice(1), what: "", raw: clean};
+    }
+    // Short source line for an OEM row: drop the long boilerplate and show where the number comes from.
+    function shortNote(note, source) {
+      const raw = String(note || "").replace(/\s*Check (?:the )?(?:engine code|position).*$/i, "").trim();
+      if (!raw) return source ? `Source: ${source}` : "";
+      if (/^OEM number from /i.test(raw)) return source ? `Source: ${source}` : raw;
+      return raw;
+    }
+    // Fitment lines for one cross-referenced part, in plain words: what the other vehicle's OEM number is and how it matches yours.
     function crossFitList(it, ctx, partsList, max) {
       const fits = Array.isArray(it.fits) ? it.fits : crossFitsForRow(it.r, partsList);
       if (!fits.length) return null;
       const limit = max || 3;
       const wrap = el("div", "xref-fits");
       const yourLabel = [ctx.year, ctx.make, ctx.model].filter(Boolean).join(" ");
+      const yourMake = ctx.make || (it.r && it.r.make) || "vehicle";
+      const yourNums = Array.isArray(it.nums) ? it.nums : [];
       wrap.append(el("div", "xref-fit-head", `Fits your ${yourLabel}${ctx.engine ? " \u00b7 " + ctx.engine : ""}:`));
       const ul = el("ul", "xref-fit-list");
       for (const f of fits.slice(0, limit)) {
         const li = el("li");
         li.append(el("strong", "", [f.vehicle, f.engine].filter(Boolean).join(" \u00b7 ")));
-        li.append(` \u2014 ${f.make} OEM ${f.otherNums.join(" / ")} >> your ${ctx.make || it.r.make} OEM ${it.nums.join(" / ")} `);
-        li.append(el("span", f.confirmed ? "xref-fit-ok" : "xref-fit-warn", f.confirmed ? "\u00b7 confirmed fitment" : "\u00b7 shares an OEM number, check the part name"));
+        const line = el("div", "xref-fit-line");
+        const shared = Array.isArray(f.sharedNums) ? f.sharedNums : [];
+        const sharedTxt = shared.join(" / ") || yourNums.join(" / ");
+        const otherMain = (Array.isArray(f.otherNums) ? f.otherNums : [])[0] || "";
+        const otherMake = f.make || "Other";
+        if (f.confirmed) {
+          if (otherMain && shared.length && oemPartKey(otherMain) !== oemPartKey(shared[0])) {
+            line.append(`${otherMake} OEM number ${otherMain} \u2014 your ${yourMake} OEM number ${sharedTxt} also matches this vehicle `);
+          } else {
+            line.append(`Same OEM number as your ${yourMake}: ${sharedTxt} `);
+          }
+          line.append(el("span", "xref-fit-ok", "\u00b7 confirmed fitment"));
+        } else {
+          line.append(`Shares OEM number ${sharedTxt} with your ${yourMake}, but the part name is different `);
+          line.append(el("span", "xref-fit-warn", "\u00b7 check it is the same part"));
+        }
+        li.append(line);
         ul.append(li);
       }
       wrap.append(ul);
-      if (fits.length > limit) wrap.append(el("p", "fluid-meta", `+${fits.length - limit} more vehicle(s) in the parts data share this OEM number.`));
+      if (fits.length > limit) wrap.append(el("p", "fluid-meta", `+${fits.length - limit} more vehicle(s) share this OEM number in the parts data.`));
       return wrap;
     }
     function crossFitSummaryFromList(fits, max) {
       if (!fits || !fits.length) return "";
       const limit = max || 2;
-      const list = fits.slice(0, limit).map(f => [f.vehicle, f.engine].filter(Boolean).join(" \u00b7 ") + (f.confirmed ? " (confirmed fitment)" : " (shared OEM number)"));
+      const list = fits.slice(0, limit).map(f => {
+        const shared = (Array.isArray(f.sharedNums) ? f.sharedNums : []).join(" / ");
+        return `${f.vehicle} (OEM ${shared || "?"} \u2014 ${f.confirmed ? "confirmed fitment" : "same number, different part name"})`;
+      });
       return list.join("; ") + (fits.length > limit ? ` +${fits.length - limit} more` : "");
     }
     function crossFitSummary(r, partsList, max) {
       return crossFitSummaryFromList(crossFitsForRow(r, partsList), max);
+    }
+    // Aftermarket matches for one cross-referenced part: maker name and that maker's own part number, with context.
+    function aftermarketBlock(hit, ctx, info) {
+      const total = Number((hit && hit.totalAftermarket) || 0) || 0;
+      const aft = Array.isArray(hit && hit.aftermarket) ? hit.aftermarket : [];
+      if (!total && !aft.length) return null;
+      const oemNum = (hit && hit.oemNumber) || "";
+      const label = (info && info.label ? info.label : "part").toLowerCase();
+      const det = el("details", "xref-more");
+      const count = total ? total.toLocaleString("en-GB") + " listed" : aft.length + " listed";
+      det.append(el("summary", "", `Aftermarket ${label} matches (OEM ${oemNum}): ${count}`));
+      det.append(el("p", "fluid-meta", `Aftermarket parts are made by other companies, not by ${ctx.make || "the vehicle maker"}. Each line names the maker and that maker's own part number for this ${label}, matched to OEM number ${oemNum}. Check the engine code and VIN before you buy.`));
+      if (aft.length) {
+        const ul = el("ul", "aft-list fluid-items");
+        aft.slice(0, 12).forEach(a => {
+          const li = el("li");
+          li.append(el("strong", "", a.supplier || "Maker not named"));
+          li.append(` \u2014 ${label}, their part number `);
+          li.append(el("span", "part-no", a.articleNo || "not given"));
+          ul.append(li);
+        });
+        det.append(ul);
+        if (total > Math.min(12, aft.length)) det.append(el("p", "fluid-meta", `Showing ${Math.min(12, aft.length)} of ${total.toLocaleString("en-GB")} aftermarket matches. Matches come from AutoPartsAPI (TecDoc 2025).`));
+      }
+      return det;
+    }
+    // One cross-reference card: plain part name, what it is, your OEM number, fitment on other vehicles and aftermarket matches.
+    function xrefCard(it, ctx, partsList, fitLimit) {
+      const r = it.r;
+      const info = partInfo(r.name || r.category, r.category);
+      const card = el("div", "xref-item");
+      const titleRow = el("div", "xref-head-row");
+      titleRow.append(el("div", "xref-title", info.label));
+      if (r.category) titleRow.append(el("span", "xref-cat", r.category));
+      card.append(titleRow);
+      if (info.what) card.append(el("p", "xref-what", info.what));
+      if (info.raw && normalizeText(info.raw) !== normalizeText(info.label)) card.append(el("div", "xref-cat-name", `Catalogue name: ${info.raw}`));
+      const meta = [r.engine, r.year].filter(Boolean).join(" \u00b7 ");
+      if (meta) card.append(el("div", "fluid-meta", meta));
+      const yourLabel = [ctx.year, ctx.make, ctx.model].filter(Boolean).join(" ");
+      const nums = Array.isArray(it.nums) ? it.nums : [];
+      if (nums.length > 1) card.append(el("div", "xref-nums", `Your ${yourLabel} OEM numbers for this part: ${nums.join(" \u00b7 ")}`));
+      else if (nums.length) card.append(el("div", "xref-nums", `Your ${yourLabel} OEM number: ${nums[0]}`));
+      const fitsEl = crossFitList(it, ctx, partsList, fitLimit);
+      if (fitsEl) card.append(fitsEl);
+      if (it.hit) {
+        const brands = Array.isArray(it.hit.vehicleMakes) ? it.hit.vehicleMakes : [];
+        if (brands.length) card.append(el("div", "fluid-meta", "OEM number also listed for these makes: " + brands.join(", ")));
+        const aftEl = aftermarketBlock(it.hit, ctx, info);
+        if (aftEl) card.append(aftEl);
+      }
+      return card;
     }
     // Cross-referenced parts for this vehicle only: OEM numbers shared with other models or brands.
     function apiCrossRefsBlock(ctx, signal) {
@@ -2743,49 +3001,20 @@
           return;
         }
         const fitCount = items.filter(it => it.fits.length).length;
-        box.append(el("p", "fluid-meta", `Parts recorded for ${label} with OEM numbers shared with other models or brands (${items.length} part group(s); ${fitCount} name another vehicle). Each line gives the other vehicle's OEM number, your OEM number and the fitment status. Check the engine code and VIN before you buy.`));
+        box.append(el("p", "fluid-meta", `Parts recorded for ${label} with OEM numbers shared with other models or brands (${items.length} part${items.length === 1 ? "" : "s"}; ${fitCount} fit${fitCount === 1 ? "s" : ""} another vehicle in the parts data). Each card says what the part is, your OEM number, how it matches the other vehicle, and the aftermarket matches. Check the engine code and VIN before you buy.`));
         const list = el("div", "xref-list");
         const more = el("button", "action", ""); more.type = "button";
         let shown = 10;
         const render = () => {
           list.replaceChildren();
-          for (const it of items.slice(0, shown)) {
-            const r = it.r;
-            const card = el("div", "xref-item");
-            const titleParts = [r.name || r.category || "Part"];
-            if (r.category && r.name && normalizeText(r.name) !== normalizeText(r.category)) titleParts.push(r.category);
-            card.append(el("div", "xref-title", titleParts.join(" \u00b7 ")));
-            const meta = [r.engine, r.year].filter(Boolean).join(" \u00b7 ");
-            if (meta) card.append(el("div", "fluid-meta", meta));
-            card.append(el("div", "xref-nums", "Your OEM: " + it.nums.join(" \u00b7 ")));
-            const fitsEl = crossFitList(it, ctx, partsList, 3);
-            if (fitsEl) card.append(fitsEl);
-            if (it.hit) {
-              const brands = Array.isArray(it.hit.vehicleMakes) ? it.hit.vehicleMakes : [];
-              if (brands.length) card.append(el("div", "fluid-meta", "OEM number listed for brands: " + brands.join(", ")));
-              const total = Number(it.hit.totalAftermarket || 0);
-              const aft = Array.isArray(it.hit.aftermarket) ? it.hit.aftermarket : [];
-              if (total || aft.length) {
-                const det = el("details", "xref-more");
-                det.append(el("summary", "", `${total.toLocaleString("en-GB")} aftermarket part(s) listed for this OEM number`));
-                if (aft.length) {
-                  const ul = el("ul", "fluid-items");
-                  aft.slice(0, 12).forEach(a => ul.append(el("li", "", [a.supplier, a.articleNo].filter(Boolean).join(" \u00b7 "))));
-                  det.append(ul);
-                  if (total > Math.min(12, aft.length)) det.append(el("p", "fluid-meta", `Showing ${Math.min(12, aft.length)} of ${total.toLocaleString("en-GB")}. Confirm the part by VIN or engine code.`));
-                }
-                card.append(det);
-              }
-            }
-            list.append(card);
-          }
+          for (const it of items.slice(0, shown)) list.append(xrefCard(it, ctx, partsList, 3));
           more.hidden = shown >= items.length;
           more.textContent = `Show more cross-referenced parts (${items.length - shown} left)`;
         };
         render();
         more.addEventListener("click", () => { shown += 10; render(); });
         box.append(list, more);
-        box.append(el("p", "charm-note", "Only parts tied to this vehicle record are listed. 'Confirmed fitment' means the same OEM number is listed for both vehicles in the parts data. Shared OEM numbers can fit several models or brands; always check the engine code and VIN."));
+        box.append(el("p", "charm-note", "An OEM number is the part number the vehicle maker uses. 'Confirmed fitment' means the same OEM number and the same part name are listed for both vehicles in the parts data. Shared OEM numbers can fit several models or brands; always check the engine code and VIN."));
       }).catch(() => {});
       return box;
     }
@@ -3954,15 +4183,21 @@
             anything = true;
             section(body, "OEM Part Numbers");
             if (oemRows.length) {
+              body.append(el("p", "fluid-meta", "An OEM number is the part number the vehicle maker uses. The part name and the line under it say what the part is."));
               let oemShown = 30;
               const oemWrap = el("div");
               const paintOem = () => {
                 oemWrap.replaceChildren();
-                const t = tableFor(["Part", "OEM Number", "Engine / Year"]);
+                const t = tableFor(["Part", "OEM number", "Engine / Year"]);
                 const tb = t.createTBody();
                 for (const r of oemRows.slice(0, oemShown)) {
                   const tr = tb.insertRow();
-                  tr.append(el("td", "", r.name || r.category || "Part"), el("td", "part-no", r.partNumber), el("td", "fluid-meta", [r.engine, r.year].filter(Boolean).join(" · ")));
+                  const info = partInfo(r.name || r.category || "", r.category);
+                  const td = el("td", "");
+                  td.append(el("div", "", info.label));
+                  if (info.what) td.append(el("span", "part-what", info.what));
+                  if (info.raw && normalizeText(info.raw) !== normalizeText(info.label)) td.append(el("span", "part-what", `Catalogue name: ${info.raw}`));
+                  tr.append(td, el("td", "part-no", r.partNumber), el("td", "fluid-meta", [r.engine, r.year].filter(Boolean).join(" · ")));
                 }
                 oemWrap.append(t);
                 if (oemRows.length > oemShown) {
@@ -3982,12 +4217,13 @@
               const wrap = el("div", "part-list");
               for (const name of partsHere) {
                 const hits = oemRows.filter(r => normalizeText(r.name || r.category || "") === normalizeText(name)).map(r => r.partNumber).filter(Boolean);
+                const info = partInfo(name);
                 if (hits.length) {
                   const chip = el("span", "part-chip");
-                  chip.append(name, el("span", "oem-num", "OEM: " + [...new Set(hits)].join(" / ")));
+                  chip.append(info.label, el("span", "oem-num", "OEM: " + [...new Set(hits)].join(" / ")));
                   wrap.append(chip);
                 } else {
-                  wrap.append(el("span", "part-chip", name));
+                  wrap.append(el("span", "part-chip", info.label));
                 }
               }
               det.append(wrap);
@@ -3998,7 +4234,7 @@
           if (photoRows.length) {
             anything = true;
             section(body, "Aftermarket Parts");
-            body.append(el("p", "fluid-meta", `${photoRows.length} aftermarket listing(s) for this component. Check the part number and engine code with your supplier.`));
+            body.append(el("p", "fluid-meta", `Aftermarket parts are made by other companies, not by ${ctx.make || "the vehicle maker"}. ${photoRows.length} listing(s) for this component. Each card shows the part photo, the maker and the maker's own part number. Check the part number and engine code with your supplier.`));
             const grid = el("div", "api-photo-grid");
             let shown = 12;
             const more = el("button", "action", ""); more.type = "button";
@@ -4007,7 +4243,7 @@
               for (const r of photoRows.slice(0, shown)) {
                 const card = el("div", "api-part-card");
                 const img = el("img"); img.loading = "lazy"; img.alt = r.name || "Part photo"; img.src = r.image;
-                card.append(img, el("div", "cap-name", r.name || "Part"), el("div", "cap-meta", [r.supplier, r.articleNo].filter(Boolean).join(" · ")));
+                card.append(img, el("div", "cap-name", r.name || "Part"), el("div", "cap-meta", [r.supplier || "Maker not named", r.articleNo ? "part no. " + r.articleNo : ""].filter(Boolean).join(" · ")));
                 grid.append(card);
               }
               more.hidden = shown >= photoRows.length;
@@ -4028,7 +4264,7 @@
               const parts = (Array.isArray(r.parts) ? r.parts : []).filter(p => test(p.name) || test(r.title));
               const use = parts.length ? parts : [];
               if (use.length) {
-                const t = tableFor(["Code", "OEM Part Number", "Part Name", "Note"]);
+                const t = tableFor(["Diagram no.", "OEM number", "Part name", "Note"]);
                 const tb = t.createTBody();
                 for (const p of use.slice(0, 60)) {
                   const tr = tb.insertRow();
@@ -4202,15 +4438,22 @@
           const fitsByRow = new Map();
           for (const r of oemAll) { const f = crossFitsForRow(r, oemParts); if (f.length) fitsByRow.set(r, f); }
           const orderedOem = [...fitsByRow.keys(), ...oemAll.filter(r => !fitsByRow.has(r))];
-          const note = el("p", "fluid-meta", `OEM part numbers recorded for ${[ctx.make, ctx.model, ctx.engine].filter(Boolean).join(" · ")}.${engNote} ${fitsByRow.size ? `${fitsByRow.size} row(s) with a confirmed fitment on another vehicle are listed first. ` : ""}The 'Fits other vehicles' column names other vehicles whose part rows share the OEM number (confirmed fitment). Confirm the exact number with your parts supplier or by VIN.`);
+          const note = el("p", "fluid-meta", `OEM numbers recorded for ${[ctx.make, ctx.model, ctx.engine].filter(Boolean).join(" · ")}. An OEM number is the part number the vehicle maker uses.${engNote}${fitsByRow.size ? ` ${fitsByRow.size} row(s) fit another vehicle and are listed first.` : ""} "Fits other vehicles" names other vehicles whose part rows share the same OEM number. Confirm the exact number with your parts supplier or by VIN.`);
           let shown = 40;
           const paint = () => {
             box.replaceChildren(note);
-            const t = tableFor(["Part", "OEM Part Number", "Fits other vehicles", "Note"]);
+            const t = tableFor(["Part (what it is)", "OEM number", "Fits other vehicles (same OEM number)", "Source"]);
             const tb = t.createTBody();
             for (const r of orderedOem.slice(0, shown)) {
               const tr = tb.insertRow();
-              tr.append(el("td", "", [r.name || r.category, r.engine, r.year].filter(Boolean).join(" · ")), el("td", "part-no", r.partNumber), el("td", "fluid-meta", crossFitSummaryFromList(fitsByRow.get(r), 2)), el("td", "fluid-meta", r.note || ""));
+              const info = partInfo(r.name || r.category || "", r.category);
+              const td = el("td", "");
+              td.append(el("div", "", info.label));
+              if (info.what) td.append(el("span", "part-what", info.what));
+              if (info.raw && normalizeText(info.raw) !== normalizeText(info.label)) td.append(el("span", "part-what", `Catalogue name: ${info.raw}`));
+              const engMeta = [r.engine, r.year].filter(Boolean).join(" · ");
+              if (engMeta) td.append(el("div", "fluid-meta", engMeta));
+              tr.append(td, el("td", "part-no", r.partNumber), el("td", "fluid-meta", crossFitSummaryFromList(fitsByRow.get(r), 2)), el("td", "fluid-meta", shortNote(r.note, r.source)));
             }
             box.append(t);
             if (orderedOem.length > shown) {
@@ -5964,35 +6207,7 @@
           let shown = 3;
           const draw = () => {
             list.replaceChildren();
-            for (const it of items.slice(0, shown)) {
-              const r = it.r;
-              const card = el("div", "xref-item");
-              const titleParts = [r.name || r.category || "Part"];
-              if (r.category && r.name && normalizeText(r.name) !== normalizeText(r.category)) titleParts.push(r.category);
-              card.append(el("div", "xref-title", titleParts.join(" \u00b7 ")));
-              const meta = [r.engine, r.year].filter(Boolean).join(" \u00b7 ");
-              if (meta) card.append(el("div", "fluid-meta", meta));
-              card.append(el("div", "xref-nums", "Your OEM: " + it.nums.join(" \u00b7 ")));
-              const fitsEl = crossFitList(it, ctx, partsList, 2);
-              if (fitsEl) card.append(fitsEl);
-              if (it.hit) {
-                const brands = Array.isArray(it.hit.vehicleMakes) ? it.hit.vehicleMakes : [];
-                if (brands.length) card.append(el("div", "fluid-meta", "OEM number listed for brands: " + brands.join(", ")));
-                const total = Number(it.hit.totalAftermarket || 0);
-                const aft = Array.isArray(it.hit.aftermarket) ? it.hit.aftermarket : [];
-                if (total || aft.length) {
-                  const det = el("details", "xref-more");
-                  det.append(el("summary", "", `${total.toLocaleString("en-GB")} linked aftermarket part(s)`));
-                  if (aft.length) {
-                    const aftUl = el("ul", "fluid-items");
-                    aft.slice(0, 12).forEach(a => aftUl.append(el("li", "", [a.supplier, a.articleNo].filter(Boolean).join(" \u00b7 "))));
-                    det.append(aftUl);
-                  }
-                  card.append(det);
-                }
-              }
-              list.append(card);
-            }
+            for (const it of items.slice(0, shown)) list.append(xrefCard(it, ctx, partsList, 2));
             more.hidden = shown >= items.length;
             more.textContent = `Show more cross-referenced parts (${items.length - shown} left)`;
           };
@@ -6010,13 +6225,16 @@
         }
         if (preview.length) {
           box.append(el("h4", "vrm-sub", "OEM part numbers"));
+          box.append(el("p", "fluid-meta", "Each line gives the part name, the OEM number (the part number the vehicle maker uses) and the engine or year it is recorded for."));
           const ul = el("ul", "vrm-part-list");
           for (const r of preview) {
             const li = el("li");
-            li.append(el("strong", "", r.name || r.category || "Part"));
-            li.append(el("span", "xref-nums", " " + (r.partNumber || "")));
+            const info = partInfo(r.name || r.category, r.category);
+            li.append(el("strong", "", info.label));
+            li.append(el("span", "xref-nums", " \u2014 OEM " + (r.partNumber || "")));
             const meta = [r.engine, r.year].filter(Boolean).join(" \u00b7 ");
             if (meta) li.append(el("span", "fluid-meta", " \u00b7 " + meta));
+            if (info.what) li.append(el("span", "part-what", info.what));
             ul.append(li);
           }
           box.append(ul);
