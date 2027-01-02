@@ -4888,7 +4888,7 @@
     "vehicleMakes": [
       "Maxus"
     ],
-    "totalAftermarket": 108,
+    "totalAftermarket": 111,
     "aftermarket": [
       {
         "supplier": "MAHLE",
@@ -36238,6 +36238,158 @@
     ],
     "source": "RockAuto product information (OEM / Interchange Numbers)",
     "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=15101721&cc=0&pt=5436",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "008 420 0220",
+    "name": "Brake Pad",
+    "category": "Brake Pad",
+    "vehicleMakes": [
+      "Mercedes-Benz"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "BECK/ARNLEY",
+        "articleNo": "0852138"
+      },
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "161688"
+      },
+      {
+        "supplier": "POWER STOP",
+        "articleNo": "Z231688"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=4728300&cc=0&pt=1684",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "02E305051B",
+    "name": "Hydraulic Filter Kit, automatic transmission",
+    "category": "Filters",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "FEBI",
+        "articleNo": "44176"
+      },
+      {
+        "supplier": "HENGST",
+        "articleNo": "EG218HD320"
+      },
+      {
+        "supplier": "MAHLE / CLEVITE",
+        "articleNo": "HX132D"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11959813&cc=0&pt=8600",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "02E305051C",
+    "name": "Hydraulic Filter Kit, automatic transmission",
+    "category": "Filters",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 6,
+    "aftermarket": [
+      {
+        "supplier": "ATP",
+        "articleNo": "B455"
+      },
+      {
+        "supplier": "FEBI",
+        "articleNo": "44176"
+      },
+      {
+        "supplier": "HENGST",
+        "articleNo": "EG218HD320"
+      },
+      {
+        "supplier": "MAHLE / CLEVITE",
+        "articleNo": "HX132D"
+      },
+      {
+        "supplier": "VNE",
+        "articleNo": "7003001"
+      },
+      {
+        "supplier": "WIX",
+        "articleNo": "WL10384"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11959813&cc=0&pt=8600",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "02E305051D",
+    "name": "Hydraulic Filter Kit, automatic transmission",
+    "category": "Filters",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "FEBI",
+        "articleNo": "44176"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=19192953&cc=0&pt=8600",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "02E398051",
+    "name": "Hydraulic Filter Kit, automatic transmission",
+    "category": "Filters",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "ATP",
+        "articleNo": "B455"
+      },
+      {
+        "supplier": "FEBI",
+        "articleNo": "44176"
+      },
+      {
+        "supplier": "MAHLE / CLEVITE",
+        "articleNo": "HX132D"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=19192953&cc=0&pt=8600",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "02E398051C",
+    "name": "Hydraulic Filter Kit, automatic transmission",
+    "category": "Filters",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "HENGST",
+        "articleNo": "EG218HD320"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11959813&cc=0&pt=8600",
     "checked": "2027-01-02"
   }
 ]

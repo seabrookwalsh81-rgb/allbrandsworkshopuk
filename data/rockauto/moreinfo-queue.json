@@ -5520,5 +5520,137 @@
     "note": "Category: Front End Kit",
     "info": "https://www.rockauto.com/en/moreinfo.php?pk=18965929&cc=0&pt=15413",
     "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=T10051"
+  },
+  {
+    "key": "MEVOTECH|MKIT10264",
+    "searchId": 202,
+    "searchedPn": "T10264",
+    "brand": "MEVOTECH",
+    "part": "MKIT10264",
+    "category": "Front End Kit",
+    "note": "Category: Front End Kit",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=13065241&cc=0&pt=15413",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=T10264"
+  },
+  {
+    "key": "MEVOTECH|MKIT10490",
+    "searchId": 203,
+    "searchedPn": "T10490",
+    "brand": "MEVOTECH",
+    "part": "MKIT10490",
+    "category": "Front End Kit",
+    "note": "Category: Front End Kit",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=18966553&cc=0&pt=15413",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=T10490"
+  },
+  {
+    "key": "MEVOTECH|MKIT10492",
+    "searchId": 204,
+    "searchedPn": "T10492",
+    "brand": "MEVOTECH",
+    "part": "MKIT10492",
+    "category": "Front End Kit",
+    "note": "Category: Front End Kit",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=18966561&cc=0&pt=15413",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=T10492"
+  },
+  {
+    "key": "POWER STOP|161688",
+    "searchId": 205,
+    "searchedPn": "0084200220",
+    "brand": "POWER STOP",
+    "part": "161688",
+    "category": "Brake Pad",
+    "note": "Category: Brake Pad",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=4728300&cc=0&pt=1684",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=0084200220"
+  },
+  {
+    "key": "BECK/ARNLEY|0852138",
+    "searchId": 205,
+    "searchedPn": "0084200220",
+    "brand": "BECK/ARNLEY",
+    "part": "0852138",
+    "category": "Brake Pad",
+    "note": "Category: Brake Pad",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=14016453&cc=0&pt=1684",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=0084200220"
+  },
+  {
+    "key": "POWER STOP|Z231688",
+    "searchId": 205,
+    "searchedPn": "0084200220",
+    "brand": "POWER STOP",
+    "part": "Z231688",
+    "category": "Brake Pad",
+    "note": "Category: Brake Pad",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=7463124&cc=0&pt=1684",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=0084200220"
+  },
+  {
+    "key": "HENGST|EG218HD320",
+    "searchId": 206,
+    "searchedPn": "02E305051B",
+    "brand": "HENGST",
+    "part": "EG218HD320",
+    "category": "Filter",
+    "note": "Category: Filter",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=11959813&cc=0&pt=8600",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=02E305051B"
+  },
+  {
+    "key": "FEBI|44176",
+    "searchId": 206,
+    "searchedPn": "02E305051B",
+    "brand": "FEBI",
+    "part": "44176",
+    "category": "Filter",
+    "note": "Category: Filter",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=19192953&cc=0&pt=8600",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=02E305051B"
+  },
+  {
+    "key": "MAHLE / CLEVITE|HX132D",
+    "searchId": 206,
+    "searchedPn": "02E305051B",
+    "brand": "MAHLE / CLEVITE",
+    "part": "HX132D",
+    "category": "Filter",
+    "note": "Category: Filter",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=14256561&cc=0&pt=8600",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=02E305051B"
+  },
+  {
+    "key": "VNE|7003001",
+    "searchId": 207,
+    "searchedPn": "02E305051C",
+    "brand": "VNE",
+    "part": "7003001",
+    "category": "Filter",
+    "note": "Category: Filter",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=13529901&cc=0&pt=8600",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=02E305051C"
+  },
+  {
+    "key": "WIX|WL10384",
+    "searchId": 207,
+    "searchedPn": "02E305051C",
+    "brand": "WIX",
+    "part": "WL10384",
+    "category": "Filter",
+    "note": "Category: Filter",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=10879684&cc=0&pt=8600",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=02E305051C"
+  },
+  {
+    "key": "ATP|B455",
+    "searchId": 207,
+    "searchedPn": "02E305051C",
+    "brand": "ATP",
+    "part": "B455",
+    "category": "Filter",
+    "note": "Category: Filter",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=7831644&cc=0&pt=8600",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=02E305051C"
   }
 ]
