@@ -4332,5 +4332,126 @@
     "note": "Category: Fuel Filter",
     "info": "https://www.rockauto.com/en/moreinfo.php?pk=7673128&cc=0&pt=6200",
     "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=5Q0127177B"
+  },
+  {
+    "key": "DURAGO|BR900808",
+    "searchId": 136,
+    "searchedPn": "8K0615601B",
+    "brand": "DURAGO",
+    "part": "BR900808",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=3872859&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=8K0615601B"
+  },
+  {
+    "key": "FVP|BR900808",
+    "searchId": 136,
+    "searchedPn": "8K0615601B",
+    "brand": "FVP",
+    "part": "BR900808",
+    "category": "Rotor (Only 1 Remaining)",
+    "note": "Category: Rotor (Only 1 Remaining)",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=18762277&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=8K0615601B"
+  },
+  {
+    "key": "QUALITY-BUILT|BR78004G",
+    "searchId": 136,
+    "searchedPn": "8K0615601B",
+    "brand": "QUALITY-BUILT",
+    "part": "BR78004G",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=14741249&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=8K0615601B"
+  },
+  {
+    "key": "UAC|FI1137C",
+    "searchId": 137,
+    "searchedPn": "95557221901",
+    "brand": "UAC",
+    "part": "FI1137C",
+    "category": "Cabin Air Filter",
+    "note": "Category: Cabin Air Filter",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=11767197&cc=0&pt=6832",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=95557221901"
+  },
+  {
+    "key": "BECK/ARNLEY|0422210",
+    "searchId": 137,
+    "searchedPn": "95557221901",
+    "brand": "BECK/ARNLEY",
+    "part": "0422210",
+    "category": "Cabin Air Filter",
+    "note": "Category: Cabin Air Filter",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=6409734&cc=0&pt=6832",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=95557221901"
+  },
+  {
+    "key": "FEBI|37315",
+    "searchId": 137,
+    "searchedPn": "95557221901",
+    "brand": "FEBI",
+    "part": "37315",
+    "category": "Cabin Air Filter",
+    "note": "Category: Cabin Air Filter",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=6485802&cc=0&pt=6832",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=95557221901"
+  },
+  {
+    "key": "MEVOTECH|MKIT10265",
+    "searchId": 139,
+    "searchedPn": "T10265",
+    "brand": "MEVOTECH",
+    "part": "MKIT10265",
+    "category": "Front End Kit",
+    "note": "Category: Front End Kit",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=12746697&cc=0&pt=15413",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=T10265"
+  },
+  {
+    "key": "FEBI|1003477",
+    "searchId": 140,
+    "searchedPn": "0004212412",
+    "brand": "FEBI",
+    "part": "1003477",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=19124565&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=0004212412"
+  },
+  {
+    "key": "HELLA / PAGID|355021831",
+    "searchId": 141,
+    "searchedPn": "0084201320",
+    "brand": "HELLA / PAGID",
+    "part": "355021831",
+    "category": "Brake Pad",
+    "note": "Category: Brake Pad",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=8095832&cc=0&pt=1684",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=0084201320"
+  },
+  {
+    "key": "ZIMMERMANN|253531651",
+    "searchId": 141,
+    "searchedPn": "0084201320",
+    "brand": "ZIMMERMANN",
+    "part": "253531651",
+    "category": "Brake Pad",
+    "note": "Category: Brake Pad",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=16722993&cc=0&pt=1684",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=0084201320"
+  },
+  {
+    "key": "AKEBONO|EUR1795",
+    "searchId": 141,
+    "searchedPn": "0084201320",
+    "brand": "AKEBONO",
+    "part": "EUR1795",
+    "category": "Brake Pad",
+    "note": "Category: Brake Pad",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=9895508&cc=0&pt=1684",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=0084201320"
   }
 ]

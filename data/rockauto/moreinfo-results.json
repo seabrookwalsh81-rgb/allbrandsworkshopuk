@@ -8774,6 +8774,244 @@
         "5Q0127177B",
         "5Q0127177D"
       ]
+    },
+    {
+      "key": "DURAGO|BR900808",
+      "searchId": 136,
+      "searchedPn": "8K0615601B",
+      "brand": "DURAGO",
+      "part": "BR900808",
+      "category": "Rotor",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=3872859&cc=0&pt=1896",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for DURAGO BR900808",
+      "alternateNumbers": [
+        "45454G:8",
+        "AX900808:8",
+        "BR900808:8",
+        "900808",
+        "AX900808"
+      ],
+      "oemNumbers": [
+        "8K0615601B",
+        "8K0615601J",
+        "8K0615601M",
+        "8W0615601C",
+        "8W0615601H"
+      ]
+    },
+    {
+      "key": "FVP|BR900808",
+      "searchId": 136,
+      "searchedPn": "8K0615601B",
+      "brand": "FVP",
+      "part": "BR900808",
+      "category": "Rotor (Only 1 Remaining)",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=18762277&cc=0&pt=1896",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for FVP BR900808",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "8K0615601B",
+        "8K0615601J",
+        "8K0615601M",
+        "8W0615601C",
+        "8W0615601H"
+      ]
+    },
+    {
+      "key": "QUALITY-BUILT|BR78004G",
+      "searchId": 136,
+      "searchedPn": "8K0615601B",
+      "brand": "QUALITY-BUILT",
+      "part": "BR78004G",
+      "category": "Rotor",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=14741249&cc=0&pt=1896",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for QUALITY-BUILT BR78004G",
+      "alternateNumbers": [
+        "MPABR78004G"
+      ],
+      "oemNumbers": [
+        "8K0615601B",
+        "8K0615601J",
+        "8K0615601M",
+        "8W0615601C",
+        "8W0615601H"
+      ]
+    },
+    {
+      "key": "UAC|FI1137C",
+      "searchId": 137,
+      "searchedPn": "95557221901",
+      "brand": "UAC",
+      "part": "FI1137C",
+      "category": "Cabin Air Filter",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=11767197&cc=0&pt=6832",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for UAC FI1137C",
+      "alternateNumbers": [
+        "FI-1137C"
+      ],
+      "oemNumbers": [
+        "7E0819631",
+        "7H0819631",
+        "7H0819631A",
+        "7P0819631",
+        "7P5819631",
+        "95557221900",
+        "95557221901",
+        "95557221910",
+        "95581963100",
+        "95857221900"
+      ]
+    },
+    {
+      "key": "BECK/ARNLEY|0422210",
+      "searchId": 137,
+      "searchedPn": "95557221901",
+      "brand": "BECK/ARNLEY",
+      "part": "0422210",
+      "category": "Cabin Air Filter",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=6409734&cc=0&pt=6832",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for BECK/ARNLEY 0422210",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "7P0819631",
+        "7P5819631",
+        "95557221901",
+        "95857221900"
+      ]
+    },
+    {
+      "key": "FEBI|37315",
+      "searchId": 137,
+      "searchedPn": "95557221901",
+      "brand": "FEBI",
+      "part": "37315",
+      "category": "Cabin Air Filter",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=6485802&cc=0&pt=6832",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for FEBI 37315",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "7P0819631",
+        "7P5819631",
+        "95557221901",
+        "95857221900"
+      ]
+    },
+    {
+      "key": "MEVOTECH|MKIT10265",
+      "searchId": 139,
+      "searchedPn": "T10265",
+      "brand": "MEVOTECH",
+      "part": "MKIT10265",
+      "category": "Front End Kit",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=12746697&cc=0&pt=15413",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for MEVOTECH MKIT10265",
+      "alternateNumbers": [],
+      "oemNumbers": []
+    },
+    {
+      "key": "FEBI|1003477",
+      "searchId": 140,
+      "searchedPn": "0004212412",
+      "brand": "FEBI",
+      "part": "1003477",
+      "category": "Rotor",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=19124565&cc=0&pt=1896",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for FEBI 1003477",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "0004212412"
+      ]
+    },
+    {
+      "key": "HELLA / PAGID|355021831",
+      "searchId": 141,
+      "searchedPn": "0084201320",
+      "brand": "HELLA / PAGID",
+      "part": "355021831",
+      "category": "Brake Pad",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=8095832&cc=0&pt=1684",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for HELLA / PAGID 355021831",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "0004203602",
+        "0004208200",
+        "0004208603",
+        "0004209403",
+        "0084201320",
+        "0084201420",
+        "A0004203602",
+        "A0004208200",
+        "A0004208603",
+        "A0004209403"
+      ]
+    },
+    {
+      "key": "ZIMMERMANN|253531651",
+      "searchId": 141,
+      "searchedPn": "0084201320",
+      "brand": "ZIMMERMANN",
+      "part": "253531651",
+      "category": "Brake Pad",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=16722993&cc=0&pt=1684",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for ZIMMERMANN 253531651",
+      "alternateNumbers": [
+        "25353.165.1"
+      ],
+      "oemNumbers": [
+        "0004203602",
+        "0004208200",
+        "0084201320",
+        "0084201420",
+        "A0004203602",
+        "A0004208200",
+        "A0084201320",
+        "A0084201420"
+      ]
+    },
+    {
+      "key": "AKEBONO|EUR1795",
+      "searchId": 141,
+      "searchedPn": "0084201320",
+      "brand": "AKEBONO",
+      "part": "EUR1795",
+      "category": "Brake Pad",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=9895508&cc=0&pt=1684",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for AKEBONO EUR1795",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "0004203602",
+        "0004208200",
+        "0004208603",
+        "0004209403",
+        "0074201420",
+        "0074201520",
+        "0084201320",
+        "0084201420",
+        "A0004208200",
+        "A0084201420"
+      ]
     }
   ]
 }

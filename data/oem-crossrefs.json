@@ -4888,7 +4888,7 @@
     "vehicleMakes": [
       "Maxus"
     ],
-    "totalAftermarket": 60,
+    "totalAftermarket": 63,
     "aftermarket": [
       {
         "supplier": "MAHLE",
@@ -21118,7 +21118,7 @@
       "Porsche",
       "Volkswagen"
     ],
-    "totalAftermarket": 7,
+    "totalAftermarket": 8,
     "aftermarket": [
       {
         "supplier": "MAHLE",
@@ -21147,11 +21147,15 @@
       {
         "supplier": "BOSCH",
         "articleNo": "1987432114"
+      },
+      {
+        "supplier": "UAC",
+        "articleNo": "FI1137C"
       }
     ],
     "source": "HDASHER filter OE & aftermarket cross-reference dataset (CC BY 4.0)",
     "sourceUrl": "https://www.dasherfilter.com/lookup/",
-    "checked": "2027-01-01"
+    "checked": "2027-01-02"
   },
   {
     "oemNumber": "7L0 129 620",
@@ -21242,11 +21246,24 @@
     "vehicleMakes": [
       "Volkswagen"
     ],
-    "totalAftermarket": 0,
-    "aftermarket": [],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "BECK/ARNLEY",
+        "articleNo": "0422210"
+      },
+      {
+        "supplier": "FEBI",
+        "articleNo": "37315"
+      },
+      {
+        "supplier": "UAC",
+        "articleNo": "FI1137C"
+      }
+    ],
     "source": "HDASHER filter OE & aftermarket cross-reference dataset (CC BY 4.0)",
     "sourceUrl": "https://www.dasherfilter.com/lookup/",
-    "checked": "2027-01-01"
+    "checked": "2027-01-02"
   },
   {
     "oemNumber": "8022020800",
@@ -23583,7 +23600,7 @@
     "vehicleMakes": [
       "Porsche"
     ],
-    "totalAftermarket": 3,
+    "totalAftermarket": 6,
     "aftermarket": [
       {
         "supplier": "MAHLE",
@@ -23596,11 +23613,23 @@
       {
         "supplier": "BOSCH",
         "articleNo": "0986AF5676"
+      },
+      {
+        "supplier": "BECK/ARNLEY",
+        "articleNo": "0422210"
+      },
+      {
+        "supplier": "FEBI",
+        "articleNo": "37315"
+      },
+      {
+        "supplier": "UAC",
+        "articleNo": "FI1137C"
       }
     ],
     "source": "HDASHER filter OE & aftermarket cross-reference dataset (CC BY 4.0)",
     "sourceUrl": "https://www.dasherfilter.com/lookup/",
-    "checked": "2027-01-01"
+    "checked": "2027-01-02"
   },
   {
     "oemNumber": "95860-62J00-000",
@@ -34426,6 +34455,121 @@
     ],
     "source": "RockAuto product information (OEM / Interchange Numbers)",
     "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11271316&cc=0&pt=6200",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "000 421 2412",
+    "name": "Brake Disc",
+    "category": "Brake Disc",
+    "vehicleMakes": [
+      "Mercedes-Benz"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "FEBI",
+        "articleNo": "1003477"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=19124565&cc=0&pt=1896",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "008 420 1320",
+    "name": "Brake Pad",
+    "category": "Brake Pad",
+    "vehicleMakes": [
+      "Mercedes-Benz"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "AKEBONO",
+        "articleNo": "EUR1795"
+      },
+      {
+        "supplier": "HELLA / PAGID",
+        "articleNo": "355021831"
+      },
+      {
+        "supplier": "ZIMMERMANN",
+        "articleNo": "253531651"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=8095832&cc=0&pt=1684",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "7H0 819 631",
+    "name": "Cabin Air Filter",
+    "category": "Cabin Air Filter",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "UAC",
+        "articleNo": "FI1137C"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11767197&cc=0&pt=6832",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "8K0615601B",
+    "name": "Brake Disc",
+    "category": "Brake Disc",
+    "vehicleMakes": [
+      "Audi"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR900808"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR900808"
+      },
+      {
+        "supplier": "QUALITY-BUILT",
+        "articleNo": "BR78004G"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3872859&cc=0&pt=1896",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "955 572 219 01",
+    "name": "Cabin Air Filter",
+    "category": "Cabin Air Filter",
+    "vehicleMakes": [
+      "Porsche",
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "BECK/ARNLEY",
+        "articleNo": "0422210"
+      },
+      {
+        "supplier": "FEBI",
+        "articleNo": "37315"
+      },
+      {
+        "supplier": "UAC",
+        "articleNo": "FI1137C"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11767197&cc=0&pt=6832",
     "checked": "2027-01-02"
   }
 ]

@@ -12728,6 +12728,364 @@
           "text": "MANN PU8021 Info"
         }
       ]
+    },
+    {
+      "id": 136,
+      "pn": "8K0615601B",
+      "search": "8K0615601B",
+      "make": "Audi",
+      "name": "Brake Disc",
+      "models": [
+        "A6 Avant",
+        "A6",
+        "A7"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=8K0615601B",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "count": 27,
+      "rows": [
+        {
+          "brand": "DURAGO",
+          "part": "BR900808",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=3872859&cc=0&pt=1896",
+          "text": "DURAGO BR900808 Info"
+        },
+        {
+          "brand": "FVP",
+          "part": "BR900808",
+          "note": "Category: Rotor (Only 1 Remaining)",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18762277&cc=0&pt=1896",
+          "text": "FVP BR900808 Info"
+        },
+        {
+          "brand": "QUALITY-BUILT",
+          "part": "BR78004G",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=14741249&cc=0&pt=1896",
+          "text": "QUALITY-BUILT BR78004G Black Series Coated Rotor Info"
+        },
+        {
+          "brand": "DURAGO",
+          "part": "BR90080801",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11330481&cc=0&pt=1896",
+          "text": "DURAGO BR90080801 Coated Hat and Edge Info"
+        },
+        {
+          "brand": "FVP",
+          "part": "BR90080801",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18560161&cc=0&pt=1896",
+          "text": "FVP BR90080801 Coated Hat and Edge Info"
+        },
+        {
+          "brand": "WAGNER",
+          "part": "BD180106UC",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18733301&cc=0&pt=1896",
+          "text": "WAGNER BD180106UC Essentials; Outside Diameter (In): 11.808 Info"
+        },
+        {
+          "brand": "DYNAMIC FRICTION",
+          "part": "60073061",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11591501&cc=0&pt=1896",
+          "text": "DYNAMIC FRICTION 60073061 Info"
+        },
+        {
+          "brand": "FVP",
+          "part": "661775",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=13444857&cc=0&pt=1896",
+          "text": "FVP 661775 Semi-Coated Info"
+        },
+        {
+          "brand": "DURAGO",
+          "part": "BR90080802",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=8840180&cc=0&pt=1896",
+          "text": "DURAGO BR90080802 Electrophoretic Coated Info"
+        },
+        {
+          "brand": "RAYBESTOS",
+          "part": "980694R",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10109208&cc=0&pt=1896",
+          "text": "RAYBESTOS 980694R R-Line; Outside Diameter (In): 11.811 Info"
+        },
+        {
+          "brand": "DYNAMIC FRICTION",
+          "part": "60473061",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11598349&cc=0&pt=1896",
+          "text": "DYNAMIC FRICTION 60473061 Geospec Coated Rotor Info"
+        },
+        {
+          "brand": "FVP",
+          "part": "12133127",
+          "note": "Category: Rotor (Only 2 Remaining)",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=13428073&cc=0&pt=1896",
+          "text": "FVP 12133127 Info"
+        },
+        {
+          "brand": "WAGNER",
+          "part": "BD180106E",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6907260&cc=0&pt=1896",
+          "text": "WAGNER BD180106E Outside Diameter (In): 11.808 Info"
+        },
+        {
+          "brand": "WAGNER",
+          "part": "BD180106PR",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18733297&cc=0&pt=1896",
+          "text": "WAGNER BD180106PR Premium; Outside Diameter (In): 11.808 Info"
+        },
+        {
+          "brand": "BENDIX",
+          "part": "PRT5993",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=3179790&cc=0&pt=1896",
+          "text": "BENDIX PRT5993 Info"
+        },
+        {
+          "brand": "RAYBESTOS",
+          "part": "980694",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=3107292&cc=0&pt=1896",
+          "text": "RAYBESTOS 980694 Specialty; Street Performance; Outside Diameter (In): 11.811 Info"
+        },
+        {
+          "brand": "DYNAMIC FRICTION",
+          "part": "90073061",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11642929&cc=0&pt=1896",
+          "text": "DYNAMIC FRICTION 90073061 Hi-Carbon Alloy GEOMET Coated Rotor Info"
+        },
+        {
+          "brand": "HELLA / PAGID",
+          "part": "355113932",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7193592&cc=0&pt=1896",
+          "text": "HELLA / PAGID 355113932 Coated; High Carbon - Fully Coated Info"
+        },
+        {
+          "brand": "FVP",
+          "part": "12033127",
+          "note": "Category: Rotor (Only 3 Remaining)",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16618309&cc=0&pt=1896",
+          "text": "FVP 12033127 Painted; Solid Info"
+        },
+        {
+          "brand": "ZIMMERMANN",
+          "part": "100333320",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16717325&cc=0&pt=1896",
+          "text": "ZIMMERMANN 100333320 COAT Z Info"
+        },
+        {
+          "brand": "BECK/ARNLEY",
+          "part": "0833321",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=2237306&cc=0&pt=1896",
+          "text": "BECK/ARNLEY 0833321 Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "08A75911",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=4359378&cc=0&pt=1896",
+          "text": "BREMBO 08A75911 Prime OE Fully UV Coated; Solid Info"
+        },
+        {
+          "brand": "WAGNER",
+          "part": "BD181205E",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=17359153&cc=0&pt=1896",
+          "text": "WAGNER BD181205E Outside Diameter (In): 11.804 Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "08A7591X",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10481624&cc=0&pt=1896",
+          "text": "BREMBO 08A7591X Xtra Performance Drilled; Premium Xtra Cross Drilled UV Coated Rotor; Solid Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT00043",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=17723329&cc=0&pt=13824",
+          "text": "BREMBO KT00043 Ceramic Brake Pad and UV Coated Solid Smooth Full-Cast Disc Brake Kit Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT22076",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18898913&cc=0&pt=13824",
+          "text": "BREMBO KT22076 Ceramic Brake Pad and UV Coated Solid Smooth Full-Cast Disc Brake Kit Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT22748",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18900097&cc=0&pt=13824",
+          "text": "BREMBO KT22748 Low-Metal Brake Pad and UV Coated Solid Smooth Full-Cast Disc Brake Kit Info"
+        }
+      ]
+    },
+    {
+      "id": 137,
+      "pn": "955 572 219 01",
+      "search": "95557221901",
+      "make": "Porsche",
+      "name": "Cabin Air Filter",
+      "models": [
+        "Cayenne Electric",
+        "Cayenne GTS",
+        "Cayenne S",
+        "Cayenne Turbo",
+        "Touareg R"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=95557221901",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "count": 3,
+      "rows": [
+        {
+          "brand": "UAC",
+          "part": "FI1137C",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11767197&cc=0&pt=6832",
+          "text": "UAC FI1137C Carbon Info"
+        },
+        {
+          "brand": "BECK/ARNLEY",
+          "part": "0422210",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6409734&cc=0&pt=6832",
+          "text": "BECK/ARNLEY 0422210 Charcoal Info"
+        },
+        {
+          "brand": "FEBI",
+          "part": "37315",
+          "note": "Category: Cabin Air Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6485802&cc=0&pt=6832",
+          "text": "FEBI 37315 Charcoal Filter Info"
+        }
+      ]
+    },
+    {
+      "id": 138,
+      "pn": "T10060A",
+      "search": "T10060A",
+      "make": "Volkswagen",
+      "name": "Adjustment Tool Kit, valve timing",
+      "models": [
+        "Golf"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=T10060A",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "count": 0,
+      "rows": []
+    },
+    {
+      "id": 139,
+      "pn": "T10265",
+      "search": "T10265",
+      "make": "Volkswagen",
+      "name": "Adjustment Tool Kit, valve timing",
+      "models": [
+        "Golf"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=T10265",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "count": 1,
+      "rows": [
+        {
+          "brand": "MEVOTECH",
+          "part": "MKIT10265",
+          "note": "Category: Front End Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=12746697&cc=0&pt=15413",
+          "text": "MEVOTECH MKIT10265 8 Piece Kit; Supreme; Includes Control Arms, Sway Bar Links, Tie Rod Ends Info"
+        }
+      ]
+    },
+    {
+      "id": 140,
+      "pn": "000 421 2412",
+      "search": "0004212412",
+      "make": "Mercedes-Benz",
+      "name": "Brake Disc",
+      "models": [
+        "MERCEDES BENZ A-Class",
+        "MERCEDES BENZ B-Klasse",
+        "MERCEDES BENZ C-Class",
+        "MERCEDES BENZ C-Klasse"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=0004212412",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "count": 1,
+      "rows": [
+        {
+          "brand": "FEBI",
+          "part": "1003477",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=19124565&cc=0&pt=1896",
+          "text": "FEBI 1003477 Surface: Coated Info"
+        }
+      ]
+    },
+    {
+      "id": 141,
+      "pn": "008 420 1320",
+      "search": "0084201320",
+      "make": "Mercedes-Benz",
+      "name": "Brake Pad",
+      "models": [
+        "MERCEDES BENZ C-Klasse All-Terrain",
+        "MERCEDES BENZ C-Klasse and predecessors",
+        "MERCEDES BENZ C-Klasse T-Modell"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=0084201320",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "count": 4,
+      "rows": [
+        {
+          "brand": "HELLA / PAGID",
+          "part": "355021831",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=8095832&cc=0&pt=1684",
+          "text": "HELLA / PAGID 355021831 Low-Metallic Info"
+        },
+        {
+          "brand": "ZIMMERMANN",
+          "part": "253531651",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16722993&cc=0&pt=1684",
+          "text": "ZIMMERMANN 253531651 Thickness [mm]: 16,3 Info"
+        },
+        {
+          "brand": "AKEBONO",
+          "part": "EUR1795",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=9895508&cc=0&pt=1684",
+          "text": "AKEBONO EUR1795 Euro Ceramic Pad; w/ abutment clips Info"
+        },
+        {
+          "brand": "FEBI",
+          "part": "16989",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=19142589&cc=0&pt=1684",
+          "text": "FEBI 16989 Info"
+        }
+      ]
     }
   ]
 }
