@@ -3472,6 +3472,8 @@
       if (r.euro) bits.push(r.euro);
       return bits.join(" \u00b7 ");
     }
+    // cardata brake and tyre text sometimes has "Mm" instead of mm; tidy it for UK readers.
+    function cardataUkText(v) { return String(v ?? "").replace(/(\d)\s*Mm\b/g, "$1 mm"); }
     function cardataExtra(r) {
       const bits = [];
       if (r.wt) bits.push("Kerb weight " + Math.round(r.wt) + " kg");
@@ -3479,8 +3481,8 @@
       if (r.boot) bits.push("Boot " + r.boot + " L");
       if (r.tank) bits.push("Tank " + r.tank + " L");
       if (r.battery) bits.push("Battery " + r.battery + " kWh" + (r.range ? ", range " + Math.round(r.range * 0.621371) + " miles" : ""));
-      if (r.tyreF) bits.push("Tyres " + r.tyreF + (r.tyreR && r.tyreR !== r.tyreF ? " / " + r.tyreR : ""));
-      if (r.brakeF) bits.push("Brakes " + r.brakeF + (r.brakeR ? " / " + r.brakeR : ""));
+      if (r.tyreF) bits.push("Tyres " + cardataUkText(r.tyreF) + (r.tyreR && r.tyreR !== r.tyreF ? " / " + cardataUkText(r.tyreR) : ""));
+      if (r.brakeF) bits.push("Brakes " + cardataUkText(r.brakeF) + (r.brakeR ? " / " + cardataUkText(r.brakeR) : ""));
       return bits.join(" \u00b7 ");
     }
     function cardataOverviewBlock(ctx, signal) {
