@@ -2644,10 +2644,7 @@
       return [r.year, r.make, r.model].filter(Boolean).join(" ");
     }
     function oemRowEngineLabel(r) {
-      const y = String(r.year || "");
-      const eng = String(r.engine || "");
-      const extra = y && !eng.includes(y) ? y : "";
-      return [eng, extra].filter(Boolean).join(" \u00b7 ");
+      return String((r && r.engine) || "").trim();
     }
     function oemNameKey(r) { return normalizeText((r && (r.name || r.category)) || ""); }
     // Other vehicle records in the parts data that share an OEM number with this row.
@@ -2693,7 +2690,7 @@
       const limit = max || 3;
       const wrap = el("div", "xref-fits");
       const yourLabel = [ctx.year, ctx.make, ctx.model].filter(Boolean).join(" ");
-      wrap.append(el("div", "xref-fit-head", `Fits your ${yourLabel}${ctx.engine ? " (" + ctx.engine + ")" : ""}:`));
+      wrap.append(el("div", "xref-fit-head", `Fits your ${yourLabel}${ctx.engine ? " \u00b7 " + ctx.engine : ""}:`));
       const ul = el("ul", "xref-fit-list");
       for (const f of fits.slice(0, limit)) {
         const li = el("li");
@@ -2706,12 +2703,14 @@
       if (fits.length > limit) wrap.append(el("p", "fluid-meta", `+${fits.length - limit} more vehicle(s) in the parts data share this OEM number.`));
       return wrap;
     }
-    function crossFitSummary(r, partsList, max) {
-      const fits = crossFitsForRow(r, partsList);
-      if (!fits.length) return "";
+    function crossFitSummaryFromList(fits, max) {
+      if (!fits || !fits.length) return "";
       const limit = max || 2;
-      const list = fits.slice(0, limit).map(f => [f.vehicle, f.engine].filter(Boolean).join(" \u00b7 ") + (f.confirmed ? " (confirmed fitment)" : ""));
+      const list = fits.slice(0, limit).map(f => [f.vehicle, f.engine].filter(Boolean).join(" \u00b7 ") + (f.confirmed ? " (confirmed fitment)" : " (shared OEM number)"));
       return list.join("; ") + (fits.length > limit ? ` +${fits.length - limit} more` : "");
+    }
+    function crossFitSummary(r, partsList, max) {
+      return crossFitSummaryFromList(crossFitsForRow(r, partsList), max);
     }
     // Cross-referenced parts for this vehicle only: OEM numbers shared with other models or brands.
     function apiCrossRefsBlock(ctx, signal) {
@@ -4200,19 +4199,22 @@
           det.append(el("summary", "part-sys-sum", `All OEM Part Numbers (${oemAll.length})`));
           const box = el("div", "part-sys-body");
           const engNote = ctx.engine ? ` Filtered to the selected engine (${ctx.engine}) and model year${ctx.year ? " " + ctx.year : ""} where the data gives those details.` : "";
-          const note = el("p", "fluid-meta", `OEM part numbers recorded for ${[ctx.make, ctx.model, ctx.engine].filter(Boolean).join(" · ")}.${engNote} The 'Fits other vehicles' column names other vehicles whose part rows share the OEM number (confirmed fitment). Confirm the exact number with your parts supplier or by VIN.`);
+          const fitsByRow = new Map();
+          for (const r of oemAll) { const f = crossFitsForRow(r, oemParts); if (f.length) fitsByRow.set(r, f); }
+          const orderedOem = [...fitsByRow.keys(), ...oemAll.filter(r => !fitsByRow.has(r))];
+          const note = el("p", "fluid-meta", `OEM part numbers recorded for ${[ctx.make, ctx.model, ctx.engine].filter(Boolean).join(" · ")}.${engNote} ${fitsByRow.size ? `${fitsByRow.size} row(s) with a confirmed fitment on another vehicle are listed first. ` : ""}The 'Fits other vehicles' column names other vehicles whose part rows share the OEM number (confirmed fitment). Confirm the exact number with your parts supplier or by VIN.`);
           let shown = 40;
           const paint = () => {
             box.replaceChildren(note);
             const t = tableFor(["Part", "OEM Part Number", "Fits other vehicles", "Note"]);
             const tb = t.createTBody();
-            for (const r of oemAll.slice(0, shown)) {
+            for (const r of orderedOem.slice(0, shown)) {
               const tr = tb.insertRow();
-              tr.append(el("td", "", [r.name || r.category, r.engine, r.year].filter(Boolean).join(" · ")), el("td", "part-no", r.partNumber), el("td", "fluid-meta", crossFitSummary(r, oemParts, 2)), el("td", "fluid-meta", r.note || ""));
+              tr.append(el("td", "", [r.name || r.category, r.engine, r.year].filter(Boolean).join(" · ")), el("td", "part-no", r.partNumber), el("td", "fluid-meta", crossFitSummaryFromList(fitsByRow.get(r), 2)), el("td", "fluid-meta", r.note || ""));
             }
             box.append(t);
-            if (oemAll.length > shown) {
-              const more = el("button", "action", `Show more OEM parts (${oemAll.length - shown} left)`); more.type = "button";
+            if (orderedOem.length > shown) {
+              const more = el("button", "action", `Show more OEM parts (${orderedOem.length - shown} left)`); more.type = "button";
               more.addEventListener("click", () => { shown += 40; paint(); });
               box.append(more);
             }

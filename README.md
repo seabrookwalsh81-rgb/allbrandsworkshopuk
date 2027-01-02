@@ -43,6 +43,8 @@ The site now has a unified **Vehicle Detail** page (`#vehicle&make=Ford&model=Fo
 
 Open the page from the **Vehicle Detail** button on the vehicle spec card, the **Open full vehicle page** link on any guide, or by choosing an engine in the Brand / Year Tree.
 
+When an engine and year are chosen, the Vehicle Detail page shows only data for that engine and model year: guides, oil and torque rows, catalogue part rows, OEM diagrams and extra cardata.wiki variants for other engines or years are hidden (diagram part rows with no engine or year in the data stay visible and say so). In the cross-reference cards and the "All OEM Part Numbers" table, a part row whose OEM number is also listed for another vehicle gets fitment details in the style `2014 Audi TT · Audi OEM 1K0615301AD / ... >> your Volkswagen OEM 1K0615301AA · confirmed fitment`. "Confirmed fitment" means the same OEM number (ignoring spaces and case) is listed for both vehicles in `data/oem-parts.json`; a row with a different part name for the same number is marked "shares an OEM number, check the part name".
+
 ### Data files shipped with the site (`data/`)
 
 Built by `node scripts/build-external-data.mjs` from cloned copies of the source repos (`REPOS_DIR`, default `/tmp/repos`):
