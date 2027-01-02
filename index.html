@@ -1573,9 +1573,9 @@
     function torqueValueText(r) {
       const nm = String(r.nm ?? "").trim();
       const nmText = !nm ? "" : /^\d+(\.\d+)?$/.test(nm) ? Number(nm) + " Nm" : nm.replace(/\s*-\s*/g, "\u2013") + " Nm";
-      const lbRaw = String(r.lbft ?? "").trim();
-      const lb = !lbRaw ? "" : /^\d+(\.\d+)?$/.test(lbRaw) ? " (" + Number(lbRaw).toFixed(1) + " lb-ft)" : " (" + lbRaw.replace(/\s*-\s*/g, "\u2013") + " lb-ft)";
-      return nmText + lb;
+      if (nmText) return nmText;
+      const lb = String(r.lbft ?? "").match(/\d+(?:\.\d+)?/g);
+      return lb ? lb.map(x => Math.round(Number(x) * 1.35582)).join("\u2013") + " Nm" : "";
     }
     function torqueRowsFor(guide) {
       const make = vehicleName(guide.brand), model = normModelName(guide.model);
@@ -2016,8 +2016,8 @@
         const parts = Array.isArray(payload.parts) ? payload.parts : [];
         addTable(container, "Oil Capacities", ["Engine", "Capacity (L)", "Viscosity", "Oil filter", "Model", "Note"],
           oil.map(r => [r.engine || "", r.oilCapacityL, r.viscosity, r.oilFilter, r.model, r.note]));
-        addTable(container, "Torque Specs", ["Component", "Torque (Nm)", "Torque (lb-ft)", "Model", "Note"],
-          torque.map(r => [r.component, r.torqueNm, r.torqueLbFt, r.model, r.note]));
+        addTable(container, "Torque Specs", ["Component", "Torque (Nm)", "Model", "Note"],
+          torque.map(r => [r.component, r.torqueNm ? r.torqueNm + " Nm" : (r.torqueLbFt ? Math.round(Number(r.torqueLbFt) * 1.35582) + " Nm" : ""), r.model, r.note]));
         addTable(container, "Consumable Part Numbers", ["Part", "Part number", "Note"],
           parts.map(r => [r.category || r.name, r.partNumber, r.notes]));
         if (!oil.length && !torque.length && !parts.length) {
@@ -2536,7 +2536,7 @@
           const t = el("table", "part-table"); const tb = t.createTBody();
           tRows.forEach(r => {
             const tr = tb.insertRow();
-            const val = [r.torque_nm ? r.torque_nm + " Nm" : "", r.torque_lbft ? r.torque_lbft + " lb-ft" : ""].filter(Boolean).join(" / ");
+            const val = r.torque_nm ? r.torque_nm + " Nm" : (r.torque_lbft ? Math.round(Number(r.torque_lbft) * 1.35582) + " Nm" : "");
             tr.append(el("th", "", [r.component_label || r.component, r.model, r.engine].filter(Boolean).join(" \u00b7 ")), el("td", "", val + (r.note ? " \u2014 " + r.note : "")));
           });
           box.append(t);
@@ -3241,6 +3241,10 @@
       const n = Math.max(0, Math.min(5, Number(stars) || 0));
       return "\u2605".repeat(n) + "\u2606".repeat(5 - n);
     }
+    // Show Euro NCAP text in UK units: kW becomes bhp, so no metric power is shown.
+    function ncapUkText(value) {
+      return String(value ?? "").replace(/(\d+(?:\.\d+)?)\s*kW\b/gi, (m, n) => Math.round(Number(n) * 1.34102) + " bhp");
+    }
     function ncapResultUrl(row) {
       const slug = v => encodeURIComponent(ncapAscii(v).toLowerCase().trim()).replace(/%20/g, "+");
       return "https://www.euroncap.com/assessments/" + slug(row.make || "") + "/" + slug(row.model || "") + "/" + encodeURIComponent(String(row.id || "")) + "/";
@@ -3272,12 +3276,12 @@
           add("Safety assist", r.assist != null ? r.assist + "%" : null);
           if (grid.childElementCount) box.append(grid);
           const meta = [r.variant ? "Tested version: " + r.variant : "", r.pack ? "Result with safety pack" : "", r.applicability ? "Applies to: " + r.applicability : ""].filter(Boolean).join(" \u00b7 ");
-          if (meta) box.append(el("p", "ov-note", meta + "."));
+          if (meta) box.append(el("p", "ov-note", ncapUkText(meta) + "."));
           const others = summary.list.filter(x => x !== r && (x.pack || x.stars !== r.stars || x.year !== r.year));
           if (others.length) {
             box.append(el("p", "ov-note", "Other assessments for this model:"));
             const ul = el("ul", "ov-other");
-            for (const o of others.slice(0, 4)) ul.append(el("li", "", `${o.year || "?"} \u00b7 ${o.stars} stars${o.pack ? " (with safety pack)" : ""}${o.variant ? " \u00b7 " + o.variant : ""}`));
+            for (const o of others.slice(0, 4)) ul.append(el("li", "", ncapUkText(`${o.year || "?"} \u00b7 ${o.stars} stars${o.pack ? " (with safety pack)" : ""}${o.variant ? " \u00b7 " + o.variant : ""}`)));
             box.append(ul);
           }
           box.append(el("p", "ov-note", "Euro NCAP ratings cover the tested version only. A rating is valid for six years from the year after the test. Standard equipment can differ on UK cars."));
@@ -4343,7 +4347,7 @@
             }
             for (const r of trExtra.slice(0, 14)) {
               const comp = [r.component_label || r.component, r.model, r.engine].filter(Boolean).join(" · ");
-              const val = [r.torque_nm ? r.torque_nm + " Nm" : "", r.torque_lbft ? r.torque_lbft + " lb-ft" : ""].filter(Boolean).join(" / ");
+              const val = r.torque_nm ? r.torque_nm + " Nm" : (r.torque_lbft ? Math.round(Number(r.torque_lbft) * 1.35582) + " Nm" : "");
               const k = comp + "|" + val;
               if (!val || seen.has(k)) continue;
               seen.add(k);
@@ -5919,7 +5923,7 @@
 
     function referenceCards(current, related) {
       const wrap = el("div", "xref");
-      wrap.append(el("p", "xref-legend", "Each line names the part and its torque. For staged torque, Stage 1 is the first tighten in Nm or lb-ft. Stage 2 and later stages are the extra angle to turn that same bolt. Always check the part named on the line."));
+      wrap.append(el("p", "xref-legend", "Each line names the part and its torque in Nm. For staged torque, Stage 1 is the first tighten in Nm. Stage 2 and later stages are the extra angle to turn that same bolt. Always check the part named on the line."));
       const seen = new Set();
       let shown = 0;
       for (const g of [current, ...related]) {

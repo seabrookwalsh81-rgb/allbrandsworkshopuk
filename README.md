@@ -199,3 +199,8 @@ Photo credits are shown in the selector's **Photo credits & sources** panel and 
 - State: `data/rockauto/search-results.json`, `data/rockauto/moreinfo-results.json`, `data/rockauto/moreinfo-queue.json` and `data/rockauto/status.json` (last run result and counts). Existing searched numbers are skipped, so each run continues with the next batch.
 - Local test: `ROCK_DRY_RUN=1 node scripts/rockauto/scrape.mjs` lists the next candidates without opening a browser. Set `ROCK_SEARCH_LIMIT`, `ROCK_INFO_PER_SEARCH` or `ROCK_DELAY_MS` to change the batch size or pause. The workflow can also be started by hand from GitHub Actions → **RockAuto OEM cross-reference scrape (every 10 minutes)** → Run workflow.
 - Notes: `data/rockauto/README.md`.
+
+### Units and crash ratings
+
+- Page units are UK: mph, 0-62 mph (from the 0-100 km/h test figure), mpg UK, miles, bhp, Nm, kg, mm and litres. cardata rows stay metric and the page converts them; garage repair steps, oil intervals and schedule notes are stored in UK units.
+- Crash ratings come from Euro NCAP car assessments (2017 to 2026, in `data/euro-ncap.json`) with a live US NHTSA rating fallback for models sold in the US. `ncapModelKeys` handles "/" model names ("3 / Axela"), make prefixes ("DS 3") and known aliases. Vehicles with no public rating show a clear note with links. Aircraft, boat, motorcycle and lorry makes skip the car MOT and crash blocks.
