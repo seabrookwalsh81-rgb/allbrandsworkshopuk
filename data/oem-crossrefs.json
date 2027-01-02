@@ -4888,7 +4888,7 @@
     "vehicleMakes": [
       "Maxus"
     ],
-    "totalAftermarket": 36,
+    "totalAftermarket": 39,
     "aftermarket": [
       {
         "supplier": "MAHLE",
@@ -32617,6 +32617,198 @@
     ],
     "source": "RockAuto product information (OEM / Interchange Numbers)",
     "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=18335701&cc=0&pt=1000166",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "007 420 9420",
+    "name": "Brake Pad",
+    "category": "Brake Pad",
+    "vehicleMakes": [
+      "Mercedes-Benz"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "BREMBO",
+        "articleNo": "P50091N"
+      },
+      {
+        "supplier": "RAYBESTOS",
+        "articleNo": "EHT1646H"
+      },
+      {
+        "supplier": "ZIMMERMANN",
+        "articleNo": "248481851"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=13975473&cc=0&pt=1684",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "008 420 3720",
+    "name": "Brake Pad",
+    "category": "Brake Pad",
+    "vehicleMakes": [
+      "Mercedes-Benz"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "FEBI",
+        "articleNo": "16988"
+      },
+      {
+        "supplier": "ZIMMERMANN",
+        "articleNo": "220311951"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=19142585&cc=0&pt=1684",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "21451-33A02",
+    "name": "01.02.2017 - ...",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Hyundai",
+      "Kia"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "ELRING",
+        "articleNo": "006553"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=15072857&cc=0&pt=1000166",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "21451-33T00",
+    "name": "01.11.2015 - ...",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Hyundai",
+      "Kia"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "ELRING",
+        "articleNo": "006553"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=15072857&cc=0&pt=1000166",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "83190404517",
+    "name": "Gasket, timing case",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "ELRING",
+        "articleNo": "006553"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=15072857&cc=0&pt=1000166",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "83192220991",
+    "name": "Gasket, timing case",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "ELRING",
+        "articleNo": "006553"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=15072857&cc=0&pt=1000166",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "83199407773",
+    "name": "Gasket, timing case",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "ELRING",
+        "articleNo": "216910"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=15077269&cc=0&pt=1000166",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "8R0 615 301",
+    "name": "Brake Disc",
+    "category": "Brake Disc",
+    "vehicleMakes": [
+      "Audi"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR901126"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR901126"
+      },
+      {
+        "supplier": "QUALITY-BUILT",
+        "articleNo": "BR78016G"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=4393662&cc=0&pt=1896",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "8R0615301D",
+    "name": "brake disc (vented)",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Audi"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR901126"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR901126"
+      },
+      {
+        "supplier": "QUALITY-BUILT",
+        "articleNo": "BR78016G"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=4393662&cc=0&pt=1896",
     "checked": "2027-01-02"
   }
 ]

@@ -7550,6 +7550,239 @@
         "81229407439",
         "83190142916"
       ]
+    },
+    {
+      "key": "ELRING|006553",
+      "searchId": 112,
+      "searchedPn": "83190404517",
+      "brand": "ELRING",
+      "part": "006553",
+      "category": "Gasket Sealant",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=15072857&cc=0&pt=1000166",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for ELRING 006553",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "0039899820",
+        "003989982010",
+        "140303",
+        "2145133A02",
+        "2145133T00",
+        "83190404517",
+        "83192220991",
+        "93740028",
+        "A0039899820",
+        "A003989982010"
+      ]
+    },
+    {
+      "key": "ELRING|216910",
+      "searchId": 114,
+      "searchedPn": "83199407773",
+      "brand": "ELRING",
+      "part": "216910",
+      "category": "Gasket Sealant",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=15077269&cc=0&pt=1000166",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for ELRING 216910",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "0019892920",
+        "83199407773",
+        "A0019892920"
+      ]
+    },
+    {
+      "key": "DURAGO|BR901126",
+      "searchId": 115,
+      "searchedPn": "8R0615301",
+      "brand": "DURAGO",
+      "part": "BR901126",
+      "category": "Rotor",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=4393662&cc=0&pt=1896",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for DURAGO BR901126",
+      "alternateNumbers": [
+        "901126",
+        "AX901126"
+      ],
+      "oemNumbers": [
+        "8R0615301",
+        "8R0615301C",
+        "8R0615301D",
+        "8R0615301E",
+        "8R0615301F",
+        "8R0615301G"
+      ]
+    },
+    {
+      "key": "QUALITY-BUILT|BR78016G",
+      "searchId": 115,
+      "searchedPn": "8R0615301",
+      "brand": "QUALITY-BUILT",
+      "part": "BR78016G",
+      "category": "Rotor",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=14741269&cc=0&pt=1896",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for QUALITY-BUILT BR78016G",
+      "alternateNumbers": [
+        "MPABR78016G"
+      ],
+      "oemNumbers": [
+        "8R0615301",
+        "8R0615301C",
+        "8R0615301D",
+        "8R0615301E",
+        "8R0615301F",
+        "8R0615301G"
+      ]
+    },
+    {
+      "key": "FVP|BR901126",
+      "searchId": 115,
+      "searchedPn": "8R0615301",
+      "brand": "FVP",
+      "part": "BR901126",
+      "category": "Rotor",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=18762801&cc=0&pt=1896",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for FVP BR901126",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "8R0615301",
+        "8R0615301C",
+        "8R0615301D",
+        "8R0615301E",
+        "8R0615301F",
+        "8R0615301G"
+      ]
+    },
+    {
+      "key": "RAYBESTOS|EHT1646H",
+      "searchId": 116,
+      "searchedPn": "0074209420",
+      "brand": "RAYBESTOS",
+      "part": "EHT1646H",
+      "category": "Brake Pad",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=13975473&cc=0&pt=1684",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for RAYBESTOS EHT1646H",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "0064202320",
+        "0064208020",
+        "0064208120",
+        "0074209420",
+        "0074209520",
+        "0074209620",
+        "440605DA0B",
+        "44060HG00A",
+        "64202320",
+        "64208020"
+      ]
+    },
+    {
+      "key": "BREMBO|P50091N",
+      "searchId": 116,
+      "searchedPn": "0074209420",
+      "brand": "BREMBO",
+      "part": "P50091N",
+      "category": "Brake Pad",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=10204672&cc=0&pt=1684",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for BREMBO P50091N",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "0004200605",
+        "0004200705",
+        "0064202320",
+        "0064207920",
+        "0074209420",
+        "A0004200705",
+        "A0064202320",
+        "A0064207920",
+        "A0074209420"
+      ]
+    },
+    {
+      "key": "ZIMMERMANN|248481851",
+      "searchId": 116,
+      "searchedPn": "0074209420",
+      "brand": "ZIMMERMANN",
+      "part": "248481851",
+      "category": "Brake Pad",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=16722477&cc=0&pt=1684",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for ZIMMERMANN 248481851",
+      "alternateNumbers": [
+        "24848.185.1"
+      ],
+      "oemNumbers": [
+        "0064202320",
+        "0064207920",
+        "0064208020",
+        "0064208120",
+        "0064208320",
+        "0074209420",
+        "0074209520",
+        "0074209620",
+        "0084202320",
+        "A0064202320"
+      ]
+    },
+    {
+      "key": "FEBI|16988",
+      "searchId": 117,
+      "searchedPn": "0084203720",
+      "brand": "FEBI",
+      "part": "16988",
+      "category": "Brake Pad",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=19142585&cc=0&pt=1684",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for FEBI 16988",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "0004208700",
+        "0004208903",
+        "0004209703",
+        "0084203120",
+        "0084203620",
+        "0084203720"
+      ]
+    },
+    {
+      "key": "ZIMMERMANN|220311951",
+      "searchId": 117,
+      "searchedPn": "0084203720",
+      "brand": "ZIMMERMANN",
+      "part": "220311951",
+      "category": "Brake Pad",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=16720549&cc=0&pt=1684",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for ZIMMERMANN 220311951",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "0004203002",
+        "0004208700",
+        "0084200620",
+        "0084203620",
+        "0084203720",
+        "A0004203002",
+        "A0004208700",
+        "A0084200620",
+        "A0084203620",
+        "A0084203720"
+      ]
     }
   ]
 }
