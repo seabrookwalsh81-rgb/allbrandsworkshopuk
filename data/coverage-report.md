@@ -4,8 +4,8 @@ Counts from the data files: vehicles.js (models and engine rows), data/specs (ex
 
 - Makes in the vehicle database: 234
 - Makes with extra spec rows: 142 (32,580 rows)
-- Makes with OEM diagrams: 48 (10,910 diagrams)
-- Makes with OEM part numbers from diagrams: 121 (142,826 rows)
+- Makes with OEM diagrams: 51 (11,535 diagrams)
+- Makes with OEM part numbers from diagrams: 121 (151,599 rows)
 - Total models: 3,995, engine rows: 38,440
 
 Missing values count only the rows in vehicles.js. Body type is not in most cardata.wiki files, so it stays empty for many rows.
@@ -21,6 +21,7 @@ Missing values count only the rows in vehicles.js. Body type is not in most card
 | Škoda | 36 | 859 | 723 | 574 | 5245 | 55 | cc: 64, fe: 94, wt: 35, wb: 32, nm: 36, hp: 7, trans: 4, z100: 57, ts: 54, drive: 27, len: 12, wid: 14, ht: 19, fuel: 7 |
 | Suzuki | 25 | 302 | 273 | 456 | 7404 | 10 | z100: 61, fe: 13, ts: 35, wb: 12, wt: 7, fuel: 3, drive: 29, nm: 4, len: 2, wid: 2, ht: 2, hp: 1, trans: 1, cc: 4 |
 | Hyundai | 51 | 1091 | 1045 | 442 | 5666 | 25 | z100: 265, ts: 258, fe: 164, wt: 136, nm: 82, drive: 90, len: 84, wid: 83, ht: 84, wb: 74, fuel: 19, cc: 107, trans: 34, hp: 22 |
+| Infiniti | 22 | 178 | 158 | 408 | 5521 | 0 | z100: 89, ts: 86, wt: 10, fe: 15, nm: 3, cc: 2, len: 2, wid: 2, ht: 2, wb: 1, drive: 1 |
 | Lexus | 22 | 225 | 403 | 360 | 1412 | 4 | fuel: 3, nm: 27, ts: 44, z100: 28, fe: 39, wt: 28, len: 18, wid: 18, ht: 18, wb: 12, cc: 22, trans: 2, drive: 12, hp: 1 |
 | Audi | 78 | 2318 | 2015 | 337 | 6779 | 96 | drive: 161, cc: 95, hp: 31, nm: 45, trans: 27, z100: 26, ts: 44, fe: 109, wt: 22, len: 21, wid: 30, ht: 29, wb: 12, fuel: 2 |
 | Kia | 47 | 782 | 714 | 329 | 4522 | 24 | z100: 250, ts: 237, fe: 152, drive: 38, cc: 75, nm: 76, len: 60, wid: 66, ht: 61, wt: 89, wb: 35, trans: 10, hp: 2 |
@@ -33,6 +34,7 @@ Missing values count only the rows in vehicles.js. Body type is not in most card
 | BMW | 65 | 2585 | 2498 | 248 | 1834 | 1720 | wt: 19, z100: 15, fuel: 14, drive: 49, fe: 59, ts: 16, wid: 15, ht: 17, nm: 34, wb: 9, len: 14, cc: 45, trans: 6, hp: 8 |
 | Opel | 50 | 1420 | 1164 | 216 | 2204 | 16 | cc: 36, fe: 71, nm: 26, trans: 10, drive: 27, z100: 81, ht: 41, ts: 81, len: 22, wid: 30, wb: 22, wt: 5, hp: 3, fuel: 1 |
 | Nissan | 58 | 772 | 708 | 169 | 2636 | 13 | z100: 194, ts: 179, fe: 107, wt: 37, cc: 43, trans: 15, hp: 7, drive: 26, wid: 18, nm: 11, len: 17, ht: 19, wb: 12, fuel: 3 |
+| Jaguar | 19 | 281 | 240 | 168 | 2694 | 1 | fe: 20, drive: 15, len: 14, wid: 14, ht: 14, fuel: 4, cc: 10, nm: 3, ts: 10, wt: 8, wb: 8, z100: 6 |
 | Peugeot | 55 | 1054 | 961 | 167 | 1928 | 27 | fe: 64, ht: 5, cc: 26, nm: 30, wt: 10, len: 11, z100: 53, ts: 50, wb: 5, trans: 2, fuel: 2, drive: 2, wid: 7 |
 | Vauxhall | 33 | 449 | 465 | 163 | 1558 | 4 | wt: 28, nm: 4, drive: 5, z100: 26, ts: 16, len: 3, wid: 15, ht: 3, wb: 6, cc: 6, fe: 14, fuel: 1 |
 | Citroën | 52 | 880 | 816 | 161 | 1926 | 25 | z100: 32, cc: 11, hp: 1, nm: 30, trans: 2, drive: 5, ts: 22, fe: 33, wb: 8, wt: 33, wid: 6, ht: 12, len: 5 |
@@ -50,6 +52,7 @@ Missing values count only the rows in vehicles.js. Body type is not in most card
 | Yamaha Marine | 16 | 16 | 0 | 64 | 1618 | 0 | fuel: 16, cc: 16, hp: 16, nm: 16, trans: 16, drive: 16, z100: 16, ts: 16, fe: 16, wt: 16, len: 16, wid: 16, ht: 16, wb: 16 |
 | Tohatsu | 10 | 10 | 0 | 60 | 1894 | 0 | fuel: 10, cc: 10, hp: 10, nm: 10, trans: 10, drive: 10, z100: 10, ts: 10, fe: 10, wt: 10, len: 10, wid: 10, ht: 10, wb: 10 |
 | Johnson | 9 | 9 | 0 | 54 | 1078 | 0 | fuel: 9, cc: 9, hp: 9, nm: 9, trans: 9, drive: 9, z100: 9, ts: 9, fe: 9, wt: 9, len: 9, wid: 9, ht: 9, wb: 9 |
+| Rolls-Royce | 16 | 53 | 52 | 49 | 585 | 0 | nm: 19, fe: 24, hp: 12, trans: 4, drive: 1, z100: 10, ts: 3, wt: 7, len: 4, wid: 6, ht: 9, wb: 4, cc: 6 |
 | Fiat | 72 | 920 | 741 | 48 | 494 | 20 | cc: 32, nm: 29, drive: 26, fe: 100, len: 34, wid: 37, ht: 36, trans: 14, z100: 75, ts: 35, wt: 29, wb: 28, fuel: 1, hp: 1 |
 | Evinrude | 12 | 12 | 0 | 40 | 1258 | 0 | fuel: 12, cc: 12, hp: 12, nm: 12, trans: 12, drive: 12, z100: 12, ts: 12, fe: 12, wt: 12, len: 12, wid: 12, ht: 12, wb: 12 |
 | Force | 6 | 6 | 0 | 36 | 945 | 0 | fuel: 6, cc: 6, hp: 6, nm: 6, trans: 6, drive: 6, z100: 6, ts: 6, fe: 6, wt: 6, len: 6, wid: 6, ht: 6, wb: 6 |
@@ -66,12 +69,10 @@ Missing values count only the rows in vehicles.js. Body type is not in most card
 | Alfa Romeo | 43 | 496 | 367 | 0 | 1 | 16 | nm: 20, z100: 25, ts: 17, fe: 24, wt: 18, wb: 11, drive: 15, ht: 12, len: 11, wid: 11, cc: 4, trans: 1 |
 | Holden | 31 | 342 | 286 | 0 | 0 | 0 | ts: 141, z100: 152, fe: 86, wt: 38, len: 13, wid: 13, ht: 13, wb: 21, nm: 9, drive: 14, hp: 7, trans: 7, cc: 2 |
 | Saab | 13 | 310 | 284 | 0 | 0 | 0 | z100: 2, fe: 2 |
-| Jaguar | 19 | 281 | 240 | 0 | 20 | 1 | fe: 20, drive: 15, len: 14, wid: 14, ht: 14, fuel: 4, cc: 10, nm: 3, ts: 10, wt: 8, wb: 8, z100: 6 |
 | Land Rover | 16 | 478 | 222 | 0 | 35 | 1 | fe: 25, drive: 244, wt: 1, z100: 2, wid: 19, fuel: 14, nm: 9, len: 6, ht: 6, cc: 3, trans: 1 |
 | Lancia | 27 | 247 | 215 | 0 | 0 | 0 | fe: 19, nm: 8, trans: 5, z100: 15, ts: 7, wt: 9, len: 5, wid: 10, ht: 5, wb: 7, drive: 4, cc: 1 |
 | GMC | 21 | 232 | 201 | 0 | 0 | 0 | z100: 204, ts: 186, fe: 71, wt: 35, cc: 13, nm: 7, trans: 3, len: 4, wid: 24, ht: 5, wb: 3, hp: 1, fuel: 1, drive: 5 |
 | Cadillac | 38 | 294 | 182 | 0 | 25 | 0 | z100: 116, ts: 121, fe: 73, drive: 30, wt: 25, cc: 42, trans: 9, len: 5, wid: 5, ht: 5, wb: 11, nm: 5, hp: 3 |
-| Infiniti | 22 | 178 | 158 | 0 | 5 | 0 | z100: 89, ts: 86, wt: 10, fe: 15, nm: 3, cc: 2, len: 2, wid: 2, ht: 2, wb: 1, drive: 1 |
 | Ferrari | 56 | 155 | 158 | 0 | 0 | 0 | len: 4, fe: 33, drive: 6, nm: 2, wt: 2, wid: 3, ht: 1, cc: 1, trans: 1, wb: 2 |
 | Mercedes-AMG | 26 | 167 | 140 | 0 | 0 | 0 | wt: 51, len: 44, wid: 44, ht: 44, wb: 39, fuel: 4, fe: 24, drive: 8, cc: 11, z100: 6, ts: 6, nm: 12, trans: 5 |
 | Genesis | 8 | 74 | 130 | 0 | 0 | 0 | z100: 47, ts: 44, nm: 10, wt: 11, len: 4, wid: 4, ht: 4, wb: 1, drive: 5, fe: 23, cc: 14, trans: 5, hp: 5 |
@@ -94,7 +95,6 @@ Missing values count only the rows in vehicles.js. Body type is not in most card
 | Daihatsu | 17 | 71 | 56 | 0 | 0 | 0 | z100: 11, ts: 6, fe: 8, wt: 9, wb: 2 |
 | Alpine | 4 | 25 | 56 | 0 | 0 | 0 | trans: 1, drive: 3, z100: 5, ts: 1, fe: 13, wt: 2, len: 5, wid: 5, ht: 5, wb: 2, nm: 6, cc: 7 |
 | Maybach | 3 | 7 | 53 | 0 | 0 | 0 | - |
-| Rolls-Royce | 16 | 53 | 52 | 0 | 2 | 0 | nm: 19, fe: 24, hp: 12, trans: 4, drive: 1, z100: 10, ts: 3, wt: 7, len: 4, wid: 6, ht: 9, wb: 4, cc: 6 |
 | Proton | 14 | 43 | 42 | 0 | 0 | 0 | z100: 9, ts: 10, fe: 9, wt: 1 |
 | Tata | 11 | 40 | 40 | 0 | 0 | 0 | z100: 23, ts: 20, fe: 36, wt: 14 |
 | Lada | 9 | 38 | 40 | 0 | 0 | 0 | - |

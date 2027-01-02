@@ -3206,13 +3206,34 @@
       return Promise.all([loadJsonOnce("oem-diagrams-1.json").catch(() => []), loadJsonOnce("oem-diagrams-2.json").catch(() => [])])
         .then(([a, b]) => [].concat(Array.isArray(a) ? a : [], Array.isArray(b) ? b : []));
     }
+    // True when short is found in long and the next character is not a digit, so "CX-3" does not match "CX-30".
+    function modelCodeHit(short, long) {
+      if (!short || !long) return false;
+      let i = long.indexOf(short);
+      while (i !== -1) {
+        if (!/[0-9]/.test(long.charAt(i + short.length) || "")) return true;
+        i = long.indexOf(short, i + 1);
+      }
+      return false;
+    }
     function oemDiagramMatchesVehicle(r, make, model) {
       if (!r || !r.diagramUrl) return false;
       if (make && r.make && vehicleName(r.make) !== make) return false;
       const rm = normModelName(r.model);
-      return Boolean(rm && model && (rm === model ||
-        (Math.min(rm.length, model.length) >= 2 && (rm.startsWith(model) || model.startsWith(rm))) ||
-        (Math.min(rm.length, model.length) >= 4 && (rm.includes(model) || model.includes(rm)))));
+      if (!rm) return false;
+      const keys = new Set(modelNameKeys(model, make));
+      const whole = normModelName(model);
+      if (whole) keys.add(whole);
+      for (const k of keys) {
+        if (!k) continue;
+        if (rm === k) return true;
+        const min = Math.min(rm.length, k.length);
+        const short = rm.length <= k.length ? rm : k;
+        const long = rm.length <= k.length ? k : rm;
+        if (min >= 2 && long.startsWith(short) && !/[0-9]/.test(long.charAt(short.length) || "")) return true;
+        if (min >= 4 && modelCodeHit(short, long)) return true;
+      }
+      return false;
     }
     function oemDiagramYearOk(r, year) {
       const y = Number(year) || 0;
@@ -3232,7 +3253,7 @@
         box.append(el("h3", "vd-h", "OEM Parts Diagrams with Part Numbers"));
         const rows = Array.isArray(list) ? list : [];
         const make = vehicleName(findCatalogMake(ctx.make) || ctx.make);
-        const model = normModelName(ctx.vehicleModelName || ctx.model);
+        const model = ctx.vehicleModelName || ctx.model;
         const allModelHits = rows.filter(r => oemDiagramMatchesVehicle(r, make, model));
         const yearHits = ctx.year ? allModelHits.filter(r => oemDiagramYearOk(r, ctx.year)) : allModelHits;
         const yearFallback = Boolean(ctx.year && allModelHits.length && !yearHits.length);
@@ -3541,8 +3562,11 @@
           if (!sameModelName(r.model, modelName, makeName)) {
             const aKeys = [...modelNameKeys(r.model, makeName)], bKeys = [...modelNameKeys(modelName, makeName)];
             const loose = aKeys.some(x => bKeys.some(y => {
+              if (!x || !y) return false;
               const min = Math.min(x.length, y.length);
-              return min >= 3 && (x.startsWith(y) || y.startsWith(x) || x.includes(y) || y.includes(x));
+              const short = x.length <= y.length ? x : y;
+              const long = x.length <= y.length ? y : x;
+              return min >= 3 && modelCodeHit(short, long);
             }));
             if (!loose) continue pickup;
           }
@@ -3551,7 +3575,7 @@
         const photoAll = (Array.isArray(apiPhotos) ? apiPhotos : []).filter(r =>
           vehicleName(findCatalogMake(r.make) || r.make) === makeV && sameModelName(r.model, modelName, makeName));
         const modelDiagrams = (Array.isArray(diagrams) ? diagrams : []).filter(r =>
-          oemDiagramMatchesVehicle(r, makeV, normModelName(modelName)));
+          oemDiagramMatchesVehicle(r, makeV, modelName));
         const yearDiagrams = ctx.year ? modelDiagrams.filter(r => oemDiagramYearOk(r, ctx.year)) : modelDiagrams;
         const diagramsAll = yearDiagrams.length ? yearDiagrams : modelDiagrams;
         const oilSvc = oilRowsFor(serviceGuide).filter(row => serviceRowMatchesYear(row, ctx.year));
