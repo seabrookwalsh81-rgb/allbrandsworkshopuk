@@ -4996,9 +4996,9 @@
       // Year photo card (same cached generation photo as the year grid).
       const hero = el("figure", "vd-hero"); hero.hidden = true;
       if (ctx.year) {
-        Promise.all([loadJsonOnce("generations.json").catch(() => ({})), imageManifest(), loadImageOverrides()]).then(([genData, manifest, overrides]) => {
+        Promise.all([loadJsonOnce("generations.json").catch(() => ({})), imageManifest(), loadImageOverrides(), carImageManifest()]).then(([genData, manifest, overrides, carManifest]) => {
           if (signal?.aborted) return;
-          const img = selectorImageForYear(manifest, overrides, genData, ctx.make, ctx.model, ctx.year);
+          const img = selectorImageForYear(manifest, overrides, genData, ctx.make, ctx.model, ctx.year, carManifest);
           if (!img) return;
           const im = el("img"); im.alt = `${ctx.make} ${ctx.model} ${ctx.year}`; im.loading = "lazy"; im.decoding = "async";
           wireImage(im, img, manifest);
@@ -5183,6 +5183,15 @@
     async function imageManifest() {
       try { return await loadJsonOnce("vehicle-images.json"); } catch { return {}; }
     }
+    // Hosted carimage.dev URLs for models that have no local photo yet (see scripts/carimage-dev-urls.mjs).
+    async function carImageManifest() {
+      try { return await loadJsonOnce("carimage-models.json"); } catch { return {}; }
+    }
+    function carImageFor(carManifest, make, model) {
+      const e = carManifest?.models?.[imgModelKey(make, model)];
+      if (!e?.url) return null;
+      return { carUrl: e.url, credit: e.credit || "Car Image API (carimage.dev)", creditUrl: e.creditUrl || "https://carimage.dev" };
+    }
     let overrideCache = null, overrideAt = 0;
     const OVERRIDE_MISS_KEY = "abb_overrides_missing_at";
     function overridesRecentlyMissing() {
@@ -5219,6 +5228,11 @@
     function wireImage(img, image, manifest, fallbackSrc) {
       const fb = fallbackSrc || SILHOUETTE_IMG;
       const local = image?.path ? IMG_LOCAL + encodeImagePath(image.path) : "";
+      if (image?.carUrl) {
+        img.src = image.carUrl;
+        img.onerror = () => showFallbackImage(img, fb);
+        return;
+      }
       if (image?.overrideUrl) {
         img.src = image.overrideUrl;
         img.onerror = () => { if (local) { img.onerror = () => showFallbackImage(img, fb); img.src = local; } else showFallbackImage(img, fb); };
@@ -5246,7 +5260,7 @@
       });
       return nav;
     }
-    function selectorImageForYear(manifest, overrides, genData, make, model, year) {
+    function selectorImageForYear(manifest, overrides, genData, make, model, year, carManifest) {
       const y = Number(year);
       const ov = overrides.get(imgOverrideKey(make, model, year));
       if (ov) return { overrideUrl: ov.url };
@@ -5258,7 +5272,7 @@
       }
       const me = manifest?.models?.[imgModelKey(make, model)];
       if (me?.image) return { path: me.image, credit: me.credit, creditUrl: me.creditUrl };
-      return null;
+      return carImageFor(carManifest, make, model);
     }
     function selectorCard({ manifest, image, label, sub, alt, fallbackSrc, onClick }) {
       const btn = el("button", "sel-card"); btn.type = "button";
@@ -5274,10 +5288,11 @@
     async function renderSelector(params, signal) {
       selectorView.hidden = false;
       selectorView.replaceChildren(el("p", "sel-hint", "Loading vehicle selector…"));
-      const [genData, manifest, overrides] = await Promise.all([
+      const [genData, manifest, overrides, carManifest] = await Promise.all([
         loadJsonOnce("generations.json").catch(() => ({})),
         imageManifest(),
         loadImageOverrides(),
+        carImageManifest(),
       ]);
       if (signal?.aborted) return;
       const makes = selectorMakes(genData);
@@ -5331,8 +5346,9 @@
           const ys = gens.length ? Math.min(...gens.map(g => g.from || 9999)) : (alt?.modelObj?.ys || null);
           const ye = gens.length ? Math.max(...gens.map(g => g.to || new Date().getFullYear())) : (alt?.modelObj?.ye || new Date().getFullYear());
           const sub = ys ? `${ys}–${ye}` : `${gens.length} generation(s)`;
+          const carImg = imagePath ? null : carImageFor(carManifest, make, m);
           grid.append(selectorCard({
-            manifest, image: imagePath ? { path: imagePath } : null, label: m, sub, alt: `${make} ${m}`,
+            manifest, image: imagePath ? { path: imagePath } : carImg, label: m, sub, alt: `${make} ${m}`,
             onClick: () => { location.hash = "#select&make=" + encodeURIComponent(make) + "&model=" + encodeURIComponent(m); },
           }));
         }
@@ -5351,6 +5367,7 @@
             if (e?.image) image = { path: e.image };
           }
           if (!image && modelImage) image = { path: modelImage };
+          if (!image) image = carImageFor(carManifest, make, model);
           const sub = gens.length ? (y.genName || "") : "";
           grid.append(selectorCard({
             manifest, image, label: String(y.year), sub, alt: `${make} ${model} ${y.year}`,

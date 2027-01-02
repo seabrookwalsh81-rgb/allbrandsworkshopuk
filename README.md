@@ -175,6 +175,21 @@ Set `UPLOAD_TO_STORAGE=1` (or pass `--upload-only`) to create the public Storage
 
 The GitHub Action **Apply Supabase migrations and deploy functions** runs on every push that touches `supabase/**` or `scripts/apply-supabase-migrations.mjs` (and on manual dispatch). It needs the repository secrets `SUPABASE_ACCESS_TOKEN` and `SUPABASE_PROJECT_ID`. It runs every file in `supabase/migrations/` in name order through the Supabase Management API, then deploys the `vrm-resolve` and `charm-guide` edge functions. If the repository secret `DVLA_API_KEY` exists, it also sets that function secret. No local Supabase CLI or service key is needed.
 
+### Car image API (carimage.dev) - optional
+Models with no local photo show the neutral silhouette. You can fill them with hosted photos from [carimage.dev](https://carimage.dev): 9 views, transparent background, and a right-hand-drive image for the UK market (`--market GB`). The site shows the hosted URL on selector cards and the vehicle detail hero when no local photo exists. The image loads from the carimage.dev CDN, so no key is in the page.
+
+1. Create an account at https://carimage.dev/dashboard and make an API key (`cimg_...`).
+2. Save it as the project secret `CARIMAGE_API_KEY` (Freebuff: Settings -> Project settings -> Secrets).
+3. List the next models without a photo (no key needed), then fill some:
+
+```bash
+node scripts/carimage-dev-urls.mjs --list --limit 30
+CARIMAGE_API_KEY=... node scripts/carimage-dev-urls.mjs --limit 30
+node scripts/carimage-dev-urls.mjs --pairs "Volkswagen:Golf R,BMW:M3" --limit 2
+```
+
+The script resolves each make and model for free, asks for hosted URLs (`POST /api/v1/hosted-urls`, market `GB` by default, view `front-3-4`, colour `silver`, 640x400 WebP/PNG), and writes `data/carimage-models.json`. Commit that file and push. An image counts once per month when it first loads on the site. Plans: Free 30 vehicle images (+30 one-time), Starter $59/month 100, Pro $99/month 2,500, Business $199/month 10,000. API docs: https://carimage.dev/agents.md
+
 ### Registration lookup (DVLA)
 
 The **Look up VRM** card on the home page calls the Supabase edge function `vrm-resolve`. The page always does a real DVLA lookup. Add `DVLA_API_KEY` as a GitHub repository secret (Settings -> Secrets and variables -> Actions); the **Apply Supabase migrations and deploy functions** workflow pushes it to the Supabase function. You can also add it directly in Supabase (Edge Functions -> Secrets). Demo results are marked as demo and never answer a real lookup. The page explains DVLA errors: a 404 means DVLA has no record for that registration; a 403 means DVLA did not accept the saved key.
