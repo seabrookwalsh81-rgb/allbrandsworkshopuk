@@ -4888,7 +4888,7 @@
     "vehicleMakes": [
       "Maxus"
     ],
-    "totalAftermarket": 69,
+    "totalAftermarket": 72,
     "aftermarket": [
       {
         "supplier": "MAHLE",
@@ -35255,6 +35255,115 @@
     ],
     "source": "RockAuto product information (OEM / Interchange Numbers)",
     "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=15782189&cc=0&pt=12910",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "1605177",
+    "name": "Brake Pad",
+    "category": "Brake Pad",
+    "vehicleMakes": [
+      "Opel",
+      "Vauxhall"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "HELLA / PAGID",
+        "articleNo": "355009221"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=14637897&cc=0&pt=1684",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "1608691680",
+    "name": "Brake Disc",
+    "category": "Brake Disc",
+    "vehicleMakes": [
+      "Citroën",
+      "Peugeot"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "FEBI",
+        "articleNo": "17822"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=6463452&cc=0&pt=1896",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "1K0615601AD",
+    "name": "Brake Disc",
+    "category": "Brake Disc",
+    "vehicleMakes": [
+      "Audi",
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR900466"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR900466"
+      },
+      {
+        "supplier": "QUALITY-BUILT",
+        "articleNo": "BR70004G"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3868935&cc=0&pt=1896",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "204 820 1145",
+    "name": "Wiper Blade",
+    "category": "Wiper Blade",
+    "vehicleMakes": [
+      "Lexus",
+      "Mercedes-Benz",
+      "Nissan",
+      "Toyota"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "VALEO",
+        "articleNo": "574491"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=4044180&cc=0&pt=8852",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "211 820 1445",
+    "name": "Wiper Blade",
+    "category": "Wiper Blade",
+    "vehicleMakes": [
+      "Porsche",
+      "Volkswagen"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "VAICO",
+        "articleNo": "V990002"
+      },
+      {
+        "supplier": "VALEO",
+        "articleNo": "900265B"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=19304253&cc=0&pt=8852",
     "checked": "2027-01-02"
   }
 ]

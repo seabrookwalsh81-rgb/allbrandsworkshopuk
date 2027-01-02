@@ -9528,6 +9528,270 @@
       "title": "More Information for DANA 119855",
       "alternateNumbers": [],
       "oemNumbers": []
+    },
+    {
+      "key": "HELLA / PAGID|355009221",
+      "searchId": 154,
+      "searchedPn": "1605177",
+      "brand": "HELLA / PAGID",
+      "part": "355009221",
+      "category": "Brake Pad",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=14637897&cc=0&pt=1684",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for HELLA / PAGID 355009221",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "0546449",
+        "1605009",
+        "1605035",
+        "1605080",
+        "1605099",
+        "1605177",
+        "1605252",
+        "1605456",
+        "1605957",
+        "1605992"
+      ]
+    },
+    {
+      "key": "FEBI|17822",
+      "searchId": 155,
+      "searchedPn": "1608691680",
+      "brand": "FEBI",
+      "part": "17822",
+      "category": "Rotor",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=6463452&cc=0&pt=1896",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for FEBI 17822",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "1608691680",
+        "1613191280",
+        "1618890380",
+        "4246R2",
+        "4246R4",
+        "424982",
+        "E169020"
+      ]
+    },
+    {
+      "key": "DURAGO|BR900466",
+      "searchId": 157,
+      "searchedPn": "1K0615601AD",
+      "brand": "DURAGO",
+      "part": "BR900466",
+      "category": "Rotor",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=3868935&cc=0&pt=1896",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for DURAGO BR900466",
+      "alternateNumbers": [
+        "45114G:8",
+        "AX900466:8",
+        "900466",
+        "AX900466"
+      ],
+      "oemNumbers": [
+        "1K0615601AD",
+        "1K0615601M",
+        "5Q0615601G"
+      ]
+    },
+    {
+      "key": "QUALITY-BUILT|BR70004G",
+      "searchId": 157,
+      "searchedPn": "1K0615601AD",
+      "brand": "QUALITY-BUILT",
+      "part": "BR70004G",
+      "category": "Rotor",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=14740505&cc=0&pt=1896",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for QUALITY-BUILT BR70004G",
+      "alternateNumbers": [
+        "MPABR70004G"
+      ],
+      "oemNumbers": [
+        "1K0615601AD",
+        "1K0615601M",
+        "5Q0615601G"
+      ]
+    },
+    {
+      "key": "FVP|BR900466",
+      "searchId": 157,
+      "searchedPn": "1K0615601AD",
+      "brand": "FVP",
+      "part": "BR900466",
+      "category": "Rotor",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=18761805&cc=0&pt=1896",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for FVP BR900466",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "1K0615601AD",
+        "1K0615601M",
+        "5Q0615601G"
+      ]
+    },
+    {
+      "key": "VALEO|604486",
+      "searchId": 158,
+      "searchedPn": "2048201145",
+      "brand": "VALEO",
+      "part": "604486",
+      "category": "Wiper Blade",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=10343912&cc=0&pt=8852",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for VALEO 604486",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "00009ADU24K",
+        "00009ADU24KA",
+        "00009ADU24UK",
+        "00009ADU24UKA",
+        "00009ADU26UKA",
+        "00009ADU28KA",
+        "10329206",
+        "10329207",
+        "10413111",
+        "1078200345"
+      ]
+    },
+    {
+      "key": "VALEO|574491",
+      "searchId": 158,
+      "searchedPn": "2048201145",
+      "brand": "VALEO",
+      "part": "574491",
+      "category": "Wiper Blade",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=4044180&cc=0&pt=8852",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for VALEO 574491",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "2048200945",
+        "2048201145",
+        "2048201300",
+        "2048201400",
+        "2048201945",
+        "2128201045",
+        "2128201745",
+        "2128201900",
+        "2128201945",
+        "212820194590"
+      ]
+    },
+    {
+      "key": "VALEO|24HB",
+      "searchId": 158,
+      "searchedPn": "2048201145",
+      "brand": "VALEO",
+      "part": "24HB",
+      "category": "Wiper Blade",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=6645612&cc=0&pt=8852",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for VALEO 24HB",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "00009ADU20KA",
+        "00009ADU21KA",
+        "00009ADU22KA",
+        "00009ADU24K",
+        "00009ADU24KA",
+        "00009ADU24UK",
+        "00009ADU24UKA",
+        "00009ADU26KA",
+        "00009ADU26UKA",
+        "00009ADU28KA"
+      ]
+    },
+    {
+      "key": "VAICO|V990002",
+      "searchId": 159,
+      "searchedPn": "2118201445",
+      "brand": "VAICO",
+      "part": "V990002",
+      "category": "Wiper Blade",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=19304253&cc=0&pt=8852",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for VAICO V990002",
+      "alternateNumbers": [
+        "V99-0002"
+      ],
+      "oemNumbers": [
+        "1J0998002",
+        "1J0998002A",
+        "1J1955425",
+        "1J1955425A",
+        "1J1955425B",
+        "1K0955429",
+        "2118200745",
+        "2118201245",
+        "2118201345",
+        "2118201445"
+      ]
+    },
+    {
+      "key": "VALEO|26OE",
+      "searchId": 159,
+      "searchedPn": "2118201445",
+      "brand": "VALEO",
+      "part": "26OE",
+      "category": "Wiper Blade",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=6645656&cc=0&pt=8852",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for VALEO 26OE",
+      "alternateNumbers": [
+        "604411"
+      ],
+      "oemNumbers": [
+        "1298200345",
+        "1298200845",
+        "13348838",
+        "1385434",
+        "1668201045",
+        "1768200645",
+        "1768202800",
+        "20849325",
+        "20981079",
+        "2108200245"
+      ]
+    },
+    {
+      "key": "VALEO|900265B",
+      "searchId": 159,
+      "searchedPn": "2118201445",
+      "brand": "VALEO",
+      "part": "900265B",
+      "category": "Wiper Blade",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=3836901&cc=0&pt=8852",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for VALEO 900265B",
+      "alternateNumbers": [
+        "900-26-5B"
+      ],
+      "oemNumbers": [
+        "1298200345",
+        "1298200845",
+        "2108200045",
+        "2108200245",
+        "2118200645",
+        "2118201445",
+        "2118201545",
+        "2118202045",
+        "2118202145",
+        "2118202245"
+      ]
     }
   ]
 }

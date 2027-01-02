@@ -4750,5 +4750,126 @@
     "note": "Category: Differential Shifter Seal",
     "info": "https://www.rockauto.com/en/moreinfo.php?pk=15849437&cc=0&pt=14046",
     "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=119855"
+  },
+  {
+    "key": "HELLA / PAGID|355009221",
+    "searchId": 154,
+    "searchedPn": "1605177",
+    "brand": "HELLA / PAGID",
+    "part": "355009221",
+    "category": "Brake Pad",
+    "note": "Category: Brake Pad",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=14637897&cc=0&pt=1684",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=1605177"
+  },
+  {
+    "key": "FEBI|17822",
+    "searchId": 155,
+    "searchedPn": "1608691680",
+    "brand": "FEBI",
+    "part": "17822",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=6463452&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=1608691680"
+  },
+  {
+    "key": "DURAGO|BR900466",
+    "searchId": 157,
+    "searchedPn": "1K0615601AD",
+    "brand": "DURAGO",
+    "part": "BR900466",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=3868935&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=1K0615601AD"
+  },
+  {
+    "key": "QUALITY-BUILT|BR70004G",
+    "searchId": 157,
+    "searchedPn": "1K0615601AD",
+    "brand": "QUALITY-BUILT",
+    "part": "BR70004G",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=14740505&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=1K0615601AD"
+  },
+  {
+    "key": "FVP|BR900466",
+    "searchId": 157,
+    "searchedPn": "1K0615601AD",
+    "brand": "FVP",
+    "part": "BR900466",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=18761805&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=1K0615601AD"
+  },
+  {
+    "key": "VALEO|604486",
+    "searchId": 158,
+    "searchedPn": "2048201145",
+    "brand": "VALEO",
+    "part": "604486",
+    "category": "Wiper Blade",
+    "note": "Category: Wiper Blade",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=10343912&cc=0&pt=8852",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=2048201145"
+  },
+  {
+    "key": "VALEO|574491",
+    "searchId": 158,
+    "searchedPn": "2048201145",
+    "brand": "VALEO",
+    "part": "574491",
+    "category": "Wiper Blade",
+    "note": "Category: Wiper Blade",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=4044180&cc=0&pt=8852",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=2048201145"
+  },
+  {
+    "key": "VALEO|24HB",
+    "searchId": 158,
+    "searchedPn": "2048201145",
+    "brand": "VALEO",
+    "part": "24HB",
+    "category": "Wiper Blade",
+    "note": "Category: Wiper Blade",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=6645612&cc=0&pt=8852",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=2048201145"
+  },
+  {
+    "key": "VAICO|V990002",
+    "searchId": 159,
+    "searchedPn": "2118201445",
+    "brand": "VAICO",
+    "part": "V990002",
+    "category": "Wiper Blade",
+    "note": "Category: Wiper Blade",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=19304253&cc=0&pt=8852",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=2118201445"
+  },
+  {
+    "key": "VALEO|26OE",
+    "searchId": 159,
+    "searchedPn": "2118201445",
+    "brand": "VALEO",
+    "part": "26OE",
+    "category": "Wiper Blade",
+    "note": "Category: Wiper Blade",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=6645656&cc=0&pt=8852",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=2118201445"
+  },
+  {
+    "key": "VALEO|900265B",
+    "searchId": 159,
+    "searchedPn": "2118201445",
+    "brand": "VALEO",
+    "part": "900265B",
+    "category": "Wiper Blade",
+    "note": "Category: Wiper Blade",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=3836901&cc=0&pt=8852",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=2118201445"
   }
 ]
