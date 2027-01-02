@@ -4888,7 +4888,7 @@
     "vehicleMakes": [
       "Maxus"
     ],
-    "totalAftermarket": 33,
+    "totalAftermarket": 36,
     "aftermarket": [
       {
         "supplier": "MAHLE",
@@ -32486,5 +32486,137 @@
     "source": "RockAuto product information (OEM / Interchange Numbers)",
     "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=19192457&cc=0&pt=1896",
     "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "1161771",
+    "name": "Chemical gasket",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volvo"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "ELRING",
+        "articleNo": "610023"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=18335701&cc=0&pt=1000166",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "22401-1KC1C",
+    "name": "SPARK PLUG",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Infiniti"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "AUTOLITE",
+        "articleNo": "XP5683"
+      },
+      {
+        "supplier": "SKP",
+        "articleNo": "SP1029"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11398217&cc=0&pt=7212",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "22401-1LA1C",
+    "name": "SPARK PLUG",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Infiniti"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "AUTOLITE",
+        "articleNo": "XP5683"
+      },
+      {
+        "supplier": "SKP",
+        "articleNo": "SP1029"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11398217&cc=0&pt=7212",
+    "checked": "2027-01-01"
+  },
+  {
+    "oemNumber": "651 180 0109",
+    "name": "Oil Filter",
+    "category": "Oil Filter",
+    "vehicleMakes": [
+      "Mercedes-Benz"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "PUROLATOR",
+        "articleNo": "L21405"
+      },
+      {
+        "supplier": "PRO-TEC",
+        "articleNo": "PXL10026"
+      },
+      {
+        "supplier": "ULTRA-POWER",
+        "articleNo": "WL10026"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=13771825&cc=0&pt=5340",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "7L6 615 301 E",
+    "name": "Brake Disc",
+    "category": "Brake Disc",
+    "vehicleMakes": [
+      "Porsche"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR900474"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90047401"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR90047401"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3870810&cc=0&pt=1896",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "81229407439",
+    "name": "Gasket, timing case",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "ELRING",
+        "articleNo": "610023"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=18335701&cc=0&pt=1000166",
+    "checked": "2027-01-02"
   }
 ]

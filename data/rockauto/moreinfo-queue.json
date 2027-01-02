@@ -3672,5 +3672,82 @@
     "note": "Category: Oil Filter",
     "info": "https://www.rockauto.com/en/moreinfo.php?pk=11117861&cc=0&pt=5340",
     "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=6111800009"
+  },
+  {
+    "key": "PRO-TEC|PXL10026",
+    "searchId": 106,
+    "searchedPn": "6511800109",
+    "brand": "PRO-TEC",
+    "part": "PXL10026",
+    "category": "Oil Filter",
+    "note": "Category: Oil Filter",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=13771825&cc=0&pt=5340",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=6511800109"
+  },
+  {
+    "key": "ULTRA-POWER|WL10026",
+    "searchId": 106,
+    "searchedPn": "6511800109",
+    "brand": "ULTRA-POWER",
+    "part": "WL10026",
+    "category": "Oil Filter",
+    "note": "Category: Oil Filter",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=7564704&cc=0&pt=5340",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=6511800109"
+  },
+  {
+    "key": "PUROLATOR|L21405",
+    "searchId": 106,
+    "searchedPn": "6511800109",
+    "brand": "PUROLATOR",
+    "part": "L21405",
+    "category": "Oil Filter [Wholesaler Closeout -- 30 Day Warranty]",
+    "note": "Category: Oil Filter [Wholesaler Closeout -- 30 Day Warranty]",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=14778381&cc=0&pt=5340",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=6511800109"
+  },
+  {
+    "key": "DURAGO|BR900474",
+    "searchId": 108,
+    "searchedPn": "7L6615301E",
+    "brand": "DURAGO",
+    "part": "BR900474",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=3870810&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=7L6615301E"
+  },
+  {
+    "key": "FVP|BR90047401",
+    "searchId": 108,
+    "searchedPn": "7L6615301E",
+    "brand": "FVP",
+    "part": "BR90047401",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=18559713&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=7L6615301E"
+  },
+  {
+    "key": "DURAGO|BR90047401",
+    "searchId": 108,
+    "searchedPn": "7L6615301E",
+    "brand": "DURAGO",
+    "part": "BR90047401",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=11330145&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=7L6615301E"
+  },
+  {
+    "key": "ELRING|610023",
+    "searchId": 111,
+    "searchedPn": "81229407439",
+    "brand": "ELRING",
+    "part": "610023",
+    "category": "Gasket Sealant",
+    "note": "Category: Gasket Sealant",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=18335701&cc=0&pt=1000166",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=81229407439"
   }
 ]
