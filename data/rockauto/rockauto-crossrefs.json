@@ -10437,15 +10437,59 @@
     "vehicleMakes": [
       "Volvo"
     ],
-    "totalAftermarket": 1,
+    "totalAftermarket": 2,
     "aftermarket": [
       {
         "supplier": "AJUSA",
         "articleNo": "75000400"
+      },
+      {
+        "supplier": "ELRING",
+        "articleNo": "509860"
       }
     ],
     "source": "RockAuto product information (OEM / Interchange Numbers)",
     "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=12580601&cc=0&pt=10710",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "90542114",
+    "name": "COMPOUND,LOCKING,50GRAMS,HOSE,FUEL EVAPORATION",
+    "category": "Fuel & Exhaust",
+    "vehicleMakes": [
+      "Opel",
+      "Vauxhall"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "ELRING",
+        "articleNo": "777792"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=15090941&cc=0&pt=10710",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "D154103A1",
+    "name": "Gasket, automatic transmission oil sump",
+    "category": "Lubricants & Fluids",
+    "vehicleMakes": [
+      "Audi",
+      "SEAT",
+      "Volkswagen",
+      "Škoda"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "ELRING",
+        "articleNo": "777792"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=15090941&cc=0&pt=10710",
     "checked": "2027-01-02"
   }
 ]

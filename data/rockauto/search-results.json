@@ -15906,6 +15906,134 @@
           "text": "AJUSA 75000400 Info"
         }
       ]
+    },
+    {
+      "id": 184,
+      "pn": "AMV18820003",
+      "search": "AMV18820003",
+      "make": "Volkswagen",
+      "name": "Gasket, automatic transmission oil sump",
+      "models": [
+        "Golf"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=AMV18820003",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "count": 1,
+      "rows": [
+        {
+          "brand": "ELRING",
+          "part": "461682",
+          "note": "Category: Valve Cover Gasket",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=14952713&cc=0&pt=10710",
+          "text": "ELRING 461682 Available as universal article as well, See article No.: 461.682 EL-LIQ 74; Material: Zinc-Copper brazing alloy (ZN-CU) Info"
+        }
+      ]
+    },
+    {
+      "id": 185,
+      "pn": "D000200",
+      "search": "D000200",
+      "make": "Volkswagen",
+      "name": "Gasket, automatic transmission oil sump",
+      "models": [
+        "Golf"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=D000200",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "count": 0,
+      "rows": []
+    },
+    {
+      "id": 186,
+      "pn": "D000400",
+      "search": "D000400",
+      "make": "Volkswagen",
+      "name": "Gasket, automatic transmission oil sump",
+      "models": [
+        "Golf"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=D000400",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "count": 1,
+      "rows": [
+        {
+          "brand": "VICTOR REINZ",
+          "part": "703141410",
+          "note": "Category: Oil Pan Gasket",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11499773&cc=0&pt=5436",
+          "text": "VICTOR REINZ 703141410 Info"
+        }
+      ]
+    },
+    {
+      "id": 187,
+      "pn": "D000400A2",
+      "search": "D000400A2",
+      "make": "Volkswagen",
+      "name": "Gasket, automatic transmission oil sump",
+      "models": [
+        "Golf"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=D000400A2",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "count": 0,
+      "rows": []
+    },
+    {
+      "id": 188,
+      "pn": "D000400A3",
+      "search": "D000400A3",
+      "make": "Volkswagen",
+      "name": "Gasket, automatic transmission oil sump",
+      "models": [
+        "Golf"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=D000400A3",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "count": 0,
+      "rows": []
+    },
+    {
+      "id": 189,
+      "pn": "D154103A1",
+      "search": "D154103A1",
+      "make": "Volkswagen",
+      "name": "Gasket, automatic transmission oil sump",
+      "models": [
+        "Golf"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=D154103A1",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "count": 3,
+      "rows": [
+        {
+          "brand": "ELRING",
+          "part": "777792",
+          "note": "Category: Valve Cover Gasket",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15090941&cc=0&pt=10710",
+          "text": "ELRING 777792 Info"
+        },
+        {
+          "brand": "AJUSA",
+          "part": "75000400",
+          "note": "Category: Valve Cover Gasket",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=12580601&cc=0&pt=10710",
+          "text": "AJUSA 75000400 Info"
+        },
+        {
+          "brand": "ELRING",
+          "part": "509860",
+          "note": "Category: Valve Cover Gasket",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10405384&cc=0&pt=10710",
+          "text": "ELRING 509860 Info"
+        }
+      ]
     }
   ]
 }

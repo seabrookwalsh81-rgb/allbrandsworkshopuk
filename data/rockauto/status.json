@@ -1,21 +1,21 @@
 {
   "checked": "2027-01-02",
-  "lastRunAt": "2027-01-02T14:08:58.962Z",
-  "lastStatus": "blocked",
-  "searchesDone": 0,
-  "infoDone": 0,
-  "totalSearches": 183,
-  "totalInfoPages": 496,
-  "blocked": true,
-  "blockedAt": "about:blank",
+  "lastRunAt": "2027-01-02T14:38:51.842Z",
+  "lastStatus": "ok",
+  "searchesDone": 6,
+  "infoDone": 2,
+  "totalSearches": 189,
+  "totalInfoPages": 498,
+  "blocked": false,
+  "blockedAt": null,
   "diagnostic": {
     "home": {
-      "url": "about:blank",
-      "title": "",
+      "url": "https://www.rockauto.com/",
+      "title": "RockAuto | All The Parts Your Car Will Ever Need",
       "blocked": false,
-      "rockautoPage": false,
-      "error": "page.goto: Timeout 25000ms exceeded.\nCall log:\n  - navigating to \"https://www.rockauto.com/\", waiting until \"domcontentloaded\"\n",
-      "head": ""
+      "rockautoPage": true,
+      "error": null,
+      "head": "\t\nALL THE PARTS YOUR CAR WILL EVER NEED\n\t\nHelp\nPages\nOrder Status\n& Returns\nPromotions\n& Rebates\nAccount\n(Optional)\nPart CatalogPart Number SearchTools & Universal PartsCart \n       \n\t\n\t\n\n\nBigger\n\n\n   <2007\nABARTH\t\nAC\t\nACURA\t\nALFA ROMEO\t\nALLARD\t\nALLSTATE\t\nALPINE\t\nALVIS\t\nAM GENERAL\t\nAMERICAN AUSTIN\t\nAMERICAN BANTAM\t\nAMERICAN MOTORS\t\nAMPHICAR\t\nAPOLLO\t\nAPPERSON\t\nARMSTRONG-SIDDELEY\t\nARNOLT-BRISTOL\t\nAR"
     }
   }
 }
