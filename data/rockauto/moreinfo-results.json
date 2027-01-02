@@ -11001,6 +11001,43 @@
         "1510181",
         "1761780"
       ]
+    },
+    {
+      "key": "AJUSA|75000200",
+      "searchId": 192,
+      "searchedPn": "D176404A2",
+      "brand": "AJUSA",
+      "part": "75000200",
+      "category": "Gasket Maker",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=8527752&cc=0&pt=1000164",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for AJUSA 75000200",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "D176404A2"
+      ]
+    },
+    {
+      "key": "ELRING|030793",
+      "searchId": 192,
+      "searchedPn": "D176404A2",
+      "brand": "ELRING",
+      "part": "030793",
+      "category": "Oil Pan Gasket",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=15101721&cc=0&pt=5436",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for ELRING 030793",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "9900031071",
+        "9900031071000",
+        "9900034220",
+        "9900034220000",
+        "D176404A2",
+        "D176404M2"
+      ]
     }
   ]
 }

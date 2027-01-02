@@ -10491,5 +10491,48 @@
     "source": "RockAuto product information (OEM / Interchange Numbers)",
     "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=15090941&cc=0&pt=10710",
     "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "D176404A2",
+    "name": "Gasket, automatic transmission oil sump",
+    "category": "Lubricants & Fluids",
+    "vehicleMakes": [
+      "SEAT",
+      "Volkswagen",
+      "Škoda"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "AJUSA",
+        "articleNo": "75000200"
+      },
+      {
+        "supplier": "ELRING",
+        "articleNo": "030793"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=8527752&cc=0&pt=1000164",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "D176404M2",
+    "name": "Gasket, automatic transmission oil sump",
+    "category": "Lubricants & Fluids",
+    "vehicleMakes": [
+      "Volkswagen",
+      "Škoda"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "ELRING",
+        "articleNo": "030793"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=15101721&cc=0&pt=5436",
+    "checked": "2027-01-02"
   }
 ]
