@@ -129,7 +129,7 @@ No app UI code from these repositories is copied; only the data and schema are e
 
 The header button **Select Vehicle** (or `#select`) opens a 7zap-style step-by-step selector in a light panel with white rounded cards and a breadcrumb at the top (`Brands > Audi > A1 > 2019`).
 
-1. **Step 1 - Brands**: responsive card grid of all makes in the database (2 columns on mobile, 4-6 on desktop). The transparent manufacturer logo from `filippofilip95/car-logos-dataset` (`logos/optimized/*.png`) sits on top, with the bold brand name below. Makes missing from that dataset use a neutral generic badge.
+1. **Step 1 - Brands**: responsive card grid of all makes in the database (2 columns on mobile, 4-6 on desktop). The transparent manufacturer logo from `filippofilip95/car-logos-dataset` (`logos/optimized/*.png`) sits on top, with the bold brand name below. Makes missing from that dataset use a neutral generic badge. Brands sold, or once sold, in the UK come first in alphabetical order; makes not seen in the UK go to the bottom. The same UK-first order is used by the home brand grid, the Browse makes list and the make menu (`UK_BRAND_NAMES` and `ukMakeCompare` in `index.html`).
 2. **Step 2 - Models**: tap a brand to see every model for it, each with a background-removed, left-facing car cutout and the model name below.
 3. **Step 3 - Years**: tap a model to see every available model year from `generations.json` (with the model years in `vehicles.js` as a fallback), each with the year in bold and the generation name below. Tap a year to open the Vehicle Detail page with breadcrumb, **Engine / Trim** selector, a year photo card, and the four tabs (Specs & Service Schedule, Parts Categories, Repair Guides & Diagrams, Fault Codes).
 

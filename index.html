@@ -5113,6 +5113,26 @@
       return out.filter(g => { const k = g.genName + "|" + g.from; if (seen.has(k)) return false; seen.add(k); return true; })
         .sort((a, b) => (a.from ?? 9999) - (b.from ?? 9999));
     }
+    // Brands sold, or once sold, in the UK come first in every brand list; makes not seen in the UK go to the bottom.
+    const UK_BRAND_NAMES = [
+      "Abarth", "AC", "Aixam", "Alfa Romeo", "Alpina", "Alpine", "Ariel", "Aston Martin", "Audi", "Austin",
+      "BAC", "Bentley", "BMW", "Bristol", "Bugatti", "BYD", "Caterham", "Chevrolet", "Chrysler", "Citroën",
+      "Cupra", "Dacia", "DAF", "Daewoo", "Daihatsu", "Datsun", "De Tomaso", "Dodge", "DS", "DS Automobiles",
+      "Ferrari", "Fiat", "Ford", "Genesis", "Ginetta", "Gordon Murray Automotive", "Honda", "Honda Motorcycles",
+      "Hyundai", "Infiniti", "Ineos", "Isuzu", "Iveco", "Jaecoo", "Jaguar", "Jeep", "John Deere", "Kawasaki",
+      "KGM", "Kia", "Koenigsegg", "KTM", "Lada", "Lamborghini", "Lancia", "Land Rover", "Leapmotor", "LEVC",
+      "Lexus", "Ligier", "Lister", "Lotus", "MAN", "Maserati", "Maxus", "Maybach", "Mazda", "McLaren",
+      "Mercedes-AMG", "Mercedes-Benz", "Mercedes-Benz Trucks", "MG", "MINI", "Mitsubishi", "Morgan", "Morris",
+      "Munro", "Nissan", "Noble", "Omoda", "Opel", "Ora", "Perodua", "Peugeot", "Polestar", "Porsche",
+      "Proton", "Reliant", "Renault", "Renault Trucks", "Rimac", "Rolls-Royce", "Rover", "Saab", "Scania", "SEAT",
+      "Seat", "Škoda", "Skoda", "Smart", "SsangYong", "Subaru", "Suzuki", "Suzuki Motorcycles", "Talbot", "Tesla",
+      "Toyota", "Triumph", "TVR", "Vauxhall", "Volkswagen", "Volvo", "Volvo Trucks", "Westfield", "Yamaha", "Yugo"
+    ];
+    const UK_BRANDS = new Set(UK_BRAND_NAMES.map(imgAlnum));
+    function ukMakeCompare(a, b) {
+      const ra = UK_BRANDS.has(imgAlnum(a)) ? 0 : 1, rb = UK_BRANDS.has(imgAlnum(b)) ? 0 : 1;
+      return (ra - rb) || sorter.compare(a, b);
+    }
     function selectorMakes(genData) {
       const map = new Map();
       const add = name => {
@@ -5122,7 +5142,7 @@
       };
       for (const m of getAllMakes()) add(m);
       for (const b of Object.values(genData?.brands || {})) add(b?.name);
-      return [...map.values()].sort(sorter.compare);
+      return [...map.values()].sort(ukMakeCompare);
     }
     function selectorModelsFor(genData, make) {
       const map = new Map();
@@ -5624,7 +5644,7 @@
       treeView.replaceChildren();
       const grid = el("div", "grid two-columns");
       if (treeState.level === "brand") {
-        const brands = getAllMakes();
+        const brands = getAllMakes().slice().sort(ukMakeCompare);
         brands.forEach(b => {
           const gCount = (catalog || []).filter(g => g.brand === b).length;
           const mCount = VEHICLE_DATA[b] ? Object.keys(VEHICLE_DATA[b]).length : 0;
@@ -6485,7 +6505,7 @@
           crossReference = false; toggle.setAttribute("aria-pressed", "false");
           treeMode = false; browseModeBtn.setAttribute("aria-pressed", "false");
           qInp.value = "";
-          updateOptions(makeSel, "All Makes", getAllMakes());
+          updateOptions(makeSel, "All Makes", getAllMakes(), ukMakeCompare);
           const known = Boolean(canon) && [...makeSel.options].some(o => o.value === canon);
           makeSel.value = known ? canon : "";
           updateOptions(modelSel, "All Models", known ? getModelsForMake(canon) : [], modelSorter);
@@ -7034,7 +7054,7 @@
     }
 
     // Populate makes immediately from VEHICLE_DATA before Supabase returns
-    updateOptions(makeSel, "All Makes", getAllMakes());
+    updateOptions(makeSel, "All Makes", getAllMakes(), ukMakeCompare);
     updateFilters();
     initAuth();
 
@@ -7048,7 +7068,7 @@
         const {id, model, engine, category, title} = normalized;
         return {id, brand, model, engine, category, title};
       }));
-      updateOptions(makeSel, "All Makes", getAllMakes());
+      updateOptions(makeSel, "All Makes", getAllMakes(), ukMakeCompare);
       updateFilters();
       if (detail.hidden) renderList();
       catalogResolve();
@@ -7146,8 +7166,7 @@
       const count = document.getElementById("brand-count");
       const genData = await loadJsonOnce("generations.json").catch(() => null);
       const makes = selectorMakes(genData)
-        .filter(m => m && !/^unknown/i.test(String(m).trim()))
-        .sort((a, b) => sorter.compare(a, b));
+        .filter(m => m && !/^unknown/i.test(String(m).trim()));
       makes.forEach(registerBrand);
       grid.replaceChildren();
       const cards = [];
