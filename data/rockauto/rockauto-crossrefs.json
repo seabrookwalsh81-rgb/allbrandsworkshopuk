@@ -7843,5 +7843,471 @@
     "source": "RockAuto product information (OEM / Interchange Numbers)",
     "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=6645352&cc=0&pt=8852",
     "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "0DR301519",
+    "name": "Hydraulic Filter, automatic transmission",
+    "category": "Filters",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "ELRING",
+        "articleNo": "224210"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V202090"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V202090XXL"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=17307753&cc=0&pt=8546",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "24115A13115",
+    "name": "Hydraulic Filter Kit, automatic transmission",
+    "category": "Filters",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 8,
+    "aftermarket": [
+      {
+        "supplier": "BECK/ARNLEY",
+        "articleNo": "0440409"
+      },
+      {
+        "supplier": "ELRING",
+        "articleNo": "224210"
+      },
+      {
+        "supplier": "SPECTRA PREMIUM",
+        "articleNo": "TP0853"
+      },
+      {
+        "supplier": "ÜRO PARTS",
+        "articleNo": "24118612901PRM"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V200582"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V200588"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V202090"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V202090XXL"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=17307753&cc=0&pt=8546",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "24115A13116",
+    "name": "Hydraulic Filter Kit, automatic transmission",
+    "category": "Filters",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 4,
+    "aftermarket": [
+      {
+        "supplier": "ELRING",
+        "articleNo": "224210"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V200582"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V202090"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V202090XXL"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=17307753&cc=0&pt=8546",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "24117604960",
+    "name": "Hydraulic Filter Kit, automatic transmission",
+    "category": "Filters",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 9,
+    "aftermarket": [
+      {
+        "supplier": "BECK/ARNLEY",
+        "articleNo": "0440409"
+      },
+      {
+        "supplier": "DORMAN",
+        "articleNo": "265853"
+      },
+      {
+        "supplier": "ELRING",
+        "articleNo": "224210"
+      },
+      {
+        "supplier": "SPECTRA PREMIUM",
+        "articleNo": "TP0853"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V200582"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V200587"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V200588"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V202090"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V202090XXL"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=17307753&cc=0&pt=8546",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "24117613253",
+    "name": "Hydraulic Filter Kit, automatic transmission",
+    "category": "Filters",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 9,
+    "aftermarket": [
+      {
+        "supplier": "BECK/ARNLEY",
+        "articleNo": "0440409"
+      },
+      {
+        "supplier": "DORMAN",
+        "articleNo": "265853"
+      },
+      {
+        "supplier": "ELRING",
+        "articleNo": "224210"
+      },
+      {
+        "supplier": "SPECTRA PREMIUM",
+        "articleNo": "TP0853"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V200582"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V200587"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V200588"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V202090"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V202090XXL"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=17307753&cc=0&pt=8546",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "24117624192",
+    "name": "Hydraulic Filter Kit, automatic transmission",
+    "category": "Filters",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 10,
+    "aftermarket": [
+      {
+        "supplier": "BECK/ARNLEY",
+        "articleNo": "0440409"
+      },
+      {
+        "supplier": "DORMAN",
+        "articleNo": "265853"
+      },
+      {
+        "supplier": "ELRING",
+        "articleNo": "224210"
+      },
+      {
+        "supplier": "SKP",
+        "articleNo": "SK265853"
+      },
+      {
+        "supplier": "SPECTRA PREMIUM",
+        "articleNo": "TP0853"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V200582"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V200587"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V200588"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V202090"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V202090XXL"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=17307753&cc=0&pt=8546",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "24118612901",
+    "name": "Hydraulic Filter Kit, automatic transmission",
+    "category": "Filters",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 10,
+    "aftermarket": [
+      {
+        "supplier": "BECK/ARNLEY",
+        "articleNo": "0440409"
+      },
+      {
+        "supplier": "DORMAN",
+        "articleNo": "265853"
+      },
+      {
+        "supplier": "ELRING",
+        "articleNo": "224210"
+      },
+      {
+        "supplier": "SPECTRA PREMIUM",
+        "articleNo": "TP0853"
+      },
+      {
+        "supplier": "ÜRO PARTS",
+        "articleNo": "24118612901PRM"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V200582"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V200587"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V200588"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V202090"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V202090XXL"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=17307753&cc=0&pt=8546",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "24118743462",
+    "name": "Hydraulic Filter Kit, automatic transmission",
+    "category": "Filters",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "ELRING",
+        "articleNo": "224210"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=17307753&cc=0&pt=8546",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "24115A13115PART",
+    "name": "Hydraulic Filter Kit, automatic transmission",
+    "category": "Filters",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "VAICO",
+        "articleNo": "V200582"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11277124&cc=0&pt=8546",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "24115A13116PART",
+    "name": "Hydraulic Filter Kit, automatic transmission",
+    "category": "Filters",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "VAICO",
+        "articleNo": "V200582"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11277124&cc=0&pt=8546",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "24118612901PART",
+    "name": "Hydraulic Filter Kit, automatic transmission",
+    "category": "Filters",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "VAICO",
+        "articleNo": "V200582"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V200587"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11277124&cc=0&pt=8546",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "5A13115",
+    "name": "Hydraulic Filter Kit, automatic transmission",
+    "category": "Filters",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "VAICO",
+        "articleNo": "V200582"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V202090"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V202090XXL"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11277124&cc=0&pt=8546",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "24117604960PART",
+    "name": "Hydraulic Filter Kit, automatic transmission",
+    "category": "Filters",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "VAICO",
+        "articleNo": "V200587"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11259052&cc=0&pt=8600",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "24117613253PART",
+    "name": "Hydraulic Filter Kit, automatic transmission",
+    "category": "Filters",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "VAICO",
+        "articleNo": "V200587"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11259052&cc=0&pt=8600",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "24117624192PART",
+    "name": "Hydraulic Filter Kit, automatic transmission",
+    "category": "Filters",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "VAICO",
+        "articleNo": "V200587"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11259052&cc=0&pt=8600",
+    "checked": "2027-01-02"
   }
 ]

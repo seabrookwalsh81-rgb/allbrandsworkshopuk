@@ -11878,6 +11878,466 @@
           "text": "VALEO 12E Ultimate Rear; Conventional; BBI Composite Blade Info"
         }
       ]
+    },
+    {
+      "id": 124,
+      "pn": "24115A13115",
+      "search": "24115A13115",
+      "make": "BMW",
+      "name": "Hydraulic Filter Kit, automatic transmission",
+      "models": [
+        "3 Series"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=24115A13115",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "count": 8,
+      "rows": [
+        {
+          "brand": "ELRING",
+          "part": "224210",
+          "note": "Category: Fluid Pan",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=17307753&cc=0&pt=8546",
+          "text": "ELRING 224210 w/ Integrated Hydraulic Filter Info"
+        },
+        {
+          "brand": "ÜRO PARTS",
+          "part": "24118612901PRM",
+          "note": "Category: Fluid Pan",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10210668&cc=0&pt=8546",
+          "text": "ÜRO PARTS 24118612901PRM ÜRO Solutions; HD Aluminum Upgrade, Cooling Fins, Replaceable Filter; Bolts Not Included; Kit Info"
+        },
+        {
+          "brand": "SPECTRA PREMIUM",
+          "part": "TP0853",
+          "note": "Category: Fluid Pan",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16148793&cc=0&pt=8546",
+          "text": "SPECTRA PREMIUM TP0853 Info"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V200582",
+          "note": "Category: Fluid Pan",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11277124&cc=0&pt=8546",
+          "text": "VAICO V200582 Includes: w/ Seal, w/ Transmission Filter, w/ Drain Plug, w/o Oil, w/o Screws Info"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V200588",
+          "note": "Category: Fluid Pan",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11259056&cc=0&pt=8546",
+          "text": "VAICO V200588 Expert Kits + Info"
+        },
+        {
+          "brand": "BECK/ARNLEY",
+          "part": "0440409",
+          "note": "Category: Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10176976&cc=0&pt=8600",
+          "text": "BECK/ARNLEY 0440409 Info"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V202090",
+          "note": "Category: Transmission Service Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11259684&cc=0&pt=68149",
+          "text": "VAICO V202090 Oil Pan W/ Gasket, Transmission Oil (8HP 8 L), Instl Hardware; Expert Kits + : Contains (ATF 8HP 1 LTR) Info"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V202090XXL",
+          "note": "Category: Transmission Service Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11259692&cc=0&pt=68149",
+          "text": "VAICO V202090XXL Oil Pan W/ Gasket, Transmission Oil (8HP 11 L), Instl Hardware Info"
+        }
+      ]
+    },
+    {
+      "id": 125,
+      "pn": "24115A13116",
+      "search": "24115A13116",
+      "make": "BMW",
+      "name": "Hydraulic Filter Kit, automatic transmission",
+      "models": [
+        "3 Series"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=24115A13116",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "count": 6,
+      "rows": [
+        {
+          "brand": "ELRING",
+          "part": "224210",
+          "note": "Category: Fluid Pan",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=17307753&cc=0&pt=8546",
+          "text": "ELRING 224210 w/ Integrated Hydraulic Filter Info"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V200582",
+          "note": "Category: Fluid Pan",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11277124&cc=0&pt=8546",
+          "text": "VAICO V200582 Includes: w/ Seal, w/ Transmission Filter, w/ Drain Plug, w/o Oil, w/o Screws Info"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V202090",
+          "note": "Category: Transmission Service Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11259684&cc=0&pt=68149",
+          "text": "VAICO V202090 Oil Pan W/ Gasket, Transmission Oil (8HP 8 L), Instl Hardware; Expert Kits + : Contains (ATF 8HP 1 LTR) Info"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V202090XXL",
+          "note": "Category: Transmission Service Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11259692&cc=0&pt=68149",
+          "text": "VAICO V202090XXL Oil Pan W/ Gasket, Transmission Oil (8HP 11 L), Instl Hardware Info"
+        },
+        {
+          "brand": "FEBI",
+          "part": "171618",
+          "note": "Category: Fluid Pan",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=19145845&cc=0&pt=8546",
+          "text": "FEBI 171618 Febiplus; Strainer; w/ Gasket; Oil Pan and Filter Assembly for Automatic Transmission Info"
+        },
+        {
+          "brand": "HENGST",
+          "part": "HG115HD846",
+          "note": "Category: Fluid Pan",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16221565&cc=0&pt=8546",
+          "text": "HENGST HG115HD846 Info"
+        }
+      ]
+    },
+    {
+      "id": 126,
+      "pn": "24117604960",
+      "search": "24117604960",
+      "make": "BMW",
+      "name": "Hydraulic Filter Kit, automatic transmission",
+      "models": [
+        "3 Series"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=24117604960",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "count": 9,
+      "rows": [
+        {
+          "brand": "VAICO",
+          "part": "V200587",
+          "note": "Category: Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11259052&cc=0&pt=8600",
+          "text": "VAICO V200587 Hydraulic Filter Set; Includes Transmission Oil Pan; Expert Kits + Info"
+        },
+        {
+          "brand": "ELRING",
+          "part": "224210",
+          "note": "Category: Fluid Pan",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=17307753&cc=0&pt=8546",
+          "text": "ELRING 224210 w/ Integrated Hydraulic Filter Info"
+        },
+        {
+          "brand": "SPECTRA PREMIUM",
+          "part": "TP0853",
+          "note": "Category: Fluid Pan",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16148793&cc=0&pt=8546",
+          "text": "SPECTRA PREMIUM TP0853 Info"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V200582",
+          "note": "Category: Fluid Pan",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11277124&cc=0&pt=8546",
+          "text": "VAICO V200582 Includes: w/ Seal, w/ Transmission Filter, w/ Drain Plug, w/o Oil, w/o Screws Info"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V200588",
+          "note": "Category: Fluid Pan",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11259056&cc=0&pt=8546",
+          "text": "VAICO V200588 Expert Kits + Info"
+        },
+        {
+          "brand": "BECK/ARNLEY",
+          "part": "0440409",
+          "note": "Category: Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10176976&cc=0&pt=8600",
+          "text": "BECK/ARNLEY 0440409 Info"
+        },
+        {
+          "brand": "DORMAN",
+          "part": "265853",
+          "note": "Category: Fluid Pan",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=9450624&cc=0&pt=8546",
+          "text": "DORMAN 265853 OE FIX Info"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V202090",
+          "note": "Category: Transmission Service Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11259684&cc=0&pt=68149",
+          "text": "VAICO V202090 Oil Pan W/ Gasket, Transmission Oil (8HP 8 L), Instl Hardware; Expert Kits + : Contains (ATF 8HP 1 LTR) Info"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V202090XXL",
+          "note": "Category: Transmission Service Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11259692&cc=0&pt=68149",
+          "text": "VAICO V202090XXL Oil Pan W/ Gasket, Transmission Oil (8HP 11 L), Instl Hardware Info"
+        }
+      ]
+    },
+    {
+      "id": 127,
+      "pn": "24117613253",
+      "search": "24117613253",
+      "make": "BMW",
+      "name": "Hydraulic Filter Kit, automatic transmission",
+      "models": [
+        "3 Series"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=24117613253",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "count": 9,
+      "rows": [
+        {
+          "brand": "VAICO",
+          "part": "V200587",
+          "note": "Category: Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11259052&cc=0&pt=8600",
+          "text": "VAICO V200587 Hydraulic Filter Set; Includes Transmission Oil Pan; Expert Kits + Info"
+        },
+        {
+          "brand": "ELRING",
+          "part": "224210",
+          "note": "Category: Fluid Pan",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=17307753&cc=0&pt=8546",
+          "text": "ELRING 224210 w/ Integrated Hydraulic Filter Info"
+        },
+        {
+          "brand": "SPECTRA PREMIUM",
+          "part": "TP0853",
+          "note": "Category: Fluid Pan",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16148793&cc=0&pt=8546",
+          "text": "SPECTRA PREMIUM TP0853 Info"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V200582",
+          "note": "Category: Fluid Pan",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11277124&cc=0&pt=8546",
+          "text": "VAICO V200582 Includes: w/ Seal, w/ Transmission Filter, w/ Drain Plug, w/o Oil, w/o Screws Info"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V200588",
+          "note": "Category: Fluid Pan",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11259056&cc=0&pt=8546",
+          "text": "VAICO V200588 Expert Kits + Info"
+        },
+        {
+          "brand": "BECK/ARNLEY",
+          "part": "0440409",
+          "note": "Category: Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10176976&cc=0&pt=8600",
+          "text": "BECK/ARNLEY 0440409 Info"
+        },
+        {
+          "brand": "DORMAN",
+          "part": "265853",
+          "note": "Category: Fluid Pan",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=9450624&cc=0&pt=8546",
+          "text": "DORMAN 265853 OE FIX Info"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V202090",
+          "note": "Category: Transmission Service Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11259684&cc=0&pt=68149",
+          "text": "VAICO V202090 Oil Pan W/ Gasket, Transmission Oil (8HP 8 L), Instl Hardware; Expert Kits + : Contains (ATF 8HP 1 LTR) Info"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V202090XXL",
+          "note": "Category: Transmission Service Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11259692&cc=0&pt=68149",
+          "text": "VAICO V202090XXL Oil Pan W/ Gasket, Transmission Oil (8HP 11 L), Instl Hardware Info"
+        }
+      ]
+    },
+    {
+      "id": 128,
+      "pn": "24117624192",
+      "search": "24117624192",
+      "make": "BMW",
+      "name": "Hydraulic Filter Kit, automatic transmission",
+      "models": [
+        "3 Series"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=24117624192",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "count": 10,
+      "rows": [
+        {
+          "brand": "SKP",
+          "part": "SK265853",
+          "note": "Category: Fluid Pan",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10891068&cc=0&pt=8546",
+          "text": "SKP SK265853 Info"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V200587",
+          "note": "Category: Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11259052&cc=0&pt=8600",
+          "text": "VAICO V200587 Hydraulic Filter Set; Includes Transmission Oil Pan; Expert Kits + Info"
+        },
+        {
+          "brand": "ELRING",
+          "part": "224210",
+          "note": "Category: Fluid Pan",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=17307753&cc=0&pt=8546",
+          "text": "ELRING 224210 w/ Integrated Hydraulic Filter Info"
+        },
+        {
+          "brand": "SPECTRA PREMIUM",
+          "part": "TP0853",
+          "note": "Category: Fluid Pan",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16148793&cc=0&pt=8546",
+          "text": "SPECTRA PREMIUM TP0853 Info"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V200582",
+          "note": "Category: Fluid Pan",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11277124&cc=0&pt=8546",
+          "text": "VAICO V200582 Includes: w/ Seal, w/ Transmission Filter, w/ Drain Plug, w/o Oil, w/o Screws Info"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V200588",
+          "note": "Category: Fluid Pan",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11259056&cc=0&pt=8546",
+          "text": "VAICO V200588 Expert Kits + Info"
+        },
+        {
+          "brand": "BECK/ARNLEY",
+          "part": "0440409",
+          "note": "Category: Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10176976&cc=0&pt=8600",
+          "text": "BECK/ARNLEY 0440409 Info"
+        },
+        {
+          "brand": "DORMAN",
+          "part": "265853",
+          "note": "Category: Fluid Pan",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=9450624&cc=0&pt=8546",
+          "text": "DORMAN 265853 OE FIX Info"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V202090",
+          "note": "Category: Transmission Service Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11259684&cc=0&pt=68149",
+          "text": "VAICO V202090 Oil Pan W/ Gasket, Transmission Oil (8HP 8 L), Instl Hardware; Expert Kits + : Contains (ATF 8HP 1 LTR) Info"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V202090XXL",
+          "note": "Category: Transmission Service Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11259692&cc=0&pt=68149",
+          "text": "VAICO V202090XXL Oil Pan W/ Gasket, Transmission Oil (8HP 11 L), Instl Hardware Info"
+        }
+      ]
+    },
+    {
+      "id": 129,
+      "pn": "24118612901",
+      "search": "24118612901",
+      "make": "BMW",
+      "name": "Hydraulic Filter Kit, automatic transmission",
+      "models": [
+        "3 Series"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=24118612901",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "count": 10,
+      "rows": [
+        {
+          "brand": "VAICO",
+          "part": "V200587",
+          "note": "Category: Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11259052&cc=0&pt=8600",
+          "text": "VAICO V200587 Hydraulic Filter Set; Includes Transmission Oil Pan; Expert Kits + Info"
+        },
+        {
+          "brand": "ELRING",
+          "part": "224210",
+          "note": "Category: Fluid Pan",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=17307753&cc=0&pt=8546",
+          "text": "ELRING 224210 w/ Integrated Hydraulic Filter Info"
+        },
+        {
+          "brand": "ÜRO PARTS",
+          "part": "24118612901PRM",
+          "note": "Category: Fluid Pan",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10210668&cc=0&pt=8546",
+          "text": "ÜRO PARTS 24118612901PRM ÜRO Solutions; HD Aluminum Upgrade, Cooling Fins, Replaceable Filter; Bolts Not Included; Kit Info"
+        },
+        {
+          "brand": "SPECTRA PREMIUM",
+          "part": "TP0853",
+          "note": "Category: Fluid Pan",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16148793&cc=0&pt=8546",
+          "text": "SPECTRA PREMIUM TP0853 Info"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V200582",
+          "note": "Category: Fluid Pan",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11277124&cc=0&pt=8546",
+          "text": "VAICO V200582 Includes: w/ Seal, w/ Transmission Filter, w/ Drain Plug, w/o Oil, w/o Screws Info"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V200588",
+          "note": "Category: Fluid Pan",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11259056&cc=0&pt=8546",
+          "text": "VAICO V200588 Expert Kits + Info"
+        },
+        {
+          "brand": "BECK/ARNLEY",
+          "part": "0440409",
+          "note": "Category: Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10176976&cc=0&pt=8600",
+          "text": "BECK/ARNLEY 0440409 Info"
+        },
+        {
+          "brand": "DORMAN",
+          "part": "265853",
+          "note": "Category: Fluid Pan",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=9450624&cc=0&pt=8546",
+          "text": "DORMAN 265853 OE FIX Info"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V202090",
+          "note": "Category: Transmission Service Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11259684&cc=0&pt=68149",
+          "text": "VAICO V202090 Oil Pan W/ Gasket, Transmission Oil (8HP 8 L), Instl Hardware; Expert Kits + : Contains (ATF 8HP 1 LTR) Info"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V202090XXL",
+          "note": "Category: Transmission Service Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11259692&cc=0&pt=68149",
+          "text": "VAICO V202090XXL Oil Pan W/ Gasket, Transmission Oil (8HP 11 L), Instl Hardware Info"
+        }
+      ]
     }
   ]
 }
