@@ -8309,5 +8309,361 @@
     "source": "RockAuto product information (OEM / Interchange Numbers)",
     "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11259052&cc=0&pt=8600",
     "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "246 423 0012",
+    "name": "Brake Disc",
+    "category": "Brake Disc",
+    "vehicleMakes": [
+      "Mercedes-Benz"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "60092102"
+      },
+      {
+        "supplier": "FEBI",
+        "articleNo": "43816"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11593301&cc=0&pt=1896",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "2464212512",
+    "name": "Brake Disc",
+    "category": "Brake Disc",
+    "vehicleMakes": [
+      "Mercedes-Benz"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "BREMBO",
+        "articleNo": "09B43651"
+      },
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "62063120"
+      },
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "62463120"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11600513&cc=0&pt=1896",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "34212284389",
+    "name": "Brake Pad Set, disc brake",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "BECK/ARNLEY",
+        "articleNo": "0851985"
+      },
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "1551146900"
+      },
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "1552146900"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11577933&cc=0&pt=1684",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "34212284390",
+    "name": "Brake Pad Set, disc brake",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "1551146900"
+      },
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "1552146900"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11577933&cc=0&pt=1684",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "34 21 6 775 346",
+    "name": "Brake Pad",
+    "category": "Brake Pad",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "BECK/ARNLEY",
+        "articleNo": "0851985"
+      },
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "1551146900"
+      },
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "1552146900"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11577933&cc=0&pt=1684",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "34216798196",
+    "name": "Brake Pad Set, disc brake",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "BECK/ARNLEY",
+        "articleNo": "0851985"
+      },
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "1551146900"
+      },
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "1552146900"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11577933&cc=0&pt=1684",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "34216857805",
+    "name": "Brake Pad Set, disc brake",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "BECK/ARNLEY",
+        "articleNo": "0851985"
+      },
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "1551146900"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11575933&cc=0&pt=1684",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "410608481R",
+    "name": "Brake Pad",
+    "category": "Brake Pad",
+    "vehicleMakes": [
+      "Dacia",
+      "Renault"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "FEBI",
+        "articleNo": "16523"
+      },
+      {
+        "supplier": "ZIMMERMANN",
+        "articleNo": "239731751"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=6461796&cc=0&pt=1684",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "41060-AX625",
+    "name": "PAD KIT-DISC BRAKE,FRONT",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Nissan"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "FEBI",
+        "articleNo": "16523"
+      },
+      {
+        "supplier": "ZIMMERMANN",
+        "articleNo": "239731751"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=6461796&cc=0&pt=1684",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "415 421 0510",
+    "name": "Brake Pad",
+    "category": "Brake Pad",
+    "vehicleMakes": [
+      "Dacia",
+      "Renault"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "FEBI",
+        "articleNo": "16523"
+      },
+      {
+        "supplier": "ZIMMERMANN",
+        "articleNo": "239731751"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=6461796&cc=0&pt=1684",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "4G1 955 425 A",
+    "name": "Wiper Blade",
+    "category": "Wiper Blade",
+    "vehicleMakes": [
+      "Audi",
+      "SEAT",
+      "Volkswagen",
+      "Škoda"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "VALEO",
+        "articleNo": "26TB"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=6645664&cc=0&pt=8852",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "5Q0 127 177",
+    "name": "Fuel Filter",
+    "category": "Fuel Filter",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "MANN",
+        "articleNo": "PU8028"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V102668"
+      },
+      {
+        "supplier": "WIX",
+        "articleNo": "WF8477"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11271316&cc=0&pt=6200",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "5Q0 127 177 B",
+    "name": "Fuel Filter",
+    "category": "Fuel Filter",
+    "vehicleMakes": [
+      "Volkswagen",
+      "Škoda"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "MANN",
+        "articleNo": "PU8028"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V102668"
+      },
+      {
+        "supplier": "WIX",
+        "articleNo": "WF8477"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11271316&cc=0&pt=6200",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "5Q0127177D",
+    "name": "Filter Set",
+    "category": "Filters",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "MANN",
+        "articleNo": "PU8028"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V102668"
+      },
+      {
+        "supplier": "WIX",
+        "articleNo": "WF8477"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11271316&cc=0&pt=6200",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "5Q0127400F",
+    "name": "Filter Set",
+    "category": "Filters",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "VAICO",
+        "articleNo": "V102668"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11271316&cc=0&pt=6200",
+    "checked": "2027-01-02"
   }
 ]

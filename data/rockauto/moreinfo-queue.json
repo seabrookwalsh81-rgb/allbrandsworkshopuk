@@ -4156,5 +4156,181 @@
     "note": "Category: Fluid Pan",
     "info": "https://www.rockauto.com/en/moreinfo.php?pk=10891068&cc=0&pt=8546",
     "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=24117624192"
+  },
+  {
+    "key": "DYNAMIC FRICTION|60092102",
+    "searchId": 130,
+    "searchedPn": "2464230012",
+    "brand": "DYNAMIC FRICTION",
+    "part": "60092102",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=11593301&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=2464230012"
+  },
+  {
+    "key": "FEBI|43816",
+    "searchId": 130,
+    "searchedPn": "2464230012",
+    "brand": "FEBI",
+    "part": "43816",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=19192325&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=2464230012"
+  },
+  {
+    "key": "DYNAMIC FRICTION|62063120",
+    "searchId": 131,
+    "searchedPn": "2464212512",
+    "brand": "DYNAMIC FRICTION",
+    "part": "62063120",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=11600513&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=2464212512"
+  },
+  {
+    "key": "DYNAMIC FRICTION|62463120",
+    "searchId": 131,
+    "searchedPn": "2464212512",
+    "brand": "DYNAMIC FRICTION",
+    "part": "62463120",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=11601333&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=2464212512"
+  },
+  {
+    "key": "BREMBO|09B43651",
+    "searchId": 131,
+    "searchedPn": "2464212512",
+    "brand": "BREMBO",
+    "part": "09B43651",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=10957348&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=2464212512"
+  },
+  {
+    "key": "DYNAMIC FRICTION|1552146900",
+    "searchId": 132,
+    "searchedPn": "34216775346",
+    "brand": "DYNAMIC FRICTION",
+    "part": "1552146900",
+    "category": "Brake Pad",
+    "note": "Category: Brake Pad",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=11577933&cc=0&pt=1684",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=34216775346"
+  },
+  {
+    "key": "DYNAMIC FRICTION|1551146900",
+    "searchId": 132,
+    "searchedPn": "34216775346",
+    "brand": "DYNAMIC FRICTION",
+    "part": "1551146900",
+    "category": "Brake Pad",
+    "note": "Category: Brake Pad",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=11575933&cc=0&pt=1684",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=34216775346"
+  },
+  {
+    "key": "BECK/ARNLEY|0851985",
+    "searchId": 132,
+    "searchedPn": "34216775346",
+    "brand": "BECK/ARNLEY",
+    "part": "0851985",
+    "category": "Brake Pad",
+    "note": "Category: Brake Pad",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=6508677&cc=0&pt=1684",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=34216775346"
+  },
+  {
+    "key": "FEBI|16523",
+    "searchId": 133,
+    "searchedPn": "410608481R",
+    "brand": "FEBI",
+    "part": "16523",
+    "category": "Brake Pad",
+    "note": "Category: Brake Pad",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=6461796&cc=0&pt=1684",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=410608481R"
+  },
+  {
+    "key": "ZIMMERMANN|239731751",
+    "searchId": 133,
+    "searchedPn": "410608481R",
+    "brand": "ZIMMERMANN",
+    "part": "239731751",
+    "category": "Brake Pad",
+    "note": "Category: Brake Pad",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=16721717&cc=0&pt=1684",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=410608481R"
+  },
+  {
+    "key": "VALEO|604487",
+    "searchId": 134,
+    "searchedPn": "4G1955425A",
+    "brand": "VALEO",
+    "part": "604487",
+    "category": "Wiper Blade",
+    "note": "Category: Wiper Blade",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=10343916&cc=0&pt=8852",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=4G1955425A"
+  },
+  {
+    "key": "VALEO|26TB",
+    "searchId": 134,
+    "searchedPn": "4G1955425A",
+    "brand": "VALEO",
+    "part": "26TB",
+    "category": "Wiper Blade",
+    "note": "Category: Wiper Blade",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=6645664&cc=0&pt=8852",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=4G1955425A"
+  },
+  {
+    "key": "VALEO|24",
+    "searchId": 134,
+    "searchedPn": "4G1955425A",
+    "brand": "VALEO",
+    "part": "24",
+    "category": "Wiper Blade",
+    "note": "Category: Wiper Blade",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=6645604&cc=0&pt=8852",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=4G1955425A"
+  },
+  {
+    "key": "VAICO|V102668",
+    "searchId": 135,
+    "searchedPn": "5Q0127177B",
+    "brand": "VAICO",
+    "part": "V102668",
+    "category": "Fuel Filter",
+    "note": "Category: Fuel Filter",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=11271316&cc=0&pt=6200",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=5Q0127177B"
+  },
+  {
+    "key": "MANN|PU8028",
+    "searchId": 135,
+    "searchedPn": "5Q0127177B",
+    "brand": "MANN",
+    "part": "PU8028",
+    "category": "Fuel Filter",
+    "note": "Category: Fuel Filter",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=11963125&cc=0&pt=6200",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=5Q0127177B"
+  },
+  {
+    "key": "WIX|WF8477",
+    "searchId": 135,
+    "searchedPn": "5Q0127177B",
+    "brand": "WIX",
+    "part": "WF8477",
+    "category": "Fuel Filter",
+    "note": "Category: Fuel Filter",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=7673128&cc=0&pt=6200",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=5Q0127177B"
   }
 ]

@@ -12338,6 +12338,396 @@
           "text": "VAICO V202090XXL Oil Pan W/ Gasket, Transmission Oil (8HP 11 L), Instl Hardware Info"
         }
       ]
+    },
+    {
+      "id": 130,
+      "pn": "246 423 0012",
+      "search": "2464230012",
+      "make": "Mercedes-Benz",
+      "name": "Brake Disc",
+      "models": [
+        "MERCEDES BENZ A-Klasse Saloon",
+        "MERCEDES BENZ A-Klasse",
+        "MERCEDES BENZ B-Klasse"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=2464230012",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "count": 2,
+      "rows": [
+        {
+          "brand": "DYNAMIC FRICTION",
+          "part": "60092102",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11593301&cc=0&pt=1896",
+          "text": "DYNAMIC FRICTION 60092102 Info"
+        },
+        {
+          "brand": "FEBI",
+          "part": "43816",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=19192325&cc=0&pt=1896",
+          "text": "FEBI 43816 Surface: Coated Info"
+        }
+      ]
+    },
+    {
+      "id": 131,
+      "pn": "2464212512",
+      "search": "2464212512",
+      "make": "Mercedes-Benz",
+      "name": "Brake Disc",
+      "models": [
+        "MERCEDES BENZ A-Klasse Saloon",
+        "MERCEDES BENZ A-Klasse",
+        "MERCEDES BENZ B-Klasse"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=2464212512",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "count": 9,
+      "rows": [
+        {
+          "brand": "DYNAMIC FRICTION",
+          "part": "62063120",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11600513&cc=0&pt=1896",
+          "text": "DYNAMIC FRICTION 62063120 Info"
+        },
+        {
+          "brand": "DYNAMIC FRICTION",
+          "part": "62463120",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11601333&cc=0&pt=1896",
+          "text": "DYNAMIC FRICTION 62463120 Geospec Coated Rotor Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "09B43651",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10957348&cc=0&pt=1896",
+          "text": "BREMBO 09B43651 Prime OE Fully UV Coated; Vented Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT00713",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18895233&cc=0&pt=13824",
+          "text": "BREMBO KT00713 Ceramic Brake Pad and UV Coated Vented Drilled Full-Cast Disc Brake Kit Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT21512",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=19352753&cc=0&pt=13824",
+          "text": "BREMBO KT21512 Low-Metal Brake Pad and UV Coated Vented Drilled Full-Cast Disc Brake Kit Info"
+        },
+        {
+          "brand": "FEBI",
+          "part": "44188",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=19192961&cc=0&pt=1896",
+          "text": "FEBI 44188 Surface: Coated Info"
+        },
+        {
+          "brand": "FVP",
+          "part": "6621539DR",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18747877&cc=0&pt=1896",
+          "text": "FVP 6621539DR Semi-Coated Info"
+        },
+        {
+          "brand": "VNE",
+          "part": "10089012",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15586605&cc=0&pt=1896",
+          "text": "VNE 10089012 Info"
+        },
+        {
+          "brand": "ZIMMERMANN",
+          "part": "400367920",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16724493&cc=0&pt=1896",
+          "text": "ZIMMERMANN 400367920 Coat Z; Brake Disc Type: Perforated Info"
+        }
+      ]
+    },
+    {
+      "id": 132,
+      "pn": "34 21 6 775 346",
+      "search": "34216775346",
+      "make": "BMW",
+      "name": "Brake Pad",
+      "models": [
+        "6 Series Gran",
+        "3 Series"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=34216775346",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "count": 16,
+      "rows": [
+        {
+          "brand": "DYNAMIC FRICTION",
+          "part": "1552146900",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11577933&cc=0&pt=1684",
+          "text": "DYNAMIC FRICTION 1552146900 5000 Advanced; Low Metallic Info"
+        },
+        {
+          "brand": "DYNAMIC FRICTION",
+          "part": "1551146900",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11575933&cc=0&pt=1684",
+          "text": "DYNAMIC FRICTION 1551146900 5000 Advanced; Ceramic Info"
+        },
+        {
+          "brand": "BECK/ARNLEY",
+          "part": "0851985",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6508677&cc=0&pt=1684",
+          "text": "BECK/ARNLEY 0851985 True Friction; Ceramic; Does Not Include Hardware Info"
+        },
+        {
+          "brand": "POWER STOP",
+          "part": "161469",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=4293912&cc=0&pt=1684",
+          "text": "POWER STOP 161469 Z16 Evolution Clean Ride Ceramic Info"
+        },
+        {
+          "brand": "POWER STOP",
+          "part": "171469",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=4504095&cc=0&pt=1684",
+          "text": "POWER STOP 171469 Z17 Low-Dust Ceramic w/ Hardware Kit Info"
+        },
+        {
+          "brand": "POWER STOP",
+          "part": "Z231469",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7463080&cc=0&pt=1684",
+          "text": "POWER STOP Z231469 Evolution Pro Z23 Stop & Go Traffic Carbon-Fiber Ceramic w/ Hardware Kit Info"
+        },
+        {
+          "brand": "POWER STOP",
+          "part": "Z261469",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10189389&cc=0&pt=1684",
+          "text": "POWER STOP Z261469 Z26 Evolution Pro Muscle Performance Carbon-Fiber Ceramic w/ Hardware Kit Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "P06061N",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10203100&cc=0&pt=1684",
+          "text": "BREMBO P06061N Prime OE+ Ceramic Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "P06061",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10482168&cc=0&pt=1684",
+          "text": "BREMBO P06061 Prime OE+ Low-Met; Low-Metallic Info"
+        },
+        {
+          "brand": "HELLA / PAGID",
+          "part": "355014361",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7191252&cc=0&pt=1684",
+          "text": "HELLA / PAGID 355014361 Low-Metallic; Height 1 [mm]: 65.60; Includes Clips; Thickness [mm]: 18.00 Info"
+        },
+        {
+          "brand": "AKEBONO",
+          "part": "EUR1469",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=4754355&cc=0&pt=1684",
+          "text": "AKEBONO EUR1469 Euro Ceramic Pad w/ Premium Stainless Hardware Info"
+        },
+        {
+          "brand": "ZIMMERMANN",
+          "part": "247031751",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16722397&cc=0&pt=1684",
+          "text": "ZIMMERMANN 247031751 Height 1 [mm]: 72,4 Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT00710",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15598057&cc=0&pt=13824",
+          "text": "BREMBO KT00710 Ceramic Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT04260",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15599405&cc=0&pt=13824",
+          "text": "BREMBO KT04260 Low-Metal Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT00B15",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15599053&cc=0&pt=13824",
+          "text": "BREMBO KT00B15 Ceramic Brake Pad and UV Coated Vented Smooth Composite Disc Brake Kit Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT04428",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15599841&cc=0&pt=13824",
+          "text": "BREMBO KT04428 Low-Metal Brake Pad and UV Coated Vented Smooth Composite Disc Brake Kit Info"
+        }
+      ]
+    },
+    {
+      "id": 133,
+      "pn": "410608481R",
+      "search": "410608481R",
+      "make": "Dacia",
+      "name": "Brake Pad",
+      "models": [
+        "Duster Pick-Up",
+        "Duster",
+        "Captur",
+        "Clio"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=410608481R",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "count": 2,
+      "rows": [
+        {
+          "brand": "FEBI",
+          "part": "16523",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6461796&cc=0&pt=1684",
+          "text": "FEBI 16523 w/ anti-squeal shim Info"
+        },
+        {
+          "brand": "ZIMMERMANN",
+          "part": "239731751",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16721717&cc=0&pt=1684",
+          "text": "ZIMMERMANN 239731751 Info"
+        }
+      ]
+    },
+    {
+      "id": 134,
+      "pn": "4G1 955 425 A",
+      "search": "4G1955425A",
+      "make": "Audi",
+      "name": "Wiper Blade",
+      "models": [
+        "A1",
+        "Mii",
+        "Citigo",
+        "up!"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=4G1955425A",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "count": 6,
+      "rows": [
+        {
+          "brand": "VALEO",
+          "part": "604487",
+          "note": "Category: Wiper Blade",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10343916&cc=0&pt=8852",
+          "text": "VALEO 604487 Titanium Beam; Beam Info"
+        },
+        {
+          "brand": "VALEO",
+          "part": "26TB",
+          "note": "Category: Wiper Blade",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6645664&cc=0&pt=8852",
+          "text": "VALEO 26TB Ultimate Beam OE Speciality; Beam Info"
+        },
+        {
+          "brand": "VALEO",
+          "part": "24",
+          "note": "Category: Wiper Blade",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6645604&cc=0&pt=8852",
+          "text": "VALEO 24 Ultimate Traditional; Conventional Info"
+        },
+        {
+          "brand": "VALEO",
+          "part": "24HK",
+          "note": "Category: Wiper Blade",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6645620&cc=0&pt=8852",
+          "text": "VALEO 24HK Ultimate Beam Hook; Beam Info"
+        },
+        {
+          "brand": "VALEO",
+          "part": "900269B",
+          "note": "Category: Wiper Blade",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6682448&cc=0&pt=8852",
+          "text": "VALEO 900269B 900 Series; Beam Info"
+        },
+        {
+          "brand": "VALEO",
+          "part": "574591",
+          "note": "Category: Wiper Blade",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=8115748&cc=0&pt=8852",
+          "text": "VALEO 574591 Silencio XTRM; Set; Beam Info"
+        }
+      ]
+    },
+    {
+      "id": 135,
+      "pn": "5Q0 127 177 B",
+      "search": "5Q0127177B",
+      "make": "Škoda",
+      "name": "Fuel Filter",
+      "models": [
+        "Octavia Combi 4x4",
+        "Caddy",
+        "Golf GTD Variant",
+        "Golf"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=5Q0127177B",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "count": 5,
+      "rows": [
+        {
+          "brand": "VAICO",
+          "part": "V102668",
+          "note": "Category: Fuel Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11271316&cc=0&pt=6200",
+          "text": "VAICO V102668 Info"
+        },
+        {
+          "brand": "MANN",
+          "part": "PU8028",
+          "note": "Category: Fuel Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11963125&cc=0&pt=6200",
+          "text": "MANN PU8028 Info"
+        },
+        {
+          "brand": "WIX",
+          "part": "WF8477",
+          "note": "Category: Fuel Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7673128&cc=0&pt=6200",
+          "text": "WIX WF8477 Info"
+        },
+        {
+          "brand": "FEBI",
+          "part": "101652",
+          "note": "Category: Fuel Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=19128045&cc=0&pt=6200",
+          "text": "FEBI 101652 Filter Insert; w/o water trap Info"
+        },
+        {
+          "brand": "MANN",
+          "part": "PU8021",
+          "note": "Category: Fuel Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=8005416&cc=0&pt=6200",
+          "text": "MANN PU8021 Info"
+        }
+      ]
     }
   ]
 }
