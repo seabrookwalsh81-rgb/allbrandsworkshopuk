@@ -5366,5 +5366,93 @@
     "note": "Category: Fuel Filter",
     "info": "https://www.rockauto.com/en/moreinfo.php?pk=8784712&cc=0&pt=6200",
     "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=6510901652"
+  },
+  {
+    "key": "BECK/ARNLEY|0851325",
+    "searchId": 181,
+    "searchedPn": "8E0698451K",
+    "brand": "BECK/ARNLEY",
+    "part": "0851325",
+    "category": "Brake Pad",
+    "note": "Category: Brake Pad",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=5229855&cc=0&pt=1684",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=8E0698451K"
+  },
+  {
+    "key": "POWER STOP|ESP1811",
+    "searchId": 181,
+    "searchedPn": "8E0698451K",
+    "brand": "POWER STOP",
+    "part": "ESP1811",
+    "category": "Brake Pad",
+    "note": "Category: Brake Pad",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=7553160&cc=0&pt=1684",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=8E0698451K"
+  },
+  {
+    "key": "DYNAMIC FRICTION|1552034000",
+    "searchId": 181,
+    "searchedPn": "8E0698451K",
+    "brand": "DYNAMIC FRICTION",
+    "part": "1552034000",
+    "category": "Brake Pad",
+    "note": "Category: Brake Pad",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=11577449&cc=0&pt=1684",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=8E0698451K"
+  },
+  {
+    "key": "DYNAMIC FRICTION|1551195300",
+    "searchId": 182,
+    "searchedPn": "8W0698151Q",
+    "brand": "DYNAMIC FRICTION",
+    "part": "1551195300",
+    "category": "Brake Pad",
+    "note": "Category: Brake Pad",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=11576917&cc=0&pt=1684",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=8W0698151Q"
+  },
+  {
+    "key": "BREMBO|P85153N",
+    "searchId": 182,
+    "searchedPn": "8W0698151Q",
+    "brand": "BREMBO",
+    "part": "P85153N",
+    "category": "Brake Pad",
+    "note": "Category: Brake Pad",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=12631801&cc=0&pt=1684",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=8W0698151Q"
+  },
+  {
+    "key": "BREMBO|P85153",
+    "searchId": 182,
+    "searchedPn": "8W0698151Q",
+    "brand": "BREMBO",
+    "part": "P85153",
+    "category": "Brake Pad",
+    "note": "Category: Brake Pad",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=12631797&cc=0&pt=1684",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=8W0698151Q"
+  },
+  {
+    "key": "ELRING|461682",
+    "searchId": 183,
+    "searchedPn": "AMV18800102",
+    "brand": "ELRING",
+    "part": "461682",
+    "category": "Valve Cover Gasket",
+    "note": "Category: Valve Cover Gasket",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=14952713&cc=0&pt=10710",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=AMV18800102"
+  },
+  {
+    "key": "AJUSA|75000400",
+    "searchId": 183,
+    "searchedPn": "AMV18800102",
+    "brand": "AJUSA",
+    "part": "75000400",
+    "category": "Valve Cover Gasket",
+    "note": "Category: Valve Cover Gasket",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=12580601&cc=0&pt=10710",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=AMV18800102"
   }
 ]
