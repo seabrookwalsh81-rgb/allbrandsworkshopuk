@@ -4888,7 +4888,7 @@
     "vehicleMakes": [
       "Maxus"
     ],
-    "totalAftermarket": 114,
+    "totalAftermarket": 117,
     "aftermarket": [
       {
         "supplier": "MAHLE",
@@ -33043,7 +33043,7 @@
     "vehicleMakes": [
       "Volkswagen"
     ],
-    "totalAftermarket": 4,
+    "totalAftermarket": 5,
     "aftermarket": [
       {
         "supplier": "FEBI",
@@ -33060,6 +33060,10 @@
       {
         "supplier": "FEBI",
         "articleNo": "100790"
+      },
+      {
+        "supplier": "DAYCO",
+        "articleNo": "95355"
       }
     ],
     "source": "RockAuto product information (OEM / Interchange Numbers)",
@@ -33103,7 +33107,7 @@
     "vehicleMakes": [
       "Volkswagen"
     ],
-    "totalAftermarket": 6,
+    "totalAftermarket": 8,
     "aftermarket": [
       {
         "supplier": "FEBI",
@@ -33128,6 +33132,14 @@
       {
         "supplier": "FEBI",
         "articleNo": "100790"
+      },
+      {
+        "supplier": "DAYCO",
+        "articleNo": "95355"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V10000379"
       }
     ],
     "source": "RockAuto product information (OEM / Interchange Numbers)",

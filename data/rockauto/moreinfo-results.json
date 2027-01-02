@@ -11549,6 +11549,41 @@
       "oemNumbers": [
         "04E145299N"
       ]
+    },
+    {
+      "key": "DAYCO|95355",
+      "searchId": 214,
+      "searchedPn": "04L109119",
+      "brand": "DAYCO",
+      "part": "95355",
+      "category": "Timing Belt",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=11431217&cc=0&pt=5716",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for DAYCO 95355",
+      "alternateNumbers": [],
+      "oemNumbers": [
+        "04L109119A",
+        "04L109119D"
+      ]
+    },
+    {
+      "key": "VAICO|V10000379",
+      "searchId": 214,
+      "searchedPn": "04L109119",
+      "brand": "VAICO",
+      "part": "V10000379",
+      "category": "Timing Belt & Component Kit",
+      "info": "https://www.rockauto.com/en/moreinfo.php?pk=19231541&cc=0&pt=5759",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "title": "More Information for VAICO V10000379",
+      "alternateNumbers": [
+        "V10-000379"
+      ],
+      "oemNumbers": [
+        "04L109119D"
+      ]
     }
   ]
 }

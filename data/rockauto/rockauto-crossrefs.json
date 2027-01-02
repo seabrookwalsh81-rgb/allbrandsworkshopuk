@@ -7088,8 +7088,12 @@
     "vehicleMakes": [
       "Volkswagen"
     ],
-    "totalAftermarket": 4,
+    "totalAftermarket": 5,
     "aftermarket": [
+      {
+        "supplier": "DAYCO",
+        "articleNo": "95355"
+      },
       {
         "supplier": "FEBI",
         "articleNo": "100790"
@@ -7148,8 +7152,12 @@
     "vehicleMakes": [
       "Volkswagen"
     ],
-    "totalAftermarket": 6,
+    "totalAftermarket": 8,
     "aftermarket": [
+      {
+        "supplier": "DAYCO",
+        "articleNo": "95355"
+      },
       {
         "supplier": "FEBI",
         "articleNo": "100790"
@@ -7169,6 +7177,10 @@
       {
         "supplier": "GATES",
         "articleNo": "T355"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V10000379"
       },
       {
         "supplier": "VAICO",
