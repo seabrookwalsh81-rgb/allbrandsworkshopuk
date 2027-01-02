@@ -15070,6 +15070,330 @@
           "text": "ZIMMERMANN 440312920 COAT Z Info"
         }
       ]
+    },
+    {
+      "id": 172,
+      "pn": "4249L2",
+      "search": "4249L2",
+      "make": "Alfa Romeo",
+      "name": "Brake Disc",
+      "models": [
+        "MiTo Veloce",
+        "MiTo",
+        "500 3+1",
+        "500 Abarth"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=4249L2",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "count": 5,
+      "rows": [
+        {
+          "brand": "BREMBO",
+          "part": "09584311",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=4359825&cc=0&pt=1896",
+          "text": "BREMBO 09584311 Prime OE Fully UV Coated; Vented Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT00617",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15597885&cc=0&pt=13824",
+          "text": "BREMBO KT00617 Ceramic Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT21483",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18897961&cc=0&pt=13824",
+          "text": "BREMBO KT21483 Low-Metal Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit; Brake Pads: WVA Number: 23981, 24549, 25802 Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT21400",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=19087761&cc=0&pt=13824",
+          "text": "BREMBO KT21400 Low-Metal Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit; Brake Pads: WVA Number: 23981, 24549 Info"
+        },
+        {
+          "brand": "HELLA / PAGID",
+          "part": "355103971",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10947220&cc=0&pt=1896",
+          "text": "HELLA / PAGID 355103971 Coated; High Carbon - Fully Coated Info"
+        }
+      ]
+    },
+    {
+      "id": 173,
+      "pn": "4L903315K",
+      "search": "4L903315K",
+      "make": "Volkswagen",
+      "name": "Belt Tensioner, V-ribbed belt",
+      "models": [
+        "Golf"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=4L903315K",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "count": 5,
+      "rows": [
+        {
+          "brand": "INA",
+          "part": "FT05521",
+          "note": "Category: Belt Tensioner",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11190409&cc=0&pt=11659",
+          "text": "INA FT05521 Info"
+        },
+        {
+          "brand": "LITENS",
+          "part": "999839A",
+          "note": "Category: Belt Tensioner",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16455369&cc=0&pt=11659",
+          "text": "LITENS 999839A Info"
+        },
+        {
+          "brand": "CONTINENTAL",
+          "part": "49836",
+          "note": "Category: Belt Tensioner",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=9099604&cc=0&pt=11659",
+          "text": "CONTINENTAL 49836 Multi-V Info"
+        },
+        {
+          "brand": "DAYCO",
+          "part": "89686",
+          "note": "Category: Belt Tensioner",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=8535088&cc=0&pt=11659",
+          "text": "DAYCO 89686 Info"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V103703",
+          "note": "Category: Belt Tensioner",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11272608&cc=0&pt=11659",
+          "text": "VAICO V103703 Info"
+        }
+      ]
+    },
+    {
+      "id": 174,
+      "pn": "517121H100",
+      "search": "517121H100",
+      "make": "Hyundai",
+      "name": "Brake Disc",
+      "models": [
+        "ix20",
+        "Ceed",
+        "Pro cee'd"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=517121H100",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "count": 5,
+      "rows": [
+        {
+          "brand": "DURAGO",
+          "part": "BR900800",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=3869391&cc=0&pt=1896",
+          "text": "DURAGO BR900800 Info"
+        },
+        {
+          "brand": "DURAGO",
+          "part": "BR90080001",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11330473&cc=0&pt=1896",
+          "text": "DURAGO BR90080001 Coated Hat and Edge Info"
+        },
+        {
+          "brand": "DYNAMIC FRICTION",
+          "part": "60003016",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11584573&cc=0&pt=1896",
+          "text": "DYNAMIC FRICTION 60003016 Info"
+        },
+        {
+          "brand": "FVP",
+          "part": "BR90080001",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18762261&cc=0&pt=1896",
+          "text": "FVP BR90080001 Coated Hat and Edge Info"
+        },
+        {
+          "brand": "DYNAMIC FRICTION",
+          "part": "60403016",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11593613&cc=0&pt=1896",
+          "text": "DYNAMIC FRICTION 60403016 Geospec Coated Rotor Info"
+        }
+      ]
+    },
+    {
+      "id": 175,
+      "pn": "61 61 2 241 375",
+      "search": "61612241375",
+      "make": "BMW",
+      "name": "Wiper Blade",
+      "models": [
+        "3 Series Gran Turismo",
+        "3 Series",
+        "MERCEDES BENZ A-Klasse Saloon",
+        "MERCEDES BENZ A-Klasse"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=61612241375",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "count": 9,
+      "rows": [
+        {
+          "brand": "VALEO",
+          "part": "18OE",
+          "note": "Category: Wiper Blade",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6645480&cc=0&pt=8852",
+          "text": "VALEO 18OE Ultimate Beam OE; Beam Info"
+        },
+        {
+          "brand": "VALEO",
+          "part": "19OE",
+          "note": "Category: Wiper Blade",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6645508&cc=0&pt=8852",
+          "text": "VALEO 19OE Ultimate Beam OE; Beam Info"
+        },
+        {
+          "brand": "VALEO",
+          "part": "604486",
+          "note": "Category: Wiper Blade",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10343912&cc=0&pt=8852",
+          "text": "VALEO 604486 Titanium Beam; Beam Info"
+        },
+        {
+          "brand": "VALEO",
+          "part": "24OE",
+          "note": "Category: Wiper Blade",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6645624&cc=0&pt=8852",
+          "text": "VALEO 24OE Ultimate Beam OE; Beam Info"
+        },
+        {
+          "brand": "VALEO",
+          "part": "604482",
+          "note": "Category: Wiper Blade",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10343896&cc=0&pt=8852",
+          "text": "VALEO 604482 Titanium Beam; Beam Info"
+        },
+        {
+          "brand": "VALEO",
+          "part": "604481",
+          "note": "Category: Wiper Blade",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10343892&cc=0&pt=8852",
+          "text": "VALEO 604481 Titanium Beam; Beam Info"
+        },
+        {
+          "brand": "VALEO",
+          "part": "900196B",
+          "note": "Category: Wiper Blade",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6370125&cc=0&pt=8852",
+          "text": "VALEO 900196B 900 Series; Beam Info"
+        },
+        {
+          "brand": "VALEO",
+          "part": "900248B",
+          "note": "Category: Wiper Blade",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6682428&cc=0&pt=8852",
+          "text": "VALEO 900248B 900 Series; Beam Info"
+        },
+        {
+          "brand": "VALEO",
+          "part": "574470",
+          "note": "Category: Wiper Blade",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=4032321&cc=0&pt=8852",
+          "text": "VALEO 574470 Silencio XTRM; Set; Beam Info"
+        }
+      ]
+    },
+    {
+      "id": 176,
+      "pn": "6510901652",
+      "search": "6510901652",
+      "make": "Mercedes-Benz",
+      "name": "Fuel Filter",
+      "models": [
+        "MERCEDES BENZ C-Klasse All-Terrain",
+        "MERCEDES BENZ C-Klasse T-Modell",
+        "MERCEDES BENZ CLS-Klasse",
+        "MERCEDES BENZ GLC Class"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=6510901652",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "count": 3,
+      "rows": [
+        {
+          "brand": "MANN",
+          "part": "WK82017",
+          "note": "Category: Fuel Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7056108&cc=0&pt=6200",
+          "text": "MANN WK82017 Class: B; Inlet: 0.394 In Info"
+        },
+        {
+          "brand": "HENGST",
+          "part": "H406WK",
+          "note": "Category: Fuel Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11122905&cc=0&pt=6200",
+          "text": "HENGST H406WK In-Line or Spin-On; Includes Connector For Heating Element and Dewatering Pipe Info"
+        },
+        {
+          "brand": "MAHLE / CLEVITE",
+          "part": "KL913",
+          "note": "Category: Fuel Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=8784712&cc=0&pt=6200",
+          "text": "MAHLE / CLEVITE KL913 Info"
+        }
+      ]
+    },
+    {
+      "id": 177,
+      "pn": "7604960",
+      "search": "7604960",
+      "make": "BMW",
+      "name": "Hydraulic Filter Kit, automatic transmission",
+      "models": [
+        "3 Series"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=7604960",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "count": 4,
+      "rows": [
+        {
+          "brand": "ELRING",
+          "part": "224210",
+          "note": "Category: Fluid Pan",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=17307753&cc=0&pt=8546",
+          "text": "ELRING 224210 w/ Integrated Hydraulic Filter Info"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V200582",
+          "note": "Category: Fluid Pan",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11277124&cc=0&pt=8546",
+          "text": "VAICO V200582 Includes: w/ Seal, w/ Transmission Filter, w/ Drain Plug, w/o Oil, w/o Screws Info"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V202090",
+          "note": "Category: Transmission Service Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11259684&cc=0&pt=68149",
+          "text": "VAICO V202090 Oil Pan W/ Gasket, Transmission Oil (8HP 8 L), Instl Hardware; Expert Kits + : Contains (ATF 8HP 1 LTR) Info"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V202090XXL",
+          "note": "Category: Transmission Service Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11259692&cc=0&pt=68149",
+          "text": "VAICO V202090XXL Oil Pan W/ Gasket, Transmission Oil (8HP 11 L), Instl Hardware Info"
+        }
+      ]
     }
   ]
 }

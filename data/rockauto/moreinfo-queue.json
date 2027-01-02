@@ -5223,5 +5223,148 @@
     "note": "Category: Rotor",
     "info": "https://www.rockauto.com/en/moreinfo.php?pk=16725177&cc=0&pt=1896",
     "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=4249G2"
+  },
+  {
+    "key": "BREMBO|09584311",
+    "searchId": 172,
+    "searchedPn": "4249L2",
+    "brand": "BREMBO",
+    "part": "09584311",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=4359825&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=4249L2"
+  },
+  {
+    "key": "BREMBO|KT00617",
+    "searchId": 172,
+    "searchedPn": "4249L2",
+    "brand": "BREMBO",
+    "part": "KT00617",
+    "category": "Rotor & Brake Pad Kit",
+    "note": "Category: Rotor & Brake Pad Kit",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=15597885&cc=0&pt=13824",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=4249L2"
+  },
+  {
+    "key": "BREMBO|KT21483",
+    "searchId": 172,
+    "searchedPn": "4249L2",
+    "brand": "BREMBO",
+    "part": "KT21483",
+    "category": "Rotor & Brake Pad Kit",
+    "note": "Category: Rotor & Brake Pad Kit",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=18897961&cc=0&pt=13824",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=4249L2"
+  },
+  {
+    "key": "DAYCO|89686",
+    "searchId": 173,
+    "searchedPn": "4L903315K",
+    "brand": "DAYCO",
+    "part": "89686",
+    "category": "Belt Tensioner",
+    "note": "Category: Belt Tensioner",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=8535088&cc=0&pt=11659",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=4L903315K"
+  },
+  {
+    "key": "DURAGO|BR900800",
+    "searchId": 174,
+    "searchedPn": "517121H100",
+    "brand": "DURAGO",
+    "part": "BR900800",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=3869391&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=517121H100"
+  },
+  {
+    "key": "DURAGO|BR90080001",
+    "searchId": 174,
+    "searchedPn": "517121H100",
+    "brand": "DURAGO",
+    "part": "BR90080001",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=11330473&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=517121H100"
+  },
+  {
+    "key": "DYNAMIC FRICTION|60003016",
+    "searchId": 174,
+    "searchedPn": "517121H100",
+    "brand": "DYNAMIC FRICTION",
+    "part": "60003016",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=11584573&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=517121H100"
+  },
+  {
+    "key": "VALEO|18OE",
+    "searchId": 175,
+    "searchedPn": "61612241375",
+    "brand": "VALEO",
+    "part": "18OE",
+    "category": "Wiper Blade",
+    "note": "Category: Wiper Blade",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=6645480&cc=0&pt=8852",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=61612241375"
+  },
+  {
+    "key": "VALEO|19OE",
+    "searchId": 175,
+    "searchedPn": "61612241375",
+    "brand": "VALEO",
+    "part": "19OE",
+    "category": "Wiper Blade",
+    "note": "Category: Wiper Blade",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=6645508&cc=0&pt=8852",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=61612241375"
+  },
+  {
+    "key": "VALEO|24OE",
+    "searchId": 175,
+    "searchedPn": "61612241375",
+    "brand": "VALEO",
+    "part": "24OE",
+    "category": "Wiper Blade",
+    "note": "Category: Wiper Blade",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=6645624&cc=0&pt=8852",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=61612241375"
+  },
+  {
+    "key": "MANN|WK82017",
+    "searchId": 176,
+    "searchedPn": "6510901652",
+    "brand": "MANN",
+    "part": "WK82017",
+    "category": "Fuel Filter",
+    "note": "Category: Fuel Filter",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=7056108&cc=0&pt=6200",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=6510901652"
+  },
+  {
+    "key": "HENGST|H406WK",
+    "searchId": 176,
+    "searchedPn": "6510901652",
+    "brand": "HENGST",
+    "part": "H406WK",
+    "category": "Fuel Filter",
+    "note": "Category: Fuel Filter",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=11122905&cc=0&pt=6200",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=6510901652"
+  },
+  {
+    "key": "MAHLE / CLEVITE|KL913",
+    "searchId": 176,
+    "searchedPn": "6510901652",
+    "brand": "MAHLE / CLEVITE",
+    "part": "KL913",
+    "category": "Fuel Filter",
+    "note": "Category: Fuel Filter",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=8784712&cc=0&pt=6200",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=6510901652"
   }
 ]

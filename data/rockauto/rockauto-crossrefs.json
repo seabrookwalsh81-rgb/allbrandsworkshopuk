@@ -5350,11 +5350,15 @@
     "vehicleMakes": [
       "Volkswagen"
     ],
-    "totalAftermarket": 6,
+    "totalAftermarket": 7,
     "aftermarket": [
       {
         "supplier": "CONTINENTAL",
         "articleNo": "49836"
+      },
+      {
+        "supplier": "DAYCO",
+        "articleNo": "89686"
       },
       {
         "supplier": "FEBI",
@@ -5379,7 +5383,7 @@
     ],
     "source": "RockAuto product information (OEM / Interchange Numbers)",
     "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11190409&cc=0&pt=11659",
-    "checked": "2027-01-01"
+    "checked": "2027-01-02"
   },
   {
     "oemNumber": "04L903315B",
@@ -5572,11 +5576,15 @@
     "vehicleMakes": [
       "Volkswagen"
     ],
-    "totalAftermarket": 5,
+    "totalAftermarket": 6,
     "aftermarket": [
       {
         "supplier": "CONTINENTAL",
         "articleNo": "49836"
+      },
+      {
+        "supplier": "DAYCO",
+        "articleNo": "89686"
       },
       {
         "supplier": "FEBI",
@@ -5597,7 +5605,7 @@
     ],
     "source": "RockAuto product information (OEM / Interchange Numbers)",
     "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11190409&cc=0&pt=11659",
-    "checked": "2027-01-01"
+    "checked": "2027-01-02"
   },
   {
     "oemNumber": "04L903315N",
@@ -9979,6 +9987,167 @@
     ],
     "source": "RockAuto product information (OEM / Interchange Numbers)",
     "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=16725177&cc=0&pt=1896",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "4249L2",
+    "name": "Brake Disc",
+    "category": "Brake Disc",
+    "vehicleMakes": [
+      "Alfa Romeo",
+      "Fiat"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "BREMBO",
+        "articleNo": "09584311"
+      },
+      {
+        "supplier": "BREMBO",
+        "articleNo": "KT00617"
+      },
+      {
+        "supplier": "BREMBO",
+        "articleNo": "KT21483"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=4359825&cc=0&pt=1896",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "5154237AA",
+    "name": "BRAKES,  FRONT",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Fiat"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "BREMBO",
+        "articleNo": "09584311"
+      },
+      {
+        "supplier": "BREMBO",
+        "articleNo": "KT00617"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=4359825&cc=0&pt=1896",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "517121H100",
+    "name": "Brake Disc",
+    "category": "Brake Disc",
+    "vehicleMakes": [
+      "Hyundai",
+      "Kia"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR900800"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR90080001"
+      },
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "60003016"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3869391&cc=0&pt=1896",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "61 61 2 219 147",
+    "name": "Wiper Blade",
+    "category": "Wiper Blade",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "VALEO",
+        "articleNo": "18OE"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=6645480&cc=0&pt=8852",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "61 61 2 241 375",
+    "name": "Wiper Blade",
+    "category": "Wiper Blade",
+    "vehicleMakes": [
+      "BMW",
+      "Mercedes-Benz"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "VALEO",
+        "articleNo": "18OE"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=6645480&cc=0&pt=8852",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "6510901652",
+    "name": "Fuel Filter",
+    "category": "Fuel Filter",
+    "vehicleMakes": [
+      "Mercedes-Benz"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "HENGST",
+        "articleNo": "H406WK"
+      },
+      {
+        "supplier": "MAHLE / CLEVITE",
+        "articleNo": "KL913"
+      },
+      {
+        "supplier": "MANN",
+        "articleNo": "WK82017"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=7056108&cc=0&pt=6200",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "A6510901652",
+    "name": "Fuel Filter",
+    "category": "Fuel Filter",
+    "vehicleMakes": [
+      "Mercedes-Benz"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "HENGST",
+        "articleNo": "H406WK"
+      },
+      {
+        "supplier": "MANN",
+        "articleNo": "WK82017"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=7056108&cc=0&pt=6200",
     "checked": "2027-01-02"
   }
 ]
