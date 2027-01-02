@@ -13378,6 +13378,276 @@
           "text": "VNE 41000205 Info"
         }
       ]
+    },
+    {
+      "id": 148,
+      "pn": "04L109243D",
+      "search": "04L109243D",
+      "make": "Volkswagen",
+      "name": "Tensioner Pulley, timing belt",
+      "models": [
+        "Golf"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=04L109243D",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "count": 1,
+      "rows": [
+        {
+          "brand": "FEBI",
+          "part": "170345",
+          "note": "Category: Belt Tensioner",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=19143189&cc=0&pt=11659",
+          "text": "FEBI 170345 Material: Metal Info"
+        }
+      ]
+    },
+    {
+      "id": 149,
+      "pn": "04L109243K",
+      "search": "04L109243K",
+      "make": "Volkswagen",
+      "name": "Tensioner Pulley, timing belt",
+      "models": [
+        "Golf"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=04L109243K",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "count": 1,
+      "rows": [
+        {
+          "brand": "FEBI",
+          "part": "178943",
+          "note": "Category: Timing Belt Pulley",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=19159149&cc=0&pt=10463",
+          "text": "FEBI 178943 Info"
+        }
+      ]
+    },
+    {
+      "id": 150,
+      "pn": "04L198119K",
+      "search": "04L198119K",
+      "make": "Volkswagen",
+      "name": "Deflection Pulley/Guide Pulley, timing belt",
+      "models": [
+        "Golf"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=04L198119K",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "count": 6,
+      "rows": [
+        {
+          "brand": "GATES",
+          "part": "TCK355",
+          "note": "Category: Timing Belt & Component Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=9653108&cc=0&pt=5759",
+          "text": "GATES TCK355 PowerGrip Info"
+        },
+        {
+          "brand": "INA",
+          "part": "ZD0650K",
+          "note": "Category: Timing Belt Tensioner",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11191793&cc=0&pt=5721",
+          "text": "INA ZD0650K Kit Info"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V1050113BEK",
+          "note": "Category: Timing Belt & Component Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16334197&cc=0&pt=5759",
+          "text": "VAICO V1050113BEK Description: Engine Timing Belt Kit, w/ Timing Belt, Water Pump, Idlers, Tensioner and Installation Hardware; Includes: Timing Belt, Water Pump, Idlers, Tensioner and Installation Hardware Info"
+        },
+        {
+          "brand": "FEBI",
+          "part": "100790",
+          "note": "Category: Timing Belt & Component Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=19126781&cc=0&pt=5759",
+          "text": "FEBI 100790 Kit; w/ rounded tooth profile Info"
+        },
+        {
+          "brand": "FEBI",
+          "part": "181598",
+          "note": "Category: Timing Belt & Component Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=19164009&cc=0&pt=5759",
+          "text": "FEBI 181598 w/ rounded tooth profile; Surface: HNBR (hydrogenated nitrile butadiene rubber) Info"
+        },
+        {
+          "brand": "FEBI",
+          "part": "186650",
+          "note": "Category: Timing Belt & Component Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=19172053&cc=0&pt=5759",
+          "text": "FEBI 186650 w/ rounded tooth profile; Surface: HNBR (Therban) Info"
+        }
+      ]
+    },
+    {
+      "id": 151,
+      "pn": "06E 115 562 A",
+      "search": "06E115562A",
+      "make": "Audi",
+      "name": "Oil Filter",
+      "models": [
+        "A8",
+        "Cayenne",
+        "Touareg R",
+        "Touareg"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=06E115562A",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "count": 12,
+      "rows": [
+        {
+          "brand": "CHAMP / LUBER-FINER",
+          "part": "P966",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6363675&cc=0&pt=5340",
+          "text": "CHAMP / LUBER-FINER P966 Info"
+        },
+        {
+          "brand": "ULTRA-POWER",
+          "part": "57204",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7327312&cc=0&pt=5340",
+          "text": "ULTRA-POWER 57204 Info"
+        },
+        {
+          "brand": "PRO-TEC",
+          "part": "PXL57204",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11117841&cc=0&pt=5340",
+          "text": "PRO-TEC PXL57204 Info"
+        },
+        {
+          "brand": "FVP",
+          "part": "G7204",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7145984&cc=0&pt=5340",
+          "text": "FVP G7204 Info"
+        },
+        {
+          "brand": "PUROLATOR",
+          "part": "L45598",
+          "note": "Category: Oil Filter [Wholesaler Closeout -- 30 Day Warranty]",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6665144&cc=0&pt=5340",
+          "text": "PUROLATOR L45598 Height: 6.1 In; Media Material: Cellulose Info"
+        },
+        {
+          "brand": "VARIOUS MFR",
+          "part": "PG5598EX",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6839284&cc=0&pt=5340",
+          "text": "VARIOUS MFR PG5598EX Extended Life Info"
+        },
+        {
+          "brand": "WIX",
+          "part": "57204",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=1053906&cc=0&pt=5340",
+          "text": "WIX 57204 \"Audi A4, A6 w/ V6 3.2L (05-07) Rep: Audi 06E115562A\" Info"
+        },
+        {
+          "brand": "MAHLE / CLEVITE",
+          "part": "OX381D",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=3067269&cc=0&pt=5340",
+          "text": "MAHLE / CLEVITE OX381D Cartridge; 155mm Height Info"
+        },
+        {
+          "brand": "HENGST",
+          "part": "E864HD184",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11122161&cc=0&pt=5340",
+          "text": "HENGST E864HD184 Includes Gasket Set; Cartridge Info"
+        },
+        {
+          "brand": "MANN",
+          "part": "HU7029Z",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7056104&cc=0&pt=5340",
+          "text": "MANN HU7029Z Height: 6.1 In Info"
+        },
+        {
+          "brand": "BECK/ARNLEY",
+          "part": "0418189",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=1134536&cc=0&pt=5340",
+          "text": "BECK/ARNLEY 0418189 Info"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V100666",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11268772&cc=0&pt=5340",
+          "text": "VAICO V100666 Includes Gasket Info"
+        }
+      ]
+    },
+    {
+      "id": 152,
+      "pn": "11417639993",
+      "search": "11417639993",
+      "make": "BMW",
+      "name": "Central Valve, camshaft adjustment",
+      "models": [
+        "3 Series"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=11417639993",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "count": 2,
+      "rows": [
+        {
+          "brand": "WELLS",
+          "part": "2T1249",
+          "note": "Category: Variable Valve Timing (VVT) Solenoid / Actuator",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=13042909&cc=0&pt=12910",
+          "text": "WELLS 2T1249 Info"
+        },
+        {
+          "brand": "VEMO",
+          "part": "V20540005",
+          "note": "Category: Variable Valve Timing (VVT) Solenoid / Actuator",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15782189&cc=0&pt=12910",
+          "text": "VEMO V20540005 Oil Control Info"
+        }
+      ]
+    },
+    {
+      "id": 153,
+      "pn": "119855",
+      "search": "119855",
+      "make": "Dacia",
+      "name": "Wiper Blade",
+      "models": [
+        "Logan",
+        "F-Type",
+        "Mirage",
+        "Corolla Cross"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=119855",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "count": 2,
+      "rows": [
+        {
+          "brand": "NATIONAL",
+          "part": "119855",
+          "note": "Category: Transmission Seal [Wholesaler Closeout -- 30 Day Warranty] (Only 2 Remaining)",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=568514&cc=0&pt=8640",
+          "text": "NATIONAL 119855 Info"
+        },
+        {
+          "brand": "DANA",
+          "part": "119855",
+          "note": "Category: Differential Shifter Seal",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15849437&cc=0&pt=14046",
+          "text": "DANA 119855 Spicer Info"
+        }
+      ]
     }
   ]
 }
