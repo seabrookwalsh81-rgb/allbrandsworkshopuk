@@ -4888,7 +4888,7 @@
     "vehicleMakes": [
       "Maxus"
     ],
-    "totalAftermarket": 63,
+    "totalAftermarket": 66,
     "aftermarket": [
       {
         "supplier": "MAHLE",
@@ -34570,6 +34570,414 @@
     ],
     "source": "RockAuto product information (OEM / Interchange Numbers)",
     "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11767197&cc=0&pt=6832",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "02E321371D",
+    "name": "Oil Sump, automatic transmission",
+    "category": "Lubricants & Fluids",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "VAICO",
+        "articleNo": "V104829"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11258612&cc=0&pt=8612",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "02E321371E",
+    "name": "Oil Sump, automatic transmission",
+    "category": "Lubricants & Fluids",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "ELRING",
+        "articleNo": "779180"
+      },
+      {
+        "supplier": "FEL-PRO",
+        "articleNo": "TOS18759"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V104829"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=10408868&cc=0&pt=8612",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "03N115389A",
+    "name": "Housing, oil filter",
+    "category": "Filters",
+    "vehicleMakes": [
+      "SEAT",
+      "Volkswagen"
+    ],
+    "totalAftermarket": 6,
+    "aftermarket": [
+      {
+        "supplier": "FEBI",
+        "articleNo": "181226"
+      },
+      {
+        "supplier": "MAHLE / CLEVITE",
+        "articleNo": "CLC134000S"
+      },
+      {
+        "supplier": "NISSENS",
+        "articleNo": "90745"
+      },
+      {
+        "supplier": "SKP",
+        "articleNo": "SKV15606064"
+      },
+      {
+        "supplier": "VEMO",
+        "articleNo": "V15606063"
+      },
+      {
+        "supplier": "VEMO",
+        "articleNo": "V15606064"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=12784693&cc=0&pt=2084",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "03N115389B",
+    "name": "Housing, oil filter",
+    "category": "Filters",
+    "vehicleMakes": [
+      "Volkswagen",
+      "Škoda"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "FEBI",
+        "articleNo": "181226"
+      },
+      {
+        "supplier": "NISSENS",
+        "articleNo": "90745"
+      },
+      {
+        "supplier": "SKP",
+        "articleNo": "SKV15606064"
+      },
+      {
+        "supplier": "VEMO",
+        "articleNo": "V15606063"
+      },
+      {
+        "supplier": "VEMO",
+        "articleNo": "V15606064"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=6431112&cc=0&pt=2084",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "03N115389K",
+    "name": "Housing, oil filter",
+    "category": "Filters",
+    "vehicleMakes": [
+      "SEAT",
+      "Volkswagen",
+      "Škoda"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "FEBI",
+        "articleNo": "181226"
+      },
+      {
+        "supplier": "NISSENS",
+        "articleNo": "90745"
+      },
+      {
+        "supplier": "SKP",
+        "articleNo": "SKV15606064"
+      },
+      {
+        "supplier": "VEMO",
+        "articleNo": "V15606063"
+      },
+      {
+        "supplier": "VEMO",
+        "articleNo": "V15606064"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=6431112&cc=0&pt=2084",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "03N115441",
+    "name": "Cap, oil filter housing",
+    "category": "Filters",
+    "vehicleMakes": [
+      "SEAT",
+      "Volkswagen",
+      "Škoda"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "ELRING",
+        "articleNo": "332890"
+      },
+      {
+        "supplier": "VEMO",
+        "articleNo": "V156096062"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=19209357&cc=0&pt=10422",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "03N117021",
+    "name": "Housing, oil filter",
+    "category": "Filters",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 4,
+    "aftermarket": [
+      {
+        "supplier": "NISSENS",
+        "articleNo": "90745"
+      },
+      {
+        "supplier": "SKP",
+        "articleNo": "SKV15606064"
+      },
+      {
+        "supplier": "VEMO",
+        "articleNo": "V15606063"
+      },
+      {
+        "supplier": "VEMO",
+        "articleNo": "V15606064"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=6431112&cc=0&pt=2084",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "04L109243B",
+    "name": "Tensioner Pulley, timing belt",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "FEBI",
+        "articleNo": "47604"
+      },
+      {
+        "supplier": "INA",
+        "articleNo": "FT08941"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11190433&cc=0&pt=10463",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "04L109243C",
+    "name": "Tensioner Pulley, timing belt",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 4,
+    "aftermarket": [
+      {
+        "supplier": "FEBI",
+        "articleNo": "47604"
+      },
+      {
+        "supplier": "GATES",
+        "articleNo": "T43245"
+      },
+      {
+        "supplier": "INA",
+        "articleNo": "FT08941"
+      },
+      {
+        "supplier": "VNE",
+        "articleNo": "41000205"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11190433&cc=0&pt=10463",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "04L109243G",
+    "name": "Tensioner Pulley, timing belt",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "FEBI",
+        "articleNo": "47604"
+      },
+      {
+        "supplier": "GATES",
+        "articleNo": "T43245"
+      },
+      {
+        "supplier": "INA",
+        "articleNo": "FT08941"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11190433&cc=0&pt=10463",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "04L109243R",
+    "name": "Tensioner Pulley, timing belt",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 2,
+    "aftermarket": [
+      {
+        "supplier": "FEBI",
+        "articleNo": "47604"
+      },
+      {
+        "supplier": "INA",
+        "articleNo": "FT08941"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11190433&cc=0&pt=10463",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "04L109243S",
+    "name": "Tensioner Pulley, timing belt",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "INA",
+        "articleNo": "FT08941"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11190433&cc=0&pt=10463",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "3N115389A",
+    "name": "Housing, oil filter",
+    "category": "Filters",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "SKP",
+        "articleNo": "SKV15606064"
+      },
+      {
+        "supplier": "VEMO",
+        "articleNo": "V15606063"
+      },
+      {
+        "supplier": "VEMO",
+        "articleNo": "V15606064"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=18895117&cc=0&pt=2084",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "3N115389B",
+    "name": "Housing, oil filter",
+    "category": "Filters",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "SKP",
+        "articleNo": "SKV15606064"
+      },
+      {
+        "supplier": "VEMO",
+        "articleNo": "V15606063"
+      },
+      {
+        "supplier": "VEMO",
+        "articleNo": "V15606064"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=18895117&cc=0&pt=2084",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "3N117021",
+    "name": "Oil Cooler, engine oil",
+    "category": "Lubricants & Fluids",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 4,
+    "aftermarket": [
+      {
+        "supplier": "MAHLE / CLEVITE",
+        "articleNo": "CLC134000S"
+      },
+      {
+        "supplier": "SKP",
+        "articleNo": "SKV15606064"
+      },
+      {
+        "supplier": "VEMO",
+        "articleNo": "V15606063"
+      },
+      {
+        "supplier": "VEMO",
+        "articleNo": "V15606064"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=12784693&cc=0&pt=2084",
     "checked": "2027-01-02"
   }
 ]
