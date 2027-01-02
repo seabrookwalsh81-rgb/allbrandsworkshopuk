@@ -5498,5 +5498,27 @@
     "note": "Category: Oil Pan Gasket",
     "info": "https://www.rockauto.com/en/moreinfo.php?pk=15101721&cc=0&pt=5436",
     "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=D176404A2"
+  },
+  {
+    "key": "ELRING|036164",
+    "searchId": 197,
+    "searchedPn": "D176600M1",
+    "brand": "ELRING",
+    "part": "036164",
+    "category": "Intake Manifold Gasket",
+    "note": "Category: Intake Manifold Gasket",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=15436117&cc=0&pt=5424",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=D176600M1"
+  },
+  {
+    "key": "MEVOTECH|MKIT10051",
+    "searchId": 201,
+    "searchedPn": "T10051",
+    "brand": "MEVOTECH",
+    "part": "MKIT10051",
+    "category": "Front End Kit",
+    "note": "Category: Front End Kit",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=18965929&cc=0&pt=15413",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=T10051"
   }
 ]
