@@ -2175,13 +2175,13 @@
         addTile("Model Years", getYearLabel(modelObj), false);
         addTile("Power", spec[6] ? `${spec[6]} hp` : null, true);
         addTile("Torque", spec[7] ? `${spec[7]} Nm` : null, true);
-        addTile("0–100 km/h", spec[10] ? `${spec[10]} s` : null, false);
-        addTile("Top Speed", spec[11] ? `${spec[11]} km/h (${Math.round(spec[11] * 0.621371)} mph)` : null, false);
+        addTile("0–62 mph", spec[10] ? `${spec[10]} s` : null, false);
+        addTile("Top Speed", spec[11] ? `${Math.round(spec[11] * 0.621371)} mph` : null, false);
         addTile("Displacement", spec[5] ? `${spec[5]} cc` : null, false);
         addTile("Fuel", spec[4], false);
         addTile("Transmission", spec[8], false);
         addTile("Drivetrain", spec[9], false);
-        addTile("Combined Fuel", spec[12] ? `${spec[12]} L/100km (${(282.481453 / spec[12]).toFixed(1)} mpg UK)` : null, false);
+        addTile("Combined Fuel", spec[12] ? `${(282.481453 / spec[12]).toFixed(1)} mpg UK` : null, false);
         addTile("Kerb Weight", spec[13] ? `${spec[13]} kg` : null, false);
         addTile("Length", spec[14] ? `${spec[14]} mm` : null, false);
         addTile("Width", spec[15] ? `${spec[15]} mm` : null, false);
@@ -2286,7 +2286,9 @@
           const add = (k, v) => { if (!v) return; const row = tb.insertRow(); row.append(el("th", "", k), el("td", "", v)); };
           add("Engine code", e.engineCodes);
           add("Timing drive", e.engineManagement);
-          add("Power", [num(e.engPowerPsStart), num(e.engPowerPsUpto)].filter(Boolean).join("\u2013") ? `${num(e.engPowerPsStart)}${e.engPowerPsUpto ? "\u2013" + num(e.engPowerPsUpto) : ""} PS (${num(e.engPowerKwStart)}${e.engPowerKwUpto ? "\u2013" + num(e.engPowerKwUpto) : ""} kW)` : "");
+          const psBhp = v => { const n = Number(v); return Number.isFinite(n) && n ? Math.round(n * 0.98632) : 0; };
+          const powerBhp = [psBhp(e.engPowerPsStart), psBhp(e.engPowerPsUpto)].filter(Boolean);
+          add("Power", powerBhp.length ? powerBhp.join("\u2013") + " bhp" : "");
           const nm = [num(e.engTorqueNmStart), num(e.engTorqueNmUpto)].filter(Boolean);
           add("Torque", nm.length ? nm.join("\u2013") + " Nm" : "");
           add("Displacement", num(e.engCapacityCcmStart) ? num(e.engCapacityCcmStart) + " cc" : "");
@@ -2429,29 +2431,9 @@
           const recallsRes = await fetch(`https://api.nhtsa.gov/recalls/recallsByVehicle?make=${q(make)}&model=${q(model)}&modelYear=${q(String(year))}`);
           const rd = await recallsRes.json();
           const recalls = Array.isArray(rd.results) ? rd.results : [];
-          let rating = null;
-          try {
-            const r1 = await fetch(`https://api.nhtsa.gov/SafetyRatings/modelyear/${q(String(year))}/make/${q(make)}/model/${q(model)}`);
-            const d1 = await r1.json();
-            const vid = d1.Results && d1.Results[0] && d1.Results[0].VehicleId;
-            if (vid) {
-              const r2 = await fetch(`https://api.nhtsa.gov/SafetyRatings/VehicleId/${vid}`);
-              const d2 = await r2.json();
-              rating = d2.Results && d2.Results[0];
-            }
-          } catch {}
-          if (signal?.aborted || (!recalls.length && !rating)) return;
-          box.append(el("h4", "", "US Safety Recalls & Ratings"));
+          if (signal?.aborted || !recalls.length) return;
+          box.append(el("h4", "", "US Safety Recalls (NHTSA)"));
           box.append(el("p", "fluid-meta", "US market data. UK cars may differ. Check your VIN on nhtsa.gov for open recalls."));
-          const rate = v => (v && !/not rated/i.test(v) ? `${v} / 5 stars` : "");
-          if (rating) {
-            const rows = [["Overall rating", rate(rating.OverallRating)], ["Front crash (driver)", rate(rating.OverallFrontCrashRating)], ["Side crash (front seat)", rate(rating.OverallSideCrashRating)], ["Rollover", rate(rating.RolloverRating)]].filter(r => r[1]);
-            if (rows.length) {
-              const t = el("table", "part-table"); const tb = t.createTBody();
-              rows.forEach(([k, v]) => { const tr = tb.insertRow(); tr.append(el("th", "", k), el("td", "", v)); });
-              box.append(t);
-            }
-          }
           if (recalls.length) {
             box.append(el("p", "fluid-meta", `${recalls.length} US recall campaign(s) for ${year} ${make} ${model}.`));
             recalls.slice(0, 12).forEach(rc => {
@@ -2567,7 +2549,7 @@
             const bits = [];
             if (r.oil_qty_l) bits.push(r.oil_qty_l + " L");
             if (r.viscosity) bits.push(r.viscosity);
-            if (r.interval_km) bits.push("every " + Number(r.interval_km).toLocaleString("en-GB") + " km");
+            if (r.interval_km) bits.push("every " + Math.round(Number(r.interval_km) * 0.621371).toLocaleString("en-GB") + " miles");
             if (r.oil_filter) bits.push("filter: " + r.oil_filter);
             if (r.note) bits.push(r.note);
             tr.append(el("th", "", [r.model, r.engine].filter(Boolean).join(" \u00b7 ")), el("td", "", bits.join(" \u00b7 ")));
@@ -3123,18 +3105,117 @@
       const alias = {vauxhall: "opel", mercedesamg: "mercedesbenz", vw: "volkswagen"};
       return alias[k] || k;
     }
+    // Names used by Euro NCAP that differ from the names on this site.
+    function ncapModelAlias(k) {
+      const alias = {
+        cooper: "hatch", coopere: "hatch",
+        "4electric": "4", "4electricurban": "4", mg4evurban: "4", mgs5ev: "s5ev", mgs6ev: "s6ev",
+        zsev: "zs", zshybrid: "zs",
+        grandlandx: "grandland", crosslandx: "crossland", combotour: "combo", "7crossback": "7"
+      };
+      return alias[k] || k;
+    }
+    // Keys for a site model name: the full name, each name around "/" ("3 / Axela")
+    // and the name without the make prefix ("DS 3" -> "3", "MG 4" -> "4").
+    function ncapModelKeys(model, make) {
+      const out = new Set();
+      const mk = ncapMakeKey(make);
+      const add = s => {
+        const k = ncapModelAlias(ncapKey(s));
+        if (!k) return;
+        out.add(k);
+        if (mk && k.startsWith(mk) && k.length > mk.length) out.add(ncapModelAlias(k.slice(mk.length)));
+      };
+      add(model);
+      for (const part of String(model ?? "").split(/[\/|]/)) add(part);
+      return [...out];
+    }
     function ncapFind(make, model, data) {
-      const mk = ncapMakeKey(make), md = ncapKey(model);
-      if (!mk || !md) return [];
+      const mk = ncapMakeKey(make);
+      const keys = ncapModelKeys(model, make);
+      if (!mk || !keys.length) return [];
       const rows = (data && Array.isArray(data.rows)) ? data.rows : [];
-      const exact = rows.filter(r => ncapMakeKey(r.make) === mk && ncapKey(r.model) === md);
+      const sameMake = rows.filter(r => ncapMakeKey(r.make) === mk);
+      const exact = sameMake.filter(r => keys.includes(ncapModelAlias(ncapKey(r.model))));
       if (exact.length) return exact;
-      return rows.filter(r => {
-        if (ncapMakeKey(r.make) !== mk) return false;
-        const rm = ncapKey(r.model);
-        if (!rm || rm.length < 3 || md.length < 3) return false;
-        return md === rm || md.startsWith(rm) || rm.startsWith(md);
+      return sameMake.filter(r => {
+        const rm = ncapModelAlias(ncapKey(r.model));
+        if (!rm || rm.length < 3) return false;
+        return keys.some(k => k.length >= 3 && (k === rm || k.startsWith(rm) || rm.startsWith(k)));
       });
+    }
+    // Makes on this site that are not road cars (aircraft, boats, motorcycles, lorries).
+    // They get no car MOT check, no car crash rating and no US recall lookup.
+    const NON_CAR_MAKES = new Set(["aeronca", "airbus", "beechcraft", "bell", "boeing", "bombardier", "cessna", "cirrus", "continental", "dassault", "dehavilland", "embraer", "enstrom", "gulfstream", "hawker", "hughes", "learjet", "luscombe", "lycoming", "maule", "mdhelicopters", "piper", "robinsonhelicopter", "schweizer", "stinson", "taylorcraft", "evinrude", "mercruiser", "mercurymarine", "seadoo", "suzukimarine", "tohatsu", "yamahamarine", "hondamotorcycles", "husaberg", "kawasaki", "kymco", "suzukimotorcycles", "victorymotorcycles", "yamaha", "brpcanam", "polaris", "daf", "iveco", "man", "mercedesbenztrucks", "renaulttrucks", "scania", "volvotrucks"]);
+    function isRoadCarMake(make) { return !NON_CAR_MAKES.has(ncapKey(make)); }
+    function ncapNoneNote(label, year) {
+      const wrap = el("div");
+      wrap.append(el("p", "muted", `No Euro NCAP or US NHTSA crash rating is on file for this ${label || "model"}.`));
+      const y = Number(year);
+      wrap.append(el("p", "ov-note", y && y < 2017
+        ? "This site holds Euro NCAP car results from 2017 onwards. Euro NCAP has tested cars since 1997, and NHTSA rates US-market cars from 1990. A car not sold in Europe or the US may have no public star rating."
+        : "Euro NCAP tests new cars sold in Europe. NHTSA rates US-market cars. A model not sold in either market may have no public star rating."));
+      const links = el("div", "ov-links");
+      for (const [href, text] of [["https://www.euroncap.com/", "Search on Euro NCAP"], ["https://www.nhtsa.gov/ratings", "Search on NHTSA"]]) {
+        const a = el("a", "action", text); a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer"; links.append(a);
+      }
+      wrap.append(links);
+      return wrap;
+    }
+    function fetchJsonTimed(url, ms) {
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), ms || 8000);
+      return fetch(url, {signal: ctl.signal})
+        .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .finally(() => clearTimeout(timer));
+    }
+    function nhtsaModelKeys(model, make) {
+      const out = new Set();
+      const mk = ncapKey(make);
+      const add = s => {
+        const k = ncapKey(s);
+        if (!k) return;
+        out.add(k);
+        if (mk && k.startsWith(mk) && k.length > mk.length + 1) out.add(k.slice(mk.length));
+        for (const pre of ["mazda", "volkswagen", "mercedesbenz"]) if (k.startsWith(pre) && k.length > pre.length + 1) out.add(k.slice(pre.length));
+      };
+      add(model);
+      for (const part of String(model ?? "").split(/[\/|]/)) add(part);
+      for (const k of [...out]) if (mk && /^[0-9]/.test(k)) out.add(mk + k);
+      return [...out];
+    }
+    function nhtsaPickModel(models, keys) {
+      const hits = [];
+      for (const m of models) {
+        const k = ncapKey(m);
+        if (!k) continue;
+        if (keys.includes(k)) hits.push({m, s: 3});
+        else if (keys.some(x => x.length >= 3 && k.length >= 3 && (k.startsWith(x) || x.startsWith(k)))) hits.push({m, s: 1});
+      }
+      hits.sort((a, b) => b.s - a.s || a.m.length - b.m.length);
+      return hits.length ? hits[0].m : "";
+    }
+    // Find a US NHTSA rating. Lists the makes's models for the model year, picks the
+    // closest model name, then reads the rating. Tries the year before and after when needed.
+    async function nhtsaLookup(make, model, year) {
+      const q = encodeURIComponent;
+      const keys = nhtsaModelKeys(model, make);
+      const y0 = Number(year);
+      if (!keys.length || !y0) return null;
+      for (const y of [y0, y0 - 1, y0 + 1]) {
+        let list = null;
+        try { list = await fetchJsonTimed(`https://api.nhtsa.gov/SafetyRatings/modelyear/${q(String(y))}/make/${q(make)}`, 7000); } catch { continue; }
+        const models = [...new Set((list && Array.isArray(list.Results) ? list.Results : []).map(r => r && r.Model).filter(Boolean))];
+        const pick = nhtsaPickModel(models, keys);
+        if (!pick) continue;
+        const d1 = await fetchJsonTimed(`https://api.nhtsa.gov/SafetyRatings/modelyear/${q(String(y))}/make/${q(make)}/model/${q(pick)}`, 7000);
+        const vid = d1 && d1.Results && d1.Results[0] && d1.Results[0].VehicleId;
+        if (!vid) continue;
+        const d2 = await fetchJsonTimed(`https://api.nhtsa.gov/SafetyRatings/VehicleId/${vid}`, 7000);
+        const rt = d2 && d2.Results && d2.Results[0];
+        if (rt) return {rating: rt, year: y, model: pick};
+      }
+      return null;
     }
     function ncapPick(rows, year) {
       const y = Number(year);
@@ -3208,19 +3289,16 @@
           return;
         }
         // No Euro NCAP match: try US NHTSA safety rating as a fallback.
+        const label = [ctx.year, ctx.make, model].filter(Boolean).join(" ");
         box.replaceChildren(el("h4", "", "Crash rating"), el("p", "fluid-meta", "No Euro NCAP rating found for this model. Checking US NHTSA data\u2026"));
         const make = String(findCatalogMake(ctx.make) || displayMake({brand: ctx.make}) || ctx.make || "").trim();
-        if (!make || !model || !ctx.year) { box.replaceChildren(el("h4", "", "Crash rating"), el("p", "muted", "No Euro NCAP crash rating found for this model.")); return; }
-        const q = encodeURIComponent;
+        if (!make || !model || !ctx.year) { box.replaceChildren(el("h4", "", "Crash rating"), ncapNoneNote(label, ctx.year)); return; }
+        const nhtsaMake = ({mercedesamg: "Mercedes-Benz", vw: "Volkswagen"})[ncapKey(make)] || make;
         try {
-          const r1 = await fetch(`https://api.nhtsa.gov/SafetyRatings/modelyear/${q(String(ctx.year))}/make/${q(make)}/model/${q(model)}`);
-          const d1 = await r1.json();
-          const vid = d1.Results && d1.Results[0] && d1.Results[0].VehicleId;
-          if (!vid) throw new Error("none");
-          const r2 = await fetch(`https://api.nhtsa.gov/SafetyRatings/VehicleId/${vid}`);
-          const d2 = await r2.json();
-          const rt = d2.Results && d2.Results[0];
-          if (!rt || signal?.aborted) throw new Error("none");
+          const found = await nhtsaLookup(nhtsaMake, model, ctx.year);
+          if (signal?.aborted) return;
+          if (!found) { box.replaceChildren(el("h4", "", "Crash rating"), ncapNoneNote(label, ctx.year)); return; }
+          const rt = found.rating;
           box.replaceChildren(el("h4", "", "Crash rating (US NHTSA)"));
           const rate = v => (v && !/not rated/i.test(v) ? `${v} out of 5 stars` : "");
           const overall = rate(rt.OverallRating);
@@ -3237,13 +3315,13 @@
             grid.append(t);
           }
           if (grid.childElementCount) box.append(grid);
-          box.append(el("p", "ov-note", "US NHTSA rating for the US market version of this model. UK cars can have different safety equipment."));
+          box.append(el("p", "ov-note", `US NHTSA rating for the ${found.year} model year (${found.model}). US market version only. UK cars can have different safety equipment.`));
           const links = el("div", "ov-links");
           const a = el("a", "action", "Check rating on NHTSA");
           a.href = "https://www.nhtsa.gov/ratings"; a.target = "_blank"; a.rel = "noopener noreferrer";
           links.append(a); box.append(links);
         } catch {
-          if (!signal?.aborted) box.replaceChildren(el("h4", "", "Crash rating"), el("p", "muted", "No Euro NCAP or NHTSA crash rating was found for this model."));
+          if (!signal?.aborted) box.replaceChildren(el("h4", "", "Crash rating"), ncapNoneNote(label, ctx.year));
         }
       }).catch(() => {
         if (!signal?.aborted) box.replaceChildren(el("h4", "", "Crash rating"), el("p", "muted", "Crash rating data is not available right now."));
@@ -3382,10 +3460,10 @@
     }
     function cardataPerf(r) {
       const bits = [];
-      if (r.z100) bits.push("0\u2013100 km/h " + r.z100 + " s");
-      if (r.ts) bits.push("Top speed " + Math.round(r.ts * 0.621371) + " mph (" + r.ts + " km/h)");
-      if (r.mpg) bits.push(r.mpg + " mpg UK");
-      if (r.l100) bits.push(r.l100 + " L/100 km");
+      if (r.z100) bits.push("0\u201362 mph " + r.z100 + " s");
+      if (r.ts) bits.push("Top speed " + Math.round(r.ts * 0.621371) + " mph");
+      const mpgUk = r.mpg ? Number(r.mpg) : (r.l100 ? 282.481453 / Number(r.l100) : 0);
+      if (mpgUk) bits.push((Math.round(mpgUk * 10) / 10) + " mpg UK");
       if (r.co2) bits.push(r.co2 + " g/km CO2");
       if (r.euro) bits.push(r.euro);
       return bits.join(" \u00b7 ");
@@ -3396,7 +3474,7 @@
       if (r.len && r.wid) bits.push("Size " + r.len + " \u00d7 " + r.wid + (r.ht ? " \u00d7 " + r.ht : "") + " mm" + (r.wb ? " (wheelbase " + r.wb + " mm)" : ""));
       if (r.boot) bits.push("Boot " + r.boot + " L");
       if (r.tank) bits.push("Tank " + r.tank + " L");
-      if (r.battery) bits.push("Battery " + r.battery + " kWh" + (r.range ? ", range " + r.range + " km" : ""));
+      if (r.battery) bits.push("Battery " + r.battery + " kWh" + (r.range ? ", range " + Math.round(r.range * 0.621371) + " miles" : ""));
       if (r.tyreF) bits.push("Tyres " + r.tyreF + (r.tyreR && r.tyreR !== r.tyreF ? " / " + r.tyreR : ""));
       if (r.brakeF) bits.push("Brakes " + r.brakeF + (r.brakeR ? " / " + r.brakeR : ""));
       return bits.join(" \u00b7 ");
@@ -3447,7 +3525,7 @@
         const wrap = el("div", "cs-scroll");
         const table = el("table", "cs-table");
         const head = table.createTHead().insertRow();
-        for (const h of ["Variant", "Years", "Engine", "Power", "Torque", "0\u2013100", "Top speed", "MPG UK", "CO2", "Drive", "Weight", "Size (mm)"]) {
+        for (const h of ["Variant", "Years", "Engine", "Power", "Torque", "0\u201362 mph", "Top speed", "MPG UK", "CO2", "Drive", "Weight", "Size (mm)"]) {
           const th = el("th", "", h); th.scope = "col"; head.append(th);
         }
         const tbody = table.createTBody();
@@ -3460,7 +3538,7 @@
           tr.append(el("td", "", r.nm ? Math.round(r.nm) + " Nm" : "\u2014"));
           tr.append(el("td", "", r.z100 ? r.z100 + " s" : "\u2014"));
           tr.append(el("td", "", r.ts ? Math.round(r.ts * 0.621371) + " mph" : "\u2014"));
-          tr.append(el("td", "", r.mpg ? String(r.mpg) : "\u2014"));
+          tr.append(el("td", "", r.mpg ? String(Math.round(Number(r.mpg) * 10) / 10) : (r.l100 ? (282.481453 / Number(r.l100)).toFixed(1) : "\u2014")));
           tr.append(el("td", "", r.co2 ? r.co2 + " g/km" : "\u2014"));
           tr.append(el("td", "", r.drive || "\u2014"));
           tr.append(el("td", "", r.wt ? Math.round(r.wt) + " kg" : "\u2014"));
@@ -3482,8 +3560,8 @@
       };
       if (spec) {
         add("Power (BHP)", spec[6] ? `${spec[6]} bhp` : null, true);
-        add("Top speed", spec[11] ? `${Math.round(spec[11] * 0.621371)} mph (${spec[11]} km/h)` : null, true);
-        add("0\u2013100 km/h", spec[10] ? `${spec[10]} s` : null, false);
+        add("Top speed", spec[11] ? `${Math.round(spec[11] * 0.621371)} mph` : null, true);
+        add("0\u201362 mph", spec[10] ? `${spec[10]} s` : null, false);
         add("Torque", spec[7] ? `${spec[7]} Nm` : null, false);
         add("Fuel economy", spec[12] ? `${(282.481453 / spec[12]).toFixed(1)} mpg UK` : null, true);
         add("Engine", spec[5] ? `${spec[5]} cc` + (spec[4] ? ` \u00b7 ${spec[4]}` : "") : spec[4], false);
@@ -3600,9 +3678,11 @@
       panel.append(el("p", "fluid-meta", "Quick facts for " + bits.join(" \u00b7 ") + "."));
       if (ctx.spec || ctx.modelObj) panel.append(overviewTiles(ctx.modelObj, ctx.spec));
       if (ctx.engine && !ctx.spec) panel.append(el("p", "muted", "No exact spec row for this engine label; showing model-level data."));
-      const ovGrid = el("div", "ov-grid");
-      ovGrid.append(ncapBlock(ctx, signal), motTaxBlock(ctx));
-      panel.append(ovGrid);
+      if (isRoadCarMake(ctx.make)) {
+        const ovGrid = el("div", "ov-grid");
+        ovGrid.append(ncapBlock(ctx, signal), motTaxBlock(ctx));
+        panel.append(ovGrid);
+      }
       panel.append(cardataOverviewBlock(ctx, signal));
     }
     function fillVehicleSpecs(panel, ctx, signal) {
@@ -3700,7 +3780,7 @@
         if (!signal?.aborted) schedBox.replaceChildren(el("h4", "", "Service Schedule (UK Miles)"), el("p", "muted", "Service schedule data is not available right now."));
       });
       panel.append(maintenanceScheduleBlock(ctx, signal));
-      panel.append(nhtsaSafetyBlock(ctx, signal));
+      if (isRoadCarMake(ctx.make)) panel.append(nhtsaSafetyBlock(ctx, signal));
     }
     // Guide rows sometimes carry chassis codes, years or old model names in the
     // model field (e.g. "BENZ A 160d 608 915 2019", "Cooper S 16V W11B16A 2004").
@@ -4215,7 +4295,7 @@
                 if (r.viscosity) bits.push(r.viscosity);
                 if (r.grade) bits.push(r.grade);
                 if (r.interval) bits.push(r.interval);
-                if (r.interval_km) bits.push("every " + Number(r.interval_km).toLocaleString("en-GB") + " km");
+                if (r.interval_km) bits.push("every " + Math.round(Number(r.interval_km) * 0.621371).toLocaleString("en-GB") + " miles");
                 if (r.oil_filter) bits.push("filter: " + r.oil_filter);
                 if (r.note) bits.push(r.note);
                 const line = [r.engine || "Engine", bits.join(" · ")].filter(Boolean).join(" — ");
@@ -5433,13 +5513,13 @@
         // [0:gen, 1:ys, 2:ye, 3:label, 4:fuel, 5:cc, 6:hp, 7:nm, 8:trans, 9:drive, 10:z100, 11:ts, 12:fe, 13:wt, 14:lengthMm, 15:widthMm, 16:heightMm, 17:wheelbaseMm, 18:bodyType]
         addTile("Power", spec[6] ? `${spec[6]} hp` : null, true);
         addTile("Torque", spec[7] ? `${spec[7]} Nm` : null, true);
-        addTile("0–100 km/h", spec[10] ? `${spec[10]} s` : null, false);
-        addTile("Top Speed", spec[11] ? `${spec[11]} km/h (${Math.round(spec[11]*0.621371)} mph)` : null, false);
+        addTile("0–62 mph", spec[10] ? `${spec[10]} s` : null, false);
+        addTile("Top Speed", spec[11] ? `${Math.round(spec[11] * 0.621371)} mph` : null, false);
         addTile("Displacement", spec[5] ? `${spec[5]} cc` : null, false);
         addTile("Fuel", spec[4], false);
         addTile("Transmission", spec[8], false);
         addTile("Drivetrain", spec[9], false);
-        addTile("Combined Fuel", spec[12] ? `${spec[12]} L/100km (${(282.481453 / spec[12]).toFixed(1)} mpg UK)` : null, false);
+        addTile("Combined Fuel", spec[12] ? `${(282.481453 / spec[12]).toFixed(1)} mpg UK` : null, false);
         addTile("Kerb Weight", spec[13] ? `${spec[13]} kg` : null, false);
         addTile("Length", spec[14] ? `${spec[14]} mm` : null, false);
         addTile("Width", spec[15] ? `${spec[15]} mm` : null, false);
@@ -6182,7 +6262,7 @@
       };
       add("Power (BHP)", range(6, v => Math.round(v) + " bhp"), true);
       add("Top speed", range(11, v => Math.round(v * 0.621371) + " mph"), true);
-      add("0\u2013100 km/h", range(10, v => v + " s"), false);
+      add("0\u201362 mph", range(10, v => v + " s"), false);
       add("Torque", range(7, v => Math.round(v) + " Nm"), false);
       add("Fuel economy", range(12, v => v.toFixed(1) + " mpg UK", v => 282.481453 / v), false);
       add("Engine size", range(5, v => Math.round(v) + " cc"), false);
