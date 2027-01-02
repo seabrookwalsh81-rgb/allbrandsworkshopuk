@@ -1,11 +1,11 @@
 {
   "checked": "2027-01-02",
-  "lastRunAt": "2027-01-02T01:19:20.397Z",
+  "lastRunAt": "2027-01-02T02:10:46.412Z",
   "lastStatus": "ok",
   "searchesDone": 6,
-  "infoDone": 10,
-  "totalSearches": 117,
-  "totalInfoPages": 351,
+  "infoDone": 16,
+  "totalSearches": 123,
+  "totalInfoPages": 367,
   "blocked": false,
   "blockedAt": null,
   "diagnostic": {

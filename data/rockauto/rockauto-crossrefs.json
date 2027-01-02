@@ -5880,7 +5880,7 @@
     "vehicleMakes": [
       "Volkswagen"
     ],
-    "totalAftermarket": 3,
+    "totalAftermarket": 5,
     "aftermarket": [
       {
         "supplier": "CLOYES",
@@ -5893,11 +5893,19 @@
       {
         "supplier": "INA",
         "articleNo": "ZP06231"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V104617"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V1050113BEK"
       }
     ],
     "source": "RockAuto product information (OEM / Interchange Numbers)",
     "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11192045&cc=0&pt=5748",
-    "checked": "2027-01-01"
+    "checked": "2027-01-02"
   },
   {
     "oemNumber": "03L109244H",
@@ -5906,16 +5914,24 @@
     "vehicleMakes": [
       "Volkswagen"
     ],
-    "totalAftermarket": 1,
+    "totalAftermarket": 3,
     "aftermarket": [
       {
         "supplier": "INA",
         "articleNo": "ZP06231"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V104617"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V1050113BEK"
       }
     ],
     "source": "RockAuto product information (OEM / Interchange Numbers)",
     "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11192045&cc=0&pt=5748",
-    "checked": "2027-01-01"
+    "checked": "2027-01-02"
   },
   {
     "oemNumber": "1J0 698 151 D",
@@ -6224,7 +6240,7 @@
     "vehicleMakes": [
       "Volkswagen"
     ],
-    "totalAftermarket": 5,
+    "totalAftermarket": 6,
     "aftermarket": [
       {
         "supplier": "CLOYES",
@@ -6245,11 +6261,15 @@
       {
         "supplier": "INA",
         "articleNo": "ZP01611"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V1050113BEK"
       }
     ],
     "source": "RockAuto product information (OEM / Interchange Numbers)",
     "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11191949&cc=0&pt=5748",
-    "checked": "2027-01-01"
+    "checked": "2027-01-02"
   },
   {
     "oemNumber": "03L109244K",
@@ -6350,16 +6370,20 @@
     "vehicleMakes": [
       "Volkswagen"
     ],
-    "totalAftermarket": 1,
+    "totalAftermarket": 2,
     "aftermarket": [
       {
         "supplier": "VAICO",
         "articleNo": "V1050107"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V1050113BEK"
       }
     ],
     "source": "RockAuto product information (OEM / Interchange Numbers)",
     "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=12556989&cc=0&pt=5759",
-    "checked": "2027-01-01"
+    "checked": "2027-01-02"
   },
   {
     "oemNumber": "07580397777",
@@ -7047,6 +7071,777 @@
     ],
     "source": "RockAuto product information (OEM / Interchange Numbers)",
     "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=19142585&cc=0&pt=1684",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "04L109119A",
+    "name": "Timing Belt",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "FEBI",
+        "articleNo": "48289"
+      },
+      {
+        "supplier": "GATES",
+        "articleNo": "T355"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V1050113BEK"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=9118880&cc=0&pt=5716",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "04L109119C",
+    "name": "Deflection Pulley/Guide Pulley, timing belt",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "FEBI",
+        "articleNo": "48289"
+      },
+      {
+        "supplier": "GATES",
+        "articleNo": "T355"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V1050113BEK"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=9118880&cc=0&pt=5716",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "04L109119D",
+    "name": "Timing Belt",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 5,
+    "aftermarket": [
+      {
+        "supplier": "FEBI",
+        "articleNo": "193772"
+      },
+      {
+        "supplier": "FEBI",
+        "articleNo": "197856"
+      },
+      {
+        "supplier": "FEBI",
+        "articleNo": "48289"
+      },
+      {
+        "supplier": "GATES",
+        "articleNo": "T355"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V1050113BEK"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=9118880&cc=0&pt=5716",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "03L109119B",
+    "name": "Deflection Pulley/Guide Pulley, timing belt",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "VAICO",
+        "articleNo": "V104617"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11273880&cc=0&pt=5748",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "03L109119C",
+    "name": "Deflection Pulley/Guide Pulley, timing belt",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "VAICO",
+        "articleNo": "V104617"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11273880&cc=0&pt=5748",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "03L109119E",
+    "name": "Deflection Pulley/Guide Pulley, timing belt",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "VAICO",
+        "articleNo": "V104617"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11273880&cc=0&pt=5748",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "03L109119J",
+    "name": "Deflection Pulley/Guide Pulley, timing belt",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "VAICO",
+        "articleNo": "V104617"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11273880&cc=0&pt=5748",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "03L198119A",
+    "name": "Deflection Pulley/Guide Pulley, timing belt",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "VAICO",
+        "articleNo": "V104617"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11273880&cc=0&pt=5748",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "03L198119C",
+    "name": "Deflection Pulley/Guide Pulley, timing belt",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "VAICO",
+        "articleNo": "V104617"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11273880&cc=0&pt=5748",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "03L198119F",
+    "name": "Deflection Pulley/Guide Pulley, timing belt",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "VAICO",
+        "articleNo": "V104617"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11273880&cc=0&pt=5748",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "03L198119G",
+    "name": "Deflection Pulley/Guide Pulley, timing belt",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "VAICO",
+        "articleNo": "V1050113BEK"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=16334197&cc=0&pt=5759",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "04L109119F",
+    "name": "Deflection Pulley/Guide Pulley, timing belt",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 4,
+    "aftermarket": [
+      {
+        "supplier": "FEBI",
+        "articleNo": "193772"
+      },
+      {
+        "supplier": "FEBI",
+        "articleNo": "197856"
+      },
+      {
+        "supplier": "FEBI",
+        "articleNo": "48289"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V1050113BEK"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=16334197&cc=0&pt=5759",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "04L109119J",
+    "name": "Timing Belt",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "FEBI",
+        "articleNo": "193772"
+      },
+      {
+        "supplier": "FEBI",
+        "articleNo": "48289"
+      },
+      {
+        "supplier": "VAICO",
+        "articleNo": "V1050113BEK"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=16334197&cc=0&pt=5759",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "04L198119",
+    "name": "Timing Belt Kit",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "FEBI",
+        "articleNo": "193772"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=19175237&cc=0&pt=5759",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "04L198119AB",
+    "name": "Timing Belt Kit",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "FEBI",
+        "articleNo": "193772"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=19175237&cc=0&pt=5759",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "04L198119AC",
+    "name": "Timing Belt Kit",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "FEBI",
+        "articleNo": "193772"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=19175237&cc=0&pt=5759",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "04L198119AE",
+    "name": "Timing Belt Kit",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "FEBI",
+        "articleNo": "193772"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=19175237&cc=0&pt=5759",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "04L198119D",
+    "name": "Timing Belt Kit",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "FEBI",
+        "articleNo": "193772"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=19175237&cc=0&pt=5759",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "04L198119J",
+    "name": "Timing Belt Kit",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "FEBI",
+        "articleNo": "193772"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=19175237&cc=0&pt=5759",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "04L121011M",
+    "name": "Water Pump & Timing Belt Kit",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "FEBI",
+        "articleNo": "197856"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=19180013&cc=0&pt=5759",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "04L109119M",
+    "name": "Timing Belt",
+    "category": "Engine & Timing",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "FEBI",
+        "articleNo": "48289"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=19197413&cc=0&pt=5716",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "1J0 615 301 D",
+    "name": "Brake Disc",
+    "category": "Brake Disc",
+    "vehicleMakes": [
+      "Audi",
+      "Škoda"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR34222"
+      },
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "60092058"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR34222"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=18759965&cc=0&pt=1896",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "1JE615301",
+    "name": "brake disc (vented) optional: 1J0 615 301 D F >> 5Z-84148 442",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "60092058"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11593197&cc=0&pt=1896",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "5Z0615301B",
+    "name": "brake disc (vented) F 5Z-84148 443>>",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "60092058"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11593197&cc=0&pt=1896",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "6R0615301",
+    "name": "Brake Disc",
+    "category": "Brake Disc",
+    "vehicleMakes": [
+      "Audi",
+      "Škoda"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "60092058"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11593197&cc=0&pt=1896",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "1J0615301C",
+    "name": "Brake Disc",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR34168"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR3416801"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR3416801"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3869310&cc=0&pt=1896",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "1J0615301K",
+    "name": "Brake Disc",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR34168"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR3416801"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR3416801"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3869310&cc=0&pt=1896",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "1J0 615 301 R",
+    "name": "Brake Disc",
+    "category": "Brake Disc",
+    "vehicleMakes": [
+      "Audi",
+      "Volkswagen",
+      "Škoda"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR34168"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR3416801"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR3416801"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3869310&cc=0&pt=1896",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "1J0615301S",
+    "name": "Brake Disc",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Volkswagen"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR34168"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR3416801"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR3416801"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3869310&cc=0&pt=1896",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "6R0615301A",
+    "name": "Brake Disc",
+    "category": "Brake Disc",
+    "vehicleMakes": [
+      "Audi",
+      "Škoda"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR34168"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR3416801"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR3416801"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3869310&cc=0&pt=1896",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "6R0615301D",
+    "name": "Brake Disc",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Volkswagen",
+      "Škoda"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR34168"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR3416801"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR3416801"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3869310&cc=0&pt=1896",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "1J0615601",
+    "name": "brake disc",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "Audi"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR34144"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR3414401"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR34144"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3872376&cc=0&pt=1896",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "1J0 615 601 C",
+    "name": "Brake Disc",
+    "category": "Brake Disc",
+    "vehicleMakes": [
+      "Audi",
+      "Škoda"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR34144"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR3414401"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR34144"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3872376&cc=0&pt=1896",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "1J0615601P",
+    "name": "Brake Disc",
+    "category": "Brake Disc",
+    "vehicleMakes": [
+      "Audi"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR34144"
+      },
+      {
+        "supplier": "DURAGO",
+        "articleNo": "BR3414401"
+      },
+      {
+        "supplier": "FVP",
+        "articleNo": "BR34144"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3872376&cc=0&pt=1896",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "212 820 0945",
+    "name": "Wiper Blade",
+    "category": "Wiper Blade",
+    "vehicleMakes": [
+      "Alfa Romeo",
+      "Nissan",
+      "Peugeot"
+    ],
+    "totalAftermarket": 1,
+    "aftermarket": [
+      {
+        "supplier": "VALEO",
+        "articleNo": "12E"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=6645352&cc=0&pt=8852",
     "checked": "2027-01-02"
   }
 ]
