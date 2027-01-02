@@ -4888,7 +4888,7 @@
     "vehicleMakes": [
       "Maxus"
     ],
-    "totalAftermarket": 78,
+    "totalAftermarket": 81,
     "aftermarket": [
       {
         "supplier": "MAHLE",
@@ -35364,6 +35364,164 @@
     ],
     "source": "RockAuto product information (OEM / Interchange Numbers)",
     "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=19304253&cc=0&pt=8852",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "34 11 6 851 269",
+    "name": "Brake Pad",
+    "category": "Brake Pad",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "RAYBESTOS",
+        "articleNo": "MGD1409M"
+      },
+      {
+        "supplier": "RAYBESTOS",
+        "articleNo": "PGD1409M"
+      },
+      {
+        "supplier": "WAGNER",
+        "articleNo": "MX1409"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=3062871&cc=0&pt=1684",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "34 11 6 860 017",
+    "name": "Brake Pad",
+    "category": "Brake Pad",
+    "vehicleMakes": [
+      "BMW",
+      "MINI"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "BREMBO",
+        "articleNo": "P06092"
+      },
+      {
+        "supplier": "BREMBO",
+        "articleNo": "P06092N"
+      },
+      {
+        "supplier": "HELLA / PAGID",
+        "articleNo": "355023091"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=12631205&cc=0&pt=1684",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "34 35 6 791 958",
+    "name": "Brake Pad",
+    "category": "Brake Pad",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "GPD",
+        "articleNo": "1813524"
+      },
+      {
+        "supplier": "HELLA / PAGID",
+        "articleNo": "355251631"
+      },
+      {
+        "supplier": "HOLSTEIN",
+        "articleNo": "2BWS0266"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=14964613&cc=0&pt=10283",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "34 35 6 791 962",
+    "name": "Brake Pad",
+    "category": "Brake Pad",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "GPD",
+        "articleNo": "1813526"
+      },
+      {
+        "supplier": "HELLA / PAGID",
+        "articleNo": "355251721"
+      },
+      {
+        "supplier": "HOLSTEIN",
+        "articleNo": "2BWS0265"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=14964621&cc=0&pt=10283",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "34106874034",
+    "name": "Repair kit, brake pads asbestos-free",
+    "category": "Brakes",
+    "vehicleMakes": [
+      "BMW"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "BREMBO",
+        "articleNo": "P06092"
+      },
+      {
+        "supplier": "BREMBO",
+        "articleNo": "P06092N"
+      },
+      {
+        "supplier": "HELLA / PAGID",
+        "articleNo": "355023091"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=12631205&cc=0&pt=1684",
+    "checked": "2027-01-02"
+  },
+  {
+    "oemNumber": "34116799351",
+    "name": "Brake Disc",
+    "category": "Brake Disc",
+    "vehicleMakes": [
+      "BMW",
+      "MINI"
+    ],
+    "totalAftermarket": 3,
+    "aftermarket": [
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "60032018"
+      },
+      {
+        "supplier": "DYNAMIC FRICTION",
+        "articleNo": "60432018"
+      },
+      {
+        "supplier": "VNE",
+        "articleNo": "1008792"
+      }
+    ],
+    "source": "RockAuto product information (OEM / Interchange Numbers)",
+    "sourceUrl": "https://www.rockauto.com/en/moreinfo.php?pk=11586513&cc=0&pt=1896",
     "checked": "2027-01-02"
   }
 ]

@@ -14025,6 +14025,732 @@
           "text": "VALEO 574311 Silencio XTRM; Set; Beam Info"
         }
       ]
+    },
+    {
+      "id": 160,
+      "pn": "26300-35500",
+      "search": "2630035500",
+      "make": "Kia",
+      "name": "Oil Filter",
+      "models": [
+        "Niro",
+        "Optima Sportswagon"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=2630035500",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "count": 21,
+      "rows": [
+        {
+          "brand": "PRO-TEC",
+          "part": "PXL51334",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=13771881&cc=0&pt=5340",
+          "text": "PRO-TEC PXL51334 Info"
+        },
+        {
+          "brand": "VARIOUS MFR",
+          "part": "PG4459",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6819472&cc=0&pt=5340",
+          "text": "VARIOUS MFR PG4459 Info"
+        },
+        {
+          "brand": "PUROLATOR",
+          "part": "TL14459",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16397217&cc=0&pt=5340",
+          "text": "PUROLATOR TL14459 Bypass Relief Valve Setting: 22 PSI; Media Material: Cellulose Info"
+        },
+        {
+          "brand": "FVP",
+          "part": "R1334A",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6761024&cc=0&pt=5340",
+          "text": "FVP R1334A Spin-On Filter Info"
+        },
+        {
+          "brand": "VARIOUS MFR",
+          "part": "PG4459EX",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6839052&cc=0&pt=5340",
+          "text": "VARIOUS MFR PG4459EX Extended Life Info"
+        },
+        {
+          "brand": "BOSCH",
+          "part": "3312",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=978866&cc=0&pt=5340",
+          "text": "BOSCH 3312 Premium Oil Filter; Connection Size: M20X1.5 Info"
+        },
+        {
+          "brand": "HENGST",
+          "part": "H13W01",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11122557&cc=0&pt=5340",
+          "text": "HENGST H13W01 Spin-On Info"
+        },
+        {
+          "brand": "MANN",
+          "part": "W81180",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=8005424&cc=0&pt=5340",
+          "text": "MANN W81180 Anti-Drain Back Valve: YES; Bypass Relief Valve Setting: 15 PSI Info"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V320018",
+          "note": "Category: Oil Filter (Only 1 Remaining)",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11289244&cc=0&pt=5340",
+          "text": "VAICO V320018 Screw-on Filter Info"
+        },
+        {
+          "brand": "ACKOJA",
+          "part": "A320018",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16106873&cc=0&pt=5340",
+          "text": "ACKOJA A320018 Info"
+        },
+        {
+          "brand": "DENSO",
+          "part": "1502043",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6391335&cc=0&pt=5340",
+          "text": "DENSO 1502043 Info"
+        },
+        {
+          "brand": "ACKOJA",
+          "part": "A260500",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16105405&cc=0&pt=5340",
+          "text": "ACKOJA A260500 Info"
+        },
+        {
+          "brand": "WIX",
+          "part": "51334",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=360626&cc=0&pt=5340",
+          "text": "WIX 51334 Info"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V240018",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11283000&cc=0&pt=5340",
+          "text": "VAICO V240018 Screw-on Filter Info"
+        },
+        {
+          "brand": "MAHLE / CLEVITE",
+          "part": "OC1673",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15099725&cc=0&pt=5340",
+          "text": "MAHLE / CLEVITE OC1673 Spin-On Info"
+        },
+        {
+          "brand": "BECK/ARNLEY",
+          "part": "0418707",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=478650&cc=0&pt=5340",
+          "text": "BECK/ARNLEY 0418707 Info"
+        },
+        {
+          "brand": "MOBIL",
+          "part": "M1104A",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=9662748&cc=0&pt=5340",
+          "text": "MOBIL M1104A Mobil 1 Extended Performance Info"
+        },
+        {
+          "brand": "MOBIL",
+          "part": "M1110A",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=9662760&cc=0&pt=5340",
+          "text": "MOBIL M1110A Mobil 1 Extended Performance Info"
+        },
+        {
+          "brand": "WIX",
+          "part": "51334XP",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=4768875&cc=0&pt=5340",
+          "text": "WIX 51334XP XP Extreme Duty; Best for Synthetic Motor Oils Info"
+        },
+        {
+          "brand": "VAICO",
+          "part": "V240047",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11283008&cc=0&pt=5340",
+          "text": "VAICO V240047 Info"
+        },
+        {
+          "brand": "ACKOJA",
+          "part": "A520502",
+          "note": "Category: Oil Filter",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16112101&cc=0&pt=5340",
+          "text": "ACKOJA A520502 Info"
+        }
+      ]
+    },
+    {
+      "id": 161,
+      "pn": "34 11 6 851 269",
+      "search": "34116851269",
+      "make": "BMW",
+      "name": "Brake Pad",
+      "models": [
+        "6 Series Gran"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=34116851269",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "count": 15,
+      "rows": [
+        {
+          "brand": "RAYBESTOS",
+          "part": "PGD1409M",
+          "note": "Category: Brake Pad [Wholesaler Closeout - Private Label Pkg. - 30 Day Warranty]",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=3062871&cc=0&pt=1684",
+          "text": "RAYBESTOS PGD1409M Element 3; Semi-Metallic Info"
+        },
+        {
+          "brand": "RAYBESTOS",
+          "part": "MGD1409M",
+          "note": "Category: Brake Pad (Only 1 Remaining)",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11509429&cc=0&pt=1684",
+          "text": "RAYBESTOS MGD1409M R-Line; Semi-Metallic Info"
+        },
+        {
+          "brand": "WAGNER",
+          "part": "MX1409",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=3095580&cc=0&pt=1684",
+          "text": "WAGNER MX1409 Thermoquiet; Semi-Metallic; OE Semi-Metallic Info"
+        },
+        {
+          "brand": "WAGNER",
+          "part": "ZX1409",
+          "note": "Category: Brake Pad [Wholesaler Closeout -- 30 Day Warranty]",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=4904646&cc=0&pt=1684",
+          "text": "WAGNER ZX1409 Quickstop; Semi-Metallic; OE Semi-Metallic Info"
+        },
+        {
+          "brand": "WAGNER",
+          "part": "OEX1409",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15534001&cc=0&pt=1684",
+          "text": "WAGNER OEX1409 OEX; Ceramic; Includes Pad Installation Hardware Info"
+        },
+        {
+          "brand": "POWER STOP",
+          "part": "171409",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=4503891&cc=0&pt=1684",
+          "text": "POWER STOP 171409 Z17 Low-Dust Ceramic w/ Hardware Kit Info"
+        },
+        {
+          "brand": "POWER STOP",
+          "part": "161409",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=4294518&cc=0&pt=1684",
+          "text": "POWER STOP 161409 Z16 Evolution Clean Ride Ceramic Info"
+        },
+        {
+          "brand": "POWER STOP",
+          "part": "Z231409",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7132796&cc=0&pt=1684",
+          "text": "POWER STOP Z231409 Evolution Pro Z23 Stop & Go Traffic Carbon-Fiber Ceramic w/ Hardware Kit Info"
+        },
+        {
+          "brand": "DYNAMIC FRICTION",
+          "part": "1551140900",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11575809&cc=0&pt=1684",
+          "text": "DYNAMIC FRICTION 1551140900 5000 Advanced; Low Metallic Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "P06076N",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10203148&cc=0&pt=1684",
+          "text": "BREMBO P06076N Prime OE+ Ceramic Info"
+        },
+        {
+          "brand": "HELLA / PAGID",
+          "part": "355015251",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7191316&cc=0&pt=1684",
+          "text": "HELLA / PAGID 355015251 Low-Metallic Info"
+        },
+        {
+          "brand": "BECK/ARNLEY",
+          "part": "0851938",
+          "note": "Category: Brake Pad (Only 1 Remaining)",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=5550858&cc=0&pt=1684",
+          "text": "BECK/ARNLEY 0851938 True Friction; Ceramic; Does Not Include Hardware Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "P06076",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10482208&cc=0&pt=1684",
+          "text": "BREMBO P06076 Prime OE+ Low-Met; Low-Metallic Info"
+        },
+        {
+          "brand": "BENDIX",
+          "part": "CFC1409",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7474372&cc=0&pt=1684",
+          "text": "BENDIX CFC1409 Priority One Ceramic Info"
+        },
+        {
+          "brand": "AKEBONO",
+          "part": "EUR1409",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=4376400&cc=0&pt=1684",
+          "text": "AKEBONO EUR1409 Euro Ceramic Pad Info"
+        }
+      ]
+    },
+    {
+      "id": 162,
+      "pn": "34 11 6 860 017",
+      "search": "34116860017",
+      "make": "BMW",
+      "name": "Brake Pad",
+      "models": [
+        "2 Series Active Tourer",
+        "2 Series Gran Tourer",
+        "Clubman",
+        "Convertible"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=34116860017",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "count": 5,
+      "rows": [
+        {
+          "brand": "BREMBO",
+          "part": "P06092N",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=12631205&cc=0&pt=1684",
+          "text": "BREMBO P06092N Prime OE+ Ceramic Info"
+        },
+        {
+          "brand": "HELLA / PAGID",
+          "part": "355023091",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=8497480&cc=0&pt=1684",
+          "text": "HELLA / PAGID 355023091 Low-Metallic; Includes Clips Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "P06092",
+          "note": "Category: Brake Pad",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=12631201&cc=0&pt=1684",
+          "text": "BREMBO P06092 Prime OE+ Low-Met; Low-Metallic Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT00A01",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15598793&cc=0&pt=13824",
+          "text": "BREMBO KT00A01 Ceramic Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT04366",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15599697&cc=0&pt=13824",
+          "text": "BREMBO KT04366 Low-Metal Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info"
+        }
+      ]
+    },
+    {
+      "id": 163,
+      "pn": "34 35 6 791 958",
+      "search": "34356791958",
+      "make": "BMW",
+      "name": "Brake Pad",
+      "models": [
+        "6 Series Gran"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=34356791958",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "count": 14,
+      "rows": [
+        {
+          "brand": "GPD",
+          "part": "1813524",
+          "note": "Category: Brake Pad Wear Sensor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=14964613&cc=0&pt=10283",
+          "text": "GPD 1813524 Info"
+        },
+        {
+          "brand": "HOLSTEIN",
+          "part": "2BWS0266",
+          "note": "Category: Brake Pad Wear Sensor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10557556&cc=0&pt=10283",
+          "text": "HOLSTEIN 2BWS0266 Info"
+        },
+        {
+          "brand": "HELLA / PAGID",
+          "part": "355251631",
+          "note": "Category: Brake Pad Wear Sensor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=8096384&cc=0&pt=10283",
+          "text": "HELLA / PAGID 355251631 Info"
+        },
+        {
+          "brand": "BETTER BRAKE PARTS",
+          "part": "19056",
+          "note": "Category: Brake Pad Wear Sensor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=17631185&cc=0&pt=10283",
+          "text": "BETTER BRAKE PARTS 19056 Info"
+        },
+        {
+          "brand": "VEMO",
+          "part": "V20720030",
+          "note": "Category: Brake Pad Wear Sensor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11214337&cc=0&pt=10283",
+          "text": "VEMO V20720030 Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "A00422",
+          "note": "Category: Brake Pad Wear Sensor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=12912961&cc=0&pt=10283",
+          "text": "BREMBO A00422 Prime OE Pad Sensors Info"
+        },
+        {
+          "brand": "DYNAMIC FRICTION",
+          "part": "34131047",
+          "note": "Category: Brake Pad Wear Sensor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=12188569&cc=0&pt=10283",
+          "text": "DYNAMIC FRICTION 34131047 Pad Wear Sensor Info"
+        },
+        {
+          "brand": "ÜRO PARTS",
+          "part": "34356791958",
+          "note": "Category: Brake Pad Wear Sensor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=4728183&cc=0&pt=10283",
+          "text": "ÜRO PARTS 34356791958 Info"
+        },
+        {
+          "brand": "POWER STOP",
+          "part": "SW0456",
+          "note": "Category: Brake Pad Wear Sensor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=5267268&cc=0&pt=10283",
+          "text": "POWER STOP SW0456 Electronic Brake Wear Sensor Info"
+        },
+        {
+          "brand": "DORMAN",
+          "part": "BW1011",
+          "note": "Category: Brake Pad Wear Sensor (Only 1 Remaining)",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16616445&cc=0&pt=10283",
+          "text": "DORMAN BW1011 Info"
+        },
+        {
+          "brand": "BECK/ARNLEY",
+          "part": "0841844",
+          "note": "Category: Brake Pad Wear Sensor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=4546218&cc=0&pt=10283",
+          "text": "BECK/ARNLEY 0841844 Info"
+        },
+        {
+          "brand": "RAYBESTOS",
+          "part": "EWS116",
+          "note": "Category: Brake Pad Wear Sensor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=3446544&cc=0&pt=10283",
+          "text": "RAYBESTOS EWS116 Overall Length: 1105.000 mm Info"
+        },
+        {
+          "brand": "WELLS",
+          "part": "5S12188",
+          "note": "Category: Brake Pad Wear Sensor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=3450903&cc=0&pt=10283",
+          "text": "WELLS 5S12188 Info"
+        },
+        {
+          "brand": "STANDARD MOTOR PRODUCTS",
+          "part": "PWS255",
+          "note": "Category: Brake Pad Wear Sensor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=4634082&cc=0&pt=10283",
+          "text": "STANDARD MOTOR PRODUCTS PWS255 Info"
+        }
+      ]
+    },
+    {
+      "id": 164,
+      "pn": "34 35 6 791 962",
+      "search": "34356791962",
+      "make": "BMW",
+      "name": "Brake Pad",
+      "models": [
+        "6 Series Gran"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=34356791962",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "count": 15,
+      "rows": [
+        {
+          "brand": "GPD",
+          "part": "1813526",
+          "note": "Category: Brake Pad Wear Sensor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=14964621&cc=0&pt=10283",
+          "text": "GPD 1813526 Info"
+        },
+        {
+          "brand": "HOLSTEIN",
+          "part": "2BWS0265",
+          "note": "Category: Brake Pad Wear Sensor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10557552&cc=0&pt=10283",
+          "text": "HOLSTEIN 2BWS0265 Info"
+        },
+        {
+          "brand": "HELLA / PAGID",
+          "part": "355251721",
+          "note": "Category: Brake Pad Wear Sensor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=8096412&cc=0&pt=10283",
+          "text": "HELLA / PAGID 355251721 Info"
+        },
+        {
+          "brand": "BETTER BRAKE PARTS",
+          "part": "19063",
+          "note": "Category: Brake Pad Wear Sensor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=17631205&cc=0&pt=10283",
+          "text": "BETTER BRAKE PARTS 19063 Info"
+        },
+        {
+          "brand": "VEMO",
+          "part": "V20720033",
+          "note": "Category: Brake Pad Wear Sensor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11214349&cc=0&pt=10283",
+          "text": "VEMO V20720033 Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "A00431",
+          "note": "Category: Brake Pad Wear Sensor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=12912989&cc=0&pt=10283",
+          "text": "BREMBO A00431 Prime OE Pad Sensors Info"
+        },
+        {
+          "brand": "DYNAMIC FRICTION",
+          "part": "34131052",
+          "note": "Category: Brake Pad Wear Sensor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=12188589&cc=0&pt=10283",
+          "text": "DYNAMIC FRICTION 34131052 Pad Wear Sensor Info"
+        },
+        {
+          "brand": "POWER STOP",
+          "part": "SW0461",
+          "note": "Category: Brake Pad Wear Sensor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=5267283&cc=0&pt=10283",
+          "text": "POWER STOP SW0461 Electronic Brake Wear Sensor Info"
+        },
+        {
+          "brand": "ÜRO PARTS",
+          "part": "34356791962",
+          "note": "Category: Brake Pad Wear Sensor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6768404&cc=0&pt=10283",
+          "text": "ÜRO PARTS 34356791962 Info"
+        },
+        {
+          "brand": "BECK/ARNLEY",
+          "part": "0841879",
+          "note": "Category: Brake Pad Wear Sensor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=4376889&cc=0&pt=10283",
+          "text": "BECK/ARNLEY 0841879 Info"
+        },
+        {
+          "brand": "FEBI",
+          "part": "36429",
+          "note": "Category: Brake Pad Wear Sensor (Only 1 Remaining)",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=6484365&cc=0&pt=10283",
+          "text": "FEBI 36429 Cable Length: 851 mm Connector Terminals: 2 Info"
+        },
+        {
+          "brand": "STANDARD MOTOR PRODUCTS",
+          "part": "PWS258",
+          "note": "Category: Brake Pad Wear Sensor (Only 1 Remaining)",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=7987836&cc=0&pt=10283",
+          "text": "STANDARD MOTOR PRODUCTS PWS258 Info"
+        },
+        {
+          "brand": "RAYBESTOS",
+          "part": "EWS139",
+          "note": "Category: Brake Pad Wear Sensor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=3826743&cc=0&pt=10283",
+          "text": "RAYBESTOS EWS139 Info"
+        },
+        {
+          "brand": "WELLS",
+          "part": "5S12191",
+          "note": "Category: Brake Pad Wear Sensor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=3447951&cc=0&pt=10283",
+          "text": "WELLS 5S12191 Info"
+        },
+        {
+          "brand": "DORMAN",
+          "part": "BW1012",
+          "note": "Category: Brake Pad Wear Sensor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=16616449&cc=0&pt=10283",
+          "text": "DORMAN BW1012 Info"
+        }
+      ]
+    },
+    {
+      "id": 165,
+      "pn": "34116799351",
+      "search": "34116799351",
+      "make": "BMW",
+      "name": "Brake Disc",
+      "models": [
+        "2 Series Active Tourer",
+        "2 Series Gran",
+        "X1",
+        "Clubman"
+      ],
+      "url": "https://www.rockauto.com/en/partsearch/?partnum=34116799351",
+      "checked": "2027-01-02",
+      "captcha": false,
+      "count": 19,
+      "rows": [
+        {
+          "brand": "DYNAMIC FRICTION",
+          "part": "60032018",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11586513&cc=0&pt=1896",
+          "text": "DYNAMIC FRICTION 60032018 Info"
+        },
+        {
+          "brand": "VNE",
+          "part": "1008792",
+          "note": "Category: Rotor (Only 2 Remaining)",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=12650381&cc=0&pt=1896",
+          "text": "VNE 1008792 Info"
+        },
+        {
+          "brand": "DYNAMIC FRICTION",
+          "part": "60432018",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11595105&cc=0&pt=1896",
+          "text": "DYNAMIC FRICTION 60432018 Geospec Coated Rotor Info"
+        },
+        {
+          "brand": "DYNAMIC FRICTION",
+          "part": "90032018",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=11639945&cc=0&pt=1896",
+          "text": "DYNAMIC FRICTION 90032018 Hi-Carbon Alloy GEOMET Coated Rotor Info"
+        },
+        {
+          "brand": "RAYBESTOS",
+          "part": "982128R",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10005732&cc=0&pt=1896",
+          "text": "RAYBESTOS 982128R R-Line; Directional or Non-Directional Brake Surface: Non-Directional; Outside Diameter (In): 13.0 Info"
+        },
+        {
+          "brand": "RAYBESTOS",
+          "part": "982126R",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10109348&cc=0&pt=1896",
+          "text": "RAYBESTOS 982126R R-Line Info"
+        },
+        {
+          "brand": "WAGNER",
+          "part": "BD180784E",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=9652240&cc=0&pt=1896",
+          "text": "WAGNER BD180784E Info"
+        },
+        {
+          "brand": "RAYBESTOS",
+          "part": "982128FZN",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10622700&cc=0&pt=1896",
+          "text": "RAYBESTOS 982128FZN Element 3; Directional or Non-Directional Brake Surface: Non-Directional Info"
+        },
+        {
+          "brand": "FVP",
+          "part": "6621729",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=13447793&cc=0&pt=1896",
+          "text": "FVP 6621729 Semi-Coated Info"
+        },
+        {
+          "brand": "HELLA / PAGID",
+          "part": "355125351",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10367984&cc=0&pt=1896",
+          "text": "HELLA / PAGID 355125351 Coated; High Carbon - Fully Coated Info"
+        },
+        {
+          "brand": "RAYBESTOS",
+          "part": "982620FZN",
+          "note": "Category: Rotor (Only 2 Remaining)",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=15558233&cc=0&pt=1896",
+          "text": "RAYBESTOS 982620FZN Element 3 Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "09C35011",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10481996&cc=0&pt=1896",
+          "text": "BREMBO 09C35011 Prime OE Fully UV Coated; Vented Info"
+        },
+        {
+          "brand": "RAYBESTOS",
+          "part": "982126",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10109344&cc=0&pt=1896",
+          "text": "RAYBESTOS 982126 Specialty; Street Performance Info"
+        },
+        {
+          "brand": "RAYBESTOS",
+          "part": "982128",
+          "note": "Category: Rotor",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=10005728&cc=0&pt=1896",
+          "text": "RAYBESTOS 982128 Specialty; Street Performance; Outside Diameter (In): 13.0 Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT20842",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18896845&cc=0&pt=13824",
+          "text": "BREMBO KT20842 Ceramic Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit; Disc Brake Rotor (Front) Outside Diameter: 307 mm Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT21532",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18898065&cc=0&pt=13824",
+          "text": "BREMBO KT21532 Low-Metal Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit; Disc Brake Rotor (Front) Outside Diameter: 307 mm Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT20894",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18896937&cc=0&pt=13824",
+          "text": "BREMBO KT20894 Ceramic Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT21548",
+          "note": "Category: Rotor & Brake Pad Kit (Only 1 Remaining)",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18898097&cc=0&pt=13824",
+          "text": "BREMBO KT21548 Low-Metal Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit; Disc Brake Rotor (Front) Outside Diameter: 307 mm Info"
+        },
+        {
+          "brand": "BREMBO",
+          "part": "KT21574",
+          "note": "Category: Rotor & Brake Pad Kit",
+          "info": "https://www.rockauto.com/en/moreinfo.php?pk=18898137&cc=0&pt=13824",
+          "text": "BREMBO KT21574 Low-Metal Brake Pad and UV Coated Vented Smooth Full-Cast Disc Brake Kit Info"
+        }
+      ]
     }
   ]
 }
