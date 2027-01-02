@@ -5069,5 +5069,159 @@
     "note": "Category: Rotor",
     "info": "https://www.rockauto.com/en/moreinfo.php?pk=11595105&cc=0&pt=1896",
     "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=34116799351"
+  },
+  {
+    "key": "DURAGO|BR901598",
+    "searchId": 166,
+    "searchedPn": "34116866297",
+    "brand": "DURAGO",
+    "part": "BR901598",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=8840348&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=34116866297"
+  },
+  {
+    "key": "FVP|BR901598",
+    "searchId": 166,
+    "searchedPn": "34116866297",
+    "brand": "FVP",
+    "part": "BR901598",
+    "category": "Rotor (Only 3 Remaining)",
+    "note": "Category: Rotor (Only 3 Remaining)",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=18763457&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=34116866297"
+  },
+  {
+    "key": "FVP|BR90159801",
+    "searchId": 166,
+    "searchedPn": "34116866297",
+    "brand": "FVP",
+    "part": "BR90159801",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=18561277&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=34116866297"
+  },
+  {
+    "key": "BREMBO|09C28511",
+    "searchId": 167,
+    "searchedPn": "402066839R",
+    "brand": "BREMBO",
+    "part": "09C28511",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=10481980&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=402066839R"
+  },
+  {
+    "key": "BREMBO|KT20861",
+    "searchId": 167,
+    "searchedPn": "402066839R",
+    "brand": "BREMBO",
+    "part": "KT20861",
+    "category": "Rotor & Brake Pad Kit",
+    "note": "Category: Rotor & Brake Pad Kit",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=18896869&cc=0&pt=13824",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=402066839R"
+  },
+  {
+    "key": "FEBI|196212",
+    "searchId": 167,
+    "searchedPn": "402066839R",
+    "brand": "FEBI",
+    "part": "196212",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=19177461&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=402066839R"
+  },
+  {
+    "key": "FEBI|16965",
+    "searchId": 168,
+    "searchedPn": "410602581R",
+    "brand": "FEBI",
+    "part": "16965",
+    "category": "Brake Pad",
+    "note": "Category: Brake Pad",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=19142517&cc=0&pt=1684",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=410602581R"
+  },
+  {
+    "key": "VAICO|V460680",
+    "searchId": 168,
+    "searchedPn": "410602581R",
+    "brand": "VAICO",
+    "part": "V460680",
+    "category": "Brake Pad Wear Sensor",
+    "note": "Category: Brake Pad Wear Sensor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=11292356&cc=0&pt=10283",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=410602581R"
+  },
+  {
+    "key": "ZIMMERMANN|257021801",
+    "searchId": 168,
+    "searchedPn": "410602581R",
+    "brand": "ZIMMERMANN",
+    "part": "257021801",
+    "category": "Brake Pad",
+    "note": "Category: Brake Pad",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=16723085&cc=0&pt=1684",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=410602581R"
+  },
+  {
+    "key": "DYNAMIC FRICTION|60092017",
+    "searchId": 169,
+    "searchedPn": "424932",
+    "brand": "DYNAMIC FRICTION",
+    "part": "60092017",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=11593077&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=424932"
+  },
+  {
+    "key": "DYNAMIC FRICTION|60092093",
+    "searchId": 169,
+    "searchedPn": "424932",
+    "brand": "DYNAMIC FRICTION",
+    "part": "60092093",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=13571237&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=424932"
+  },
+  {
+    "key": "FEBI|32782",
+    "searchId": 169,
+    "searchedPn": "424932",
+    "brand": "FEBI",
+    "part": "32782",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=6481053&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=424932"
+  },
+  {
+    "key": "ZIMMERMANN|180302400",
+    "searchId": 170,
+    "searchedPn": "424946",
+    "brand": "ZIMMERMANN",
+    "part": "180302400",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=16719793&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=424946"
+  },
+  {
+    "key": "ZIMMERMANN|440312920",
+    "searchId": 171,
+    "searchedPn": "4249G2",
+    "brand": "ZIMMERMANN",
+    "part": "440312920",
+    "category": "Rotor",
+    "note": "Category: Rotor",
+    "info": "https://www.rockauto.com/en/moreinfo.php?pk=16725177&cc=0&pt=1896",
+    "searchUrl": "https://www.rockauto.com/en/partsearch/?partnum=4249G2"
   }
 ]
