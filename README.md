@@ -9,6 +9,10 @@ Static web app for browsing and managing workshop manuals, backed by Supabase an
 
 Edits committed to `main` automatically redeploy through Cloudflare.
 
+## JDM theme and background
+
+The site uses a Japanese JDM car theme: crimson red accents (`--jdm-red`, `--jdm-red-hot` etc. in the `JDM theme` CSS block at the end of the `<style>` in `index.html`), ink-black glass panels and a fixed night-scene background. The artwork is original and was made for this site: `assets/jdm-bg.webp` (1392x752, desktop) and `assets/jdm-bg-mobile.webp` (752x1392, used when the screen is 48rem wide or less). The `body::before` layer shows the scene and the `body::after` layer adds a dark veil so text stays easy to read. The yellow UK number plate, the green/red status colours and the print stylesheet are unchanged by the theme. To swap the scene, replace those two files (same names) or change the URLs in the `body::before` rules. The header roundel, favicon and theme-color use the same red sun colours.
+
 ## charm.li repair guides and wiring diagrams
 
 Each guide page has a **Service Manual & Wiring Diagrams** section. It calls the Supabase edge function `charm-guide`, which:
