@@ -512,10 +512,7 @@
     :focus-visible { outline-color: #ff5a6e; }
     .action.primary, .auth-form .action.primary { background: linear-gradient(180deg, #ff455c, #d31a34); border-color: #ff5a6e; color: #fff; box-shadow: 0 6px 18px -8px rgba(255, 59, 92, .8); }
     .action.primary:hover, .auth-form .action.primary:hover { background: linear-gradient(180deg, #ff5a6e, #e22340); }
-    /* Hero: rising-sun tag, poster title and red call to action */
-    .jdm-tag { display: inline-flex; align-items: center; gap: .55rem; padding: .28rem .85rem .28rem .38rem; border-radius: 999px; background: rgba(8, 11, 26, .74); border: 1px solid rgba(255, 90, 110, .48); color: #ffd6db; font-size: .7rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; backdrop-filter: blur(6px); font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Meiryo", system-ui, sans-serif; }
-    .jdm-tag .jdm-sun { width: 1.05rem; height: 1.05rem; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ff7b8c, #e01834 62%, #a80f26); box-shadow: 0 0 10px rgba(255, 59, 92, .8); }
-    .jdm-tag .jp { font-size: .82rem; letter-spacing: .14em; color: #ff9aa6; text-transform: none; }
+    /* Hero: poster title and red call to action */
     .hero-title { text-transform: uppercase; letter-spacing: -.005em; text-shadow: 0 2px 0 rgba(0, 0, 0, .4), 0 10px 36px rgba(0, 0, 0, .8); }
     .hero-title::after { content: ""; display: block; width: 5.5rem; height: .24rem; margin: .75rem auto 0; border-radius: 3px; background: linear-gradient(90deg, #ff3b5c, #ffd6db); box-shadow: 0 0 18px rgba(255, 59, 92, .7); }
     .hero-sub { color: #c7d0e6; text-shadow: 0 1px 10px rgba(0, 0, 0, .75); }
@@ -558,7 +555,7 @@
     .site-footer-new { background: rgba(3, 5, 14, .88); border-top: 1px solid rgba(255, 90, 110, .3); backdrop-filter: blur(6px); }
     .site-footer { border-top-color: rgba(255, 90, 110, .3); }
     @media print {
-      body::before, body::after, .jdm-tag { display: none !important; }
+      body::before, body::after { display: none !important; }
     }
   </style>
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
@@ -585,7 +582,6 @@
   <main class="wrap">
     <div id="homeTop">
       <section class="hero" aria-label="Vehicle lookup">
-        <div class="jdm-tag" aria-hidden="true"><span class="jdm-sun"></span><span>JDM Car Data</span><span class="jp">日本車</span><span class="jp">パーツ</span><span class="jp">修理</span></div>
         <div class="live-pill"><span class="live-dot"></span>DVLA Registration Checker Live — New Vehicle Data Added Regularly</div>
         <h1 class="hero-title">Reliable Vehicle Data,<br>All in One Place.</h1>
         <p class="hero-sub">Built for mechanics, DIYers and enthusiasts. Look up your UK vehicle to get repair data, diagrams and OEM cross-references — using the site's live DVLA checker.</p>
